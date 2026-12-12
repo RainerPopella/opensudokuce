@@ -891,7 +891,7 @@ private fun PuzzleRow(
                             Res.string.rating_level_value,
                             levelEnum.getStrategyLevelName(stringResolver),
                             game.ratingValue
-                        ),
+                        ) + (if (game.ratingVersion < StrategyIds.RATING_VERSION) "  🚫" else ""),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = levelColor
