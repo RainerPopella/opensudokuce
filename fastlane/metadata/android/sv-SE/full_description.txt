@@ -4,11 +4,11 @@ Funktioner:
 • Inga annonser
 • Pussel kan laddas ner från webben, matas in manuellt eller genereras på projektets webbplats
 • Spelstatistik (tidsåtgång, misstag)
-• Tips för nästa steg med förslag baserade på olika strategier
+• Tips för nästa drag, med förslag baserade på olika strategier
 • Import och export via fil
 • Visuella teman, inklusive en redigerare för egna teman
-• Flera inmatningslägen (fingervänlig sifferplatta, popup-meny, tangentbord osv.)
-• Dubbla anteckningsmarkeringar
+• Flera inmatningslägen (fingervänlig sifferknappsats, popup-meny, tangentbord, etc.)
+• Sekundära anteckningsmarkeringar (”blyertsmarkeringar”)
 …och mycket mer.
 
-Mer information (inklusive hur du rapporterar idéer och problem) finns på projektets webbplats: http://opensudoku.moire.org.
+Mer information (inklusive hur du kan lämna förslag eller rapportera problem) finns på projektets webbplats: http://opensudoku.moire.org.
