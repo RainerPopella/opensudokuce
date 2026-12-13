@@ -644,7 +644,7 @@
     <string name="secondary_marks_positional_summary">Placera sekundära blyertsmarkeringar på fasta positioner längs cellens kanter</string>
     <string name="secondary_marks_corners_first_summary">Fyll hörnen först och gå sedan mot mitten</string>
     <string name="gameplay_highlighting">Spel &amp; markering</string>
-    <string name="difficulty_rating_details">Detaljer om svårighetsgradering</string>
+    <string name="difficulty_rating_details">Bedöm och visa svårighetsgrad</string>
     <string name="rating_score">Graderingspoäng</string>
     <string name="clean_open_source_sudoku">Ren Sudoku med öppen källkod</string>
     <string name="sound_on">Ljud: På</string>
@@ -702,7 +702,7 @@
     <string name="mistakes">Misstag</string>
     <string name="hints_used">Använda tips</string>
     <string name="checkpoint">Kontrollpunkt</string>
-    <string name="difficulty_rating">Svårighetsgradering</string>
+    <string name="difficulty_rating">Svårighetsgrad</string>
     <string name="puzzle_difficulty_rating">Pusslets svårighetsgradering</string>
     <string name="analyzing_solving_strategies">Analyserar lösningsstrategier...</string>
     <string name="unable_to_rate_puzzle">Kunde inte gradera pusslet</string>
@@ -778,8 +778,8 @@
     <string name="playing_time_fastest">Speltid (snabbast)</string>
     <string name="playing_time_longest">Speltid (längst)</string>
     <string name="recently_played">Senast spelade</string>
-    <string name="difficulty_rating_highest_first">Svårighetsgradering (högst först)</string>
-    <string name="difficulty_rating_lowest_first">Svårighetsgradering (lägst först)</string>
+    <string name="difficulty_rating_highest_first">Svårighetsgrad (högst först)</string>
+    <string name="difficulty_rating_lowest_first">Svårighetsgrad (lägst först)</string>
     <string name="solved_puzzles_first">Lösta pussel först</string>
     <string name="unsolved_puzzles_first">Olösta pussel först</string>
     <string name="export_folder_puzzles">Exportera mappens pussel</string>
