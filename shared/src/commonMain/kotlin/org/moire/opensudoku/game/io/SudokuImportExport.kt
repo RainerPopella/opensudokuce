@@ -723,9 +723,16 @@ object SudokuImportExport {
             .append("""" hint_usage="""").append((game.hintUsage ?: 0).toString())
             .append("""" last_played="""").append(game.lastPlayed.toString())
             .append("""" cells_data="""")
-        appendXmlEscaped(out, game.serializeBoardForExport())
-        out.append("""" command_stack="""")
-        appendXmlEscaped(out, game.serializeCommandStackForExport())
+        val cellsData = game.serializeBoardForExport()
+        val commandStack = game.serializeCommandStackForExport()
+        val clues = game.cluesIfUntouched(cellsData, commandStack)
+        if (clues != null) {
+            out.append(clues).append("""" command_stack="""")
+        } else {
+            appendXmlEscaped(out, cellsData)
+            out.append("""" command_stack="""")
+            appendXmlEscaped(out, commandStack)
+        }
         out.append("""" user_note="""")
         appendXmlEscaped(out, game.userNote)
         out.append("""" rating_version="""").append(game.ratingVersion.toString())

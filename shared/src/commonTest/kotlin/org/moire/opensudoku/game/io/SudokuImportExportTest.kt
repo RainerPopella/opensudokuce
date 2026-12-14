@@ -566,4 +566,60 @@ class SudokuImportExportTest {
         SudokuImportExport.parseAttributes("a=\"1\" b=\"never closed") shouldBe mapOf("a" to "1")
         SudokuImportExport.parseAttributes("") shouldBe emptyMap()
     }
+
+    private fun lazyGame(cellsData: String, commandStack: String?) = SudokuGame(
+        boardProvider = { SudokuBoard.deserialize(cellsData, false) },
+        serializedCommandStack = commandStack,
+        rawCellsData = cellsData,
+        rawOriginalValues = sampleSdm1
+    )
+
+    @Test
+    fun untouchedPuzzlesAreExportedAsPlainClues() {
+        val untouchedData = SudokuBoard.fromString(sampleSdm1, false).serialize()
+        val loaded = SudokuGame(SudokuBoard.fromString(sampleSdm1, false))
+
+        for (game in listOf(loaded, lazyGame(untouchedData, null), lazyGame(untouchedData, "0|"))) {
+            game.created = 1_700_000_005_000L
+            val xml = SudokuImportExport.exportToXml("Plain", listOf(game))
+            xml shouldContain """cells_data="$sampleSdm1" command_stack="""""
+
+            val restored = SudokuImportExport.parse(xml).single().toSudokuGame(targetFolderId = 1L)
+            restored.created shouldBe 1_700_000_005_000L
+            restored.board.originalValues shouldBe sampleSdm1
+            restored.board.serialize() shouldBe untouchedData
+            restored.hasSomethingToUndo() shouldBe false
+        }
+    }
+
+    @Test
+    fun puzzlesWithAnyInputKeepFullCellData() {
+        val played = SudokuGame(SudokuBoard.fromString(sampleSdm1, false))
+        played.setCellValue(played.board.getCell(0, 0), 4, true)
+
+        val marked = SudokuBoard.fromString(sampleSdm1, false)
+        marked.getCell(0, 0).primaryMarks = CellMarks.fromIntArray(arrayOf(4, 5))
+        val secondaryMarked = SudokuBoard.fromString(sampleSdm1, false)
+        secondaryMarked.getCell(0, 0).secondaryMarks = CellMarks.fromIntArray(arrayOf(4))
+        val colored = SudokuBoard.fromString(sampleSdm1, false)
+        colored.getCell(0, 0).color = 3
+        val untouchedData = SudokuBoard.fromString(sampleSdm1, false).serialize()
+
+        val games = listOf(
+            played,
+            lazyGame(marked.serialize(), null),
+            lazyGame(secondaryMarked.serialize(), null),
+            lazyGame(colored.serialize(), null),
+            // A board back to its clues after undo keeps its history.
+            lazyGame(untouchedData, played.commandStack.serialize())
+        )
+        for (game in games) {
+            val cellsData = game.serializeBoardForExport()
+            val xml = SudokuImportExport.exportToXml("Full", listOf(game))
+            xml shouldContain """cells_data="${cellsData.replace("\n", "&#10;")}""""
+
+            val restored = SudokuImportExport.parse(xml).single().toSudokuGame(targetFolderId = 1L)
+            restored.board.serialize() shouldBe cellsData
+        }
+    }
 }

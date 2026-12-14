@@ -199,6 +199,40 @@ class SudokuGame {
     }
 
     /**
+     * Writes a board holding only the clues in [clues] (81 digits, `0` or `.` for an empty cell)
+     * in the current data format.
+     */
+    private fun appendCluesOnlyBoard(out: Appendable, clues: String) {
+        out.append("version: ${SudokuBoard.CURRENT_DATA_VERSION}\n")
+        var count = 0
+        for (i in 0 until clues.length) {
+            val ch = clues[i]
+            val d = if (ch == '.') '0' else if (ch in '0'..'9') ch else continue
+            out.append(d).append("|0|0|0|").append(if (d == '0') '1' else '0').append('|')
+            count++
+            if (count == 81) break
+        }
+        while (count < 81) {
+            out.append("0|0|0|0|1|")
+            count++
+        }
+    }
+
+    /**
+     * Returns the 81 clue digits when [cellsData] and [commandStack] (as exported) hold nothing but the clues:
+     * no entered values, pencil marks, colors or history. An export can then write these digits instead,
+     * about 10 times shorter, which every OpenSudoku version reads back to the same puzzle.
+     */
+    internal fun cluesIfUntouched(cellsData: String, commandStack: String): String? {
+        if (commandStack.isNotEmpty() && commandStack != "0|") return null
+        val clues = getOriginalValuesForExport()
+        if (clues.length != 81 || clues.any { it !in '0'..'9' }) return null
+        val untouched = StringBuilder(16 + 81 * 10)
+        appendCluesOnlyBoard(untouched, clues)
+        return if (untouched.contentEquals(cellsData)) clues else null
+    }
+
+    /**
      * Appends the serialized board string for XML export directly to [out] without
      * materializing or caching a full [SudokuBoard] and [CommandStack] in memory.
      */
@@ -216,19 +250,7 @@ class SudokuGame {
                 return
             }
             if (!data.startsWith("version:")) {
-                out.append(currentHeader)
-                var count = 0
-                for (i in 0 until data.length) {
-                    val ch = data[i]
-                    val d = if (ch == '.') '0' else if (ch in '0'..'9') ch else continue
-                    out.append(d).append("|0|0|0|").append(if (d == '0') '1' else '0').append('|')
-                    count++
-                    if (count == 81) break
-                }
-                while (count < 81) {
-                    out.append("0|0|0|0|1|")
-                    count++
-                }
+                appendCluesOnlyBoard(out, data)
                 return
             }
             val converted = try {
