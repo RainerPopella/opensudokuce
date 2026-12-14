@@ -488,12 +488,26 @@ object SudokuImportExport {
     }
 
     /**
-     * Reads the starting clues straight from version 4 or 5 cell data (the formats the app exports), without
+     * Reads the starting clues straight from plain 81-digit, version 4 or version 5 cell data (the formats the app exports), without
      * building a [SudokuBoard]: large imports parse every game once to count it and once to import it.
      * Gives the same result as `SudokuBoard.deserialize(cellsData, false).first.originalValues`, or null for
      * any other format or anything unexpected, so the caller can fall back to the full deserialization.
      */
     internal fun originalValuesFromCellsData(cellsData: String): String? {
+        if (cellsData.length == 81) {
+            // Plain clues, `0` or `.` for an empty cell: how untouched puzzles are exported.
+            val clues = StringBuilder(81)
+            for (ch in cellsData) {
+                clues.append(
+                    when (ch) {
+                        in '0'..'9' -> ch
+                        '.' -> '0'
+                        else -> return null
+                    }
+                )
+            }
+            return clues.toString()
+        }
         val header = "version: "
         if (!cellsData.startsWith(header)) return null
         val headerEnd = cellsData.indexOf('\n')

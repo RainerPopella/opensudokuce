@@ -21,6 +21,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.moire.opensudoku.db.AndroidDatabaseDriverFactory
 import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.game.CellMarks
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.io.FilePuzzleImportSource
 import org.moire.opensudoku.game.io.SudokuImportExport
@@ -104,23 +106,36 @@ class LargeFolderExportImportDeviceTest {
                 }
             }
 
-            // 2b. Play consecutive puzzles almost to the end with all pencil marks filled in: every value entry
-            // stores the marks of all 81 cells, as on a real device after many solved puzzles (issue #264).
+            // 2b. Play consecutive puzzles almost to the end with all pencil marks filled in, and store their
+            // histories the way versions before issue #260 saved them: every value entry lists the marks of all
+            // 81 cells. Such rows stay in users' databases until they are compacted, so whole export chunks
+            // can still be this large (issue #264).
             var historyChars = 0L
             heap.phase("play long histories") {
                 for ((n, id) in longHistoryIds.withIndex()) {
                     val game = repository.getPuzzle(id)!!
                     game.board.solutionCount
                     game.fillInMarksWithAllValuesManual()
+                    val start = game.commandStack.serialize()
+                    var commandCount = start.substringBefore('|').toInt()
+                    val legacyCommands = StringBuilder(start.substringAfter('|'))
                     val emptyCells = game.board.cells.flatten().filter { it.isEditable && it.value == 0 }
                     for (cell in emptyCells.dropLast(1)) {
+                        val primaryBefore = allCellMarks(game) { it.primaryMarks }
+                        val secondaryBefore = allCellMarks(game) { it.secondaryMarks }
                         game.setCellValue(cell, cell.solution, true)
+                        val stack = game.commandStack.serialize()
+                        legacyCommands.append("c0|")
+                            .append(legacyValueEntry(stack.substring(stack.lastIndexOf("|c6|") + 1), primaryBefore, secondaryBefore))
+                        commandCount += 2
                     }
                     game.state = SudokuGame.GAME_STATE_PLAYING
                     game.playingDuration = 600_000L + n
                     game.lastPlayed = 1_710_000_000_000L + n
-                    historyChars += game.commandStack.serialize().length
                     repository.updatePuzzle(game)
+                    val legacyHistory = "$commandCount|$legacyCommands"
+                    assertTrue(repository.updateCommandStackIfUnchanged(id, game.commandStack.serialize(), legacyHistory))
+                    historyChars += legacyHistory.length
                 }
             }
             log("Long undo history: %d KB per puzzle".format(historyChars / longHistoryIds.size / 1024))
@@ -168,6 +183,14 @@ class LargeFolderExportImportDeviceTest {
                 assertEquals(0, game.board.getCell(row, col).value)
             }
 
+            // An old-format history survives export and import, and undoes back to the empty puzzle.
+            val longHistoryGame = repository.getPuzzle(longHistoryIds.first())!!
+            while (longHistoryGame.hasSomethingToUndo()) longHistoryGame.undo()
+            for (cell in longHistoryGame.board.cells.flatten().filter { it.isEditable }) {
+                assertEquals(0, cell.value)
+                assertTrue(cell.primaryMarks.isEmpty)
+            }
+
             // 6. Restore the backup on a fresh database (e.g. a new phone).
             val freshDriver = AndroidDatabaseDriverFactory(context, freshDbName).createDriver()
             try {
@@ -192,6 +215,23 @@ class LargeFolderExportImportDeviceTest {
             context.deleteDatabase(dbName)
             context.deleteDatabase(freshDbName)
         }
+    }
+
+    /** `row|col|marks|` entries for all 81 cells. */
+    private fun allCellMarks(game: SudokuGame, marks: (Cell) -> CellMarks): String = buildString {
+        for (cell in game.board.cells.flatten()) {
+            append(cell.rowIndex).append('|').append(cell.columnIndex).append('|')
+            marks(cell).serialize(this)
+        }
+    }
+
+    /** Turns a value entry ([compactC6], as stored now) into the old form that lists the marks of all 81 cells. */
+    private fun legacyValueEntry(compactC6: String, primaryBefore: String, secondaryBefore: String): String {
+        val tokens = compactC6.split('|')
+        var i = 1
+        i += 1 + 3 * tokens[i].toInt()
+        i += 1 + 3 * tokens[i].toInt()
+        return "c6|81|${primaryBefore}81|$secondaryBefore" + tokens.subList(i, tokens.size).joinToString("|")
     }
 
     /** Distinct valid puzzles: the base puzzle (or its transpose) with digits relabelled by the i-th permutation. */

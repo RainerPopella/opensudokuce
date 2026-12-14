@@ -535,7 +535,13 @@ class SudokuImportExportTest {
 
         // Other formats and damaged data are left to the full deserialization.
         SudokuImportExport.originalValuesFromCellsData(board.serialize(SudokuBoard.DATA_VERSION_3)) shouldBe null
-        SudokuImportExport.originalValuesFromCellsData(sampleSdm1) shouldBe null
+        SudokuImportExport.originalValuesFromCellsData(sampleSdm1.substring(1)) shouldBe null
+        SudokuImportExport.originalValuesFromCellsData(sampleSdm1.replaceFirst("3", "x")) shouldBe null
+
+        // Plain clues, as untouched puzzles are exported, with `0` or `.` for an empty cell.
+        val dotted = sampleSdm1.replace("0", ".")
+        SudokuImportExport.originalValuesFromCellsData(sampleSdm1) shouldBe sampleSdm1
+        SudokuImportExport.originalValuesFromCellsData(dotted) shouldBe SudokuBoard.deserialize(dotted, false).first.originalValues
         val v5 = board.serialize(SudokuBoard.DATA_VERSION_5)
         SudokuImportExport.originalValuesFromCellsData(v5.substring(0, v5.length - 10)) shouldBe null
         SudokuImportExport.originalValuesFromCellsData(v5.replace("\n", "\r\n")) shouldBe expected
