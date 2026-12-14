@@ -14,6 +14,7 @@
 package org.moire.opensudoku.repository
 
 import app.cash.sqldelight.db.SqlDriver
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -817,5 +818,32 @@ class SudokuRepositoryTest {
         val ids = repository.getPuzzlesForFolder(folder.id, sortOption = org.moire.opensudoku.gui.settings.PuzzleSortOption.CREATED_DESC).map { it.id }
         ids shouldHaveSize 3
         ids shouldBe ids.sorted()
+    }
+
+    @Test
+    fun puzzleListRowsAreLoadedWithoutUndoHistory() {
+        val folder = repository.insertFolder("List", 1700000000000L)
+        val board = SudokuBoard.fromString("530070000600195000098000060800060003400803001700020006060000280000419005000080079", false)
+        val game = SudokuGame(board)
+        game.folderId = folder.id
+        game.state = SudokuGame.GAME_STATE_PLAYING
+        game.setCellValue(board.getCell(0, 2), 4, false)
+        game.playingDuration = 42_000L
+        val id = repository.insertPuzzle(game)
+        val savedBoard = board.serialize()
+
+        val listed = repository.getPuzzlesForFolder(folder.id).single()
+
+        listed.storedCommandStack.shouldBeNull()
+        listed.board.serialize() shouldBe savedBoard
+        listed.state shouldBe SudokuGame.GAME_STATE_PLAYING
+        listed.playingDuration shouldBe 42_000L
+        shouldThrow<IllegalStateException> { repository.updatePuzzle(listed) }
+        shouldThrow<IllegalStateException> { listed.serializeCommandStackForExport() }
+
+        val opened = repository.getPuzzle(id).shouldNotBeNull()
+        opened.hasSomethingToUndo() shouldBe true
+        opened.undo()
+        opened.board.getCell(0, 2).value shouldBe 0
     }
 }

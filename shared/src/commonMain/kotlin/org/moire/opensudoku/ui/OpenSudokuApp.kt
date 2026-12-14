@@ -652,8 +652,10 @@ fun OpenSudokuApp(
                             }
                         }
                     },
-                    onExportPuzzle = { game ->
+                    onExportPuzzle = { listedGame ->
                         runExport {
+                            // List rows are loaded without the undo history, which the export includes.
+                            val game = repository?.getPuzzle(listedGame.id) ?: return@runExport
                             val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
                             val timestamp = getTimestamp()
                             val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"

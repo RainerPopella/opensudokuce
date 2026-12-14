@@ -42,8 +42,15 @@ SELECT * FROM puzzles WHERE folder_id = :folderId ORDER BY _id ASC;
 selectByFolderIdAfterId:
 SELECT * FROM puzzles WHERE folder_id = :folderId AND _id > :afterId ORDER BY _id ASC LIMIT :limit;
 
+-- Puzzle list page. The undo history (command_stack) is not loaded: the list never needs it,
+-- and a played puzzle's history can be far larger than the rest of the row.
+-- Columns are in table order, so the rows map directly to Puzzles.
 selectByFolderIdFiltered:
-SELECT * FROM puzzles
+SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
+       last_played, original_values, cells_data, CAST(NULL AS TEXT) AS command_stack, user_note,
+       rating_level, rating_value, suid, solution, rating_strategies, rating_version,
+       is_solver_used
+FROM puzzles
 WHERE folder_id = :folderId
   AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))

@@ -38,6 +38,12 @@ class SudokuGame {
     /** The command stack text as it was read from storage, before it was deserialized. */
     internal val storedCommandStack: String?
         get() = serializedCommandStack
+
+    /**
+     * Loaded without its undo history (puzzle list rows). Such a game must not be saved or exported:
+     * load it again by ID first.
+     */
+    internal var isCommandStackOmitted = false
     private var _commandStack: CommandStack? = null
     internal var rawCellsData: String? = null
     internal var rawOriginalValues: String? = null
@@ -262,6 +268,7 @@ class SudokuGame {
      * A stack that cannot be read is exported empty, like when the puzzle is opened.
      */
     fun serializeCommandStackForExport(): String {
+        check(!isCommandStackOmitted) { "Puzzle $id was loaded without its undo history" }
         _commandStack?.let { return it.serialize() }
         val raw = serializedCommandStack
         if (raw.isNullOrEmpty()) return ""

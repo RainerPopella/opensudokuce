@@ -14,6 +14,7 @@
 package org.moire.opensudoku.repository
 
 import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.db.Puzzles
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
@@ -140,8 +141,11 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             withHints = if (withHints) 1L else 0L,
             sortOption = sortCode,
             limit = limit.toLong(),
-            offset = offset.toLong()
-        ).executeAsList().map { it.toSudokuGame(isEditMode) }
+            offset = offset.toLong(),
+            mapper = ::Puzzles
+        ).executeAsList().map { row ->
+            row.toSudokuGame(isEditMode).apply { isCommandStackOmitted = true }
+        }
     }
 
     override fun countPuzzlesForFolder(
@@ -183,6 +187,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     }
 
     override fun insertPuzzle(game: SudokuGame): Long {
+        checkCommandStackLoaded(game)
         val targetFolder = if (game.folderId > 0L) game.folderId else 1L
         val rowId = database.transactionWithResult {
             puzzleQueries.insertPuzzle(
@@ -213,6 +218,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     }
 
     override fun insertPuzzleWithId(game: SudokuGame) {
+        checkCommandStackLoaded(game)
         puzzleQueries.insertPuzzleWithId(
             id = game.id,
             folder_id = game.folderId,
@@ -236,7 +242,13 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         )
     }
 
+    private fun checkCommandStackLoaded(game: SudokuGame) {
+        // Saving a list row would replace the stored undo history with an empty one.
+        check(!game.isCommandStackOmitted) { "Puzzle ${game.id} was loaded without its undo history" }
+    }
+
     override fun updatePuzzle(game: SudokuGame): Int {
+        checkCommandStackLoaded(game)
         puzzleQueries.updatePuzzle(
             folder_id = game.folderId,
             created = game.created,
