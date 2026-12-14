@@ -15,6 +15,7 @@ package org.moire.opensudoku.repository
 
 import org.moire.opensudoku.db.OpenSudokuDatabase
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.nextstep.StrategyIds
@@ -279,6 +280,18 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     override fun updatePuzzleSuid(puzzleId: Long, suid: String) {
         puzzleQueries.updatePuzzleSuid(suid, puzzleId)
     }
+
+    override fun getMaxPuzzleId(): Long = puzzleQueries.selectMaxId().executeAsOne().max_id ?: 0L
+
+    override fun findPuzzleIdsWithFullMarksHistory(afterId: Long, untilId: Long): List<Long> =
+        puzzleQueries.selectIdsWithFullMarksHistory(
+            afterId = afterId,
+            untilId = untilId,
+            cellsDataPrefix = "version: ${SudokuBoard.CURRENT_DATA_VERSION}\n%"
+        ).executeAsList()
+
+    override fun updateCommandStackIfUnchanged(puzzleId: Long, oldStack: String, newStack: String): Boolean =
+        puzzleQueries.updateCommandStackIfUnchanged(newStack = newStack, id = puzzleId, oldStack = oldStack).value > 0
 
     override fun updatePuzzleSolution(puzzleId: Long, solution: String?) {
         puzzleQueries.updatePuzzleSolution(solution, puzzleId)

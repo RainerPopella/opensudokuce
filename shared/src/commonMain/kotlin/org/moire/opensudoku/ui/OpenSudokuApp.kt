@@ -31,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +51,9 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
+import org.moire.opensudoku.maintenance.IdleMaintenanceRunner
+import org.moire.opensudoku.maintenance.StoredHistoryCompaction
+import org.moire.opensudoku.maintenance.UserActivityTracker
 import org.moire.opensudoku.repository.SudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -166,6 +170,30 @@ fun OpenSudokuApp(
     var activePlayGameState by remember { mutableStateOf<SudokuGameState?>(null) }
     var activePlayPuzzleId by remember { mutableStateOf<Long?>(null) }
     var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
+
+    // Background maintenance of stored puzzles runs only while the user is idle and no import or export runs.
+    val userActivity = remember { UserActivityTracker() }
+    val screenModifier = modifier.trackUserInput(userActivity)
+    val openPuzzleIds by rememberUpdatedState(setOfNotNull(activePlayPuzzleId, activeEditSession?.first?.puzzleId))
+    val isLongOperationRunning by rememberUpdatedState(isExporting || importProgressState?.isComplete == false)
+    val historyCompaction = remember(repository, settingsRepository) {
+        if (repository == null || settingsRepository == null) {
+            null
+        } else {
+            StoredHistoryCompaction(
+                repository = repository,
+                loadCheckedUntilId = { settingsRepository.historyCompactionAfterId },
+                saveCheckedUntilId = { settingsRepository.historyCompactionAfterId = it },
+                openPuzzleIds = { openPuzzleIds }
+            )
+        }
+    }
+    LaunchedEffect(historyCompaction) {
+        val task = historyCompaction ?: return@LaunchedEffect
+        withContext(Dispatchers.Default) {
+            IdleMaintenanceRunner(listOf(task), userActivity, isBusy = { isLongOperationRunning }).run()
+        }
+    }
 
     LaunchedEffect(navController.backStack.toList()) {
         if (navController.backStack.none { it is Screen.Play }) {
@@ -303,6 +331,11 @@ fun OpenSudokuApp(
                     )
 
                     if (result != null) {
+                        if (result.updatedCount > 0) {
+                            // Updated rows keep their IDs, which may already have been checked.
+                            // New rows get higher IDs and are checked anyway.
+                            historyCompaction?.restart()
+                        }
                         importProgressState = importProgressState?.copy(
                             current = result.totalProcessed,
                             importedCount = result.importedCount,
@@ -384,7 +417,7 @@ fun OpenSudokuApp(
                     onHintStrategiesClicked = {
                         showHintStrategiesDialog = true
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -469,7 +502,7 @@ fun OpenSudokuApp(
                     onAboutClicked = {
                         showAboutDialog = true
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -683,7 +716,7 @@ fun OpenSudokuApp(
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -708,7 +741,7 @@ fun OpenSudokuApp(
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -757,7 +790,7 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Settings)
                     },
                     editSession = editSession,
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -773,7 +806,7 @@ fun OpenSudokuApp(
                     onNavigateToCustomTheme = { isDarkTheme ->
                         navController.navigateTo(Screen.CustomTheme(isDarkTheme))
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -787,7 +820,7 @@ fun OpenSudokuApp(
                     onSettingsChanged = {
                         settingsVersion++
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
 
@@ -796,7 +829,7 @@ fun OpenSudokuApp(
                     onNavigateBack = {
                         navController.popBackStack()
                     },
-                    modifier = modifier
+                    modifier = screenModifier
                 )
             }
         }

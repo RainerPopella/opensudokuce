@@ -67,6 +67,18 @@ interface SudokuRepository {
         ratingStrategies: Map<StrategyIds, Int>
     )
     fun updatePuzzleSuid(puzzleId: Long, suid: String)
+
+    /** The largest puzzle ID, or 0 when there are no puzzles. */
+    fun getMaxPuzzleId(): Long
+
+    /**
+     * IDs in (afterId, untilId] of puzzles in the current board data version whose command stack
+     * lists all 81 cells for a value entry, as stacks saved before issue #260 do.
+     */
+    fun findPuzzleIdsWithFullMarksHistory(afterId: Long, untilId: Long): List<Long>
+
+    /** Replaces the stored command stack only if it still equals [oldStack]. Returns true if the row was updated. */
+    fun updateCommandStackIfUnchanged(puzzleId: Long, oldStack: String, newStack: String): Boolean
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
     fun updateUserNote(puzzleId: Long, userNote: String)
     fun resetAllPuzzles(folderId: Long)

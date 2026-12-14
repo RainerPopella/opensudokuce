@@ -34,6 +34,10 @@ class SudokuGame {
     private var _board: SudokuBoard? = null
     private var boardProvider: (() -> Pair<SudokuBoard, Int>)? = null
     private var serializedCommandStack: String? = null
+
+    /** The command stack text as it was read from storage, before it was deserialized. */
+    internal val storedCommandStack: String?
+        get() = serializedCommandStack
     private var _commandStack: CommandStack? = null
     internal var rawCellsData: String? = null
     internal var rawOriginalValues: String? = null

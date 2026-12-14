@@ -41,6 +41,7 @@ const val PUZZLE_STATUS_FILTER = "puzzle_status_filter"
 const val IMPORT_STRATEGY = "import_strategy"
 const val DEFAULT_HINT_LEVEL = "default_hint_level"
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
+const val HISTORY_COMPACTION_AFTER_ID = "maintenance_history_compaction_after_id"
 const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
 const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light"
 const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
@@ -245,6 +246,11 @@ class GameSettingsRepository(val settings: Settings) {
     var lastGameKeyboardEditMode: Int
         get() = settings.getInt(INPUT_METHOD_EDIT_MODE, 0)
         set(value) = settings.putInt(INPUT_METHOD_EDIT_MODE, value)
+
+    /** Background history shrinking has checked all puzzles with IDs up to this one. */
+    var historyCompactionAfterId: Long
+        get() = settings.getLong(HISTORY_COMPACTION_AFTER_ID, 0L)
+        set(value) = settings.putLong(HISTORY_COMPACTION_AFTER_ID, value)
 
     var lastGamePuzzleId: Long
         get() = settings.getLong(MOST_RECENTLY_PLAYED_PUZZLE_ID, 0L)

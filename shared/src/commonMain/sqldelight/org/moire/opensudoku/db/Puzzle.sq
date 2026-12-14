@@ -161,6 +161,22 @@ UPDATE puzzles SET solution = :solution WHERE _id = :id;
 updateUserNote:
 UPDATE puzzles SET user_note = :user_note WHERE _id = :id;
 
+selectMaxId:
+SELECT MAX(_id) AS max_id FROM puzzles;
+
+-- Rows in the ID range whose command stack lists all 81 cells for a value entry (saved before issue #260).
+-- A current value entry changes at most 21 cells, so it never matches.
+selectIdsWithFullMarksHistory:
+SELECT _id FROM puzzles
+WHERE _id > :afterId AND _id <= :untilId
+  AND cells_data LIKE :cellsDataPrefix
+  AND command_stack LIKE '%c6|81|%'
+ORDER BY _id ASC;
+
+-- Compare-and-set: leaves the row alone if it was saved since the old stack was read.
+updateCommandStackIfUnchanged:
+UPDATE puzzles SET command_stack = :newStack WHERE _id = :id AND command_stack = :oldStack;
+
 resetPuzzlesInFolder:
 UPDATE puzzles SET
     cells_data = NULL,
