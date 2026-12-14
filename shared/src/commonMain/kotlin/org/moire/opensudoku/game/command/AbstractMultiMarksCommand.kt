@@ -68,11 +68,26 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
         return null
     }
 
-    protected fun saveOldMarks() {
-        for (row in 0..<SudokuBoard.SUDOKU_SIZE) {
-            for (col in 0..<SudokuBoard.SUDOKU_SIZE) {
-                primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).primaryMarks))
-                secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, cells.getCell(row, col).secondaryMarks))
+    /**
+     * Runs [change] and records the previous marks of only those cells whose marks it changed,
+     * so that [undo] can restore them. Primary and secondary marks are recorded separately.
+     */
+    protected fun recordMarksChanges(change: () -> Unit) {
+        primaryMarksBeforeCommandEntries.clear()
+        secondaryMarksBeforeCommandEntries.clear()
+        val primaryBefore = cells.cells.map { row -> row.map { it.primaryMarks } }
+        val secondaryBefore = cells.cells.map { row -> row.map { it.secondaryMarks } }
+        change()
+        cells.cells.forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { colIndex, cell ->
+                val oldPrimaryMarks = primaryBefore[rowIndex][colIndex]
+                if (cell.primaryMarks != oldPrimaryMarks) {
+                    primaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, colIndex, oldPrimaryMarks))
+                }
+                val oldSecondaryMarks = secondaryBefore[rowIndex][colIndex]
+                if (cell.secondaryMarks != oldSecondaryMarks) {
+                    secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, colIndex, oldSecondaryMarks))
+                }
             }
         }
     }

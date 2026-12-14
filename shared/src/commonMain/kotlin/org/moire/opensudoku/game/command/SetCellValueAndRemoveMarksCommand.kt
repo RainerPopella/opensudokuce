@@ -51,13 +51,12 @@ class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
     }
 
     override fun execute() {
-        primaryMarksBeforeCommandEntries.clear()
-        secondaryMarksBeforeCommandEntries.clear()
-        saveOldMarks()
-        cells.removeMarksForChangedCell(cell, value)
-        if (value > 0) {
-            cell.primaryMarks = CellMarks.EMPTY
-            cell.secondaryMarks = CellMarks.EMPTY
+        recordMarksChanges {
+            cells.removeMarksForChangedCell(cell, value)
+            if (value > 0) {
+                cell.primaryMarks = CellMarks.EMPTY
+                cell.secondaryMarks = CellMarks.EMPTY
+            }
         }
         oldValue = cell.value
         cell.value = value
