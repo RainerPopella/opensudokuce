@@ -150,6 +150,31 @@ class CommandStack(private val board: SudokuBoard) {
             }
             push(command)
         }
+        compactMarksHistory()
+    }
+
+    /**
+     * Shrinks a history saved when multi-marks commands recorded the marks of every cell (before issue #260),
+     * keeping only the cells each command changed. Undo results stay exactly the same.
+     * Works on a copy of the board, walking back from the current state, so the board itself is not touched.
+     */
+    private fun compactMarksHistory() {
+        if (commandStack.none { it is AbstractMultiMarksCommand && it.recordsAllCells() }) return
+        val scratch = SudokuBoard.deserialize(board.serialize(), board.isEditMode).first
+        val cellCommands = commandStack.filterIsInstance<AbstractCellCommand>()
+        cellCommands.forEach { it.cells = scratch }
+        try {
+            for (command in commandStack.asReversed()) {
+                if (command is AbstractMultiMarksCommand) {
+                    command.dropUnchangedEntries()
+                }
+                command.undo()
+            }
+        } catch (_: Exception) {
+            // Entries dropped so far are correct; older commands keep all their entries.
+        } finally {
+            cellCommands.forEach { it.cells = board }
+        }
     }
 
     fun clean() {

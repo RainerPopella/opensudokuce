@@ -92,5 +92,20 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
         }
     }
 
+    /** True if the saved marks list every cell of the board, as histories saved before issue #260 do. */
+    internal fun recordsAllCells(): Boolean {
+        val cellCount = cells.cells.sumOf { it.size }
+        return primaryMarksBeforeCommandEntries.size == cellCount || secondaryMarksBeforeCommandEntries.size == cellCount
+    }
+
+    /**
+     * Drops saved marks equal to the current marks of their cell. Call it only while [cells] holds the board
+     * as it was right after this command: restoring such an entry on undo changes nothing.
+     */
+    internal fun dropUnchangedEntries() {
+        primaryMarksBeforeCommandEntries.removeAll { cells.getCell(it.rowIndex, it.colIndex).primaryMarks == it.marks }
+        secondaryMarksBeforeCommandEntries.removeAll { cells.getCell(it.rowIndex, it.colIndex).secondaryMarks == it.marks }
+    }
+
     protected class MarksEntry(var rowIndex: Int, var colIndex: Int, var marks: CellMarks)
 }
