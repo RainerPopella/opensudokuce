@@ -1076,6 +1076,7 @@ private fun PlayScreenContainer(
             val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
             game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
             game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
+            game.isRemoveMarksOnEntry = settingsRepository?.isRemoveMarksOnInput ?: true
             val persistedHintLevel = settingsRepository?.getLastHintLevel(game.id)
             val persistedHintSignature = settingsRepository?.getLastHintSignature(game.id)
             val persistedHintSnapshot = settingsRepository?.getLastHintBoardSnapshot(game.id)
@@ -1194,6 +1195,12 @@ private fun PlayScreenContainer(
     LaunchedEffect(highlightWrongValues) {
         gameState.game.isCheckDirectErrors = highlightWrongValues != WrongValueHighlightMode.OFF
         gameState.game.isCheckIndirectErrors = highlightWrongValues == WrongValueHighlightMode.INDIRECT
+    }
+
+    // Apply "remove pencil marks on number entry" when it changes in settings
+    val removeMarksOnInput = settingsRepository?.isRemoveMarksOnInput ?: true
+    LaunchedEffect(gameState, removeMarksOnInput) {
+        gameState.game.isRemoveMarksOnEntry = removeMarksOnInput
     }
 
     // Persist input method changes
