@@ -29,8 +29,8 @@ android {
         applicationId = "org.moire.opensudoku"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20261214
-        versionName = "5.0.5"
+        versionCode = 20261215
+        versionName = "5.0.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -109,7 +109,7 @@ dependencies {
 
     // dependencies needed for Sudoku scanning
     implementation(libs.opencv) // camera view
-    implementation(libs.tensorflow.lite)
+    implementation(libs.litert)
 
     testImplementation(libs.kotlin.test.junit5)
     testImplementation(libs.kotest.assertions.core)

@@ -1,3 +1,6 @@
+**5.0.6**
+- Fixed puzzle scanning support for x86_64 devices with 16 KB memory pages \[Bart Uliasz\]
+
 **5.0.5**
 - New optional cell tap safety zone for "Insert on tap" \[Bart Uliasz\]
 - Undo histories of played puzzles take far less space (about 20x smaller); older saved games are shrunk in the background while the app is idle \[Bart Uliasz\]

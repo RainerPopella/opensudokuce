@@ -1,0 +1,1 @@
+- Fixed puzzle scanning support for x86_64 devices with 16 KB memory pages [Bart Uliasz]
