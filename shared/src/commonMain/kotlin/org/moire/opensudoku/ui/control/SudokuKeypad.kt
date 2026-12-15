@@ -392,10 +392,7 @@ fun SudokuKeypad(
                         isVisible = !isPopupMode,
                         modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.PRIMARY_MARKS, !isPopupMode, onTutorialTargetBoundsChanged),
                         onClick = {
-                            onEditModeChanged(
-                                if (editMode == SudokuEditMode.CORNER_NOTE) SudokuEditMode.VALUE
-                                else SudokuEditMode.CORNER_NOTE
-                            )
+                            onEditModeChanged(SudokuEditMode.CORNER_NOTE)
                         }
                     )
                     ColorModeKeypadButton(
@@ -403,10 +400,7 @@ fun SudokuKeypad(
                         isVisible = !isPopupMode && isColoringEnabled,
                         modifier = Modifier.weight(1f),
                         onClick = {
-                            onEditModeChanged(
-                                if (editMode == SudokuEditMode.COLOR) SudokuEditMode.VALUE
-                                else SudokuEditMode.COLOR
-                            )
+                            onEditModeChanged(SudokuEditMode.COLOR)
                         }
                     )
                 }
@@ -468,10 +462,7 @@ fun SudokuKeypad(
                         isVisible = !isPopupMode && isDoubleMarksEnabled,
                         modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.SECONDARY_MARKS, !isPopupMode && isDoubleMarksEnabled, onTutorialTargetBoundsChanged),
                         onClick = {
-                            onEditModeChanged(
-                                if (editMode == SudokuEditMode.CENTER_NOTE) SudokuEditMode.VALUE
-                                else SudokuEditMode.CENTER_NOTE
-                            )
+                            onEditModeChanged(SudokuEditMode.CENTER_NOTE)
                         }
                     )
                     SwitchInputModeKeypadButton(
