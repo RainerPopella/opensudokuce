@@ -714,6 +714,7 @@
     <string name="hints_used">Použité tipy</string>
     <string name="checkpoint">Záchytný bod</string>
     <string name="difficulty_rating">Hodnocení obtížnosti</string>
+    <string name="rating_updates_when_opened">Toto hodnocení je zastaralé a aktualizuje se po otevření hádanky.</string>
     <string name="puzzle_difficulty_rating">Hodnocení obtížnosti sudoku</string>
     <string name="analyzing_solving_strategies">Analyzují se strategie řešení...</string>
     <string name="unable_to_rate_puzzle">Obtížnost sudoku nelze ohodnotit</string>
@@ -820,6 +821,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Ztlumí čísla na klávesnici, jakmile je umístěno všech 9</string>
     <string name="auto_remove_pencil_marks">Automaticky odstraňovat značky</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Po zadání číslice smaže značky v řádku, sloupci a bloku</string>
+    <string name="tap_safety_zone">Bezpečná zóna při klepnutí na buňku</string>
+    <string name="tap_safety_zone_summary">Pro režim Nejdřív číslice (dotykem vložit do buňky): okraj podél hranic buněk, který chrání před nepřesným klepnutím.</string>
+    <string name="tap_safety_zone_off">Vypnuto</string>
+    <string name="tap_safety_zone_small">Malá</string>
+    <string name="tap_safety_zone_large">Velká</string>
+    <string name="tap_safety_zone_off_summary">Každé klepnutí patří buňce pod prstem.</string>
+    <string name="tap_safety_zone_small_summary">Úzký okraj (10 % buňky) podél hranic s ostatními buňkami.</string>
+    <string name="tap_safety_zone_large_summary">Široký okraj (20 % buňky) podél hranic s ostatními buňkami.</string>
+    <string name="tap_safety_zone_mode">Chování bezpečné zóny</string>
+    <string name="tap_safety_zone_dead">Mrtvá zóna</string>
+    <string name="tap_safety_zone_smart">Chytrá zóna</string>
+    <string name="tap_safety_zone_dead_summary">Klepnutí na okraj se ignorují; pro vložení hodnoty klepněte znovu blíže ke středu buňky.</string>
+    <string name="tap_safety_zone_smart_summary">Jako mrtvá zóna, ale hodnota se přesto vloží do buňky, na kterou jste klepli, nebo do nejbližší sousední, pokud ji tato buňka má jako poznámku.</string>
     <string name="cell_background_coloring">Barvení pozadí buněk</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Povolí paletu 9 pastelových barev pro označování buněk a pokročilé techniky řešení</string>
     <string name="default_input_method">Výchozí režim zadávání</string>
@@ -1088,7 +1102,7 @@
     <string name="theme_graph_paper_dark">Milimetrový papír tmavý</string>
     <string name="theme_high_contrast_dark">Vysoký kontrast tmavý</string>
     <string name="highlight_wrong_values_conflicts">Konflikty</string>
-    <string name="changes_in_v5_0_4">- Plná nativní podpora platformy iOS pomocí Compose Multiplatform [Bart Uliasz]\n- Architektonický přechod Androidu a iOS na sdílené jádro Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Jednotný databázový engine SQLite využívající SQLDelight s automatickou migrací schématu [Bart Uliasz]\n- Nová záložní strategie tipů &quot;Dynamický vynucovací řetězec&quot; se zobrazením vazeb [Bart Uliasz]\n- Vylepšený import &amp; export sudoku s volbou strategie pro každý import a s hodnocením obtížnosti [Bart Uliasz, Rainer Popella]\n- Vylepšení rozhraní: čtvercová klávesnice, úvodní obrazovka na šířku a zachování rozehrané hry při navigaci zpět [Bart Uliasz]\n- Interakce s klávesnicí, průběžný export velkých složek, optimalizace paměti a opravy stability [Bart Uliasz]\n- Množství oprav chyb [Bart Uliasz]\n- Aktualizace překladů [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Plná nativní podpora platformy iOS pomocí Compose Multiplatform [Bart Uliasz]\n- Architektonický přechod Androidu a iOS na sdílené jádro Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Jednotný databázový engine SQLite využívající SQLDelight s automatickou migrací schématu [Bart Uliasz]\n- Nová záložní strategie tipů &quot;Dynamický vynucovací řetězec&quot; se zobrazením vazeb [Bart Uliasz]\n- Vylepšený import &amp; export sudoku s volbou strategie pro každý import a s hodnocením obtížnosti [Bart Uliasz, Rainer Popella]\n- Vylepšení rozhraní: čtvercová klávesnice, úvodní obrazovka na šířku a zachování rozehrané hry při navigaci zpět [Bart Uliasz]\n- Volitelná bezpečná zóna pro klepnutí na buňky [Bart Uliasz]\n- Menší uložené hry; rychlejší seznamy, import a export [Bart Uliasz]\n- Interakce s klávesnicí, průběžný export velkých složek, optimalizace paměti a opravy stability [Bart Uliasz]\n- Množství oprav chyb [Bart Uliasz]\n- Aktualizace překladů [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Pouze hodnoty, které opakují číslici ve stejném řádku, sloupci nebo bloku</string>
     <string name="tutorial_explore_features">Čeká vás mnoho dalších funkcí a velkou část hry si můžete přizpůsobit v Nastavení. Příjemné objevování!</string>
     <string name="tutorial_hint_button">Nevíte si rady? Klepněte na tlačítko Tip a získáte radu, kterou techniku řešení lze použít pro další krok.</string>

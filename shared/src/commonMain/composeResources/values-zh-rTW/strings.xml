@@ -673,6 +673,7 @@
     <string name="hints_used">已使用提示</string>
     <string name="checkpoint">檢查點</string>
     <string name="difficulty_rating">難度評級</string>
+    <string name="rating_updates_when_opened">此難度評級已過期，開啟謎題時將更新。</string>
     <string name="puzzle_difficulty_rating">謎題難度評級</string>
     <string name="analyzing_solving_strategies">正在分析解題策略…</string>
     <string name="unable_to_rate_puzzle">無法評級謎題</string>
@@ -777,6 +778,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">數字已全部填入 9 個後，在數字鍵盤上調暗該數字</string>
     <string name="auto_remove_pencil_marks">自動移除鉛筆標記</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">填入數字時，清除同一列、行與九宮格中的鉛筆標記</string>
+    <string name="tap_safety_zone">儲存格點按安全區</string>
+    <string name="tap_safety_zone_summary">用於「先選數字（點按格子輸入）」：沿儲存格邊界的邊距，可防止點按不準確。</string>
+    <string name="tap_safety_zone_off">關閉</string>
+    <string name="tap_safety_zone_small">小</string>
+    <string name="tap_safety_zone_large">大</string>
+    <string name="tap_safety_zone_off_summary">每次點按都作用於手指下的儲存格。</string>
+    <string name="tap_safety_zone_small_summary">與其他儲存格相鄰邊界上的窄邊距（儲存格的 10%）。</string>
+    <string name="tap_safety_zone_large_summary">與其他儲存格相鄰邊界上的寬邊距（儲存格的 20%）。</string>
+    <string name="tap_safety_zone_mode">安全區行為</string>
+    <string name="tap_safety_zone_dead">無效區</string>
+    <string name="tap_safety_zone_smart">智慧區</string>
+    <string name="tap_safety_zone_dead_summary">邊距內的點按會被忽略；請在更靠近儲存格中心處再次點按以輸入數值。</string>
+    <string name="tap_safety_zone_smart_summary">與無效區類似，但如果被點按的儲存格或其最近的相鄰儲存格的鉛筆標記中有該數值，仍會輸入該儲存格。</string>
     <string name="cell_background_coloring">格子背景著色</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">啟用 9 色柔和調色盤，用於標記格子與進階解題技巧</string>
     <string name="default_input_method">預設輸入模式</string>
@@ -1020,7 +1034,7 @@
     <string name="theme_graph_paper_dark">深色方格紙</string>
     <string name="theme_high_contrast_dark">深色高對比</string>
     <string name="highlight_wrong_values_conflicts">衝突</string>
-    <string name="changes_in_v5_0_4">- 透過 Compose Multiplatform 完整原生支援 iOS 平台 [Bart Uliasz]\n- Android 與 iOS 架構遷移至共用的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用 SQLDelight 統一 SQLite 資料庫引擎，並自動遷移資料結構 [Bart Uliasz]\n- 新的「動態強制鏈」備用提示策略，附連結視覺化 [Bart Uliasz]\n- 強化謎題匯入與匯出，可為每次匯入選擇策略並支援難度評級 [Bart Uliasz, Rainer Popella]\n- 使用者介面/體驗改進：正方形數字鍵盤版面、橫向標題畫面版面，以及在返回堆疊中保留遊戲進度 [Bart Uliasz]\n- 鍵盤互動、大型資料夾串流匯出、記憶體最佳化與穩定性修正 [Bart Uliasz]\n- 大量錯誤修正 [Bart Uliasz]\n- 翻譯更新 [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- 透過 Compose Multiplatform 完整原生支援 iOS 平台 [Bart Uliasz]\n- Android 與 iOS 架構遷移至共用的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用 SQLDelight 統一 SQLite 資料庫引擎，並自動遷移資料結構 [Bart Uliasz]\n- 新的「動態強制鏈」備用提示策略，附連結視覺化 [Bart Uliasz]\n- 強化謎題匯入與匯出，可為每次匯入選擇策略並支援難度評級 [Bart Uliasz, Rainer Popella]\n- 使用者介面/體驗改進：正方形數字鍵盤版面、橫向標題畫面版面，以及在返回堆疊中保留遊戲進度 [Bart Uliasz]\n- 可選的儲存格點按安全區 [Bart Uliasz]\n- 已儲存的遊戲更小；清單、匯入與匯出更快 [Bart Uliasz]\n- 鍵盤互動、大型資料夾串流匯出、記憶體最佳化與穩定性修正 [Bart Uliasz]\n- 大量錯誤修正 [Bart Uliasz]\n- 翻譯更新 [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">僅限在同一列、行或九宮格中重複數字的值</string>
     <string name="tutorial_explore_features">還有更多功能等你探索，遊戲的許多部分都能在設定中依你的喜好調整。祝你玩得開心！</string>
     <string name="tutorial_hint_button">卡關了嗎？點按提示按鈕，取得下一步可使用哪種解題技巧的建議。</string>

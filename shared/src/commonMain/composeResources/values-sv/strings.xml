@@ -703,6 +703,7 @@
     <string name="hints_used">Använda tips</string>
     <string name="checkpoint">Kontrollpunkt</string>
     <string name="difficulty_rating">Svårighetsgrad</string>
+    <string name="rating_updates_when_opened">Svårighetsgraden är inaktuell och uppdateras när du öppnar pusslet.</string>
     <string name="puzzle_difficulty_rating">Pusslets svårighetsgradering</string>
     <string name="analyzing_solving_strategies">Analyserar lösningsstrategier...</string>
     <string name="unable_to_rate_puzzle">Kunde inte gradera pusslet</string>
@@ -803,6 +804,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Tona ned siffror på knappsatsen när alla 9 har placerats</string>
     <string name="auto_remove_pencil_marks">Ta bort blyertsmarkeringar automatiskt</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Radera blyertsmarkeringar i rad, kolumn och ruta när en siffra placeras</string>
+    <string name="tap_safety_zone">Säkerhetszon vid celltryck</string>
+    <string name="tap_safety_zone_summary">För Siffra först (infoga vid celltryck): en marginal längs cellkanterna som skyddar mot oprecisa tryck.</string>
+    <string name="tap_safety_zone_off">Av</string>
+    <string name="tap_safety_zone_small">Liten</string>
+    <string name="tap_safety_zone_large">Stor</string>
+    <string name="tap_safety_zone_off_summary">Varje tryck gäller cellen under fingret.</string>
+    <string name="tap_safety_zone_small_summary">En smal marginal (10 % av cellen) längs kanterna mot andra celler.</string>
+    <string name="tap_safety_zone_large_summary">En bred marginal (20 % av cellen) längs kanterna mot andra celler.</string>
+    <string name="tap_safety_zone_mode">Säkerhetszonens beteende</string>
+    <string name="tap_safety_zone_dead">Död zon</string>
+    <string name="tap_safety_zone_smart">Smart zon</string>
+    <string name="tap_safety_zone_dead_summary">Tryck i marginalen ignoreras; tryck igen närmare cellens mitt för att ange värdet.</string>
+    <string name="tap_safety_zone_smart_summary">Som död zon, men ett värde anges ändå i cellen du tryckte på eller dess närmaste granne om den cellen har det som blyertsmarkering.</string>
     <string name="cell_background_coloring">Färgning av cellbakgrund</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Aktivera en pastellpalett med 9 färger för att markera celler och för avancerade lösningstekniker</string>
     <string name="default_input_method">Standardinmatningsmetod</string>
@@ -1048,7 +1062,7 @@
     <string name="theme_graph_paper_dark">Rutat papper mörk</string>
     <string name="theme_high_contrast_dark">Hög kontrast mörk</string>
     <string name="highlight_wrong_values_conflicts">Konflikter</string>
-    <string name="changes_in_v5_0_4">- Fullt inbyggt stöd för iOS-plattformen med Compose Multiplatform [Bart Uliasz]\n- Arkitekturmigrering av Android och iOS till en gemensam Kotlin Multiplatform-kärna (KMP) [Bart Uliasz]\n- Enhetlig SQLite-databasmotor med SQLDelight och automatisk schemamigrering [Bart Uliasz]\n- Ny reservstrategi för tips, "Dynamisk tvingande kedja", med visualisering av länkar [Bart Uliasz]\n- Förbättrad import &amp; export av pussel med val av strategi för varje import och svårighetsgradering [Bart Uliasz, Rainer Popella]\n- Förbättringar av användargränssnittet: kvadratisk knappsats, liggande layout för titelskärmen och bevarat spelläge i navigeringen [Bart Uliasz]\n- Knappsatsinteraktioner, strömmad export av stora mappar, minnesoptimeringar och stabilitetsfixar [Bart Uliasz]\n- Många buggfixar [Bart Uliasz]\n- Översättningsuppdateringar [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Fullt inbyggt stöd för iOS-plattformen med Compose Multiplatform [Bart Uliasz]\n- Arkitekturmigrering av Android och iOS till en gemensam Kotlin Multiplatform-kärna (KMP) [Bart Uliasz]\n- Enhetlig SQLite-databasmotor med SQLDelight och automatisk schemamigrering [Bart Uliasz]\n- Ny reservstrategi för tips, "Dynamisk tvingande kedja", med visualisering av länkar [Bart Uliasz]\n- Förbättrad import &amp; export av pussel med val av strategi för varje import och svårighetsgradering [Bart Uliasz, Rainer Popella]\n- Förbättringar av användargränssnittet: kvadratisk knappsats, liggande layout för titelskärmen och bevarat spelläge i navigeringen [Bart Uliasz]\n- Valfri säkerhetszon vid tryck på celler [Bart Uliasz]\n- Mindre sparade spel; snabbare listor, import och export [Bart Uliasz]\n- Knappsatsinteraktioner, strömmad export av stora mappar, minnesoptimeringar och stabilitetsfixar [Bart Uliasz]\n- Många buggfixar [Bart Uliasz]\n- Översättningsuppdateringar [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Endast värden som upprepar en siffra i samma rad, kolumn eller ruta</string>
     <string name="tutorial_explore_features">Det finns många fler funktioner att upptäcka, och mycket av spelet kan anpassas efter dina önskemål i Inställningar. Ha kul när du utforskar!</string>
     <string name="tutorial_hint_button">Fastnat? Tryck på tipsknappen för att få råd om vilken lösningsteknik som kan användas för nästa steg.</string>

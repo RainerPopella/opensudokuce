@@ -715,6 +715,7 @@
     <string name="hints_used">Suggerimenti usati</string>
     <string name="checkpoint">Punto di controllo</string>
     <string name="difficulty_rating">Valutazione difficoltà</string>
+    <string name="rating_updates_when_opened">Questa valutazione non è aggiornata e verrà ricalcolata all'apertura del puzzle.</string>
     <string name="puzzle_difficulty_rating">Valutazione difficoltà del puzzle</string>
     <string name="analyzing_solving_strategies">Analisi delle strategie di risoluzione...</string>
     <string name="unable_to_rate_puzzle">Impossibile valutare il puzzle</string>
@@ -816,6 +817,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Attenua i numeri sul tastierino quando sono stati inseriti tutti e 9</string>
     <string name="auto_remove_pencil_marks">Rimozione automatica segni a matita</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Cancella i segni a matita nella riga, colonna e riquadro quando viene inserita una cifra</string>
+    <string name="tap_safety_zone">Zona di sicurezza per il tocco delle celle</string>
+    <string name="tap_safety_zone_summary">Per Prima la cifra (inserisci al tocco): un margine lungo i bordi delle celle che protegge dai tocchi imprecisi.</string>
+    <string name="tap_safety_zone_off">Disattivata</string>
+    <string name="tap_safety_zone_small">Piccola</string>
+    <string name="tap_safety_zone_large">Grande</string>
+    <string name="tap_safety_zone_off_summary">Ogni tocco va alla cella sotto il dito.</string>
+    <string name="tap_safety_zone_small_summary">Un margine stretto (10% della cella) lungo i bordi con altre celle.</string>
+    <string name="tap_safety_zone_large_summary">Un margine ampio (20% della cella) lungo i bordi con altre celle.</string>
+    <string name="tap_safety_zone_mode">Comportamento della zona di sicurezza</string>
+    <string name="tap_safety_zone_dead">Zona morta</string>
+    <string name="tap_safety_zone_smart">Zona intelligente</string>
+    <string name="tap_safety_zone_dead_summary">I tocchi nel margine vengono ignorati; tocca di nuovo più vicino al centro della cella per inserire il valore.</string>
+    <string name="tap_safety_zone_smart_summary">Come la zona morta, ma il valore viene comunque inserito nella cella toccata o nella vicina più prossima se quella cella lo ha come nota.</string>
     <string name="cell_background_coloring">Colorazione sfondo celle</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Abilita una tavolozza di 9 colori pastello per contrassegnare le celle e per tecniche di risoluzione avanzate</string>
     <string name="default_input_method">Modalità di inserimento predefinita</string>
@@ -1070,7 +1084,7 @@
     <string name="theme_graph_paper_dark">Carta millimetrata scura</string>
     <string name="theme_high_contrast_dark">Alto contrasto scuro</string>
     <string name="highlight_wrong_values_conflicts">Conflitti</string>
-    <string name="changes_in_v5_0_4">- Supporto nativo completo per iOS con Compose Multiplatform [Bart Uliasz]\n- Migrazione architetturale di Android e iOS a un nucleo condiviso Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motore di database SQLite unificato con SQLDelight e migrazione automatica dello schema [Bart Uliasz]\n- Nuova strategia di suggerimento di riserva "Catena forzante dinamica" con visualizzazione dei collegamenti [Bart Uliasz]\n- Importazione ed esportazione dei puzzle migliorate, con scelta della strategia per ogni importazione e valutazioni di difficoltà [Bart Uliasz, Rainer Popella]\n- Rifiniture dell'interfaccia: tastierino quadrato, schermata iniziale in orizzontale e mantenimento della partita nella cronologia di navigazione [Bart Uliasz]\n- Interazioni con il tastierino, esportazione in streaming di cartelle grandi, ottimizzazioni della memoria e correzioni di stabilità [Bart Uliasz]\n- Numerose correzioni di bug [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Supporto nativo completo per iOS con Compose Multiplatform [Bart Uliasz]\n- Migrazione architetturale di Android e iOS a un nucleo condiviso Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motore di database SQLite unificato con SQLDelight e migrazione automatica dello schema [Bart Uliasz]\n- Nuova strategia di suggerimento di riserva "Catena forzante dinamica" con visualizzazione dei collegamenti [Bart Uliasz]\n- Importazione ed esportazione dei puzzle migliorate, con scelta della strategia per ogni importazione e valutazioni di difficoltà [Bart Uliasz, Rainer Popella]\n- Rifiniture dell'interfaccia: tastierino quadrato, schermata iniziale in orizzontale e mantenimento della partita nella cronologia di navigazione [Bart Uliasz]\n- Zona di sicurezza opzionale per il tocco delle celle [Bart Uliasz]\n- Partite salvate più piccole; elenchi, importazione ed esportazione più veloci [Bart Uliasz]\n- Interazioni con il tastierino, esportazione in streaming di cartelle grandi, ottimizzazioni della memoria e correzioni di stabilità [Bart Uliasz]\n- Numerose correzioni di bug [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Solo i valori che ripetono una cifra nella stessa riga, colonna o riquadro</string>
     <string name="tutorial_explore_features">Ci sono molte altre funzioni da scoprire e gran parte del gioco può essere regolata a tuo piacimento nelle Impostazioni. Buon divertimento!</string>
     <string name="tutorial_hint_button">Bloccato? Tocca il pulsante Suggerimento per sapere quale tecnica risolutiva puoi usare per il passo successivo.</string>

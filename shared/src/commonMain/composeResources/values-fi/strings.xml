@@ -697,6 +697,7 @@
     <string name="hints_used">Käytetyt vinkit</string>
     <string name="checkpoint">Paluupiste</string>
     <string name="difficulty_rating">Vaikeusarvio</string>
+    <string name="rating_updates_when_opened">Tämä arvio on vanhentunut ja päivittyy, kun avaat tehtävän.</string>
     <string name="puzzle_difficulty_rating">Pulman vaikeusarvio</string>
     <string name="analyzing_solving_strategies">Analysoidaan ratkaisustrategioita...</string>
     <string name="unable_to_rate_puzzle">Pulmaa ei voitu arvioida</string>
@@ -798,6 +799,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Himmennä näppäimistön numero, kun kaikki 9 on sijoitettu</string>
     <string name="auto_remove_pencil_marks">Poista apumerkinnät automaattisesti</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Pyyhi apumerkinnät rivistä, pylväästä ja laatikosta, kun numero sijoitetaan</string>
+    <string name="tap_safety_zone">Ruudun napautuksen turva-alue</string>
+    <string name="tap_safety_zone_summary">Tilalle Numero ensin (sijoita napauttamalla): ruutujen reunoilla oleva marginaali, joka suojaa epätarkoilta napautuksilta.</string>
+    <string name="tap_safety_zone_off">Pois päältä</string>
+    <string name="tap_safety_zone_small">Pieni</string>
+    <string name="tap_safety_zone_large">Suuri</string>
+    <string name="tap_safety_zone_off_summary">Jokainen napautus kohdistuu sormen alla olevaan ruutuun.</string>
+    <string name="tap_safety_zone_small_summary">Kapea marginaali (10 % ruudusta) muiden ruutujen vastaisilla reunoilla.</string>
+    <string name="tap_safety_zone_large_summary">Leveä marginaali (20 % ruudusta) muiden ruutujen vastaisilla reunoilla.</string>
+    <string name="tap_safety_zone_mode">Turva-alueen toiminta</string>
+    <string name="tap_safety_zone_dead">Kuollut alue</string>
+    <string name="tap_safety_zone_smart">Älykäs alue</string>
+    <string name="tap_safety_zone_dead_summary">Marginaaliin osuvat napautukset ohitetaan; napauta uudelleen lähempää ruudun keskustaa syöttääksesi arvon.</string>
+    <string name="tap_safety_zone_smart_summary">Kuten kuollut alue, mutta arvo syötetään silti napautettuun ruutuun tai sen lähimpään naapuriin, jos arvo on kyseisessä ruudussa apumerkintänä.</string>
     <string name="cell_background_coloring">Solujen taustaväritys</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Ota käyttöön 9 pastellivärin paletti solujen merkitsemiseen ja edistyneisiin ratkaisutekniikoihin</string>
     <string name="default_input_method">Oletussyöttötila</string>
@@ -1046,7 +1060,7 @@
     <string name="theme_graph_paper_dark">Tumma kaavapaperi</string>
     <string name="theme_high_contrast_dark">Tumma suuri kontrasti</string>
     <string name="highlight_wrong_values_conflicts">Ristiriidat</string>
-    <string name="changes_in_v5_0_4">- Täysi natiivi iOS-tuki Compose Multiplatformilla [Bart Uliasz]\n- Androidin ja iOS:n arkkitehtuuri siirretty yhteiseen Kotlin Multiplatform (KMP) -ytimeen [Bart Uliasz]\n- Yhtenäinen SQLite-tietokantamoottori SQLDelightilla ja automaattisella skeeman siirrolla [Bart Uliasz]\n- Uusi "Dynaaminen pakkoketju" -varavinkkistrategia linkkien visualisoinnilla [Bart Uliasz]\n- Parannettu pulmien tuonti ja vienti: tuontistrategian valinta jokaiselle tuonnille ja vaikeusarviot [Bart Uliasz, Rainer Popella]\n- Käyttöliittymän hienosäätöjä: neliön muotoinen näppäimistö, vaakasuuntainen aloitusnäyttö ja pelitilan säilyminen siirryttäessä takaisin [Bart Uliasz]\n- Näppäimistön toiminnot, suurten kansioiden virtautettu vienti, muistioptimoinnit ja vakauskorjaukset [Bart Uliasz]\n- Lukuisia virhekorjauksia [Bart Uliasz]\n- Käännösten päivityksiä [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Täysi natiivi iOS-tuki Compose Multiplatformilla [Bart Uliasz]\n- Androidin ja iOS:n arkkitehtuuri siirretty yhteiseen Kotlin Multiplatform (KMP) -ytimeen [Bart Uliasz]\n- Yhtenäinen SQLite-tietokantamoottori SQLDelightilla ja automaattisella skeeman siirrolla [Bart Uliasz]\n- Uusi "Dynaaminen pakkoketju" -varavinkkistrategia linkkien visualisoinnilla [Bart Uliasz]\n- Parannettu pulmien tuonti ja vienti: tuontistrategian valinta jokaiselle tuonnille ja vaikeusarviot [Bart Uliasz, Rainer Popella]\n- Käyttöliittymän hienosäätöjä: neliön muotoinen näppäimistö, vaakasuuntainen aloitusnäyttö ja pelitilan säilyminen siirryttäessä takaisin [Bart Uliasz]\n- Valinnainen turva-alue ruutujen napautukseen [Bart Uliasz]\n- Pienemmät tallennetut pelit; nopeammat luettelot, tuonti ja vienti [Bart Uliasz]\n- Näppäimistön toiminnot, suurten kansioiden virtautettu vienti, muistioptimoinnit ja vakauskorjaukset [Bart Uliasz]\n- Lukuisia virhekorjauksia [Bart Uliasz]\n- Käännösten päivityksiä [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Vain arvot, jotka toistavat numeron samalla rivillä, pylväässä tai laatikossa</string>
     <string name="tutorial_explore_features">Löydettävää on vielä paljon, ja suurta osaa pelistä voi säätää mieleiseksi Asetuksissa. Hauskoja löytöretkiä!</string>
     <string name="tutorial_hint_button">Jumissa? Napauta Vinkki-painiketta saadaksesi neuvon siitä, millä ratkaisutekniikalla seuraavan siirron voi tehdä.</string>

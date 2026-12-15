@@ -670,6 +670,7 @@
     <string name="hints_used">רמזים שנוצלו</string>
     <string name="checkpoint">נקודת ביקורת</string>
     <string name="difficulty_rating">דירוג קושי</string>
+    <string name="rating_updates_when_opened">הדירוג הזה אינו עדכני ויתעדכן עם פתיחת החידה.</string>
     <string name="puzzle_difficulty_rating">דירוג קושי החידה</string>
     <string name="analyzing_solving_strategies">מנתח אסטרטגיות פתרון...</string>
     <string name="unable_to_rate_puzzle">לא ניתן לדרג את החידה</string>
@@ -790,6 +791,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">עמעום מספרים בלוח המקשים לאחר שכל 9 המופעים הוצבו</string>
     <string name="auto_remove_pencil_marks">הסרה אוטומטית של סימוני עיפרון</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">מחיקת סימוני עיפרון בשורה, בעמודה ובריבוע כשמציבים ספרה</string>
+    <string name="tap_safety_zone">אזור בטוח להקשה על תאים</string>
+    <string name="tap_safety_zone_summary">עבור ספרה תחילה (הכנסה בהקשה): שוליים לאורך גבולות התאים שמגינים מפני הקשות לא מדויקות.</string>
+    <string name="tap_safety_zone_off">כבוי</string>
+    <string name="tap_safety_zone_small">קטן</string>
+    <string name="tap_safety_zone_large">גדול</string>
+    <string name="tap_safety_zone_off_summary">כל הקשה חלה על התא שמתחת לאצבע.</string>
+    <string name="tap_safety_zone_small_summary">שוליים צרים (10% מהתא) לאורך הגבולות עם תאים אחרים.</string>
+    <string name="tap_safety_zone_large_summary">שוליים רחבים (20% מהתא) לאורך הגבולות עם תאים אחרים.</string>
+    <string name="tap_safety_zone_mode">התנהגות האזור הבטוח</string>
+    <string name="tap_safety_zone_dead">אזור מת</string>
+    <string name="tap_safety_zone_smart">אזור חכם</string>
+    <string name="tap_safety_zone_dead_summary">הקשות בשוליים אינן נקלטות; יש להקיש שוב קרוב יותר למרכז התא כדי להזין את הערך.</string>
+    <string name="tap_safety_zone_smart_summary">כמו אזור מת, אבל הערך עדיין מוזן לתא שהוקש או לשכן הקרוב ביותר אם הוא מופיע באותו תא כסימון עיפרון.</string>
     <string name="cell_background_coloring">צביעת רקע המשבצות</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">הפעלת פלטת פסטל של 9 צבעים לסימון משבצות ולטכניקות פתרון מתקדמות</string>
     <string name="default_input_method">שיטת קלט ברירת מחדל</string>
@@ -1062,7 +1076,7 @@
     <string name="theme_graph_paper_dark">נייר משבצות כהה</string>
     <string name="theme_high_contrast_dark">ניגודיות גבוהה כהה</string>
     <string name="highlight_wrong_values_conflicts">התנגשויות</string>
-    <string name="changes_in_v5_0_4">- תמיכה מלאה ומקורית בפלטפורמת iOS בעזרת Compose Multiplatform [Bart Uliasz]\n- מעבר ארכיטקטוני של Android ו־iOS לליבה משותפת של Kotlin Multiplatform (KMP) [Bart Uliasz]\n- מנוע מסד נתונים SQLite אחיד בעזרת SQLDelight עם הסבת סכמה אוטומטית [Bart Uliasz]\n- אסטרטגיית רמז גיבוי חדשה &quot;שרשרת כפייה דינמית&quot; עם הצגת הקישורים [Bart Uliasz]\n- ייבוא וייצוא חידות משופרים, עם בחירת אסטרטגיה לכל ייבוא ודירוגי קושי [Bart Uliasz, Rainer Popella]\n- שיפורי ממשק וחוויית משתמש: לוח מקשים בפריסה ריבועית, פריסת מסך פתיחה לרוחב, ושמירת המשחק במחסנית הניווט [Bart Uliasz]\n- אינטראקציות בלוח המקשים, ייצוא זורם של תיקיות גדולות, אופטימיזציות זיכרון ותיקוני יציבות [Bart Uliasz]\n- תיקוני באגים רבים [Bart Uliasz]\n- עדכוני תרגומים [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- תמיכה מלאה ומקורית בפלטפורמת iOS בעזרת Compose Multiplatform [Bart Uliasz]\n- מעבר ארכיטקטוני של Android ו־iOS לליבה משותפת של Kotlin Multiplatform (KMP) [Bart Uliasz]\n- מנוע מסד נתונים SQLite אחיד בעזרת SQLDelight עם הסבת סכמה אוטומטית [Bart Uliasz]\n- אסטרטגיית רמז גיבוי חדשה &quot;שרשרת כפייה דינמית&quot; עם הצגת הקישורים [Bart Uliasz]\n- ייבוא וייצוא חידות משופרים, עם בחירת אסטרטגיה לכל ייבוא ודירוגי קושי [Bart Uliasz, Rainer Popella]\n- שיפורי ממשק וחוויית משתמש: לוח מקשים בפריסה ריבועית, פריסת מסך פתיחה לרוחב, ושמירת המשחק במחסנית הניווט [Bart Uliasz]\n- אזור בטוח אופציונלי להקשה על תאים [Bart Uliasz]\n- משחקים שמורים קטנים יותר; רשימות, ייבוא וייצוא מהירים יותר [Bart Uliasz]\n- אינטראקציות בלוח המקשים, ייצוא זורם של תיקיות גדולות, אופטימיזציות זיכרון ותיקוני יציבות [Bart Uliasz]\n- תיקוני באגים רבים [Bart Uliasz]\n- עדכוני תרגומים [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">רק ערכים שחוזרים על ספרה באותה שורה, עמודה או ריבוע</string>
     <string name="tutorial_explore_features">יש עוד תכונות רבות לגלות, ואת רוב המשחק אפשר להתאים לטעמך בהגדרות. גילוי מהנה!</string>
     <string name="tutorial_hint_button">נתקעתם? הקישו על כפתור הרמז כדי לקבל עצה באיזו טכניקת פתרון אפשר להשתמש לצעד הבא.</string>

@@ -682,6 +682,7 @@
     <string name="hints_used">Petunjuk Digunakan</string>
     <string name="checkpoint">Titik Simpan</string>
     <string name="difficulty_rating">Penilaian Kesulitan</string>
+    <string name="rating_updates_when_opened">Penilaian ini sudah usang dan akan diperbarui saat Anda membuka teka-teki.</string>
     <string name="puzzle_difficulty_rating">Penilaian Kesulitan Puzzle</string>
     <string name="analyzing_solving_strategies">Menganalisis strategi pemecahan...</string>
     <string name="unable_to_rate_puzzle">Tidak dapat menilai puzzle</string>
@@ -800,6 +801,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Redupkan angka di keypad setelah kesembilannya ditempatkan</string>
     <string name="auto_remove_pencil_marks">Hapus Tanda Pensil Otomatis</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Hapus tanda pensil di baris, kolom, dan kotak saat angka ditempatkan</string>
+    <string name="tap_safety_zone">Zona Aman Ketukan Sel</string>
+    <string name="tap_safety_zone_summary">Untuk Angka Dulu (Masukkan saat diketuk): margin di sepanjang tepi sel yang melindungi dari ketukan yang kurang tepat.</string>
+    <string name="tap_safety_zone_off">Nonaktif</string>
+    <string name="tap_safety_zone_small">Kecil</string>
+    <string name="tap_safety_zone_large">Besar</string>
+    <string name="tap_safety_zone_off_summary">Setiap ketukan berlaku untuk sel di bawah jari Anda.</string>
+    <string name="tap_safety_zone_small_summary">Margin sempit (10% dari sel) di sepanjang batas dengan sel lain.</string>
+    <string name="tap_safety_zone_large_summary">Margin lebar (20% dari sel) di sepanjang batas dengan sel lain.</string>
+    <string name="tap_safety_zone_mode">Perilaku Zona Aman</string>
+    <string name="tap_safety_zone_dead">Zona Mati</string>
+    <string name="tap_safety_zone_smart">Zona Pintar</string>
+    <string name="tap_safety_zone_dead_summary">Ketukan di margin diabaikan; ketuk lagi lebih dekat ke tengah sel untuk memasukkan nilai.</string>
+    <string name="tap_safety_zone_smart_summary">Seperti Zona Mati, tetapi nilai tetap dimasukkan ke sel yang diketuk atau tetangga terdekatnya jika sel itu memilikinya sebagai tanda pensil.</string>
     <string name="cell_background_coloring">Pewarnaan Latar Belakang Sel</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Aktifkan palet pastel 9 warna untuk menandai sel dan teknik pemecahan tingkat lanjut</string>
     <string name="default_input_method">Metode Masukan Bawaan</string>
@@ -1032,7 +1046,7 @@
     <string name="about_feature_more">…dan masih banyak lagi.</string>
     <string name="theme_graph_paper_dark">Kertas Grafik Gelap</string>
     <string name="highlight_wrong_values_conflicts">Konflik</string>
-    <string name="changes_in_v5_0_4">- Dukungan penuh platform iOS secara native dengan Compose Multiplatform [Bart Uliasz]\n- Migrasi arsitektur Android dan iOS ke inti Kotlin Multiplatform (KMP) bersama [Bart Uliasz]\n- Mesin basis data SQLite terpadu menggunakan SQLDelight dengan migrasi skema otomatis [Bart Uliasz]\n- Strategi petunjuk cadangan baru &quot;Rantai Pemaksa Dinamis&quot; dengan visualisasi tautan [Bart Uliasz]\n- Impor &amp; ekspor puzzle yang ditingkatkan dengan pemilihan strategi per impor dan penilaian kesulitan [Bart Uliasz, Rainer Popella]\n- Penyempurnaan UI/UX: tata letak keypad persegi, tata letak judul lanskap, dan permainan tetap tersimpan saat navigasi [Bart Uliasz]\n- Interaksi keypad, ekspor folder besar secara streaming, optimasi memori, dan perbaikan stabilitas [Bart Uliasz]\n- Banyak perbaikan bug [Bart Uliasz]\n- Pembaruan terjemahan [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Dukungan penuh platform iOS secara native dengan Compose Multiplatform [Bart Uliasz]\n- Migrasi arsitektur Android dan iOS ke inti Kotlin Multiplatform (KMP) bersama [Bart Uliasz]\n- Mesin basis data SQLite terpadu menggunakan SQLDelight dengan migrasi skema otomatis [Bart Uliasz]\n- Strategi petunjuk cadangan baru &quot;Rantai Pemaksa Dinamis&quot; dengan visualisasi tautan [Bart Uliasz]\n- Impor &amp; ekspor puzzle yang ditingkatkan dengan pemilihan strategi per impor dan penilaian kesulitan [Bart Uliasz, Rainer Popella]\n- Penyempurnaan UI/UX: tata letak keypad persegi, tata letak judul lanskap, dan permainan tetap tersimpan saat navigasi [Bart Uliasz]\n- Zona aman opsional saat mengetuk sel [Bart Uliasz]\n- Permainan tersimpan lebih kecil; daftar, impor, dan ekspor lebih cepat [Bart Uliasz]\n- Interaksi keypad, ekspor folder besar secara streaming, optimasi memori, dan perbaikan stabilitas [Bart Uliasz]\n- Banyak perbaikan bug [Bart Uliasz]\n- Pembaruan terjemahan [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Hanya nilai yang mengulang angka di baris, kolom, atau kotak yang sama</string>
     <string name="tutorial_explore_features">Masih banyak fitur lain untuk ditemukan, dan sebagian besar permainan dapat disesuaikan sesuai keinginan Anda di Pengaturan. Selamat menjelajah!</string>
     <string name="tutorial_hint_button">Buntu? Ketuk tombol Petunjuk untuk mendapatkan saran tentang teknik penyelesaian yang dapat digunakan untuk langkah berikutnya.</string>

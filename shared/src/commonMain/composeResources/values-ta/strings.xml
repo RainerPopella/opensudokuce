@@ -541,7 +541,7 @@
     <string name="with_hints_2">குறிப்புகளுடன்</string>
     <string name="with_mistakes_2">தவறுகளுடன்</string>
     <string name="highlight_wrong_values_conflicts">முரண்பாடுகள்</string>
-    <string name="changes_in_v5_0_4">- Compose Multiplatform உடன் முழு நேட்டிவ் iOS இயங்குதள ஆதரவு [Bart Uliasz]\n- Android மற்றும் iOS-ஐ பகிரப்பட்ட Kotlin Multiplatform (KMP) மையத்திற்கு மாற்றும் கட்டமைப்பு இடமாற்றம் [Bart Uliasz]\n- தானியங்கி திட்ட இடமாற்றத்துடன் SQLDelight பயன்படுத்தும் ஒருங்கிணைந்த SQLite தரவுத்தள இயந்திரம் [Bart Uliasz]\n- இணைப்புக் காட்சிப்படுத்தலுடன் புதிய "Dynamic Forcing Chain" மாற்றுக் குறிப்பு உத்தி [Bart Uliasz]\n- ஒவ்வொரு இறக்குமதிக்கும் உத்தித் தேர்வு மற்றும் கடினத்தன்மை மதிப்பீடுகளுடன் மேம்படுத்தப்பட்ட புதிர் இறக்குமதி &amp; ஏற்றுமதி [Bart Uliasz, Rainer Popella]\n- UI/UX மேம்பாடுகள்: சதுர விசைப்பலகை அமைப்பு, கிடைமட்ட தலைப்புத் திரை அமைப்பு, பின்செல்லும்போது விளையாட்டு நிலை தக்கவைப்பு [Bart Uliasz]\n- விசைப்பலகை இடைவினைகள், பெரிய கோப்புறைகளின் தொடர் ஏற்றுமதி, நினைவக மேம்படுத்தல்கள் மற்றும் நிலைத்தன்மைத் திருத்தங்கள் [Bart Uliasz]\n- பல பிழைத் திருத்தங்கள் [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Compose Multiplatform உடன் முழு நேட்டிவ் iOS இயங்குதள ஆதரவு [Bart Uliasz]\n- Android மற்றும் iOS-ஐ பகிரப்பட்ட Kotlin Multiplatform (KMP) மையத்திற்கு மாற்றும் கட்டமைப்பு இடமாற்றம் [Bart Uliasz]\n- தானியங்கி திட்ட இடமாற்றத்துடன் SQLDelight பயன்படுத்தும் ஒருங்கிணைந்த SQLite தரவுத்தள இயந்திரம் [Bart Uliasz]\n- இணைப்புக் காட்சிப்படுத்தலுடன் புதிய "Dynamic Forcing Chain" மாற்றுக் குறிப்பு உத்தி [Bart Uliasz]\n- ஒவ்வொரு இறக்குமதிக்கும் உத்தித் தேர்வு மற்றும் கடினத்தன்மை மதிப்பீடுகளுடன் மேம்படுத்தப்பட்ட புதிர் இறக்குமதி &amp; ஏற்றுமதி [Bart Uliasz, Rainer Popella]\n- UI/UX மேம்பாடுகள்: சதுர விசைப்பலகை அமைப்பு, கிடைமட்ட தலைப்புத் திரை அமைப்பு, பின்செல்லும்போது விளையாட்டு நிலை தக்கவைப்பு [Bart Uliasz]\n- கட்டங்களைத் தட்டும்போது விருப்பப் பாதுகாப்பு மண்டலம் [Bart Uliasz]\n- சிறிய சேமித்த விளையாட்டுகள்; வேகமான பட்டியல்கள், இறக்குமதி, ஏற்றுமதி [Bart Uliasz]\n- விசைப்பலகை இடைவினைகள், பெரிய கோப்புறைகளின் தொடர் ஏற்றுமதி, நினைவக மேம்படுத்தல்கள் மற்றும் நிலைத்தன்மைத் திருத்தங்கள் [Bart Uliasz]\n- பல பிழைத் திருத்தங்கள் [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">ஒரே வரிசை, நெடுவரிசை அல்லது பெட்டியில் ஓர் இலக்கத்தை மீண்டும் கொண்ட மதிப்புகள் மட்டும்</string>
     <string name="tutorial_explore_features">கண்டறிய இன்னும் பல அம்சங்கள் உள்ளன, மேலும் விளையாட்டின் பெரும்பகுதியை அமைப்புகளில் உங்கள் விருப்பப்படி மாற்றலாம். மகிழ்ச்சியாக ஆராயுங்கள்!</string>
     <string name="tutorial_hint_button">சிக்கிக்கொண்டீர்களா? அடுத்த படிக்கு எந்தத் தீர்வு நுட்பத்தைப் பயன்படுத்தலாம் என்ற ஆலோசனையைப் பெற குறிப்பு பொத்தானைத் தட்டவும்.</string>
@@ -712,6 +712,7 @@
     <string name="hints_used">பயன்படுத்திய குறிப்புகள்</string>
     <string name="checkpoint">சோதனைப்புள்ளி</string>
     <string name="difficulty_rating">கடினத்தன்மை மதிப்பீடு</string>
+    <string name="rating_updates_when_opened">இந்த மதிப்பீடு காலாவதியானது; புதிரைத் திறக்கும்போது புதுப்பிக்கப்படும்.</string>
     <string name="puzzle_difficulty_rating">புதிர் கடினத்தன்மை மதிப்பீடு</string>
     <string name="analyzing_solving_strategies">தீர்வு உத்திகள் பகுப்பாய்வு செய்யப்படுகின்றன...</string>
     <string name="unable_to_rate_puzzle">புதிரை மதிப்பிட முடியவில்லை</string>
@@ -813,6 +814,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">9-ம் வைக்கப்பட்டதும் விசைப்பலகையில் அந்த எண்ணை மங்கச்செய்</string>
     <string name="auto_remove_pencil_marks">எழுதுகோல் குறிப்புகளைத் தானாக அகற்று</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">இலக்கம் வைக்கப்படும்போது வரிசை, நெடுவரிசை மற்றும் பெட்டியில் உள்ள எழுதுகோல் குறிப்புகளை அழி</string>
+    <string name="tap_safety_zone">கட்டத் தட்டல் பாதுகாப்பு மண்டலம்</string>
+    <string name="tap_safety_zone_summary">இலக்கம்-முதலில் (தட்டில் செருகு) முறைக்கு: துல்லியமற்ற தட்டல்களிலிருந்து பாதுகாக்கும், கட்ட எல்லைகளை ஒட்டிய ஓரப்பகுதி.</string>
+    <string name="tap_safety_zone_off">முடக்கு</string>
+    <string name="tap_safety_zone_small">சிறியது</string>
+    <string name="tap_safety_zone_large">பெரியது</string>
+    <string name="tap_safety_zone_off_summary">ஒவ்வொரு தட்டலும் உங்கள் விரலுக்குக் கீழுள்ள கட்டத்திற்குச் செல்லும்.</string>
+    <string name="tap_safety_zone_small_summary">மற்ற கட்டங்களுடனான எல்லைகளில் குறுகிய ஓரப்பகுதி (கட்டத்தில் 10%).</string>
+    <string name="tap_safety_zone_large_summary">மற்ற கட்டங்களுடனான எல்லைகளில் அகலமான ஓரப்பகுதி (கட்டத்தில் 20%).</string>
+    <string name="tap_safety_zone_mode">பாதுகாப்பு மண்டலத்தின் செயல்பாடு</string>
+    <string name="tap_safety_zone_dead">செயலற்ற மண்டலம்</string>
+    <string name="tap_safety_zone_smart">அறிவார்ந்த மண்டலம்</string>
+    <string name="tap_safety_zone_dead_summary">ஓரப்பகுதியில் தட்டுவது புறக்கணிக்கப்படும்; மதிப்பை உள்ளிட கட்டத்தின் மையத்திற்கு அருகில் மீண்டும் தட்டவும்.</string>
+    <string name="tap_safety_zone_smart_summary">செயலற்ற மண்டலம் போன்றது, ஆனால் தட்டிய கட்டத்திலோ அதன் மிக அருகிலுள்ள கட்டத்திலோ மதிப்பு எழுதுகோல் குறிப்பாக இருந்தால், அது அந்தக் கட்டத்தில் உள்ளிடப்படும்.</string>
     <string name="cell_background_coloring">அறைப் பின்னணி வண்ணமிடல்</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">அறைகளைக் குறிக்கவும் மேம்பட்ட தீர்வு நுட்பங்களுக்கும் 9-வண்ண மென்னிறத் தட்டை இயக்கு</string>
     <string name="default_input_method">இயல்புநிலை உள்ளீட்டு முறை</string>

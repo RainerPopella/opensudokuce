@@ -676,6 +676,7 @@
     <string name="hints_used">Використано підказок</string>
     <string name="checkpoint">Контрольна точка</string>
     <string name="difficulty_rating">Оцінка складності</string>
+    <string name="rating_updates_when_opened">Ця оцінка застаріла й оновиться, коли ви відкриєте головоломку.</string>
     <string name="puzzle_difficulty_rating">Оцінка складності пазла</string>
     <string name="analyzing_solving_strategies">Аналіз стратегій розв'язування…</string>
     <string name="unable_to_rate_puzzle">Не вдалося оцінити пазл</string>
@@ -795,6 +796,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Притемнювати цифру на клавіатурі, коли розміщено всі 9</string>
     <string name="auto_remove_pencil_marks">Автовидалення позначок</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Стирати позначки в рядку, стовпці й блоці, коли розміщено цифру</string>
+    <string name="tap_safety_zone">Зона безпеки під час дотику до клітинок</string>
+    <string name="tap_safety_zone_summary">Для режиму Спочатку цифра (вставлення дотиком): поле вздовж меж клітинок, що захищає від неточних дотиків.</string>
+    <string name="tap_safety_zone_off">Вимкнено</string>
+    <string name="tap_safety_zone_small">Мала</string>
+    <string name="tap_safety_zone_large">Велика</string>
+    <string name="tap_safety_zone_off_summary">Кожен дотик стосується клітинки під пальцем.</string>
+    <string name="tap_safety_zone_small_summary">Вузьке поле (10% клітинки) вздовж меж з іншими клітинками.</string>
+    <string name="tap_safety_zone_large_summary">Широке поле (20% клітинки) вздовж меж з іншими клітинками.</string>
+    <string name="tap_safety_zone_mode">Поведінка зони безпеки</string>
+    <string name="tap_safety_zone_dead">Мертва зона</string>
+    <string name="tap_safety_zone_smart">Розумна зона</string>
+    <string name="tap_safety_zone_dead_summary">Дотики в межах поля ігноруються; щоб ввести значення, торкніться ближче до центру клітинки.</string>
+    <string name="tap_safety_zone_smart_summary">Як мертва зона, але значення все одно вводиться в клітинку, якої ви торкнулися, або в найближчу сусідню, якщо воно є в цій клітинці як позначка.</string>
     <string name="cell_background_coloring">Розфарбовування тла клітинок</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Увімкнути пастельну палітру з 9 кольорів для позначення клітинок і просунутих технік розв'язування</string>
     <string name="default_input_method">Типовий спосіб введення</string>
@@ -1073,7 +1087,7 @@
     <string name="theme_graph_paper_dark">Темний папір у клітинку</string>
     <string name="theme_high_contrast_dark">Висока контрастність, темна</string>
     <string name="highlight_wrong_values_conflicts">Конфлікти</string>
-    <string name="changes_in_v5_0_4">- Повна нативна підтримка платформи iOS завдяки Compose Multiplatform [Bart Uliasz]\n- Перенесення архітектури Android та iOS на спільне ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Уніфікований рушій бази даних SQLite на основі SQLDelight з автоматичною міграцією схеми [Bart Uliasz]\n- Нова резервна стратегія підказок «Динамічний примусовий ланцюжок» з візуалізацією зв'язків [Bart Uliasz]\n- Покращений імпорт і експорт пазлів із вибором стратегії для кожного імпорту та оцінками складності [Bart Uliasz, Rainer Popella]\n- Удосконалення інтерфейсу: квадратна клавіатура, альбомний макет титульного екрана та збереження гри в стеку навігації [Bart Uliasz]\n- Взаємодія з клавіатурою, потоковий експорт великих тек, оптимізація пам’яті та виправлення стабільності [Bart Uliasz]\n- Численні виправлення помилок [Bart Uliasz]\n- Оновлення перекладів [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Повна нативна підтримка платформи iOS завдяки Compose Multiplatform [Bart Uliasz]\n- Перенесення архітектури Android та iOS на спільне ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Уніфікований рушій бази даних SQLite на основі SQLDelight з автоматичною міграцією схеми [Bart Uliasz]\n- Нова резервна стратегія підказок «Динамічний примусовий ланцюжок» з візуалізацією зв'язків [Bart Uliasz]\n- Покращений імпорт і експорт пазлів із вибором стратегії для кожного імпорту та оцінками складності [Bart Uliasz, Rainer Popella]\n- Удосконалення інтерфейсу: квадратна клавіатура, альбомний макет титульного екрана та збереження гри в стеку навігації [Bart Uliasz]\n- Необов'язкова зона безпеки під час дотику до клітинок [Bart Uliasz]\n- Менший розмір збережених ігор; швидші списки, імпорт і експорт [Bart Uliasz]\n- Взаємодія з клавіатурою, потоковий експорт великих тек, оптимізація пам’яті та виправлення стабільності [Bart Uliasz]\n- Численні виправлення помилок [Bart Uliasz]\n- Оновлення перекладів [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Лише значення, що повторюють цифру в тому самому рядку, стовпці або блоці</string>
     <string name="tutorial_explore_features">На вас чекає ще багато функцій, а більшу частину гри можна налаштувати на свій смак у Налаштуваннях. Приємного дослідження!</string>
     <string name="tutorial_hint_button">Застрягли? Натисніть кнопку підказки, щоб дізнатися, який метод розв’язання можна застосувати для наступного кроку.</string>

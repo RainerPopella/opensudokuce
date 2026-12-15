@@ -700,6 +700,7 @@
     <string name="hints_used">Felhasznált segítség</string>
     <string name="checkpoint">Mentett állapot</string>
     <string name="difficulty_rating">Nehézségi értékelés</string>
+    <string name="rating_updates_when_opened">Ez az értékelés elavult, és a rejtvény megnyitásakor frissül.</string>
     <string name="puzzle_difficulty_rating">Feladvány nehézségi értékelése</string>
     <string name="analyzing_solving_strategies">Megoldási stratégiák elemzése...</string>
     <string name="unable_to_rate_puzzle">A feladvány nehézsége nem értékelhető</string>
@@ -803,6 +804,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">A billentyűzet számainak halványítása, ha mind a 9 el van helyezve</string>
     <string name="auto_remove_pencil_marks">Ceruzajelek automatikus eltávolítása</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Szám beírásakor a sor, oszlop és szektor ceruzajeleinek törlése</string>
+    <string name="tap_safety_zone">Biztonsági zóna a cellák koppintásához</string>
+    <string name="tap_safety_zone_summary">Szám először (beírás koppintásra) módhoz: a cellák határai menti sáv, amely véd a pontatlan koppintások ellen.</string>
+    <string name="tap_safety_zone_off">Ki</string>
+    <string name="tap_safety_zone_small">Kicsi</string>
+    <string name="tap_safety_zone_large">Nagy</string>
+    <string name="tap_safety_zone_off_summary">Minden koppintás az ujjad alatti cellára vonatkozik.</string>
+    <string name="tap_safety_zone_small_summary">Keskeny sáv (a cella 10%-a) a többi cellával közös határok mentén.</string>
+    <string name="tap_safety_zone_large_summary">Széles sáv (a cella 20%-a) a többi cellával közös határok mentén.</string>
+    <string name="tap_safety_zone_mode">A biztonsági zóna működése</string>
+    <string name="tap_safety_zone_dead">Holt zóna</string>
+    <string name="tap_safety_zone_smart">Okos zóna</string>
+    <string name="tap_safety_zone_dead_summary">A sávban történő koppintásokat az alkalmazás figyelmen kívül hagyja; az érték beírásához koppints a cella közepéhez közelebb.</string>
+    <string name="tap_safety_zone_smart_summary">Mint a holt zóna, de az érték bekerül a megkoppintott cellába vagy a legközelebbi szomszédjába, ha az a cella megjegyzésként tartalmazza.</string>
     <string name="cell_background_coloring">Cellák háttérszínezése</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">9 színű pasztell paletta cellák jelöléséhez és haladó megoldási technikákhoz</string>
     <string name="default_input_method">Alapértelmezett beviteli mód</string>
@@ -1052,7 +1066,7 @@
     <string name="theme_graph_paper_dark">Sötét milliméterpapír</string>
     <string name="theme_high_contrast_dark">Sötét kontrasztos</string>
     <string name="highlight_wrong_values_conflicts">Ütközések</string>
-    <string name="changes_in_v5_0_4">- Teljes natív iOS-támogatás Compose Multiplatformmal [Bart Uliasz]\n- Az Android és iOS alkalmazás átállt egy közös Kotlin Multiplatform (KMP) magra [Bart Uliasz]\n- Egységes SQLite adatbázismotor SQLDelighttal, automatikus sémamigrációval [Bart Uliasz]\n- Új „Dinamikus kényszerlánc” tartalék segítségstratégia a láncszemek megjelenítésével [Bart Uliasz]\n- Továbbfejlesztett feladvány-importálás és -exportálás, importálásonként választható stratégiával és nehézségi értékeléssel [Bart Uliasz, Rainer Popella]\n- Felhasználói felület finomításai: négyzetes billentyűzet, fekvő kezdőképernyő és a játékállapot megőrzése navigáláskor [Bart Uliasz]\n- Billentyűzet-interakciók, nagy mappák folyamatos exportálása, memóriaoptimalizálás és stabilitási javítások [Bart Uliasz]\n- Számos hibajavítás [Bart Uliasz]\n- Fordítások frissítése [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Teljes natív iOS-támogatás Compose Multiplatformmal [Bart Uliasz]\n- Az Android és iOS alkalmazás átállt egy közös Kotlin Multiplatform (KMP) magra [Bart Uliasz]\n- Egységes SQLite adatbázismotor SQLDelighttal, automatikus sémamigrációval [Bart Uliasz]\n- Új „Dinamikus kényszerlánc” tartalék segítségstratégia a láncszemek megjelenítésével [Bart Uliasz]\n- Továbbfejlesztett feladvány-importálás és -exportálás, importálásonként választható stratégiával és nehézségi értékeléssel [Bart Uliasz, Rainer Popella]\n- Felhasználói felület finomításai: négyzetes billentyűzet, fekvő kezdőképernyő és a játékállapot megőrzése navigáláskor [Bart Uliasz]\n- Választható biztonsági zóna a cellák koppintásához [Bart Uliasz]\n- Kisebb mentett játékok; gyorsabb listák, importálás és exportálás [Bart Uliasz]\n- Billentyűzet-interakciók, nagy mappák folyamatos exportálása, memóriaoptimalizálás és stabilitási javítások [Bart Uliasz]\n- Számos hibajavítás [Bart Uliasz]\n- Fordítások frissítése [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Csak azok az értékek, amelyek megismételnek egy számot ugyanabban a sorban, oszlopban vagy szektorban</string>
     <string name="tutorial_explore_features">Még rengeteg felfedezésre váró funkció van, és a játék nagy része a Beállításokban a saját ízlésed szerint módosítható. Jó felfedezést!</string>
     <string name="tutorial_hint_button">Elakadtál? Koppints a Segítség gombra, és tanácsot kapsz, melyik megoldási technikával teheted meg a következő lépést.</string>

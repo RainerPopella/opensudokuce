@@ -687,6 +687,7 @@
     <string name="hints_used">Indicii folosite</string>
     <string name="checkpoint">Punct de control</string>
     <string name="difficulty_rating">Evaluarea dificultății</string>
+    <string name="rating_updates_when_opened">Această evaluare este învechită și se va actualiza când deschizi puzzle-ul.</string>
     <string name="puzzle_difficulty_rating">Evaluarea dificultății puzzle-ului</string>
     <string name="analyzing_solving_strategies">Se analizează strategiile de rezolvare...</string>
     <string name="unable_to_rate_puzzle">Puzzle-ul nu poate fi evaluat</string>
@@ -800,6 +801,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Estompează cifrele de pe tastatură după ce toate 9 sunt plasate</string>
     <string name="auto_remove_pencil_marks">Eliminare automată a notițelor</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Șterge notițele din rând, coloană și careu când este plasată o cifră</string>
+    <string name="tap_safety_zone">Zonă de siguranță la atingerea celulelor</string>
+    <string name="tap_safety_zone_summary">Pentru Cifră întâi (Inserare prin atingere): o margine de-a lungul limitelor celulelor care protejează de atingerile imprecise.</string>
+    <string name="tap_safety_zone_off">Dezactivată</string>
+    <string name="tap_safety_zone_small">Mică</string>
+    <string name="tap_safety_zone_large">Mare</string>
+    <string name="tap_safety_zone_off_summary">Fiecare atingere se aplică celulei de sub deget.</string>
+    <string name="tap_safety_zone_small_summary">O margine îngustă (10% din celulă) de-a lungul limitelor cu alte celule.</string>
+    <string name="tap_safety_zone_large_summary">O margine lată (20% din celulă) de-a lungul limitelor cu alte celule.</string>
+    <string name="tap_safety_zone_mode">Comportamentul zonei de siguranță</string>
+    <string name="tap_safety_zone_dead">Zonă moartă</string>
+    <string name="tap_safety_zone_smart">Zonă inteligentă</string>
+    <string name="tap_safety_zone_dead_summary">Atingerile din margine sunt ignorate; atinge din nou mai aproape de centrul celulei pentru a introduce valoarea.</string>
+    <string name="tap_safety_zone_smart_summary">Ca zona moartă, dar valoarea este totuși introdusă în celula atinsă sau în cea mai apropiată vecină, dacă acea celulă o are ca notiță.</string>
     <string name="cell_background_coloring">Colorarea fundalului celulelor</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Activează paleta pastel de 9 culori pentru marcarea celulelor și tehnici avansate de rezolvare</string>
     <string name="default_input_method">Metoda de introducere implicită</string>
@@ -1066,7 +1080,7 @@
     <string name="theme_graph_paper_dark">Hârtie milimetrică întunecată</string>
     <string name="theme_high_contrast_dark">Contrast ridicat întunecat</string>
     <string name="highlight_wrong_values_conflicts">Conflicte</string>
-    <string name="changes_in_v5_0_4">- Suport nativ complet pentru platforma iOS cu Compose Multiplatform [Bart Uliasz]\n- Migrarea arhitecturii Android și iOS la un nucleu comun Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor unificat de bază de date SQLite cu SQLDelight și migrare automată a schemei [Bart Uliasz]\n- Nouă strategie de indiciu de rezervă „Lanț de forțare dinamic”, cu vizualizarea legăturilor [Bart Uliasz]\n- Importare și exportare îmbunătățite, cu alegerea strategiei la fiecare importare și evaluarea dificultății [Bart Uliasz, Rainer Popella]\n- Rafinări ale interfeței: tastatură cu butoane pătrate, ecran de titlu în modul peisaj și păstrarea jocului la navigare înapoi [Bart Uliasz]\n- Interacțiuni cu tastatura, export în flux al dosarelor mari, optimizări de memorie și remedieri de stabilitate [Bart Uliasz]\n- Numeroase remedieri de erori [Bart Uliasz]\n- Actualizări ale traducerilor [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Suport nativ complet pentru platforma iOS cu Compose Multiplatform [Bart Uliasz]\n- Migrarea arhitecturii Android și iOS la un nucleu comun Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor unificat de bază de date SQLite cu SQLDelight și migrare automată a schemei [Bart Uliasz]\n- Nouă strategie de indiciu de rezervă „Lanț de forțare dinamic”, cu vizualizarea legăturilor [Bart Uliasz]\n- Importare și exportare îmbunătățite, cu alegerea strategiei la fiecare importare și evaluarea dificultății [Bart Uliasz, Rainer Popella]\n- Rafinări ale interfeței: tastatură cu butoane pătrate, ecran de titlu în modul peisaj și păstrarea jocului la navigare înapoi [Bart Uliasz]\n- Zonă de siguranță opțională la atingerea celulelor [Bart Uliasz]\n- Jocuri salvate mai mici; liste, import și export mai rapide [Bart Uliasz]\n- Interacțiuni cu tastatura, export în flux al dosarelor mari, optimizări de memorie și remedieri de stabilitate [Bart Uliasz]\n- Numeroase remedieri de erori [Bart Uliasz]\n- Actualizări ale traducerilor [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Doar valorile care repetă o cifră în același rând, coloană sau careu</string>
     <string name="tutorial_explore_features">Mai sunt multe funcții de descoperit, iar o mare parte din joc poate fi ajustată după gustul tău în Setari. Distracție plăcută!</string>
     <string name="tutorial_hint_button">Te-ai blocat? Atinge butonul de indiciu pentru a primi un sfat despre ce tehnică de rezolvare poate fi folosită pentru pasul următor.</string>

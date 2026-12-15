@@ -700,6 +700,7 @@
     <string name="hints_used">Kullanılan İpuçları</string>
     <string name="checkpoint">Kontrol Noktası</string>
     <string name="difficulty_rating">Zorluk Değerlendirmesi</string>
+    <string name="rating_updates_when_opened">Bu değerlendirme güncel değil ve bulmacayı açtığınızda güncellenecek.</string>
     <string name="puzzle_difficulty_rating">Bulmaca Zorluk Değerlendirmesi</string>
     <string name="analyzing_solving_strategies">Çözüm stratejileri analiz ediliyor...</string>
     <string name="unable_to_rate_puzzle">Bulmaca değerlendirilemedi</string>
@@ -800,6 +801,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">9'u da yerleştirilen rakamları tuş takımında soluklaştır</string>
     <string name="auto_remove_pencil_marks">Kalem İşaretlerini Otomatik Kaldır</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Rakam yerleştirildiğinde satır, sütun ve kutudaki kalem işaretlerini sil</string>
+    <string name="tap_safety_zone">Hücre Dokunma Güvenlik Bölgesi</string>
+    <string name="tap_safety_zone_summary">Önce Rakam (Dokunarak ekle) için: hücre kenarları boyunca hatalı dokunuşlara karşı koruyan bir pay.</string>
+    <string name="tap_safety_zone_off">Kapalı</string>
+    <string name="tap_safety_zone_small">Küçük</string>
+    <string name="tap_safety_zone_large">Büyük</string>
+    <string name="tap_safety_zone_off_summary">Her dokunuş parmağınızın altındaki hücreye gider.</string>
+    <string name="tap_safety_zone_small_summary">Diğer hücrelerle olan kenarlarda dar bir pay (hücrenin %10'u).</string>
+    <string name="tap_safety_zone_large_summary">Diğer hücrelerle olan kenarlarda geniş bir pay (hücrenin %20'si).</string>
+    <string name="tap_safety_zone_mode">Güvenlik bölgesinin davranışı</string>
+    <string name="tap_safety_zone_dead">Ölü Bölge</string>
+    <string name="tap_safety_zone_smart">Akıllı Bölge</string>
+    <string name="tap_safety_zone_dead_summary">Kenar payındaki dokunuşlar yok sayılır; değeri girmek için hücrenin ortasına daha yakın bir yere yeniden dokunun.</string>
+    <string name="tap_safety_zone_smart_summary">Ölü Bölge gibidir, ancak dokunulan hücrede veya en yakın komşusunda değer not olarak varsa değer o hücreye girilir.</string>
     <string name="cell_background_coloring">Hücre Arka Planı Renklendirme</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Hücre işaretleme ve ileri çözüm teknikleri için 9 renkli pastel paleti etkinleştir</string>
     <string name="default_input_method">Varsayılan Giriş Yöntemi</string>
@@ -1047,7 +1061,7 @@
     <string name="theme_graph_paper_dark">Koyu Grafik Kâğıdı</string>
     <string name="theme_high_contrast_dark">Koyu Yüksek Kontrast</string>
     <string name="highlight_wrong_values_conflicts">Çakışmalar</string>
-    <string name="changes_in_v5_0_4">- Compose Multiplatform ile tam yerel iOS platform desteği [Bart Uliasz]\n- Android ve iOS'un ortak bir Kotlin Multiplatform (KMP) çekirdeğine mimari geçişi [Bart Uliasz]\n- Otomatik şema geçişli SQLDelight tabanlı birleşik SQLite veritabanı motoru [Bart Uliasz]\n- Bağlantı görselleştirmeli yeni "Dinamik Zorlama Zinciri" yedek ipucu stratejisi [Bart Uliasz]\n- İçe aktarma başına strateji seçimi ve zorluk değerlendirmeleriyle geliştirilmiş bulmaca içe ve dışa aktarma [Bart Uliasz, Rainer Popella]\n- Arayüz/kullanıcı deneyimi iyileştirmeleri: kare tuş takımı düzeni, yatay başlık ekranı düzeni ve geri gezinmede oyun durumunun korunması [Bart Uliasz]\n- Tuş takımı etkileşimleri, büyük klasörlerin akışlı dışa aktarımı, bellek iyileştirmeleri ve kararlılık düzeltmeleri [Bart Uliasz]\n- Çok sayıda hata düzeltmesi [Bart Uliasz]\n- Çeviri güncellemeleri [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Compose Multiplatform ile tam yerel iOS platform desteği [Bart Uliasz]\n- Android ve iOS'un ortak bir Kotlin Multiplatform (KMP) çekirdeğine mimari geçişi [Bart Uliasz]\n- Otomatik şema geçişli SQLDelight tabanlı birleşik SQLite veritabanı motoru [Bart Uliasz]\n- Bağlantı görselleştirmeli yeni "Dinamik Zorlama Zinciri" yedek ipucu stratejisi [Bart Uliasz]\n- İçe aktarma başına strateji seçimi ve zorluk değerlendirmeleriyle geliştirilmiş bulmaca içe ve dışa aktarma [Bart Uliasz, Rainer Popella]\n- Arayüz/kullanıcı deneyimi iyileştirmeleri: kare tuş takımı düzeni, yatay başlık ekranı düzeni ve geri gezinmede oyun durumunun korunması [Bart Uliasz]\n- Hücrelere dokunurken isteğe bağlı güvenlik bölgesi [Bart Uliasz]\n- Daha küçük kayıtlı oyunlar; daha hızlı listeler, içe ve dışa aktarma [Bart Uliasz]\n- Tuş takımı etkileşimleri, büyük klasörlerin akışlı dışa aktarımı, bellek iyileştirmeleri ve kararlılık düzeltmeleri [Bart Uliasz]\n- Çok sayıda hata düzeltmesi [Bart Uliasz]\n- Çeviri güncellemeleri [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Yalnızca aynı satır, sütun veya kutuda bir rakamı tekrarlayan değerler</string>
     <string name="tutorial_explore_features">Keşfedilecek daha pek çok özellik var ve oyunun büyük bölümünü Seçenekler'den zevkinize göre ayarlayabilirsiniz. İyi keşifler!</string>
     <string name="tutorial_hint_button">Takıldınız mı? Bir sonraki adımda hangi çözüm tekniğinin kullanılabileceğine dair öneri almak için İpucu düğmesine dokunun.</string>

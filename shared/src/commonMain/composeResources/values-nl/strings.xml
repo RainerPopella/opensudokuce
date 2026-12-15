@@ -697,6 +697,7 @@
     <string name="hints_used">Gebruikte hints</string>
     <string name="checkpoint">Checkpoint</string>
     <string name="difficulty_rating">Moeilijkheidsbeoordeling</string>
+    <string name="rating_updates_when_opened">Deze beoordeling is verouderd en wordt bijgewerkt wanneer je de puzzel opent.</string>
     <string name="puzzle_difficulty_rating">Moeilijkheidsbeoordeling van de puzzel</string>
     <string name="analyzing_solving_strategies">Oplosstrategieën analyseren...</string>
     <string name="unable_to_rate_puzzle">Kan de puzzel niet beoordelen</string>
@@ -798,6 +799,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Nummers op het toetsenbord dimmen zodra ze alle 9 geplaatst zijn</string>
     <string name="auto_remove_pencil_marks">Kandidaten automatisch verwijderen</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Kandidaten in rij, kolom en vierkant wissen wanneer een cijfer wordt geplaatst</string>
+    <string name="tap_safety_zone">Veiligheidszone bij tikken op cellen</string>
+    <string name="tap_safety_zone_summary">Voor Cijfer eerst (Invoegen op cel tikken): een marge langs de celranden die beschermt tegen onnauwkeurig tikken.</string>
+    <string name="tap_safety_zone_off">Uit</string>
+    <string name="tap_safety_zone_small">Klein</string>
+    <string name="tap_safety_zone_large">Groot</string>
+    <string name="tap_safety_zone_off_summary">Elke tik geldt voor de cel onder je vinger.</string>
+    <string name="tap_safety_zone_small_summary">Een smalle marge (10% van de cel) langs de randen met andere cellen.</string>
+    <string name="tap_safety_zone_large_summary">Een brede marge (20% van de cel) langs de randen met andere cellen.</string>
+    <string name="tap_safety_zone_mode">Gedrag van de veiligheidszone</string>
+    <string name="tap_safety_zone_dead">Dode zone</string>
+    <string name="tap_safety_zone_smart">Slimme zone</string>
+    <string name="tap_safety_zone_dead_summary">Tikken in de marge worden genegeerd; tik opnieuw dichter bij het midden van de cel om de waarde in te voeren.</string>
+    <string name="tap_safety_zone_smart_summary">Zoals de dode zone, maar een waarde wordt toch ingevoerd in de aangetikte cel of de dichtstbijzijnde buurcel als die cel hem als kandidaat heeft.</string>
     <string name="cell_background_coloring">Achtergrond van vakjes kleuren</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Pastelpalet met 9 kleuren inschakelen om vakjes te markeren en voor geavanceerde oplostechnieken</string>
     <string name="default_input_method">Standaard invoermethode</string>
@@ -1046,7 +1060,7 @@
     <string name="theme_graph_paper_dark">Rasterpapier donker</string>
     <string name="theme_high_contrast_dark">Hoog contrast donker</string>
     <string name="highlight_wrong_values_conflicts">Conflicten</string>
-    <string name="changes_in_v5_0_4">- Volledige native ondersteuning voor iOS met Compose Multiplatform [Bart Uliasz]\n- Architectuur van Android en iOS overgezet naar een gedeelde Kotlin Multiplatform (KMP)-kern [Bart Uliasz]\n- Eén SQLite-database-engine met SQLDelight en automatische schemamigratie [Bart Uliasz]\n- Nieuwe hintstrategie &quot;Dynamische Dwingende Ketting&quot; als terugvaloptie, met weergave van de verbanden [Bart Uliasz]\n- Verbeterd importeren &amp; exporteren van puzzels met een strategiekeuze per import en moeilijkheidsbeoordelingen [Bart Uliasz, Rainer Popella]\n- Verfijningen in UI/UX: vierkant toetsenbord, liggende indeling van het titelscherm en behoud van het spel bij terugnavigeren [Bart Uliasz]\n- Toetsenbordinteracties, gestreamde export van grote mappen, geheugenoptimalisaties en stabiliteitsverbeteringen [Bart Uliasz]\n- Talloze bugfixes [Bart Uliasz]\n- Vertalingen bijgewerkt [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Volledige native ondersteuning voor iOS met Compose Multiplatform [Bart Uliasz]\n- Architectuur van Android en iOS overgezet naar een gedeelde Kotlin Multiplatform (KMP)-kern [Bart Uliasz]\n- Eén SQLite-database-engine met SQLDelight en automatische schemamigratie [Bart Uliasz]\n- Nieuwe hintstrategie &quot;Dynamische Dwingende Ketting&quot; als terugvaloptie, met weergave van de verbanden [Bart Uliasz]\n- Verbeterd importeren &amp; exporteren van puzzels met een strategiekeuze per import en moeilijkheidsbeoordelingen [Bart Uliasz, Rainer Popella]\n- Verfijningen in UI/UX: vierkant toetsenbord, liggende indeling van het titelscherm en behoud van het spel bij terugnavigeren [Bart Uliasz]\n- Optionele veiligheidszone bij het tikken op cellen [Bart Uliasz]\n- Kleinere opgeslagen spellen; snellere lijsten, import en export [Bart Uliasz]\n- Toetsenbordinteracties, gestreamde export van grote mappen, geheugenoptimalisaties en stabiliteitsverbeteringen [Bart Uliasz]\n- Talloze bugfixes [Bart Uliasz]\n- Vertalingen bijgewerkt [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Alleen waarden die een cijfer herhalen in dezelfde rij, kolom of hetzelfde vierkant</string>
     <string name="tutorial_explore_features">Er zijn nog veel meer functies te ontdekken, en een groot deel van het spel kun je in Instellingen naar wens aanpassen. Veel plezier met ontdekken!</string>
     <string name="tutorial_hint_button">Vastgelopen? Tik op de hintknop voor advies over welke oplostechniek je kunt gebruiken voor de volgende stap.</string>

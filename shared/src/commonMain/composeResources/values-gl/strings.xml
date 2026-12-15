@@ -658,6 +658,7 @@
     <string name="hints_used">Axudas usadas</string>
     <string name="checkpoint">Punto de control</string>
     <string name="difficulty_rating">Cualificación de dificultade</string>
+    <string name="rating_updates_when_opened">Esta cualificación está desactualizada e actualizarase cando abras o crebacabezas.</string>
     <string name="puzzle_difficulty_rating">Cualificación de dificultade da partida</string>
     <string name="analyzing_solving_strategies">Analizando as estratexias de resolución...</string>
     <string name="unable_to_rate_puzzle">Non se pode cualificar a partida</string>
@@ -771,6 +772,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Atenuar os números do teclado numérico cando xa se colocaron os 9</string>
     <string name="auto_remove_pencil_marks">Eliminar automaticamente as marcas do lapis</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Borrar as marcas do lapis da fila, columna e caixa ao colocar un díxito</string>
+    <string name="tap_safety_zone">Zona de seguridade ao tocar celas</string>
+    <string name="tap_safety_zone_summary">Para Díxito primeiro (inserir ao tocar): unha marxe nos bordos das celas que protexe dos toques imprecisos.</string>
+    <string name="tap_safety_zone_off">Desactivada</string>
+    <string name="tap_safety_zone_small">Pequena</string>
+    <string name="tap_safety_zone_large">Grande</string>
+    <string name="tap_safety_zone_off_summary">Cada toque vai á cela que está baixo o teu dedo.</string>
+    <string name="tap_safety_zone_small_summary">Unha marxe estreita (10 % da cela) nos bordos con outras celas.</string>
+    <string name="tap_safety_zone_large_summary">Unha marxe ancha (20 % da cela) nos bordos con outras celas.</string>
+    <string name="tap_safety_zone_mode">Comportamento da zona de seguridade</string>
+    <string name="tap_safety_zone_dead">Zona morta</string>
+    <string name="tap_safety_zone_smart">Zona intelixente</string>
+    <string name="tap_safety_zone_dead_summary">Os toques na marxe ignóranse; toca de novo máis preto do centro da cela para introducir o valor.</string>
+    <string name="tap_safety_zone_smart_summary">Como a zona morta, pero o valor introdúcese igualmente na cela tocada ou na veciña máis próxima se esa cela o ten como marca do lapis.</string>
     <string name="cell_background_coloring">Cor de fondo das celas</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Activar unha paleta de 9 cores pastel para marcar celas e para técnicas avanzadas de resolución</string>
     <string name="default_input_method">Método de entrada predeterminado</string>
@@ -1033,7 +1047,7 @@
     <string name="theme_graph_paper_dark">Papel cuadriculado escuro</string>
     <string name="theme_high_contrast_dark">Alto contraste escuro</string>
     <string name="highlight_wrong_values_conflicts">Conflitos</string>
-    <string name="changes_in_v5_0_4">- Compatibilidade nativa completa con iOS mediante Compose Multiplatform [Bart Uliasz]\n- Migración da arquitectura de Android e iOS a un núcleo compartido de Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de base de datos SQLite unificado mediante SQLDelight con migración automática do esquema [Bart Uliasz]\n- Nova estratexia de axuda de reserva "Cadea de forzado dinámica" con visualización das ligazóns [Bart Uliasz]\n- Mellorada a importación e exportación de partidas, con selección da estratexia en cada importación e cualificacións de dificultade [Bart Uliasz, Rainer Popella]\n- Melloras de interface e experiencia: teclado numérico cadrado, pantalla de título en horizontal e conservación da partida ao navegar cara atrás [Bart Uliasz]\n- Interaccións do teclado, exportación en fluxo de cartafoles grandes, optimizacións de memoria e correccións de estabilidade [Bart Uliasz]\n- Numerosas correccións de erros [Bart Uliasz]\n- Actualizacións das traducións [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Compatibilidade nativa completa con iOS mediante Compose Multiplatform [Bart Uliasz]\n- Migración da arquitectura de Android e iOS a un núcleo compartido de Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de base de datos SQLite unificado mediante SQLDelight con migración automática do esquema [Bart Uliasz]\n- Nova estratexia de axuda de reserva "Cadea de forzado dinámica" con visualización das ligazóns [Bart Uliasz]\n- Mellorada a importación e exportación de partidas, con selección da estratexia en cada importación e cualificacións de dificultade [Bart Uliasz, Rainer Popella]\n- Melloras de interface e experiencia: teclado numérico cadrado, pantalla de título en horizontal e conservación da partida ao navegar cara atrás [Bart Uliasz]\n- Zona de seguridade opcional ao tocar celas [Bart Uliasz]\n- Partidas gardadas máis pequenas; listas, importación e exportación máis rápidas [Bart Uliasz]\n- Interaccións do teclado, exportación en fluxo de cartafoles grandes, optimizacións de memoria e correccións de estabilidade [Bart Uliasz]\n- Numerosas correccións de erros [Bart Uliasz]\n- Actualizacións das traducións [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Só os valores que repiten un díxito na mesma fila, columna ou caixa</string>
     <string name="tutorial_explore_features">Hai moitas máis funcións por descubrir, e gran parte do xogo pódese axustar ao teu gusto en Configuración. Divírtete explorando!</string>
     <string name="tutorial_hint_button">Atascácheste? Toca o botón de axuda para obter un consello sobre que técnica de resolución podes usar para dar o seguinte paso.</string>

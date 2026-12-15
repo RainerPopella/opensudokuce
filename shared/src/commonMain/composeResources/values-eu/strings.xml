@@ -691,6 +691,7 @@
     <string name="hints_used">Erabilitako pistak</string>
     <string name="checkpoint">Kontrol-puntua</string>
     <string name="difficulty_rating">Zailtasun-balorazioa</string>
+    <string name="rating_updates_when_opened">Balorazio hau zaharkituta dago eta buru-hausgarria irekitzean eguneratuko da.</string>
     <string name="puzzle_difficulty_rating">Sudokuaren zailtasun-balorazioa</string>
     <string name="analyzing_solving_strategies">Ebazteko estrategiak aztertzen...</string>
     <string name="unable_to_rate_puzzle">Ezin da sudokua baloratu</string>
@@ -797,6 +798,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Itzaldu zenbaki-teklatuko zenbakiak 9ak jarri ondoren</string>
     <string name="auto_remove_pencil_marks">Kendu arkatz-markak automatikoki</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Ezabatu errenkadako, zutabeko eta blokeko arkatz-markak zifra bat jartzean</string>
+    <string name="tap_safety_zone">Gelaxkak ukitzeko segurtasun-eremua</string>
+    <string name="tap_safety_zone_summary">Zifra lehenik (txertatu ukitzean) modurako: gelaxken ertzetako marjina bat, ukitze zehaztugabeetatik babesten duena.</string>
+    <string name="tap_safety_zone_off">Desaktibatuta</string>
+    <string name="tap_safety_zone_small">Txikia</string>
+    <string name="tap_safety_zone_large">Handia</string>
+    <string name="tap_safety_zone_off_summary">Ukitze bakoitza hatzaren azpiko gelaxkara doa.</string>
+    <string name="tap_safety_zone_small_summary">Marjina estua (gelaxkaren % 10) beste gelaxkekiko ertzetan.</string>
+    <string name="tap_safety_zone_large_summary">Marjina zabala (gelaxkaren % 20) beste gelaxkekiko ertzetan.</string>
+    <string name="tap_safety_zone_mode">Segurtasun-eremuaren portaera</string>
+    <string name="tap_safety_zone_dead">Eremu hila</string>
+    <string name="tap_safety_zone_smart">Eremu adimenduna</string>
+    <string name="tap_safety_zone_dead_summary">Marjinako ukitzeei ez ikusi egiten zaie; ukitu berriro gelaxkaren erdigunetik gertuago balioa sartzeko.</string>
+    <string name="tap_safety_zone_smart_summary">Eremu hila bezala, baina balioa ukitutako gelaxkan edo hurbilen duen aldamenekoan sartzen da, gelaxka horrek ohar gisa badu.</string>
     <string name="cell_background_coloring">Gelaxken atzeko planoaren koloreztatzea</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Gaitu 9 koloreko paleta pastela gelaxkak markatzeko eta ebazteko teknika aurreratuetarako</string>
     <string name="default_input_method">Sarrera-modu lehenetsia</string>
@@ -1053,7 +1067,7 @@
     <string name="theme_graph_paper_dark">Paper grafiko iluna</string>
     <string name="theme_high_contrast_dark">Kontraste handi iluna</string>
     <string name="highlight_wrong_values_conflicts">Gatazkak</string>
-    <string name="changes_in_v5_0_4">- iOS plataformarako euskarri natibo osoa Compose Multiplatform-ekin [Bart Uliasz]\n- Android eta iOS partekatutako Kotlin Multiplatform (KMP) nukleo batera migratu dira [Bart Uliasz]\n- SQLite datu-base motor bateratua SQLDelight erabiliz, eskemaren migrazio automatikoarekin [Bart Uliasz]\n- "Behartze-kate dinamikoa" pista-estrategia berria, loturen bistaratzearekin [Bart Uliasz]\n- Sudokuen inportazio eta esportazio hobetua, inportazio bakoitzeko estrategia hautatzeko aukerarekin eta zailtasun-balorazioekin [Bart Uliasz, Rainer Popella]\n- Interfazearen fintzeak: zenbaki-teklatu karratua, hasierako pantaila horizontalean eta partidaren egoera mantentzea nabigatzean [Bart Uliasz]\n- Teklatuaren interakzioak, karpeta handien esportazio jarraitua, memoria-optimizazioak eta egonkortasun-zuzenketak [Bart Uliasz]\n- Akats-zuzenketa ugari [Bart Uliasz]\n- Itzulpenen eguneraketak [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- iOS plataformarako euskarri natibo osoa Compose Multiplatform-ekin [Bart Uliasz]\n- Android eta iOS partekatutako Kotlin Multiplatform (KMP) nukleo batera migratu dira [Bart Uliasz]\n- SQLite datu-base motor bateratua SQLDelight erabiliz, eskemaren migrazio automatikoarekin [Bart Uliasz]\n- "Behartze-kate dinamikoa" pista-estrategia berria, loturen bistaratzearekin [Bart Uliasz]\n- Sudokuen inportazio eta esportazio hobetua, inportazio bakoitzeko estrategia hautatzeko aukerarekin eta zailtasun-balorazioekin [Bart Uliasz, Rainer Popella]\n- Interfazearen fintzeak: zenbaki-teklatu karratua, hasierako pantaila horizontalean eta partidaren egoera mantentzea nabigatzean [Bart Uliasz]\n- Gelaxkak ukitzeko aukerako segurtasun-eremua [Bart Uliasz]\n- Gordetako joko txikiagoak; zerrenda, inportazio eta esportazio azkarragoak [Bart Uliasz]\n- Teklatuaren interakzioak, karpeta handien esportazio jarraitua, memoria-optimizazioak eta egonkortasun-zuzenketak [Bart Uliasz]\n- Akats-zuzenketa ugari [Bart Uliasz]\n- Itzulpenen eguneraketak [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Errenkada, zutabe edo bloke berean zifra bat errepikatzen duten balioak soilik</string>
     <string name="tutorial_explore_features">Ezaugarri asko daude oraindik aurkitzeko, eta jokoaren zati handi bat zure gustura doi dezakezu Ezarpenetan. Ondo pasa arakatzen!</string>
     <string name="tutorial_hint_button">Trabatuta? Ukitu Pista botoia hurrengo urratsa egiteko zein ebazpen-teknika erabil daitekeen jakiteko.</string>

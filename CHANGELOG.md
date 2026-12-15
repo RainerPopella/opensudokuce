@@ -1,3 +1,15 @@
+**5.0.5**
+- New optional cell tap safety zone for "Insert on tap" \[Bart Uliasz\]
+- Undo histories of played puzzles take far less space (about 20x smaller); older saved games are shrunk in the background while the app is idle \[Bart Uliasz\]
+- Faster puzzle lists, smaller backups of unplayed puzzles, and faster backup imports \[Bart Uliasz\]
+- Fixed errors and crashes when exporting large folders with many played puzzles \[Bart Uliasz\]
+- Fixed the "Remove pencil marks on number entry" setting being ignored \[Bart Uliasz\]
+- Tapping the active pencil marks or coloring button no longer switches back to value entry \[Bart Uliasz\]
+- Support for 32-bit ARM and x86_64 devices \[Bart Uliasz\]
+- Puzzle details show the difficulty rating and strategies used; outdated ratings are marked \[Bart Uliasz, Rainer Popella\]
+- Improved "No duplicates" import \[Rainer Popella\]
+- Translations updates \[Andreas Pettersson, Bart Uliasz, Rainer Popella\]
+
 **5.0.4**
 - Reworked puzzle editor layout and input: keyboard support, "Move right on value insert" option, and "Save to Folder" dialog \[Bart Uliasz\]
 - Restored the introductory tutorial \[Bart Uliasz\]

@@ -688,6 +688,7 @@
     <string name="hints_used">Υποδείξεις που χρησιμοποιήθηκαν</string>
     <string name="checkpoint">Σημείο ελέγχου</string>
     <string name="difficulty_rating">Αξιολόγηση δυσκολίας</string>
+    <string name="rating_updates_when_opened">Αυτή η αξιολόγηση είναι παλιά και θα ενημερωθεί όταν ανοίξετε τον γρίφο.</string>
     <string name="puzzle_difficulty_rating">Αξιολόγηση δυσκολίας παζλ</string>
     <string name="analyzing_solving_strategies">Ανάλυση στρατηγικών επίλυσης...</string>
     <string name="unable_to_rate_puzzle">Δεν είναι δυνατή η αξιολόγηση του παζλ</string>
@@ -789,6 +790,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Σβήσιμο των αριθμών στο πληκτρολόγιο όταν έχουν τοποθετηθεί και οι 9</string>
     <string name="auto_remove_pencil_marks">Αυτόματη αφαίρεση σημαδιών μολυβιού</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Διαγραφή σημαδιών μολυβιού στη σειρά, στη στήλη και στο κουτί όταν τοποθετείται ψηφίο</string>
+    <string name="tap_safety_zone">Ζώνη ασφαλείας πατήματος κελιών</string>
+    <string name="tap_safety_zone_summary">Για τη λειτουργία Πρώτα ψηφίο (εισαγωγή με πάτημα): ένα περιθώριο στα όρια των κελιών που προστατεύει από ανακριβή πατήματα.</string>
+    <string name="tap_safety_zone_off">Ανενεργή</string>
+    <string name="tap_safety_zone_small">Μικρή</string>
+    <string name="tap_safety_zone_large">Μεγάλη</string>
+    <string name="tap_safety_zone_off_summary">Κάθε πάτημα αφορά το κελί κάτω από το δάχτυλό σας.</string>
+    <string name="tap_safety_zone_small_summary">Στενό περιθώριο (10% του κελιού) στα όρια με άλλα κελιά.</string>
+    <string name="tap_safety_zone_large_summary">Φαρδύ περιθώριο (20% του κελιού) στα όρια με άλλα κελιά.</string>
+    <string name="tap_safety_zone_mode">Συμπεριφορά ζώνης ασφαλείας</string>
+    <string name="tap_safety_zone_dead">Νεκρή ζώνη</string>
+    <string name="tap_safety_zone_smart">Έξυπνη ζώνη</string>
+    <string name="tap_safety_zone_dead_summary">Τα πατήματα στο περιθώριο αγνοούνται· πατήστε ξανά πιο κοντά στο κέντρο του κελιού για να εισαγάγετε την τιμή.</string>
+    <string name="tap_safety_zone_smart_summary">Όπως η νεκρή ζώνη, αλλά η τιμή εισάγεται στο κελί που πατήσατε ή στο πλησιέστερο γειτονικό, αν εκείνο το κελί την έχει ως σημείωση μολυβιού.</string>
     <string name="cell_background_coloring">Χρωματισμός φόντου κελιών</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Ενεργοποίηση παλέτας 9 παστέλ χρωμάτων για σήμανση κελιών και προχωρημένες τεχνικές επίλυσης</string>
     <string name="default_input_method">Προεπιλεγμένος τρόπος εισαγωγής</string>
@@ -1035,7 +1049,7 @@
     <string name="theme_graph_paper_dark">Σκούρο χαρτί γραφημάτων</string>
     <string name="theme_high_contrast_dark">Σκούρο υψηλής αντίθεσης</string>
     <string name="highlight_wrong_values_conflicts">Συγκρούσεις</string>
-    <string name="changes_in_v5_0_4">- Πλήρης εγγενής υποστήριξη της πλατφόρμας iOS με Compose Multiplatform [Bart Uliasz]\n- Αρχιτεκτονική μετάβαση του Android και του iOS σε κοινό πυρήνα Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ενιαία μηχανή βάσης δεδομένων SQLite με SQLDelight και αυτόματη μετάβαση σχήματος [Bart Uliasz]\n- Νέα εφεδρική στρατηγική υπόδειξης «Δυναμική αλυσίδα εξαναγκασμού» με οπτικοποίηση των συνδέσεων [Bart Uliasz]\n- Βελτιωμένη εισαγωγή και εξαγωγή παζλ με επιλογή στρατηγικής ανά εισαγωγή και αξιολογήσεις δυσκολίας [Bart Uliasz, Rainer Popella]\n- Βελτιώσεις UI/UX: τετράγωνη διάταξη πληκτρολογίου, οριζόντια διάταξη αρχικής οθόνης και διατήρηση του παιχνιδιού κατά την πλοήγηση [Bart Uliasz]\n- Αλληλεπιδράσεις πληκτρολογίου, εξαγωγή μεγάλων φακέλων με ροή δεδομένων, βελτιστοποιήσεις μνήμης και διορθώσεις σταθερότητας [Bart Uliasz]\n- Πολυάριθμες διορθώσεις σφαλμάτων [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Πλήρης εγγενής υποστήριξη της πλατφόρμας iOS με Compose Multiplatform [Bart Uliasz]\n- Αρχιτεκτονική μετάβαση του Android και του iOS σε κοινό πυρήνα Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ενιαία μηχανή βάσης δεδομένων SQLite με SQLDelight και αυτόματη μετάβαση σχήματος [Bart Uliasz]\n- Νέα εφεδρική στρατηγική υπόδειξης «Δυναμική αλυσίδα εξαναγκασμού» με οπτικοποίηση των συνδέσεων [Bart Uliasz]\n- Βελτιωμένη εισαγωγή και εξαγωγή παζλ με επιλογή στρατηγικής ανά εισαγωγή και αξιολογήσεις δυσκολίας [Bart Uliasz, Rainer Popella]\n- Βελτιώσεις UI/UX: τετράγωνη διάταξη πληκτρολογίου, οριζόντια διάταξη αρχικής οθόνης και διατήρηση του παιχνιδιού κατά την πλοήγηση [Bart Uliasz]\n- Προαιρετική ζώνη ασφαλείας για το πάτημα κελιών [Bart Uliasz]\n- Μικρότερα αποθηκευμένα παιχνίδια· ταχύτερες λίστες, εισαγωγή και εξαγωγή [Bart Uliasz]\n- Αλληλεπιδράσεις πληκτρολογίου, εξαγωγή μεγάλων φακέλων με ροή δεδομένων, βελτιστοποιήσεις μνήμης και διορθώσεις σταθερότητας [Bart Uliasz]\n- Πολυάριθμες διορθώσεις σφαλμάτων [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Μόνο τιμές που επαναλαμβάνουν ένα ψηφίο στην ίδια σειρά, στήλη ή κουτί</string>
     <string name="tutorial_explore_features">Υπάρχουν πολλές ακόμη λειτουργίες να ανακαλύψετε, και μεγάλο μέρος του παιχνιδιού μπορεί να προσαρμοστεί όπως θέλετε στις Ρυθμίσεις. Καλή εξερεύνηση!</string>
     <string name="tutorial_hint_button">Κολλήσατε; Πατήστε το κουμπί Υπόδειξη για να λάβετε συμβουλή σχετικά με την τεχνική επίλυσης που μπορεί να χρησιμοποιηθεί για το επόμενο βήμα.</string>

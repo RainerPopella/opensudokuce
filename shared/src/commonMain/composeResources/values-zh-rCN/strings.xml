@@ -686,6 +686,7 @@
     <string name="hints_used">已用提示</string>
     <string name="checkpoint">检查点</string>
     <string name="difficulty_rating">难度</string>
+    <string name="rating_updates_when_opened">此难度评级已过期，打开谜题时将更新。</string>
     <string name="puzzle_difficulty_rating">谜题难度评级</string>
     <string name="analyzing_solving_strategies">正在分析解题策略…</string>
     <string name="unable_to_rate_puzzle">无法评级此谜题</string>
@@ -786,6 +787,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">某个数字 9 个都填好后，在键盘上变暗显示</string>
     <string name="auto_remove_pencil_marks">自动移除铅笔记号</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">填入数字时，擦除同行、同列和同宫中的相应铅笔记号</string>
+    <string name="tap_safety_zone">单元格点击安全区</string>
+    <string name="tap_safety_zone_summary">用于“先选数（点击即填入）”：沿单元格边界的边距，可防止点击不准确。</string>
+    <string name="tap_safety_zone_off">关</string>
+    <string name="tap_safety_zone_small">小</string>
+    <string name="tap_safety_zone_large">大</string>
+    <string name="tap_safety_zone_off_summary">每次点击都作用于手指下的单元格。</string>
+    <string name="tap_safety_zone_small_summary">与其他单元格相邻的边界上的窄边距（单元格的 10%）。</string>
+    <string name="tap_safety_zone_large_summary">与其他单元格相邻的边界上的宽边距（单元格的 20%）。</string>
+    <string name="tap_safety_zone_mode">安全区行为</string>
+    <string name="tap_safety_zone_dead">死区</string>
+    <string name="tap_safety_zone_smart">智能区</string>
+    <string name="tap_safety_zone_dead_summary">边距内的点击会被忽略；请在更靠近单元格中心处再次点击以填入数值。</string>
+    <string name="tap_safety_zone_smart_summary">与死区类似，但如果被点击的单元格或其最近的相邻单元格的铅笔标记中有该数值，则仍会填入该单元格。</string>
     <string name="cell_background_coloring">单元格背景着色</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">启用 9 色柔和调色板，用于标记单元格和高级解题技巧</string>
     <string name="default_input_method">默认输入方式</string>
@@ -1024,7 +1038,7 @@
     <string name="theme_paper_dark">深色墙纸</string>
     <string name="theme_graph_paper_dark">深色图纸</string>
     <string name="theme_high_contrast_dark">深色高对比度</string>
-    <string name="changes_in_v5_0_4">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 键盘互动，简化大文件夹导出，内存优化，稳定性修复 [Bart Uliasz]\n- 大量 bug 修复 [Bart Uliasz]\n- 翻译更新 [[Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 可选的单元格点击安全区 [Bart Uliasz]\n- 已保存的游戏更小；列表、导入和导出更快 [Bart Uliasz]\n- 键盘互动，简化大文件夹导出，内存优化，稳定性修复 [Bart Uliasz]\n- 大量 bug 修复 [Bart Uliasz]\n- 翻译更新 [[Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts">冲突</string>
     <string name="highlight_wrong_values_conflicts_summary">仅限在同一行、列或宫中重复数字的数值</string>
     <string name="tutorial_explore_features">还有更多功能等你发现，游戏的许多方面都可以在设置中按你的喜好调整。祝你探索愉快！</string>

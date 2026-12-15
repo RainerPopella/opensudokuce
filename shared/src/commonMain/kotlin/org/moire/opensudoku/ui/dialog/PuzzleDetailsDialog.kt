@@ -76,6 +76,7 @@ import opensudoku.shared.generated.resources.never
 import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.active_status
 import opensudoku.shared.generated.resources.rating_level_value
+import opensudoku.shared.generated.resources.rating_updates_when_opened
 import opensudoku.shared.generated.resources.copied
 import opensudoku.shared.generated.resources.add_note
 import opensudoku.shared.generated.resources.edit
@@ -229,24 +230,27 @@ fun PuzzleDetailsDialog(
                         )
                     }
                 }
-                // show Rating
                 if (game.ratingLevel > 0) {
-                    val myStringResolver = rememberLocalizedSolverStringResolver()
-                    val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
-                    var msg = stringResource( Res.string.rating_level_value,
-                        levelEnum.getStrategyLevelName(myStringResolver)
-                        ,game.ratingValue )
-                    if (game.ratingVersion < StrategyIds.RATING_VERSION) {
-                        msg += "  🚫"
+                    val stringResolver = rememberLocalizedSolverStringResolver()
+                    val levelName = StrategyLevelIds.getStrategyLevel(game.ratingLevel).getStrategyLevelName(stringResolver)
+                    val isRatingOutdated = game.ratingVersion < StrategyIds.RATING_VERSION
+                    InfoRow(
+                        label = stringResource(Res.string.difficulty_rating),
+                        value = stringResource(Res.string.rating_level_value, levelName, game.ratingValue) + (if (isRatingOutdated) "  🚫" else "")
+                    )
+                    if (isRatingOutdated) {
+                        Text(
+                            text = stringResource(Res.string.rating_updates_when_opened),
+                            fontSize = 12.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        )
                     }
-                    InfoRow( label = stringResource(Res.string.difficulty_rating),value = msg )
                     if (game.ratingStrategies.isNotEmpty()) {
-                        msg = ""
-                        for((key, value) in game.ratingStrategies) {
-                            if ( msg.isNotEmpty() ) msg += "\n"
-                            msg += "$value * ${key.getStrategyName(myStringResolver)}"
-                        }
-                        InfoRowSingleColumn( value = msg )
+                        InfoRowSingleColumn(
+                            value = game.ratingStrategies.entries.joinToString("\n") { (strategy, count) ->
+                                "$count * ${strategy.getStrategyName(stringResolver)}"
+                            }
+                        )
                     }
                 }
             }
@@ -295,7 +299,7 @@ private fun InfoRow(
 }
 
 @Composable
-private fun InfoRowSingleColumn( value: String ) {
+private fun InfoRowSingleColumn(value: String) {
     val colors = LocalSudokuColors.current
     Row(
         modifier = Modifier.fillMaxWidth(),

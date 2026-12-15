@@ -725,6 +725,7 @@
     <string name="hints_used">Использовано подсказок</string>
     <string name="checkpoint">Чекпоинт</string>
     <string name="difficulty_rating">Оценка сложности</string>
+    <string name="rating_updates_when_opened">Эта оценка устарела и обновится, когда вы откроете головоломку.</string>
     <string name="puzzle_difficulty_rating">Оценка сложности пазла</string>
     <string name="analyzing_solving_strategies">Анализ стратегий решения...</string>
     <string name="unable_to_rate_puzzle">Не удалось оценить пазл</string>
@@ -826,6 +827,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Затемнять число на клавиатуре, когда все 9 уже расставлены</string>
     <string name="auto_remove_pencil_marks">Автоудаление пометок</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Стирать пометки в строке, столбце и блоке при вводе цифры</string>
+    <string name="tap_safety_zone">Зона безопасности при касании клеток</string>
+    <string name="tap_safety_zone_summary">Для режима Сначала цифра (вставка при нажатии): поле вдоль границ клеток, защищающее от неточных касаний.</string>
+    <string name="tap_safety_zone_off">Выкл.</string>
+    <string name="tap_safety_zone_small">Малая</string>
+    <string name="tap_safety_zone_large">Большая</string>
+    <string name="tap_safety_zone_off_summary">Каждое касание относится к клетке под пальцем.</string>
+    <string name="tap_safety_zone_small_summary">Узкое поле (10% клетки) вдоль границ с другими клетками.</string>
+    <string name="tap_safety_zone_large_summary">Широкое поле (20% клетки) вдоль границ с другими клетками.</string>
+    <string name="tap_safety_zone_mode">Поведение зоны безопасности</string>
+    <string name="tap_safety_zone_dead">Мёртвая зона</string>
+    <string name="tap_safety_zone_smart">Умная зона</string>
+    <string name="tap_safety_zone_dead_summary">Касания в пределах поля игнорируются; чтобы ввести значение, коснитесь ближе к центру клетки.</string>
+    <string name="tap_safety_zone_smart_summary">Как мёртвая зона, но значение всё же вводится в клетку, которой вы коснулись, или в ближайшую соседнюю, если оно есть в этой клетке как пометка.</string>
     <string name="cell_background_coloring">Раскраска фона ячеек</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Включить пастельную палитру из 9 цветов для отметки ячеек и продвинутых методов решения</string>
     <string name="default_input_method">Метод ввода по умолчанию</string>
@@ -1086,7 +1100,7 @@
     <string name="theme_graph_paper_dark">Тёмная миллиметровая бумага</string>
     <string name="theme_high_contrast_dark">Высокий контраст (тёмная)</string>
     <string name="highlight_wrong_values_conflicts">Конфликты</string>
-    <string name="changes_in_v5_0_4">- Полная нативная поддержка iOS с Compose Multiplatform [Bart Uliasz]\n- Перенос архитектуры Android и iOS на общее ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Единый движок базы данных SQLite на SQLDelight с автоматической миграцией схемы [Bart Uliasz]\n- Новая резервная стратегия подсказок «Динамическая цепь принуждения» с визуализацией связей [Bart Uliasz]\n- Улучшенные импорт и экспорт пазлов с выбором стратегии для каждого импорта и оценкой сложности [Bart Uliasz, Rainer Popella]\n- Доработки интерфейса: квадратная клавиатура, горизонтальная раскладка главного экрана и сохранение игры при навигации назад [Bart Uliasz]\n- Работа с клавиатурой, потоковый экспорт больших папок, оптимизация памяти и исправления стабильности [Bart Uliasz]\n- Многочисленные исправления ошибок [Bart Uliasz]\n- Обновления переводов [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Полная нативная поддержка iOS с Compose Multiplatform [Bart Uliasz]\n- Перенос архитектуры Android и iOS на общее ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Единый движок базы данных SQLite на SQLDelight с автоматической миграцией схемы [Bart Uliasz]\n- Новая резервная стратегия подсказок «Динамическая цепь принуждения» с визуализацией связей [Bart Uliasz]\n- Улучшенные импорт и экспорт пазлов с выбором стратегии для каждого импорта и оценкой сложности [Bart Uliasz, Rainer Popella]\n- Доработки интерфейса: квадратная клавиатура, горизонтальная раскладка главного экрана и сохранение игры при навигации назад [Bart Uliasz]\n- Необязательная зона безопасности при касании клеток [Bart Uliasz]\n- Меньший размер сохранённых игр; более быстрые списки, импорт и экспорт [Bart Uliasz]\n- Работа с клавиатурой, потоковый экспорт больших папок, оптимизация памяти и исправления стабильности [Bart Uliasz]\n- Многочисленные исправления ошибок [Bart Uliasz]\n- Обновления переводов [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Только значения, повторяющие цифру в той же строке, столбце или блоке</string>
     <string name="tutorial_explore_features">Вас ждёт ещё много функций, а большую часть игры можно настроить по своему вкусу в Настройках. Приятного изучения!</string>
     <string name="tutorial_hint_button">Застряли? Нажмите кнопку подсказки, чтобы узнать, какой метод решения можно применить для следующего шага.</string>

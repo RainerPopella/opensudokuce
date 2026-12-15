@@ -713,6 +713,7 @@
     <string name="hints_used">Indices utilisés</string>
     <string name="checkpoint">Point de contrôle</string>
     <string name="difficulty_rating">Évaluation de la difficulté</string>
+    <string name="rating_updates_when_opened">Cette évaluation est obsolète et sera mise à jour à l'ouverture du puzzle.</string>
     <string name="puzzle_difficulty_rating">Évaluation de la difficulté de la grille</string>
     <string name="analyzing_solving_strategies">Analyse des stratégies de résolution...</string>
     <string name="unable_to_rate_puzzle">Impossible d'évaluer la grille</string>
@@ -814,6 +815,19 @@
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Griser les chiffres du clavier une fois les 9 placés</string>
     <string name="auto_remove_pencil_marks">Suppression automatique des notes</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Effacer les notes de la ligne, de la colonne et du bloc quand un chiffre est placé</string>
+    <string name="tap_safety_zone">Zone de sécurité au toucher des cases</string>
+    <string name="tap_safety_zone_summary">Pour Chiffre d'abord (saisie au toucher) : une marge le long des bords des cases qui protège des touchers imprécis.</string>
+    <string name="tap_safety_zone_off">Désactivée</string>
+    <string name="tap_safety_zone_small">Petite</string>
+    <string name="tap_safety_zone_large">Grande</string>
+    <string name="tap_safety_zone_off_summary">Chaque toucher s'applique à la case sous votre doigt.</string>
+    <string name="tap_safety_zone_small_summary">Une marge étroite (10 % de la case) le long des bords avec d'autres cases.</string>
+    <string name="tap_safety_zone_large_summary">Une marge large (20 % de la case) le long des bords avec d'autres cases.</string>
+    <string name="tap_safety_zone_mode">Comportement de la zone de sécurité</string>
+    <string name="tap_safety_zone_dead">Zone morte</string>
+    <string name="tap_safety_zone_smart">Zone intelligente</string>
+    <string name="tap_safety_zone_dead_summary">Les touchers dans la marge sont ignorés ; touchez à nouveau plus près du centre de la case pour saisir la valeur.</string>
+    <string name="tap_safety_zone_smart_summary">Comme la zone morte, mais la valeur est tout de même saisie dans la case touchée ou sa voisine la plus proche si cette case la contient en note.</string>
     <string name="cell_background_coloring">Coloriage de l'arrière-plan des cellules</string>
     <string name="enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques">Activer une palette pastel de 9 couleurs pour marquer les cellules et pour les techniques de résolution avancées</string>
     <string name="default_input_method">Mode de saisie par défaut</string>
@@ -1066,7 +1080,7 @@
     <string name="theme_graph_paper_dark">Papier quadrillé sombre</string>
     <string name="theme_high_contrast_dark">Contraste élevé sombre</string>
     <string name="highlight_wrong_values_conflicts">Conflits</string>
-    <string name="changes_in_v5_0_4">- Prise en charge native complète de la plateforme iOS avec Compose Multiplatform [Bart Uliasz]\n- Migration de l'architecture Android et iOS vers un noyau Kotlin Multiplatform (KMP) partagé [Bart Uliasz]\n- Moteur de base de données SQLite unifié avec SQLDelight et migration automatique du schéma [Bart Uliasz]\n- Nouvelle stratégie d'indice de secours « Chaîne de forçage dynamique » avec visualisation des liens [Bart Uliasz]\n- Import &amp; export de grilles améliorés, avec choix de la stratégie à chaque import et évaluation de la difficulté [Bart Uliasz, Rainer Popella]\n- Améliorations de l'interface : clavier à touches carrées, écran d'accueil en mode paysage et conservation de la partie lors de la navigation [Bart Uliasz]\n- Interactions avec le clavier, export en flux des grands dossiers, optimisations de la mémoire et corrections de stabilité [Bart Uliasz]\n- Nombreuses corrections de bogues [Bart Uliasz]\n- Mises à jour des traductions [Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_5">- Prise en charge native complète de la plateforme iOS avec Compose Multiplatform [Bart Uliasz]\n- Migration de l'architecture Android et iOS vers un noyau Kotlin Multiplatform (KMP) partagé [Bart Uliasz]\n- Moteur de base de données SQLite unifié avec SQLDelight et migration automatique du schéma [Bart Uliasz]\n- Nouvelle stratégie d'indice de secours « Chaîne de forçage dynamique » avec visualisation des liens [Bart Uliasz]\n- Import &amp; export de grilles améliorés, avec choix de la stratégie à chaque import et évaluation de la difficulté [Bart Uliasz, Rainer Popella]\n- Améliorations de l'interface : clavier à touches carrées, écran d'accueil en mode paysage et conservation de la partie lors de la navigation [Bart Uliasz]\n- Zone de sécurité facultative pour toucher les cases [Bart Uliasz]\n- Parties enregistrées plus légères ; listes, import et export plus rapides [Bart Uliasz]\n- Interactions avec le clavier, export en flux des grands dossiers, optimisations de la mémoire et corrections de stabilité [Bart Uliasz]\n- Nombreuses corrections de bogues [Bart Uliasz]\n- Mises à jour des traductions [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Uniquement les valeurs qui répètent un chiffre dans la même ligne, colonne ou bloc</string>
     <string name="tutorial_explore_features">Il reste encore de nombreuses fonctionnalités à découvrir, et une grande partie du jeu peut être ajustée à votre goût dans les Paramètres. Bonne exploration !</string>
     <string name="tutorial_hint_button">Bloqué ? Appuyez sur le bouton Indice pour savoir quelle technique de résolution permet de faire l'étape suivante.</string>

@@ -894,7 +894,8 @@ private fun PuzzleRow(
                         ) + (if (game.ratingVersion < StrategyIds.RATING_VERSION) "  🚫" else ""),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = levelColor
+                        // Dimmed until the outdated rating is recalculated, which happens when the puzzle is opened.
+                        color = if (game.ratingVersion < StrategyIds.RATING_VERSION) levelColor.copy(alpha = 0.5f) else levelColor
                     )
                 }
 
