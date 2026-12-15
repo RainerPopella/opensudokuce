@@ -55,6 +55,8 @@ import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.TapSafetyZone
+import org.moire.opensudoku.gui.settings.TapSafetyZoneMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.THEME_AMOLED
@@ -79,6 +81,19 @@ import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.abc
 import opensudoku.shared.generated.resources.appearance_themes
 import opensudoku.shared.generated.resources.auto_remove_pencil_marks
+import opensudoku.shared.generated.resources.tap_safety_zone
+import opensudoku.shared.generated.resources.tap_safety_zone_large
+import opensudoku.shared.generated.resources.tap_safety_zone_off
+import opensudoku.shared.generated.resources.tap_safety_zone_off_summary
+import opensudoku.shared.generated.resources.tap_safety_zone_dead
+import opensudoku.shared.generated.resources.tap_safety_zone_dead_summary
+import opensudoku.shared.generated.resources.tap_safety_zone_large_summary
+import opensudoku.shared.generated.resources.tap_safety_zone_mode
+import opensudoku.shared.generated.resources.tap_safety_zone_small_summary
+import opensudoku.shared.generated.resources.tap_safety_zone_smart
+import opensudoku.shared.generated.resources.tap_safety_zone_smart_summary
+import opensudoku.shared.generated.resources.tap_safety_zone_small
+import opensudoku.shared.generated.resources.tap_safety_zone_summary
 import opensudoku.shared.generated.resources.board_symbols_2
 import opensudoku.shared.generated.resources.cell_background_coloring
 import opensudoku.shared.generated.resources.cell_first
@@ -273,6 +288,12 @@ fun SettingsScreen(
     }
     var removeMarksOnInput by remember {
         mutableStateOf(settingsRepository?.isRemoveMarksOnInput ?: true)
+    }
+    var tapSafetyZone by remember {
+        mutableStateOf(settingsRepository?.tapSafetyZone ?: TapSafetyZone.OFF)
+    }
+    var tapSafetyZoneMode by remember {
+        mutableStateOf(settingsRepository?.tapSafetyZoneMode ?: TapSafetyZoneMode.DEAD_ZONE)
     }
 
     var skipTitleScreen by remember {
@@ -724,6 +745,53 @@ fun SettingsScreen(
                 }
             }
 
+            item {
+                SettingsGroup {
+                    SegmentedPickerRow(
+                        grouped = true,
+                        title = stringResource(Res.string.tap_safety_zone),
+                        subtitle = stringResource(Res.string.tap_safety_zone_summary),
+                        selectedDescription = when (tapSafetyZone) {
+                            TapSafetyZone.OFF -> stringResource(Res.string.tap_safety_zone_off_summary)
+                            TapSafetyZone.SMALL -> stringResource(Res.string.tap_safety_zone_small_summary)
+                            TapSafetyZone.LARGE -> stringResource(Res.string.tap_safety_zone_large_summary)
+                        },
+                        options = listOf(
+                            TapSafetyZone.OFF to stringResource(Res.string.tap_safety_zone_off),
+                            TapSafetyZone.SMALL to stringResource(Res.string.tap_safety_zone_small),
+                            TapSafetyZone.LARGE to stringResource(Res.string.tap_safety_zone_large)
+                        ),
+                        selected = tapSafetyZone,
+                        onSelectedChange = { newZone ->
+                            tapSafetyZone = newZone
+                            settingsRepository?.tapSafetyZone = newZone
+                            onSettingsChanged()
+                        }
+                    )
+                    if (tapSafetyZone != TapSafetyZone.OFF) {
+                        SettingsDivider()
+                        SegmentedPickerRow(
+                            grouped = true,
+                            subtitle = stringResource(Res.string.tap_safety_zone_mode),
+                            selectedDescription = when (tapSafetyZoneMode) {
+                                TapSafetyZoneMode.DEAD_ZONE -> stringResource(Res.string.tap_safety_zone_dead_summary)
+                                TapSafetyZoneMode.SMART_ZONE -> stringResource(Res.string.tap_safety_zone_smart_summary)
+                            },
+                            options = listOf(
+                                TapSafetyZoneMode.DEAD_ZONE to stringResource(Res.string.tap_safety_zone_dead),
+                                TapSafetyZoneMode.SMART_ZONE to stringResource(Res.string.tap_safety_zone_smart)
+                            ),
+                            selected = tapSafetyZoneMode,
+                            onSelectedChange = { newMode ->
+                                tapSafetyZoneMode = newMode
+                                settingsRepository?.tapSafetyZoneMode = newMode
+                                onSettingsChanged()
+                            }
+                        )
+                    }
+                }
+            }
+
             // --- DISPLAY & CONTROLS ---
             item {
                 SectionHeader(stringResource(Res.string.display))
@@ -993,7 +1061,7 @@ private fun Modifier.settingCard(grouped: Boolean): Modifier =
 
 @Composable
 private fun <T> SegmentedPickerRow(
-    title: String,
+    title: String? = null,
     subtitle: String? = null,
     selectedDescription: String? = null,
     options: List<Pair<T, String>>,
@@ -1010,15 +1078,17 @@ private fun <T> SegmentedPickerRow(
             .settingCard(grouped)
             .padding(14.dp)
     ) {
-        Text(
-            text = title,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.uiText
-        )
+        if (title != null) {
+            Text(
+                text = title,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.uiText
+            )
+        }
 
         if (subtitle != null) {
-            Spacer(modifier = Modifier.height(4.dp))
+            if (title != null) Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = subtitle,
                 fontSize = 12.sp,

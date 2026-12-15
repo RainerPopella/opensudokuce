@@ -46,6 +46,8 @@ import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.TapSafetyZone
+import org.moire.opensudoku.gui.settings.TapSafetyZoneMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
@@ -1201,6 +1203,13 @@ private fun PlayScreenContainer(
     val removeMarksOnInput = settingsRepository?.isRemoveMarksOnInput ?: true
     LaunchedEffect(gameState, removeMarksOnInput) {
         gameState.game.isRemoveMarksOnEntry = removeMarksOnInput
+    }
+
+    val tapSafetyZone = settingsRepository?.tapSafetyZone ?: TapSafetyZone.OFF
+    val tapSafetyZoneMode = settingsRepository?.tapSafetyZoneMode ?: TapSafetyZoneMode.DEAD_ZONE
+    LaunchedEffect(gameState, tapSafetyZone, tapSafetyZoneMode) {
+        gameState.tapSafetyZone = tapSafetyZone
+        gameState.tapSafetyZoneMode = tapSafetyZoneMode
     }
 
     // Persist input method changes

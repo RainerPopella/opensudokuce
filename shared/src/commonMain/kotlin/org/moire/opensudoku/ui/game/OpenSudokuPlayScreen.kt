@@ -1508,12 +1508,12 @@ private fun PlayBoardView(
                 activeHintChainLinks = gameState.activeHintChainLinks,
                 activeHintErrorCells = gameState.activeHintErrorCells,
                 modifier = Modifier.size(boardSize),
-                onCellClicked = { row, col ->
+                onCellTapped = { row, col, xInCell, yInCell ->
                     if (!gameState.isPaused) {
+                        val isHandled = gameState.onCellTapped(row, col, xInCell, yInCell)
                         if (isHapticFeedbackEnabled) {
-                            platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            platformFeedback.playHaptic(if (isHandled) HapticFeedbackType.LIGHT else HapticFeedbackType.WARNING)
                         }
-                        gameState.onCellClicked(row, col)
                     }
                 }
             )

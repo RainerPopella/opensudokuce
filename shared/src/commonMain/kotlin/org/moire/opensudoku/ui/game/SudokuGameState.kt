@@ -35,6 +35,8 @@ import org.moire.opensudoku.game.nextstep.NextStepStates
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
+import org.moire.opensudoku.gui.settings.TapSafetyZone
+import org.moire.opensudoku.gui.settings.TapSafetyZoneMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.shouldHighlightAsInvalid
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -78,6 +80,10 @@ class SudokuGameState(
     // "Insert on tap": the Erase key is armed only by tapping it; with neither a digit nor Erase armed, a cell tap only selects the cell.
     var isEraseArmed by mutableStateOf(false)
         private set
+
+    /** "Cell Tap Safety Zone" settings, see [resolveTapTarget]. */
+    var tapSafetyZone = TapSafetyZone.OFF
+    var tapSafetyZoneMode = TapSafetyZoneMode.DEAD_ZONE
 
     fun onEraseKeyClicked() {
         if (isPaused) return
@@ -316,6 +322,21 @@ class SudokuGameState(
                 }
             }
         }
+    }
+
+    /**
+     * Handles a board tap at a position inside the cell (fractions 0..1), applying the cell tap safety zone.
+     * Returns false when the tap was ignored.
+     */
+    fun onCellTapped(row: Int, col: Int, xInCell: Float, yInCell: Float): Boolean {
+        if (isPaused) return false
+        val target = resolveTapTarget(
+            game.board, row, col, xInCell, yInCell, inputMethod, editMode, selectedKeypadDigit, isEraseArmed,
+            tapSafetyZone, tapSafetyZoneMode
+        )
+        if (target !is TapTarget.Cell) return false
+        onCellClicked(target.row, target.col)
+        return true
     }
 
     fun onCellClicked(row: Int, col: Int) {

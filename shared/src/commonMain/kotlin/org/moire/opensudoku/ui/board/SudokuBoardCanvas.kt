@@ -128,7 +128,9 @@ fun SudokuBoardCanvas(
     activeHintChainLinks: List<Pair<Int, Int>> = emptyList(),
     activeHintErrorCells: List<Pair<Int, Int>> = emptyList(),
     modifier: Modifier = Modifier,
-    onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> }
+    onCellClicked: (row: Int, col: Int) -> Unit = { _, _ -> },
+    /** When set, receives taps instead of [onCellClicked], with the position inside the cell (fractions 0..1). */
+    onCellTapped: ((row: Int, col: Int, xInCell: Float, yInCell: Float) -> Unit)? = null
 ) {
     val settingsRepo = LocalGameSettingsRepository.current
     @Suppress("UNUSED_EXPRESSION")
@@ -176,11 +178,13 @@ fun SudokuBoardCanvas(
                         val cellHeight = size.height / 9f
                         activeTouchedRow = (down.position.y / cellHeight).toInt().coerceIn(0, 8)
                         activeTouchedCol = (down.position.x / cellWidth).toInt().coerceIn(0, 8)
+                        var lastPosition = down.position
 
                         var isClick = true
                         while (true) {
                             val event = awaitPointerEvent()
                             val change = event.changes.firstOrNull() ?: break
+                            lastPosition = change.position
                             if (change.changedToUp()) {
                                 break
                             }
@@ -196,7 +200,14 @@ fun SudokuBoardCanvas(
                         activeTouchedRow = -1
                         activeTouchedCol = -1
                         if (isClick && finalRow in 0..8 && finalCol in 0..8) {
-                            onCellClicked(finalRow, finalCol)
+                            val tapped = onCellTapped
+                            if (tapped != null) {
+                                val xInCell = (lastPosition.x / cellWidth - finalCol).coerceIn(0f, 1f)
+                                val yInCell = (lastPosition.y / cellHeight - finalRow).coerceIn(0f, 1f)
+                                tapped(finalRow, finalCol, xInCell, yInCell)
+                            } else {
+                                onCellClicked(finalRow, finalCol)
+                            }
                         }
                     }
                 }

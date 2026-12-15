@@ -31,6 +31,8 @@ import org.moire.opensudoku.ui.theme.closestBuiltInThemeCode
 import org.moire.opensudoku.ui.theme.generateThemeFromPrimaryColor
 import org.moire.opensudoku.ui.theme.resolveSudokuColors
 import org.moire.opensudoku.ui.theme.toArgbInt
+import org.moire.opensudoku.gui.settings.TapSafetyZone
+import org.moire.opensudoku.gui.settings.TapSafetyZoneMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 
 val LocalGameSettingsRepository = staticCompositionLocalOf<GameSettingsRepository?> { null }
@@ -71,6 +73,8 @@ const val EDITOR_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
 const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
 const val BELL_ENABLED = "bell_enabled"
 const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
+const val TAP_SAFETY_ZONE = "tap_safety_zone"
+const val TAP_SAFETY_ZONE_MODE = "tap_safety_zone_mode"
 const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
 const val IM_POPUP_ENABLED = "im_popup"
 const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
@@ -292,6 +296,14 @@ class GameSettingsRepository(val settings: Settings) {
     var isRemoveMarksOnInput: Boolean
         get() = settings.getBoolean(REMOVE_MARKS_ON_INPUT, true)
         set(value) = settings.putBoolean(REMOVE_MARKS_ON_INPUT, value)
+
+    var tapSafetyZone: TapSafetyZone
+        get() = TapSafetyZone.fromString(settings.getString(TAP_SAFETY_ZONE, ""))
+        set(value) = settings.putString(TAP_SAFETY_ZONE, value.toPreferenceValue())
+
+    var tapSafetyZoneMode: TapSafetyZoneMode
+        get() = TapSafetyZoneMode.fromString(settings.getString(TAP_SAFETY_ZONE_MODE, ""))
+        set(value) = settings.putString(TAP_SAFETY_ZONE_MODE, value.toPreferenceValue())
 
     var isShowTime: Boolean
         get() = settings.getBoolean(SHOW_TIME, true)

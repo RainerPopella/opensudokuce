@@ -165,3 +165,45 @@ enum class PuzzleSortOption {
         }
     }
 }
+
+/** Share of a cell's width or height along its inner borders where "Insert on tap" taps are guarded (see [TapSafetyZoneMode]). */
+enum class TapSafetyZone(val edgeFraction: Float) {
+    OFF(0f),
+    SMALL(0.1f),
+    LARGE(0.2f);
+
+    fun toPreferenceValue(): String = when (this) {
+        OFF -> "off"
+        SMALL -> "small"
+        LARGE -> "large"
+    }
+
+    companion object {
+        fun fromString(string: String?): TapSafetyZone = when (string?.lowercase()) {
+            "small" -> SMALL
+            "large" -> LARGE
+            else -> OFF
+        }
+    }
+}
+
+/** How taps in the [TapSafetyZone] margin are handled. */
+enum class TapSafetyZoneMode {
+    /** Every tap in the margin is ignored. */
+    DEAD_ZONE,
+
+    /** Like [DEAD_ZONE], but in value entry a tap goes to the tapped cell or the neighbour across the nearest border when it has the entered digit as a pencil mark. */
+    SMART_ZONE;
+
+    fun toPreferenceValue(): String = when (this) {
+        DEAD_ZONE -> "dead"
+        SMART_ZONE -> "smart"
+    }
+
+    companion object {
+        fun fromString(string: String?): TapSafetyZoneMode = when (string?.lowercase()) {
+            "smart" -> SMART_ZONE
+            else -> DEAD_ZONE
+        }
+    }
+}
