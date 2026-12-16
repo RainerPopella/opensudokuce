@@ -765,15 +765,9 @@
     <string name="play_again">Jolastu berriro</string>
     <string name="game_paused">Jolasa pausatuta</string>
     <string name="board_hidden_while_clock_is_stopped">Taula ezkutatuta dago erlojua geldituta dagoen bitartean.</string>
-    <string name="puzzle_ascending">Sudoku zk. (gorantz)</string>
-    <string name="puzzle_descending">Sudoku zk. (beherantz)</string>
-    <string name="playing_time_fastest">Jolas-denbora (azkarrena)</string>
-    <string name="playing_time_longest">Jolas-denbora (luzeena)</string>
-    <string name="recently_played">Azkenaldian jolastuak</string>
-    <string name="difficulty_rating_highest_first">Zailtasun-balorazioa (handiena lehenik)</string>
-    <string name="difficulty_rating_lowest_first">Zailtasun-balorazioa (txikiena lehenik)</string>
-    <string name="solved_puzzles_first">Ebatzitako sudokuak lehenik</string>
-    <string name="unsolved_puzzles_first">Ebatzi gabeko sudokuak lehenik</string>
+    <string name="sort_puzzle_number">Sudoku zk.</string>
+    <string name="sort_ascending">Gorantz</string>
+    <string name="sort_descending">Beherantz</string>
     <string name="export_folder_puzzles">Esportatu karpetako sudokuak</string>
     <string name="loading_puzzles">Sudokuak kargatzen...</string>
     <string name="reset_folder_progress">Berrezarri karpetaren aurrerapena</string>
@@ -1043,8 +1037,6 @@
     <string name="hint_detail_level_cell_coordinates">Xehetasun-maila 3/4: gelaxken koordenatuak</string>
     <string name="hint_detail_level_full_deduction">Xehetasun-maila 4/4: dedukzio osoa</string>
     <string name="puzzle_generic_title">Sudokua</string>
-    <string name="sort_folders_name_ascending">Ordenatu karpetak izenaren arabera (A–Z)</string>
-    <string name="sort_folders_name_descending">Ordenatu karpetak izenaren arabera (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d ebatzita (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d martxan</item>
@@ -1074,8 +1066,6 @@
     <string name="move_right_on_insert_off">Mugitu eskuinera balioa txertatzean: Desgaituta</string>
     <string name="move_right_on_insert_on">Mugitu eskuinera balioa txertatzean: Gaituta</string>
     <string name="highlight_wrong_values_mistakes_summary">Buru-hausgarriaren soluzioarekin bat ez datorren edozein balio, gatazka ikusgarririk ez badago ere</string>
-    <string name="newest_first">Berrienak lehenik</string>
-    <string name="oldest_first">Zaharrenak lehenik</string>
     <string name="highlight_wrong_values_off_summary">Balio okerrak ez dira nabarmentzen</string>
     <string name="pencil_marks_title">Arkatz-markak</string>
     <string name="secondary_pencil_marks_summary">Arkatz-marka gehigarriak gelaxkaren ertzetan</string>

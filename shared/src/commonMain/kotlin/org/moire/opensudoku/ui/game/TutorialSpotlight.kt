@@ -24,8 +24,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,6 +48,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -59,6 +63,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.cell_coloring
 import opensudoku.shared.generated.resources.first_run_hint
 import opensudoku.shared.generated.resources.got_it
 import opensudoku.shared.generated.resources.hint
@@ -77,6 +82,7 @@ import opensudoku.shared.generated.resources.pencil_marks_title
 import opensudoku.shared.generated.resources.popup
 import opensudoku.shared.generated.resources.select_on_tap
 import opensudoku.shared.generated.resources.that_is_all
+import opensudoku.shared.generated.resources.tutorial_color_button
 import opensudoku.shared.generated.resources.tutorial_explore_features
 import opensudoku.shared.generated.resources.tutorial_hint_button
 import opensudoku.shared.generated.resources.tutorial_pencil_marks_button
@@ -85,6 +91,8 @@ import opensudoku.shared.generated.resources.welcome
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.settings.TUTORIAL_COLOR_BUTTON_STEP
+import org.moire.opensudoku.ui.control.SudokuIcons
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 
 /** One step of the introductory tutorial shown on the play screen; [key] identifies it in the settings. */
@@ -95,13 +103,14 @@ sealed class TutorialStep(val key: String) {
     data class InputMethod(val method: InputMethodMode, val withLongTap: Boolean) : TutorialStep(method.name)
     data object PencilMarks : TutorialStep("pencil_marks_note")
     data object SwitchInputMethod : TutorialStep("switch_input_method_note")
+    data object ColorButton : TutorialStep(TUTORIAL_COLOR_BUTTON_STEP)
     data object HintButton : TutorialStep("hint_button")
     data object LongTap : TutorialStep("long_tap")
     data object ThatIsAll : TutorialStep("that_is_all")
 }
 
 /** Keypad parts a tutorial step can spotlight. */
-enum class TutorialTarget { DIGITS, PRIMARY_MARKS, SECONDARY_MARKS, INPUT_METHOD_SWITCH, HINT }
+enum class TutorialTarget { DIGITS, PRIMARY_MARKS, SECONDARY_MARKS, COLOR, INPUT_METHOD_SWITCH, HINT }
 
 /** The keypad parts the step points at; their union is spotlighted. */
 fun TutorialStep.targets(): List<TutorialTarget> = when (this) {
@@ -111,6 +120,7 @@ fun TutorialStep.targets(): List<TutorialTarget> = when (this) {
     TutorialStep.LongTap -> listOf(TutorialTarget.DIGITS)
     TutorialStep.PencilMarks -> listOf(TutorialTarget.PRIMARY_MARKS, TutorialTarget.SECONDARY_MARKS)
     TutorialStep.SwitchInputMethod -> listOf(TutorialTarget.INPUT_METHOD_SWITCH)
+    TutorialStep.ColorButton -> listOf(TutorialTarget.COLOR)
     TutorialStep.HintButton -> listOf(TutorialTarget.HINT)
 }
 
@@ -142,6 +152,10 @@ fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Re
         TutorialStep.SwitchInputMethod -> {
             title = Res.string.input_method
             paragraphs += stringResource(Res.string.tutorial_switch_input_method)
+        }
+        TutorialStep.ColorButton -> {
+            title = Res.string.cell_coloring
+            paragraphs += stringResource(Res.string.tutorial_color_button)
         }
         TutorialStep.HintButton -> {
             title = Res.string.hint
@@ -279,6 +293,31 @@ fun TutorialSpotlight(
             }
         }
     }
+}
+
+/** Explains the coloring tab of the pop-up dial; shown over the dial. */
+@Composable
+fun ColorButtonExplanationDialog(onDismiss: () -> Unit) {
+    val colors = LocalSudokuColors.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.background,
+        icon = {
+            Icon(
+                painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(colors.keypadButtonContent)),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(32.dp)
+            )
+        },
+        title = { Text(stringResource(Res.string.cell_coloring)) },
+        text = { Text(styledTutorialText(stringResource(Res.string.tutorial_color_button))) },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(Res.string.got_it), color = colors.activeModeBackground)
+            }
+        }
+    )
 }
 
 private fun inputMethodTexts(method: InputMethodMode): Pair<StringResource, StringResource> = when (method) {

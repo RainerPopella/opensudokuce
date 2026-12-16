@@ -736,15 +736,9 @@
     <string name="play_again">Xogar de novo</string>
     <string name="game_paused">Partida en pausa</string>
     <string name="board_hidden_while_clock_is_stopped">O taboleiro está oculto mentres o reloxo está detido.</string>
-    <string name="puzzle_ascending">Partida n.º (ascendente)</string>
-    <string name="puzzle_descending">Partida n.º (descendente)</string>
-    <string name="playing_time_fastest">Tempo de xogo (máis rápidas)</string>
-    <string name="playing_time_longest">Tempo de xogo (máis longas)</string>
-    <string name="recently_played">Xogadas recentemente</string>
-    <string name="difficulty_rating_highest_first">Cualificación de dificultade (máis alta primeiro)</string>
-    <string name="difficulty_rating_lowest_first">Cualificación de dificultade (máis baixa primeiro)</string>
-    <string name="solved_puzzles_first">Partidas solucionadas primeiro</string>
-    <string name="unsolved_puzzles_first">Partidas sen resolver primeiro</string>
+    <string name="sort_puzzle_number">Partida n.º</string>
+    <string name="sort_ascending">Ascendente</string>
+    <string name="sort_descending">Descendente</string>
     <string name="scan_puzzle_2">Escanear partida</string>
     <string name="export_folder_puzzles">Exportar as partidas do cartafol</string>
     <string name="reset_all_puzzles_2">Restablecer todas as partidas</string>
@@ -1023,8 +1017,6 @@
     <string name="hint_detail_level_cell_coordinates">Nivel de detalle 3 de 4: coordenadas das celas</string>
     <string name="hint_detail_level_full_deduction">Nivel de detalle 4 de 4: dedución completa</string>
     <string name="puzzle_generic_title">Partida</string>
-    <string name="sort_folders_name_ascending">Ordenar os cartafoles por nome (A–Z)</string>
-    <string name="sort_folders_name_descending">Ordenar os cartafoles por nome (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d solucionadas (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d en curso</item>
@@ -1055,8 +1047,6 @@
     <string name="move_right_on_insert_off">Mover á dereita ao inserir un valor: Desactivado</string>
     <string name="move_right_on_insert_on">Mover á dereita ao inserir un valor: Activado</string>
     <string name="highlight_wrong_values_mistakes_summary">Calquera valor que non coincida coa solución da partida, aínda que non haxa ningún conflito visible</string>
-    <string name="newest_first">Máis recentes primeiro</string>
-    <string name="oldest_first">Máis antigas primeiro</string>
     <string name="highlight_wrong_values_off_summary">Os valores incorrectos non se destacan</string>
     <string name="pencil_marks_title">Marcas do lapis</string>
     <string name="secondary_pencil_marks_summary">Marcas do lapis adicionais ao longo dos bordos da cela</string>

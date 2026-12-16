@@ -836,15 +836,9 @@
     <string name="play_again">اللعب مجددًا</string>
     <string name="game_paused">اللعبة متوقفة مؤقتًا</string>
     <string name="board_hidden_while_clock_is_stopped">اللوحة مخفية أثناء إيقاف المؤقت.</string>
-    <string name="puzzle_ascending">رقم اللغز (تصاعدي)</string>
-    <string name="puzzle_descending">رقم اللغز (تنازلي)</string>
-    <string name="playing_time_fastest">وقت اللعب (الأسرع)</string>
-    <string name="playing_time_longest">وقت اللعب (الأطول)</string>
-    <string name="recently_played">لُعبت مؤخرًا</string>
-    <string name="difficulty_rating_highest_first">تقييم الصعوبة (الأعلى أولاً)</string>
-    <string name="difficulty_rating_lowest_first">تقييم الصعوبة (الأدنى أولاً)</string>
-    <string name="solved_puzzles_first">الألغاز المحلولة أولاً</string>
-    <string name="unsolved_puzzles_first">الألغاز غير المحلولة أولاً</string>
+    <string name="sort_puzzle_number">رقم اللغز</string>
+    <string name="sort_ascending">تصاعدي</string>
+    <string name="sort_descending">تنازلي</string>
     <string name="export_folder_puzzles">تصدير ألغاز المجلد</string>
     <string name="loading_puzzles">جارٍ تحميل الألغاز...</string>
     <string name="reset_folder_progress">إعادة تعيين تقدم المجلد</string>
@@ -1124,8 +1118,6 @@
     <string name="hint_detail_level_cell_coordinates">مستوى التفاصيل 3 من 4: إحداثيات الخلايا</string>
     <string name="hint_detail_level_full_deduction">مستوى التفاصيل 4 من 4: الاستنتاج الكامل</string>
     <string name="puzzle_generic_title">لغز</string>
-    <string name="sort_folders_name_ascending">فرز المجلدات حسب الاسم (أ–ي)</string>
-    <string name="sort_folders_name_descending">فرز المجلدات حسب الاسم (ي–أ)</string>
     <string name="folder_progress_count">تم حل %1$d / %2$d (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="zero">%1$d قيد اللعب</item>
@@ -1159,8 +1151,6 @@
     <string name="move_right_on_insert_off">الانتقال لليمين عند إدخال قيمة: معطل</string>
     <string name="move_right_on_insert_on">الانتقال لليمين عند إدخال قيمة: مفعّل</string>
     <string name="highlight_wrong_values_mistakes_summary">أي قيمة لا تطابق حل اللغز، حتى بدون تعارض ظاهر</string>
-    <string name="newest_first">الأحدث أولاً</string>
-    <string name="oldest_first">الأقدم أولاً</string>
     <string name="highlight_wrong_values_off_summary">لا يتم تمييز القيم غير الصحيحة</string>
     <string name="pencil_marks_title">علامات القلم الرصاص</string>
     <string name="secondary_pencil_marks_summary">علامات قلم رصاص إضافية على طول حواف الخلية</string>

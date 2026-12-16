@@ -768,15 +768,9 @@
     <string name="play_again">Torna a jugar</string>
     <string name="game_paused">Joc en pausa</string>
     <string name="board_hidden_while_clock_is_stopped">El tauler està amagat mentre el rellotge està aturat.</string>
-    <string name="puzzle_ascending">Núm. de puzle (ascendent)</string>
-    <string name="puzzle_descending">Núm. de puzle (descendent)</string>
-    <string name="playing_time_fastest">Temps de joc (més ràpid)</string>
-    <string name="playing_time_longest">Temps de joc (més llarg)</string>
-    <string name="recently_played">Jugats recentment</string>
-    <string name="difficulty_rating_highest_first">Valoració de la dificultat (més alta primer)</string>
-    <string name="difficulty_rating_lowest_first">Valoració de la dificultat (més baixa primer)</string>
-    <string name="solved_puzzles_first">Primer els puzles resolts</string>
-    <string name="unsolved_puzzles_first">Primer els puzles sense resoldre</string>
+    <string name="sort_puzzle_number">Núm. de puzle</string>
+    <string name="sort_ascending">Ascendent</string>
+    <string name="sort_descending">Descendent</string>
     <string name="export_folder_puzzles">Exporta els puzles de la carpeta</string>
     <string name="loading_puzzles">S'estan carregant els puzles...</string>
     <string name="reset_folder_progress">Reinicia el progrés de la carpeta</string>
@@ -1040,8 +1034,6 @@
     <string name="hint_detail_level_cell_coordinates">Nivell de detall 3 de 4: coordenades de les cel·les</string>
     <string name="hint_detail_level_full_deduction">Nivell de detall 4 de 4: deducció completa</string>
     <string name="puzzle_generic_title">Puzle</string>
-    <string name="sort_folders_name_ascending">Ordena les carpetes per nom (A–Z)</string>
-    <string name="sort_folders_name_descending">Ordena les carpetes per nom (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d resolts (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d en curs</item>
@@ -1072,8 +1064,6 @@
     <string name="move_right_on_insert_off">Mou a la dreta en inserir un valor: Desactivat</string>
     <string name="move_right_on_insert_on">Mou a la dreta en inserir un valor: Activat</string>
     <string name="highlight_wrong_values_mistakes_summary">Qualsevol valor que no coincideixi amb la solució del puzle, fins i tot sense cap conflicte visible</string>
-    <string name="newest_first">Primer els més nous</string>
-    <string name="oldest_first">Primer els més antics</string>
     <string name="highlight_wrong_values_off_summary">Els valors incorrectes no es ressalten</string>
     <string name="pencil_marks_title">Anotacions</string>
     <string name="secondary_pencil_marks_summary">Anotacions addicionals al llarg de les vores de la cel·la</string>

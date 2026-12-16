@@ -16,6 +16,7 @@ package org.moire.opensudoku.settings
 import com.russhwolf.settings.Settings
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.ImportStrategy
@@ -54,6 +55,7 @@ const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
 const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
 const val SHOW_NUMBER_TOTALS = "show_number_totals"
+const val DIGIT_COUNT_MODE = "digit_count_mode"
 const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
 const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
 const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
@@ -128,6 +130,7 @@ const val LOW_CONTRAST_NOTICE_SEEN_LIGHT = "low_contrast_notice_seen_light"
 const val LOW_CONTRAST_NOTICE_SEEN_DARK = "low_contrast_notice_seen_dark"
 const val TUTORIAL_STARTED = "tutorial_started"
 const val TUTORIAL_STEP_PREFIX = "tutorial_seen_"
+const val TUTORIAL_COLOR_BUTTON_STEP = "color_button"
 const val KEYPAD_HIGHLIGHTING_ENABLED = "keypad_highlighting_enabled"
 const val LAST_GAME_SELECTED_ROW = "last_game_selected_row"
 const val LAST_GAME_SELECTED_COLUMN = "last_game_selected_column"
@@ -332,15 +335,16 @@ class GameSettingsRepository(val settings: Settings) {
 
     /**
      * Installs that already used the app before the introductory tutorial existed (long-press tutorial seen,
-     * tutorial never started) are treated as having finished it.
+     * tutorial never started) are treated as having finished it. The coloring button step stands on its own: they
+     * still get it, and seeing it does not start the rest of the tutorial.
      */
     fun isTutorialStepSeen(step: String): Boolean {
-        val default = !settings.getBoolean(TUTORIAL_STARTED, false) && hasSeenLongTapTutorial
+        val default = step != TUTORIAL_COLOR_BUTTON_STEP && !settings.getBoolean(TUTORIAL_STARTED, false) && hasSeenLongTapTutorial
         return settings.getBoolean(TUTORIAL_STEP_PREFIX + step, default)
     }
 
     fun markTutorialStepSeen(step: String) {
-        settings.putBoolean(TUTORIAL_STARTED, true)
+        if (step != TUTORIAL_COLOR_BUTTON_STEP) settings.putBoolean(TUTORIAL_STARTED, true)
         settings.putBoolean(TUTORIAL_STEP_PREFIX + step, true)
     }
 
@@ -406,9 +410,11 @@ class GameSettingsRepository(val settings: Settings) {
             settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, marksMode)
         }
 
-    var isShowNumberTotals: Boolean
-        get() = settings.getBoolean(SHOW_NUMBER_TOTALS, false)
-        set(value) = settings.putBoolean(SHOW_NUMBER_TOTALS, value)
+    /** Until the user picks a mode, the on/off value of [SHOW_NUMBER_TOTALS] decides: on means placed digits. */
+    var digitCountMode: DigitCountMode
+        get() = DigitCountMode.fromString(settings.getString(DIGIT_COUNT_MODE, ""))
+            ?: if (settings.getBoolean(SHOW_NUMBER_TOTALS, false)) DigitCountMode.PLACED else DigitCountMode.OFF
+        set(value) = settings.putString(DIGIT_COUNT_MODE, value.toPreferenceValue())
 
     var doubleMarksMode: DoubleMarksMode
         get() = DoubleMarksMode.fromString(settings.getString(DOUBLE_MARKS_MODE_KEY, ""))

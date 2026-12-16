@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.Cell
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
@@ -154,7 +155,7 @@ fun isKeypadDigitHighlighted(
 @Composable
 fun SudokuKeypad(
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
-    showDigitCount: Boolean = true,
+    digitCountMode: DigitCountMode = DigitCountMode.OFF,
     highlightCompletedValues: Boolean = true,
     highlightedDigit: Int = 0,
     selectedCell: Cell? = null,
@@ -274,7 +275,7 @@ fun SudokuKeypad(
                         digit = 1,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(1, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(1, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -289,7 +290,7 @@ fun SudokuKeypad(
                         digit = 2,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(2, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(2, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -304,7 +305,7 @@ fun SudokuKeypad(
                         digit = 3,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(3, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(3, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -344,7 +345,7 @@ fun SudokuKeypad(
                         digit = 4,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(4, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(4, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -359,7 +360,7 @@ fun SudokuKeypad(
                         digit = 5,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(5, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(5, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -374,7 +375,7 @@ fun SudokuKeypad(
                         digit = 6,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(6, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(6, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -398,7 +399,7 @@ fun SudokuKeypad(
                     ColorModeKeypadButton(
                         isSelected = editMode == SudokuEditMode.COLOR,
                         isVisible = !isPopupMode && isColoringEnabled,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.COLOR, !isPopupMode && isColoringEnabled, onTutorialTargetBoundsChanged),
                         onClick = {
                             onEditModeChanged(SudokuEditMode.COLOR)
                         }
@@ -414,7 +415,7 @@ fun SudokuKeypad(
                         digit = 7,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(7, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(7, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -429,7 +430,7 @@ fun SudokuKeypad(
                         digit = 8,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(8, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(8, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -444,7 +445,7 @@ fun SudokuKeypad(
                         digit = 9,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
-                        showDigitCount = showDigitCount,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         isSelected = isKeypadDigitSelected(9, inputMethod, selectedCell, editMode, selectedKeypadDigit),
                         isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(9, inputMethod, selectedKeypadDigit, highlightedDigit),
@@ -492,7 +493,7 @@ private fun DigitKeypadButton(
     digit: Int,
     selectedFont: String = "123456789",
     digitsPlacedCount: Map<Int, Int>,
-    showDigitCount: Boolean,
+    digitCountMode: DigitCountMode,
     highlightCompletedValues: Boolean = true,
     isSelected: Boolean = false,
     isBorderHighlighted: Boolean = false,
@@ -589,9 +590,9 @@ private fun DigitKeypadButton(
                         color = contentColor
                     )
                 }
-            } else if (showDigitCount && placed > 0) {
+            } else if (digitCountMode != DigitCountMode.OFF && placed > 0) {
                 Text(
-                    text = if (isCompleted) "✓" else "${9 - placed}",
+                    text = if (isCompleted) "✓" else "${digitCountMode.countFor(placed)}",
                     fontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp,
                     lineHeight = if (buttonHeight < 45.dp) 11.sp else 13.sp,
                     fontWeight = FontWeight.Medium,

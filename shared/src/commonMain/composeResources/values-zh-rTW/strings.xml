@@ -745,15 +745,9 @@
     <string name="play_again">再玩一次</string>
     <string name="game_paused">遊戲已暫停</string>
     <string name="board_hidden_while_clock_is_stopped">計時停止時會隱藏盤面。</string>
-    <string name="puzzle_ascending">謎題編號（遞增）</string>
-    <string name="puzzle_descending">謎題編號（遞減）</string>
-    <string name="playing_time_fastest">遊玩時間（最快）</string>
-    <string name="playing_time_longest">遊玩時間（最長）</string>
-    <string name="recently_played">最近遊玩</string>
-    <string name="difficulty_rating_highest_first">難度評級（由高到低）</string>
-    <string name="difficulty_rating_lowest_first">難度評級（由低到高）</string>
-    <string name="solved_puzzles_first">已解決的謎題優先</string>
-    <string name="unsolved_puzzles_first">未解決的謎題優先</string>
+    <string name="sort_puzzle_number">謎題編號</string>
+    <string name="sort_ascending">遞增</string>
+    <string name="sort_descending">遞減</string>
     <string name="export_folder_puzzles">匯出資料夾謎題</string>
     <string name="loading_puzzles">正在載入謎題…</string>
     <string name="reset_folder_progress">重置資料夾進度</string>
@@ -1011,8 +1005,6 @@
     <string name="hint_detail_level_cell_coordinates">詳細程度 3/4：格子座標</string>
     <string name="hint_detail_level_full_deduction">詳細程度 4/4：完整推理</string>
     <string name="puzzle_generic_title">謎題</string>
-    <string name="sort_folders_name_ascending">依名稱排序資料夾（A–Z）</string>
-    <string name="sort_folders_name_descending">依名稱排序資料夾（Z–A）</string>
     <string name="folder_progress_count">已解決 %1$d / %2$d（%3$s）</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="other">%1$d 個進行中</item>
@@ -1045,8 +1037,6 @@
     <string name="move_right_on_insert_off">輸入數值後向右移動：關閉</string>
     <string name="move_right_on_insert_on">輸入數值後向右移動：開啟</string>
     <string name="highlight_wrong_values_mistakes_summary">任何與謎題解答不符的值，即使沒有明顯衝突</string>
-    <string name="newest_first">最新的優先</string>
-    <string name="oldest_first">最舊的優先</string>
     <string name="highlight_wrong_values_off_summary">不突顯錯誤的值</string>
     <string name="tutorial_pencil_marks_button">按下鉛筆標記按鈕，即可編輯格子的鉛筆標記。</string>
     <string name="pencil_marks_title">鉛筆標記</string>

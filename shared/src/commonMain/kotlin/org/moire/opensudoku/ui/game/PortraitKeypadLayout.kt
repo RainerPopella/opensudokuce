@@ -1,0 +1,56 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package org.moire.opensudoku.ui.game
+
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
+import androidx.compose.ui.unit.dp
+
+/** Size of the square keypad buttons in portrait and where the Hint button goes. */
+internal data class PortraitKeypadLayout(val buttonSize: Dp, val isHintAbove: Boolean)
+
+private val MIN_BUTTON_SIZE = 36.dp
+private val MAX_BUTTON_SIZE = 72.dp
+private val KEYPAD_HORIZONTAL_GAPS = 32.dp
+private val KEYPAD_VERTICAL_GAPS = 16.dp
+private val HEADER_AND_SPACING = 58.dp
+
+/** The tallest Hint row (44.dp) with its padding and the gap below it. */
+private val HINT_ROW_HEIGHT = 52.dp
+
+/**
+ * On a screen tall enough for the board, full-width keypad and a Hint row, the Hint button goes above the keypad.
+ * Otherwise it takes a sixth column to the left of the keypad, [hintGap] apart, which makes all buttons narrower.
+ */
+internal fun resolvePortraitKeypadLayout(
+    screenWidth: Dp,
+    screenHeight: Dp,
+    availableWidth: Dp,
+    showHints: Boolean,
+    hintGap: Dp
+): PortraitKeypadLayout {
+    // The board is a square as wide as the screen.
+    val keypadHeight = screenHeight - screenWidth - HEADER_AND_SPACING - KEYPAD_VERTICAL_GAPS
+    val fullWidthButtonSize = minOf((availableWidth - KEYPAD_HORIZONTAL_GAPS) / 5f, MAX_BUTTON_SIZE)
+    val isHintAbove = showHints && fullWidthButtonSize * 3 + HINT_ROW_HEIGHT <= keypadHeight
+    val widthLimit = if (showHints && !isHintAbove) {
+        (availableWidth - KEYPAD_HORIZONTAL_GAPS - hintGap) / 6f
+    } else {
+        fullWidthButtonSize
+    }
+    return PortraitKeypadLayout(
+        buttonSize = minOf(widthLimit, keypadHeight / 3f, MAX_BUTTON_SIZE).coerceAtLeast(MIN_BUTTON_SIZE),
+        isHintAbove = isHintAbove
+    )
+}

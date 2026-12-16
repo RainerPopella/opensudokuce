@@ -796,15 +796,9 @@
     <string name="play_again">Играть снова</string>
     <string name="game_paused">Игра на паузе</string>
     <string name="board_hidden_while_clock_is_stopped">Поле скрыто, пока таймер остановлен.</string>
-    <string name="puzzle_ascending">Пазл № (по возрастанию)</string>
-    <string name="puzzle_descending">Пазл № (по убыванию)</string>
-    <string name="playing_time_fastest">Время игры (сначала быстрые)</string>
-    <string name="playing_time_longest">Время игры (сначала долгие)</string>
-    <string name="recently_played">Недавно сыгранные</string>
-    <string name="difficulty_rating_highest_first">Оценка сложности (сначала высокая)</string>
-    <string name="difficulty_rating_lowest_first">Оценка сложности (сначала низкая)</string>
-    <string name="solved_puzzles_first">Сначала решённые</string>
-    <string name="unsolved_puzzles_first">Сначала нерешённые</string>
+    <string name="sort_puzzle_number">Пазл №</string>
+    <string name="sort_ascending">По возрастанию</string>
+    <string name="sort_descending">По убыванию</string>
     <string name="export_folder_puzzles">Экспортировать пазлы папки</string>
     <string name="loading_puzzles">Загрузка пазлов...</string>
     <string name="reset_folder_progress">Сбросить прогресс папки</string>
@@ -1074,8 +1068,6 @@
     <string name="hint_detail_level_cell_coordinates">Уровень подробности 3 из 4: Координаты ячеек</string>
     <string name="hint_detail_level_full_deduction">Уровень подробности 4 из 4: Полный вывод</string>
     <string name="puzzle_generic_title">Пазл</string>
-    <string name="sort_folders_name_ascending">Сортировать папки по названию (А–Я)</string>
-    <string name="sort_folders_name_descending">Сортировать папки по названию (Я–А)</string>
     <string name="folder_progress_count">Решено %1$d из %2$d (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d в процессе</item>
@@ -1107,8 +1099,6 @@
     <string name="move_right_on_insert_off">Сдвиг вправо после ввода значения: Выкл.</string>
     <string name="move_right_on_insert_on">Сдвиг вправо после ввода значения: Вкл.</string>
     <string name="highlight_wrong_values_mistakes_summary">Любое значение, не совпадающее с решением, даже без видимого конфликта</string>
-    <string name="newest_first">Сначала новые</string>
-    <string name="oldest_first">Сначала старые</string>
     <string name="highlight_wrong_values_off_summary">Неверные значения не подсвечиваются</string>
     <string name="pencil_marks_title">Пометки</string>
     <string name="secondary_pencil_marks_summary">Дополнительные пометки вдоль краёв ячейки</string>

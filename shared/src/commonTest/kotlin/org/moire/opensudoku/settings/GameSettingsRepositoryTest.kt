@@ -16,9 +16,12 @@ package org.moire.opensudoku.settings
 import org.moire.opensudoku.gui.settings.PuzzleListItem
 import com.russhwolf.settings.MapSettings
 import io.kotest.matchers.shouldBe
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.FolderSortField
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.ImportStrategy
+import org.moire.opensudoku.gui.settings.PuzzleSortField
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
@@ -63,7 +66,7 @@ class GameSettingsRepositoryTest {
         repository.isMoveCellSelectionOnPress shouldBe false
         repository.isBidirectionalSelection shouldBe true
         repository.isHighlightSimilar shouldBe true
-        repository.isShowNumberTotals shouldBe false
+        repository.digitCountMode shouldBe DigitCountMode.OFF
         repository.doubleMarksMode shouldBe DoubleMarksMode.SINGLE
         repository.isBackgroundColorEnabled shouldBe false
         repository.isShowHints shouldBe true
@@ -117,6 +120,51 @@ class GameSettingsRepositoryTest {
         repository.hasSeenLongTapTutorial = true
         repository.hasSeenLongTapTutorial shouldBe true
         GameSettingsRepository(mapSettings).hasSeenLongTapTutorial shouldBe true
+    }
+
+    @Test
+    fun numberTotalsSwitchedOnEarlierMeansPlacedDigits() {
+        mapSettings.putBoolean(SHOW_NUMBER_TOTALS, true)
+        repository.digitCountMode shouldBe DigitCountMode.PLACED
+
+        DigitCountMode.entries.forEach {
+            repository.digitCountMode = it
+            repository.digitCountMode shouldBe it
+        }
+    }
+
+    @Test
+    fun everyPuzzleSortFieldHasBothDirections() {
+        PuzzleSortField.entries.forEach { field ->
+            listOf(true, false).forEach { isAscending ->
+                val option = PuzzleSortOption.of(field, isAscending)
+                option.field shouldBe field
+                option.isAscending shouldBe isAscending
+            }
+        }
+    }
+
+    @Test
+    fun everyFolderSortFieldHasBothDirections() {
+        FolderSortField.entries.forEach { field ->
+            listOf(true, false).forEach { isAscending ->
+                val option = FolderSortOption.of(field, isAscending)
+                option.field shouldBe field
+                option.isAscending shouldBe isAscending
+            }
+        }
+    }
+
+    @Test
+    fun coloringTutorialStepDoesNotStartTheIntroForEarlierInstalls() {
+        repository.hasSeenLongTapTutorial = true
+        repository.isTutorialStepSeen("welcome") shouldBe true
+        repository.isTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP) shouldBe false
+
+        repository.markTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP)
+
+        repository.isTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP) shouldBe true
+        repository.isTutorialStepSeen("welcome") shouldBe true
     }
 
     @Test

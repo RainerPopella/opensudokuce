@@ -77,6 +77,26 @@ enum class DoubleMarksMode {
     }
 }
 
+/** Number shown under each keypad digit. */
+enum class DigitCountMode {
+    OFF,
+    PLACED,
+    REMAINING;
+
+    fun toPreferenceValue(): String = name.lowercase()
+
+    /** The number to show for a digit that is on the board [placed] times, or null when counts are off. */
+    fun countFor(placed: Int): Int? = when (this) {
+        OFF -> null
+        PLACED -> placed
+        REMAINING -> 9 - placed
+    }
+
+    companion object {
+        fun fromString(string: String?): DigitCountMode? = entries.firstOrNull { it.toPreferenceValue() == string }
+    }
+}
+
 enum class InputMethodMode(val id: Int) {
     CONTROL_PANEL(0),
     INSERT_ON_TAP(1),
@@ -115,17 +135,25 @@ enum class ImportStrategy(val value: Int, val key: String) {
     }
 }
 
-enum class FolderSortOption {
-    NAME_ASC,
-    NAME_DESC,
-    PROGRESS_DESC,
-    PUZZLES_COUNT_DESC,
-    DATE_CREATED_DESC,
-    DATE_CREATED_ASC,
-    ID_ASC,
-    ID_DESC;
+enum class FolderSortField { ORDER_ADDED, NAME, SOLVED, PUZZLE_COUNT, DATE }
+
+/** Saved by name, so the names must stay stable. */
+enum class FolderSortOption(val field: FolderSortField, val isAscending: Boolean) {
+    NAME_ASC(FolderSortField.NAME, true),
+    NAME_DESC(FolderSortField.NAME, false),
+    PROGRESS_ASC(FolderSortField.SOLVED, true),
+    PROGRESS_DESC(FolderSortField.SOLVED, false),
+    PUZZLES_COUNT_ASC(FolderSortField.PUZZLE_COUNT, true),
+    PUZZLES_COUNT_DESC(FolderSortField.PUZZLE_COUNT, false),
+    DATE_CREATED_DESC(FolderSortField.DATE, false),
+    DATE_CREATED_ASC(FolderSortField.DATE, true),
+    ID_ASC(FolderSortField.ORDER_ADDED, true),
+    ID_DESC(FolderSortField.ORDER_ADDED, false);
 
     companion object {
+        fun of(field: FolderSortField, isAscending: Boolean): FolderSortOption =
+            entries.first { it.field == field && it.isAscending == isAscending }
+
         fun fromName(name: String?): FolderSortOption {
             return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: NAME_ASC
         }
@@ -145,21 +173,43 @@ enum class PuzzleStatusFilter {
     }
 }
 
-enum class PuzzleSortOption {
-    NUMBER_ASC,
-    NUMBER_DESC,
-    CREATED_ASC,
-    CREATED_DESC,
-    TIME_ASC,
-    TIME_DESC,
-    STATUS_SOLVED_FIRST,
-    STATUS_UNSOLVED_FIRST,
-    LAST_PLAYED_DESC,
-    LAST_PLAYED_ASC,
-    RATING_DESC,
-    RATING_ASC;
+enum class PuzzleSortField {
+    CREATED,
+    NUMBER,
+    PLAY_TIME,
+    LAST_PLAYED,
+    DIFFICULTY,
+    STATUS;
+
+    /** False when every puzzle shown by [filter] has the same value in this field, so sorting by it changes nothing. */
+    fun isUsefulFor(filter: PuzzleStatusFilter): Boolean = when (this) {
+        STATUS -> filter == PuzzleStatusFilter.ALL
+        PLAY_TIME, LAST_PLAYED -> filter != PuzzleStatusFilter.NOT_STARTED
+        CREATED, NUMBER, DIFFICULTY -> true
+    }
+}
+
+/** Saved by name, so the names must stay stable. */
+enum class PuzzleSortOption(val field: PuzzleSortField, val isAscending: Boolean) {
+    NUMBER_ASC(PuzzleSortField.NUMBER, true),
+    NUMBER_DESC(PuzzleSortField.NUMBER, false),
+    CREATED_ASC(PuzzleSortField.CREATED, true),
+    CREATED_DESC(PuzzleSortField.CREATED, false),
+    TIME_ASC(PuzzleSortField.PLAY_TIME, true),
+    TIME_DESC(PuzzleSortField.PLAY_TIME, false),
+    STATUS_SOLVED_FIRST(PuzzleSortField.STATUS, false),
+
+    /** Started puzzles, then not started, then solved. */
+    STATUS_UNSOLVED_FIRST(PuzzleSortField.STATUS, true),
+    LAST_PLAYED_DESC(PuzzleSortField.LAST_PLAYED, false),
+    LAST_PLAYED_ASC(PuzzleSortField.LAST_PLAYED, true),
+    RATING_DESC(PuzzleSortField.DIFFICULTY, false),
+    RATING_ASC(PuzzleSortField.DIFFICULTY, true);
 
     companion object {
+        fun of(field: PuzzleSortField, isAscending: Boolean): PuzzleSortOption =
+            entries.first { it.field == field && it.isAscending == isAscending }
+
         fun fromName(name: String?): PuzzleSortOption {
             return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: CREATED_DESC
         }

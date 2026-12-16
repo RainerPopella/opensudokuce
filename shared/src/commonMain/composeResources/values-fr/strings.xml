@@ -784,15 +784,9 @@
     <string name="play_again">Rejouer</string>
     <string name="game_paused">Partie en pause</string>
     <string name="board_hidden_while_clock_is_stopped">La grille est masquée tant que le chronomètre est arrêté.</string>
-    <string name="puzzle_ascending">Grille n° (croissant)</string>
-    <string name="puzzle_descending">Grille n° (décroissant)</string>
-    <string name="playing_time_fastest">Temps de jeu (plus rapide)</string>
-    <string name="playing_time_longest">Temps de jeu (plus long)</string>
-    <string name="recently_played">Jouées récemment</string>
-    <string name="difficulty_rating_highest_first">Évaluation de la difficulté (la plus élevée d'abord)</string>
-    <string name="difficulty_rating_lowest_first">Évaluation de la difficulté (la plus faible d'abord)</string>
-    <string name="solved_puzzles_first">Grilles résolues d'abord</string>
-    <string name="unsolved_puzzles_first">Grilles non résolues d'abord</string>
+    <string name="sort_puzzle_number">Grille n°</string>
+    <string name="sort_ascending">Croissant</string>
+    <string name="sort_descending">Décroissant</string>
     <string name="export_folder_puzzles">Exporter les grilles du dossier</string>
     <string name="loading_puzzles">Chargement des grilles...</string>
     <string name="reset_folder_progress">Réinitialiser la progression du dossier</string>
@@ -1055,8 +1049,6 @@
     <string name="hint_detail_level_cell_coordinates">Niveau de détail 3 sur 4 : coordonnées des cellules</string>
     <string name="hint_detail_level_full_deduction">Niveau de détail 4 sur 4 : déduction complète</string>
     <string name="puzzle_generic_title">Grille</string>
-    <string name="sort_folders_name_ascending">Trier les dossiers par nom (A–Z)</string>
-    <string name="sort_folders_name_descending">Trier les dossiers par nom (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d résolues (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d en cours</item>
@@ -1087,8 +1079,6 @@
     <string name="move_right_on_insert_off">Déplacer à droite après la saisie d'une valeur : Désactivé</string>
     <string name="move_right_on_insert_on">Déplacer à droite après la saisie d'une valeur : Activé</string>
     <string name="highlight_wrong_values_mistakes_summary">Toute valeur qui ne correspond pas à la solution de la grille, même sans conflit visible</string>
-    <string name="newest_first">Plus récentes d'abord</string>
-    <string name="oldest_first">Plus anciennes d'abord</string>
     <string name="highlight_wrong_values_off_summary">Les valeurs incorrectes ne sont pas surlignées</string>
     <string name="pencil_marks_title">Notes</string>
     <string name="secondary_pencil_marks_summary">Notes supplémentaires le long des bords de la cellule</string>

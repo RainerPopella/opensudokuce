@@ -759,15 +759,9 @@
     <string name="play_again">Νέο παιχνίδι</string>
     <string name="game_paused">Παύση παιχνιδιού</string>
     <string name="board_hidden_while_clock_is_stopped">Ο πίνακας είναι κρυμμένος όσο το ρολόι είναι σταματημένο.</string>
-    <string name="puzzle_ascending">Παζλ # (αύξουσα)</string>
-    <string name="puzzle_descending">Παζλ # (φθίνουσα)</string>
-    <string name="playing_time_fastest">Χρόνος παιχνιδιού (ταχύτερος)</string>
-    <string name="playing_time_longest">Χρόνος παιχνιδιού (μεγαλύτερος)</string>
-    <string name="recently_played">Παίχτηκαν πρόσφατα</string>
-    <string name="difficulty_rating_highest_first">Αξιολόγηση δυσκολίας (υψηλότερη πρώτα)</string>
-    <string name="difficulty_rating_lowest_first">Αξιολόγηση δυσκολίας (χαμηλότερη πρώτα)</string>
-    <string name="solved_puzzles_first">Πρώτα τα λυμένα παζλ</string>
-    <string name="unsolved_puzzles_first">Πρώτα τα άλυτα παζλ</string>
+    <string name="sort_puzzle_number">Παζλ #</string>
+    <string name="sort_ascending">Αύξουσα</string>
+    <string name="sort_descending">Φθίνουσα</string>
     <string name="export_folder_puzzles">Εξαγωγή παζλ φακέλου</string>
     <string name="loading_puzzles">Φόρτωση παζλ...</string>
     <string name="reset_folder_progress">Επαναφορά προόδου φακέλου</string>
@@ -1025,8 +1019,6 @@
     <string name="hint_detail_level_cell_coordinates">Επίπεδο λεπτομέρειας 3 από 4: Συντεταγμένες κελιών</string>
     <string name="hint_detail_level_full_deduction">Επίπεδο λεπτομέρειας 4 από 4: Πλήρης συλλογισμός</string>
     <string name="puzzle_generic_title">Παζλ</string>
-    <string name="sort_folders_name_ascending">Ταξινόμηση φακέλων κατά όνομα (Α–Ω)</string>
-    <string name="sort_folders_name_descending">Ταξινόμηση φακέλων κατά όνομα (Ω–Α)</string>
     <string name="folder_progress_count">%1$d / %2$d λυμένα (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d σε εξέλιξη</item>
@@ -1056,8 +1048,6 @@
     <string name="move_right_on_insert_off">Μετακίνηση δεξιά μετά την εισαγωγή τιμής: Ανενεργό</string>
     <string name="move_right_on_insert_on">Μετακίνηση δεξιά μετά την εισαγωγή τιμής: Ενεργό</string>
     <string name="highlight_wrong_values_mistakes_summary">Οποιαδήποτε τιμή δεν ταιριάζει με τη λύση του παζλ, ακόμη και χωρίς ορατή σύγκρουση</string>
-    <string name="newest_first">Νεότερα πρώτα</string>
-    <string name="oldest_first">Παλαιότερα πρώτα</string>
     <string name="highlight_wrong_values_off_summary">Οι λανθασμένες τιμές δεν επισημαίνονται</string>
     <string name="pencil_marks_title">Σημάδια μολυβιού</string>
     <string name="secondary_pencil_marks_summary">Επιπλέον σημάδια μολυβιού κατά μήκος των άκρων του κελιού</string>

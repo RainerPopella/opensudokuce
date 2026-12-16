@@ -750,15 +750,9 @@
     <string name="play_again">משחק חוזר</string>
     <string name="game_paused">המשחק מושהה</string>
     <string name="board_hidden_while_clock_is_stopped">הלוח מוסתר כל עוד השעון עצור.</string>
-    <string name="puzzle_ascending">מספר חידה (בסדר עולה)</string>
-    <string name="puzzle_descending">מספר חידה (בסדר יורד)</string>
-    <string name="playing_time_fastest">זמן משחק (המהיר ביותר)</string>
-    <string name="playing_time_longest">זמן משחק (הארוך ביותר)</string>
-    <string name="recently_played">שוחקו לאחרונה</string>
-    <string name="difficulty_rating_highest_first">דירוג קושי (הגבוה ביותר תחילה)</string>
-    <string name="difficulty_rating_lowest_first">דירוג קושי (הנמוך ביותר תחילה)</string>
-    <string name="solved_puzzles_first">חידות פתורות תחילה</string>
-    <string name="unsolved_puzzles_first">חידות לא פתורות תחילה</string>
+    <string name="sort_puzzle_number">מספר חידה</string>
+    <string name="sort_ascending">בסדר עולה</string>
+    <string name="sort_descending">בסדר יורד</string>
     <string name="scan_puzzle_2">סריקת חידה</string>
     <string name="export_folder_puzzles">ייצוא חידות התיקייה</string>
     <string name="reset_all_puzzles_2">איפוס כל החידות</string>
@@ -1051,8 +1045,6 @@
     <string name="hint_detail_level_cell_coordinates">רמת פירוט 3 מתוך 4: מיקומי משבצות</string>
     <string name="hint_detail_level_full_deduction">רמת פירוט 4 מתוך 4: הסקה מלאה</string>
     <string name="puzzle_generic_title">חידה</string>
-    <string name="sort_folders_name_ascending">מיון תיקיות לפי שם (א–ת)</string>
-    <string name="sort_folders_name_descending">מיון תיקיות לפי שם (ת–א)</string>
     <string name="folder_progress_count">%1$d / %2$d נפתרו (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d בתהליך</item>
@@ -1084,8 +1076,6 @@
     <string name="move_right_on_insert_off">מעבר ימינה לאחר הכנסת ערך: כבוי</string>
     <string name="move_right_on_insert_on">מעבר ימינה לאחר הכנסת ערך: פועל</string>
     <string name="highlight_wrong_values_mistakes_summary">כל ערך שאינו תואם את פתרון החידה, גם ללא התנגשות גלויה</string>
-    <string name="newest_first">החדשים ביותר תחילה</string>
-    <string name="oldest_first">הישנים ביותר תחילה</string>
     <string name="highlight_wrong_values_off_summary">ערכים שגויים אינם מודגשים</string>
     <string name="pencil_marks_title">סימוני עיפרון</string>
     <string name="secondary_pencil_marks_summary">סימוני עיפרון נוספים לאורך שולי המשבצת</string>

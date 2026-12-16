@@ -788,15 +788,9 @@
     <string name="play_again">Hrát znovu</string>
     <string name="game_paused">Hra pozastavena</string>
     <string name="board_hidden_while_clock_is_stopped">Deska je skrytá, dokud jsou hodiny zastavené.</string>
-    <string name="puzzle_ascending">Sudoku č. (vzestupně)</string>
-    <string name="puzzle_descending">Sudoku č. (sestupně)</string>
-    <string name="playing_time_fastest">Čas hry (nejrychlejší)</string>
-    <string name="playing_time_longest">Čas hry (nejdelší)</string>
-    <string name="recently_played">Naposledy hrané</string>
-    <string name="difficulty_rating_highest_first">Hodnocení obtížnosti (nejvyšší první)</string>
-    <string name="difficulty_rating_lowest_first">Hodnocení obtížnosti (nejnižší první)</string>
-    <string name="solved_puzzles_first">Nejdřív vyřešená sudoku</string>
-    <string name="unsolved_puzzles_first">Nejdřív nevyřešená sudoku</string>
+    <string name="sort_puzzle_number">Sudoku č.</string>
+    <string name="sort_ascending">Vzestupně</string>
+    <string name="sort_descending">Sestupně</string>
     <string name="export_folder_puzzles">Exportovat sudoku ze složky</string>
     <string name="loading_puzzles">Načítají se sudoku...</string>
     <string name="reset_folder_progress">Resetovat postup ve složce</string>
@@ -1076,8 +1070,6 @@
     <string name="hint_detail_level_cell_coordinates">Úroveň podrobnosti 3 ze 4: Souřadnice buněk</string>
     <string name="hint_detail_level_full_deduction">Úroveň podrobnosti 4 ze 4: Úplná dedukce</string>
     <string name="puzzle_generic_title">Sudoku</string>
-    <string name="sort_folders_name_ascending">Řadit složky podle názvu (A–Z)</string>
-    <string name="sort_folders_name_descending">Řadit složky podle názvu (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d vyřešeno (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d rozehráno</item>
@@ -1109,8 +1101,6 @@
     <string name="move_right_on_insert_off">Posun doprava po vložení hodnoty: Vypnuto</string>
     <string name="move_right_on_insert_on">Posun doprava po vložení hodnoty: Zapnuto</string>
     <string name="highlight_wrong_values_mistakes_summary">Jakákoli hodnota, která neodpovídá řešení, i bez viditelného konfliktu</string>
-    <string name="newest_first">Nejnovější nejdříve</string>
-    <string name="oldest_first">Nejstarší nejdříve</string>
     <string name="highlight_wrong_values_off_summary">Chybné hodnoty se nezvýrazňují</string>
     <string name="pencil_marks_title">Značky</string>
     <string name="secondary_pencil_marks_summary">Další značky podél okrajů buňky</string>

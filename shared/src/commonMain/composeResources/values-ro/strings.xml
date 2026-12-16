@@ -765,15 +765,9 @@
     <string name="play_again">Joacă din nou</string>
     <string name="game_paused">Joc întrerupt</string>
     <string name="board_hidden_while_clock_is_stopped">Tabla este ascunsă cât timp cronometrul este oprit.</string>
-    <string name="puzzle_ascending">Puzzle nr. (crescător)</string>
-    <string name="puzzle_descending">Puzzle nr. (descrescător)</string>
-    <string name="playing_time_fastest">Timp de joc (cel mai scurt)</string>
-    <string name="playing_time_longest">Timp de joc (cel mai lung)</string>
-    <string name="recently_played">Jucate recent</string>
-    <string name="difficulty_rating_highest_first">Evaluarea dificultății (cele mai grele întâi)</string>
-    <string name="difficulty_rating_lowest_first">Evaluarea dificultății (cele mai ușoare întâi)</string>
-    <string name="solved_puzzles_first">Puzzle-uri rezolvate întâi</string>
-    <string name="unsolved_puzzles_first">Puzzle-uri nerezolvate întâi</string>
+    <string name="sort_puzzle_number">Puzzle nr.</string>
+    <string name="sort_ascending">Crescător</string>
+    <string name="sort_descending">Descrescător</string>
     <string name="scan_puzzle_2">Scanează puzzle</string>
     <string name="export_folder_puzzles">Exportă puzzle-urile folderului</string>
     <string name="reset_all_puzzles_2">Resetează toate puzzle-urile</string>
@@ -1055,8 +1049,6 @@
     <string name="hint_detail_level_cell_coordinates">Nivel de detaliu 3 din 4: Coordonatele celulelor</string>
     <string name="hint_detail_level_full_deduction">Nivel de detaliu 4 din 4: Deducție completă</string>
     <string name="puzzle_generic_title">Puzzle</string>
-    <string name="sort_folders_name_ascending">Sortează folderele după nume (A–Z)</string>
-    <string name="sort_folders_name_descending">Sortează folderele după nume (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d rezolvate (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d în curs</item>
@@ -1087,8 +1079,6 @@
     <string name="move_right_on_insert_off">Mutare la dreapta după introducerea valorii: Dezactivat</string>
     <string name="move_right_on_insert_on">Mutare la dreapta după introducerea valorii: Activat</string>
     <string name="highlight_wrong_values_mistakes_summary">Orice valoare care nu se potrivește cu soluția puzzle-ului, chiar și fără un conflict vizibil</string>
-    <string name="newest_first">Cele mai noi întâi</string>
-    <string name="oldest_first">Cele mai vechi întâi</string>
     <string name="highlight_wrong_values_off_summary">Valorile incorecte nu sunt evidențiate</string>
     <string name="pencil_marks_title">Notițe</string>
     <string name="secondary_pencil_marks_summary">Notițe suplimentare de-a lungul marginilor celulei</string>

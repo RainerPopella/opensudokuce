@@ -771,15 +771,9 @@
     <string name="play_again">Új játék</string>
     <string name="game_paused">Játék szüneteltetve</string>
     <string name="board_hidden_while_clock_is_stopped">A tábla rejtve van, amíg az óra áll.</string>
-    <string name="puzzle_ascending">Feladvány # (növekvő)</string>
-    <string name="puzzle_descending">Feladvány # (csökkenő)</string>
-    <string name="playing_time_fastest">Játékidő (leggyorsabb)</string>
-    <string name="playing_time_longest">Játékidő (leghosszabb)</string>
-    <string name="recently_played">Legutóbb játszott</string>
-    <string name="difficulty_rating_highest_first">Nehézségi értékelés (legnehezebb elöl)</string>
-    <string name="difficulty_rating_lowest_first">Nehézségi értékelés (legkönnyebb elöl)</string>
-    <string name="solved_puzzles_first">Megoldott feladványok elöl</string>
-    <string name="unsolved_puzzles_first">Megoldatlan feladványok elöl</string>
+    <string name="sort_puzzle_number">Feladvány #</string>
+    <string name="sort_ascending">Növekvő</string>
+    <string name="sort_descending">Csökkenő</string>
     <string name="export_folder_puzzles">Mappa feladványainak exportálása</string>
     <string name="loading_puzzles">Feladványok betöltése...</string>
     <string name="reset_folder_progress">Mappa haladásának visszaállítása</string>
@@ -1042,8 +1036,6 @@
     <string name="hint_detail_level_cell_coordinates">Részletesség 3/4: Cellakoordináták</string>
     <string name="hint_detail_level_full_deduction">Részletesség 4/4: Teljes levezetés</string>
     <string name="puzzle_generic_title">Feladvány</string>
-    <string name="sort_folders_name_ascending">Mappák rendezése név szerint (A–Z)</string>
-    <string name="sort_folders_name_descending">Mappák rendezése név szerint (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d megoldva (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d folyamatban</item>
@@ -1074,8 +1066,6 @@
     <string name="move_right_on_insert_off">Jobbra lépés érték beírása után: Ki</string>
     <string name="move_right_on_insert_on">Jobbra lépés érték beírása után: Be</string>
     <string name="highlight_wrong_values_mistakes_summary">Bármely érték, amely nem egyezik a feladvány megoldásával, akkor is, ha nincs látható ütközés</string>
-    <string name="newest_first">Legújabb elöl</string>
-    <string name="oldest_first">Legrégebbi elöl</string>
     <string name="highlight_wrong_values_off_summary">A hibás értékek nincsenek kiemelve</string>
     <string name="pencil_marks_title">Ceruzajelek</string>
     <string name="secondary_pencil_marks_summary">További ceruzajelek a cella szélei mentén</string>

@@ -757,15 +757,9 @@
     <string name="play_again">再玩一次</string>
     <string name="game_paused">游戏已暂停</string>
     <string name="board_hidden_while_clock_is_stopped">计时暂停期间盘面已隐藏。</string>
-    <string name="puzzle_ascending">谜题编号（升序）</string>
-    <string name="puzzle_descending">谜题编号（降序）</string>
-    <string name="playing_time_fastest">游戏时长（最短）</string>
-    <string name="playing_time_longest">游戏时长（最长）</string>
-    <string name="recently_played">最近游玩</string>
-    <string name="difficulty_rating_highest_first">难度（从高到低）</string>
-    <string name="difficulty_rating_lowest_first">难度（从低到高）</string>
-    <string name="solved_puzzles_first">已解决的谜题优先</string>
-    <string name="unsolved_puzzles_first">未解决的谜题优先</string>
+    <string name="sort_puzzle_number">谜题编号</string>
+    <string name="sort_ascending">升序</string>
+    <string name="sort_descending">降序</string>
     <string name="export_folder_puzzles">导出文件夹中的谜题</string>
     <string name="loading_puzzles">正在加载谜题…</string>
     <string name="reset_folder_progress">重置文件夹进度</string>
@@ -1016,8 +1010,6 @@
     <string name="hint_detail_level_cell_coordinates">详细程度 3/4：单元格坐标</string>
     <string name="hint_detail_level_full_deduction">详细程度 4/4：完整推理</string>
     <string name="puzzle_generic_title">谜题</string>
-    <string name="sort_folders_name_ascending">按名称排序文件夹（A–Z）</string>
-    <string name="sort_folders_name_descending">按名称排序文件夹（Z–A）</string>
     <string name="folder_progress_count">已解决 %1$d / %2$d（%3$s）</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="other">%1$d 个进行中</item>
@@ -1049,8 +1041,6 @@
     <string name="move_right_on_insert_off">输入数值后向右移动：关</string>
     <string name="move_right_on_insert_on">输入数值后向右移动：开</string>
     <string name="highlight_wrong_values_mistakes_summary">任何与谜题解答不符的数值，即使没有明显冲突</string>
-    <string name="newest_first">最新优先</string>
-    <string name="oldest_first">最早优先</string>
     <string name="highlight_wrong_values_off_summary">不高亮错误数值</string>
     <string name="pencil_marks_title">铅笔记号</string>
     <string name="secondary_pencil_marks_summary">沿单元格边缘的额外铅笔记号</string>

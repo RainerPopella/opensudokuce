@@ -798,15 +798,9 @@
     <string name="play_again">Zagraj ponownie</string>
     <string name="game_paused">Gra wstrzymana</string>
     <string name="board_hidden_while_clock_is_stopped">Plansza jest ukryta, gdy zegar jest zatrzymany.</string>
-    <string name="puzzle_ascending">Nr łamigłówki (rosnąco)</string>
-    <string name="puzzle_descending">Nr łamigłówki (malejąco)</string>
-    <string name="playing_time_fastest">Czas gry (najkrótszy)</string>
-    <string name="playing_time_longest">Czas gry (najdłuższy)</string>
-    <string name="recently_played">Ostatnio grane</string>
-    <string name="difficulty_rating_highest_first">Ocena trudności (od najwyższej)</string>
-    <string name="difficulty_rating_lowest_first">Ocena trudności (od najniższej)</string>
-    <string name="solved_puzzles_first">Najpierw rozwiązane</string>
-    <string name="unsolved_puzzles_first">Najpierw nierozwiązane</string>
+    <string name="sort_puzzle_number">Nr łamigłówki</string>
+    <string name="sort_ascending">Rosnąco</string>
+    <string name="sort_descending">Malejąco</string>
     <string name="export_folder_puzzles">Eksportuj łamigłówki z katalogu</string>
     <string name="loading_puzzles">Wczytywanie łamigłówek...</string>
     <string name="reset_folder_progress">Zresetuj postęp katalogu</string>
@@ -1072,8 +1066,6 @@
     <string name="hint_detail_level_cell_coordinates">Poziom szczegółów 3 z 4: Położenie komórek</string>
     <string name="hint_detail_level_full_deduction">Poziom szczegółów 4 z 4: Pełne rozumowanie</string>
     <string name="puzzle_generic_title">Łamigłówka</string>
-    <string name="sort_folders_name_ascending">Sortuj katalogi wg nazwy (A–Z)</string>
-    <string name="sort_folders_name_descending">Sortuj katalogi wg nazwy (Z–A)</string>
     <string name="folder_progress_count">Rozwiązane: %1$d / %2$d (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d w trakcie</item>
@@ -1098,8 +1090,6 @@
     <string name="theme_graph_paper_dark">Ciemny papier milimetrowy</string>
     <string name="theme_high_contrast_dark">Ciemny wysoki kontrast</string>
     <string name="changes_in_v5_0_6">- Pełna natywna obsługa iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Migracja architektury Androida i iOS do wspólnego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ujednolicony silnik bazy danych SQLite oparty na SQLDelight z automatyczną migracją schematu [Bart Uliasz]\n- Nowa awaryjna strategia podpowiedzi Dynamic Forcing Chain z wizualizacją powiązań [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Dopracowanie interfejsu: kwadratowy układ klawiatury, poziomy układ ekranu tytułowego i zachowanie rozgrywki przy cofaniu [Bart Uliasz]\n- Opcjonalna strefa bezpieczeństwa przy dotykaniu komórek [Bart Uliasz]\n- Mniejsze zapisane gry; szybsze listy, import i eksport [Bart Uliasz]\n- Obsługa klawiatury, strumieniowy eksport dużych folderów, optymalizacje pamięci i poprawki stabilności [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="newest_first">Najnowsze najpierw</string>
-    <string name="oldest_first">Najstarsze najpierw</string>
     <string name="highlight_wrong_values_conflicts">Konflikty</string>
     <string name="highlight_wrong_values_conflicts_summary">Tylko wartości powtarzające cyfrę w tym samym wierszu, kolumnie lub bloku</string>
     <string name="tutorial_explore_features">Jest jeszcze wiele funkcji do odkrycia, a dużą część gry możesz dostosować do swoich upodobań w Ustawieniach. Miłego odkrywania!</string>

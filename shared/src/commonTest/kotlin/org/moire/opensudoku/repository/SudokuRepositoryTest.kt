@@ -821,6 +821,29 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun unsolvedFirstListsStartedPuzzlesOnTopByLastPlayed() {
+        val folder = repository.insertFolder("Unsolved", 1700000000000L)
+        fun insert(state: Int, lastPlayed: Long): Long {
+            val game = SudokuGame(SudokuBoard.fromString("530070000600195000098000060800060003400803001700020006060000280000419005000080079", false))
+            game.folderId = folder.id
+            game.state = state
+            game.lastPlayed = lastPlayed
+            return repository.insertPuzzle(game)
+        }
+        val notStarted = insert(SudokuGame.GAME_STATE_NOT_STARTED, 0L)
+        val solved = insert(SudokuGame.GAME_STATE_COMPLETED, 9000L)
+        val startedEarlier = insert(SudokuGame.GAME_STATE_PLAYING, 1000L)
+        val startedLater = insert(SudokuGame.GAME_STATE_PLAYING, 2000L)
+
+        val ids = repository.getPuzzlesForFolder(
+            folder.id,
+            sortOption = org.moire.opensudoku.gui.settings.PuzzleSortOption.STATUS_UNSOLVED_FIRST
+        ).map { it.id }
+
+        ids shouldBe listOf(startedLater, startedEarlier, notStarted, solved)
+    }
+
+    @Test
     fun puzzleListRowsAreLoadedWithoutUndoHistory() {
         val folder = repository.insertFolder("List", 1700000000000L)
         val board = SudokuBoard.fromString("530070000600195000098000060800060003400803001700020006060000280000419005000080079", false)

@@ -90,6 +90,7 @@ import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.game.suid.SuidGenerator3F
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
@@ -220,7 +221,7 @@ fun OpenSudokuPlayScreen(
     modifier: Modifier = Modifier,
     showTime: Boolean = true,
     showMistakes: Boolean = true,
-    showNumberTotals: Boolean = false,
+    digitCountMode: DigitCountMode = DigitCountMode.OFF,
     bellEnabled: Boolean = false,
     isHapticFeedbackEnabled: Boolean = true,
     screenBorderSize: Int = 0,
@@ -278,13 +279,14 @@ fun OpenSudokuPlayScreen(
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
     val tutorialQueue = remember { mutableStateListOf<TutorialStep>() }
     val currentTutorialStep = tutorialQueue.firstOrNull()
+    var isColorButtonExplained by remember { mutableStateOf(isTutorialStepSeen(TutorialStep.ColorButton.key)) }
     val tutorialTargetBounds = remember { mutableStateMapOf<TutorialTarget, Rect>() }
 
     fun enqueueTutorialStep(step: TutorialStep) {
         if (tutorialQueue.none { it.key == step.key }) tutorialQueue.add(step)
     }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints) {
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints, isCellColoringEnabled) {
         val method = gameState.inputMethod
         val longTapApplies = !longTapTutorialSeen && keypadHighlightingEnabled &&
             (method == InputMethodMode.CONTROL_PANEL || method == InputMethodMode.INSERT_ON_TAP)
@@ -302,6 +304,10 @@ fun OpenSudokuPlayScreen(
                     enqueueTutorialStep(TutorialStep.SwitchInputMethod)
                 }
             }
+        }
+        // Cell coloring is off by default, so its key is explained when it first appears, even with the tutorial off.
+        if (isCellColoringEnabled && method != InputMethodMode.POPUP_DIAL && !isColorButtonExplained) {
+            enqueueTutorialStep(TutorialStep.ColorButton)
         }
         if (longTapApplies && !longTapExplained) enqueueTutorialStep(TutorialStep.LongTap)
         if (showTutorial && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
@@ -324,6 +330,7 @@ fun OpenSudokuPlayScreen(
             }
             else -> {
                 onTutorialStepSeen(step.key)
+                if (step == TutorialStep.ColorButton) isColorButtonExplained = true
                 if (step is TutorialStep.InputMethod && step.withLongTap) {
                     longTapTutorialSeen = true
                     onLongTapTutorialSeen?.invoke()
@@ -713,13 +720,14 @@ fun OpenSudokuPlayScreen(
 
                     SudokuKeypad(
                         digitsPlacedCount = gameState.digitsPlacedCount,
-                        showDigitCount = showNumberTotals,
+                        digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
                         highlightedDigit = gameState.highlightedValue,
                         selectedCell = gameState.selectedCell,
                         selectedKeypadDigit = gameState.selectedKeypadDigit,
                         boardVersion = gameState.boardVersion,
-                        editMode = gameState.editMode,
+                        // In pop-up mode the edit mode belongs to the dial; this keypad only highlights.
+                        editMode = if (gameState.inputMethod == InputMethodMode.POPUP_DIAL) SudokuEditMode.VALUE else gameState.editMode,
                         selectedCellColor = gameState.selectedCell?.color ?: 0,
                         isPopupMode = gameState.inputMethod == InputMethodMode.POPUP_DIAL,
                         isHighlightingEnabled = keypadHighlightingEnabled,
@@ -861,14 +869,9 @@ fun OpenSudokuPlayScreen(
                 }
             } else {
                 val availablePortraitWidth = screenMaxWidth - (8 + screenBorderSize).dp * 2
-                // The hint button takes a sixth column to the left of the keypad.
                 val portraitHintGap = 5.dp
-                val portraitColumns = if (showHints) 6 else 5
-                val hintGapReserve = if (showHints) portraitHintGap else 0.dp
-                val maxPortraitButtonWidth = ((availablePortraitWidth - 32.dp - hintGapReserve) / portraitColumns.toFloat()).coerceAtLeast(36.dp)
-                val headerAndSpacingReserve = 58.dp
-                val maxPortraitButtonHeight = ((screenMaxHeight - screenMaxWidth - headerAndSpacingReserve - 16.dp) / 3f).coerceAtLeast(36.dp)
-                val portraitButtonSize = minOf(maxPortraitButtonWidth, maxPortraitButtonHeight, 72.dp).coerceAtLeast(36.dp)
+                val portraitLayout = resolvePortraitKeypadLayout(screenMaxWidth, screenMaxHeight, availablePortraitWidth, showHints, portraitHintGap)
+                val portraitButtonSize = portraitLayout.buttonSize
                 val portraitKeypadWidth = portraitButtonSize * 5 + 32.dp
                 // Matches the keypad grid: three rows with 5.dp gaps inside 2.dp vertical padding.
                 val portraitHintHeight = portraitButtonSize * 3 + 10.dp
@@ -904,7 +907,7 @@ fun OpenSudokuPlayScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (showHints) {
+                            if (showHints && !portraitLayout.isHintAbove) {
                                 SudokuVerticalHintButton(
                                     modifier = Modifier.onGloballyPositioned { tutorialTargetBounds[TutorialTarget.HINT] = it.boundsInRoot() },
                                     width = portraitButtonSize,
@@ -917,7 +920,7 @@ fun OpenSudokuPlayScreen(
                                 modifier = Modifier.width(portraitKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                keypadSection(portraitButtonSize, false)
+                                keypadSection(portraitButtonSize, portraitLayout.isHintAbove)
                             }
                         }
                     }
@@ -1401,7 +1404,7 @@ fun OpenSudokuPlayScreen(
                 editMode = gameState.editMode,
                 boardVersion = gameState.boardVersion,
                 digitsPlacedCount = gameState.digitsPlacedCount,
-                showDigitCount = showNumberTotals,
+                digitCountMode = digitCountMode,
                 highlightCompletedValues = highlightCompletedValues,
                 isColoringEnabled = isCellColoringEnabled,
                 isDoubleMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE,
@@ -1422,6 +1425,15 @@ fun OpenSudokuPlayScreen(
                     gameState.eraseSelectedCell()
                 }
             )
+            // The dial is a separate window, so its coloring tab cannot be spotlighted like the keypad button.
+            if (isCellColoringEnabled && !isColorButtonExplained) {
+                ColorButtonExplanationDialog(
+                    onDismiss = {
+                        isColorButtonExplained = true
+                        onTutorialStepSeen(TutorialStep.ColorButton.key)
+                    }
+                )
+            }
         }
 
         // Overwrite Confirmation Dialog

@@ -771,15 +771,9 @@
     <string name="play_again">Tekrar Oyna</string>
     <string name="game_paused">Oyun Duraklatıldı</string>
     <string name="board_hidden_while_clock_is_stopped">Süre durdurulduğunda tahta gizlenir.</string>
-    <string name="puzzle_ascending">Bulmaca No. (Artan)</string>
-    <string name="puzzle_descending">Bulmaca No. (Azalan)</string>
-    <string name="playing_time_fastest">Oyun Süresi (En Kısa)</string>
-    <string name="playing_time_longest">Oyun Süresi (En Uzun)</string>
-    <string name="recently_played">Son Oynananlar</string>
-    <string name="difficulty_rating_highest_first">Zorluk Değerlendirmesi (Önce En Yüksek)</string>
-    <string name="difficulty_rating_lowest_first">Zorluk Değerlendirmesi (Önce En Düşük)</string>
-    <string name="solved_puzzles_first">Önce Çözülen Bulmacalar</string>
-    <string name="unsolved_puzzles_first">Önce Çözülmemiş Bulmacalar</string>
+    <string name="sort_puzzle_number">Bulmaca No.</string>
+    <string name="sort_ascending">Artan</string>
+    <string name="sort_descending">Azalan</string>
     <string name="export_folder_puzzles">Klasördeki Bulmacaları Dışa Aktar</string>
     <string name="loading_puzzles">Bulmacalar yükleniyor...</string>
     <string name="reset_folder_progress">Klasör İlerlemesini Sıfırla</string>
@@ -1037,8 +1031,6 @@
     <string name="hint_detail_level_cell_coordinates">Ayrıntı Seviyesi 3/4: Hücre Koordinatları</string>
     <string name="hint_detail_level_full_deduction">Ayrıntı Seviyesi 4/4: Tam Çıkarım</string>
     <string name="puzzle_generic_title">Bulmaca</string>
-    <string name="sort_folders_name_ascending">Klasörleri ada göre sırala (A–Z)</string>
-    <string name="sort_folders_name_descending">Klasörleri ada göre sırala (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d çözüldü (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d devam ediyor</item>
@@ -1068,8 +1060,6 @@
     <string name="move_right_on_insert_off">Değer girildiğinde sağa geç: Kapalı</string>
     <string name="move_right_on_insert_on">Değer girildiğinde sağa geç: Açık</string>
     <string name="highlight_wrong_values_mistakes_summary">Görünür bir çakışma olmasa bile bulmacanın çözümüyle eşleşmeyen her değer</string>
-    <string name="newest_first">Önce en yeni</string>
-    <string name="oldest_first">Önce en eski</string>
     <string name="highlight_wrong_values_off_summary">Yanlış değerler vurgulanmaz</string>
     <string name="pencil_marks_title">Kalem İşaretleri</string>
     <string name="secondary_pencil_marks_summary">Hücre kenarları boyunca ek kalem işaretleri</string>

@@ -768,15 +768,9 @@
     <string name="play_again">Pelaa uudelleen</string>
     <string name="game_paused">Peli tauolla</string>
     <string name="board_hidden_while_clock_is_stopped">Lauta on piilotettu, kun kello on pysäytetty.</string>
-    <string name="puzzle_ascending">Pulma # (nouseva)</string>
-    <string name="puzzle_descending">Pulma # (laskeva)</string>
-    <string name="playing_time_fastest">Peliaika (nopein)</string>
-    <string name="playing_time_longest">Peliaika (pisin)</string>
-    <string name="recently_played">Viimeksi pelatut</string>
-    <string name="difficulty_rating_highest_first">Vaikeusarvio (korkein ensin)</string>
-    <string name="difficulty_rating_lowest_first">Vaikeusarvio (matalin ensin)</string>
-    <string name="solved_puzzles_first">Ratkaistut pulmat ensin</string>
-    <string name="unsolved_puzzles_first">Ratkaisemattomat pulmat ensin</string>
+    <string name="sort_puzzle_number">Pulma #</string>
+    <string name="sort_ascending">Nouseva</string>
+    <string name="sort_descending">Laskeva</string>
     <string name="export_folder_puzzles">Vie kansion pulmat</string>
     <string name="loading_puzzles">Ladataan pulmia...</string>
     <string name="reset_folder_progress">Nollaa kansion edistys</string>
@@ -1036,8 +1030,6 @@
     <string name="hint_detail_level_cell_coordinates">Tarkkuustaso 3/4: Solujen koordinaatit</string>
     <string name="hint_detail_level_full_deduction">Tarkkuustaso 4/4: Täysi päättely</string>
     <string name="puzzle_generic_title">Pulma</string>
-    <string name="sort_folders_name_ascending">Lajittele kansiot nimen mukaan (A–Ö)</string>
-    <string name="sort_folders_name_descending">Lajittele kansiot nimen mukaan (Ö–A)</string>
     <string name="folder_progress_count">%1$d/%2$d ratkaistu (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d kesken</item>
@@ -1067,8 +1059,6 @@
     <string name="move_right_on_insert_off">Siirry oikealle numeron syötön jälkeen: Pois</string>
     <string name="move_right_on_insert_on">Siirry oikealle numeron syötön jälkeen: Päällä</string>
     <string name="highlight_wrong_values_mistakes_summary">Mikä tahansa arvo, joka ei vastaa pulman ratkaisua, vaikka näkyvää ristiriitaa ei olisi</string>
-    <string name="newest_first">Uusimmat ensin</string>
-    <string name="oldest_first">Vanhimmat ensin</string>
     <string name="highlight_wrong_values_off_summary">Vääriä numeroita ei korosteta</string>
     <string name="pencil_marks_title">Apumerkinnät</string>
     <string name="secondary_pencil_marks_summary">Lisäapumerkinnät solun reunoilla</string>

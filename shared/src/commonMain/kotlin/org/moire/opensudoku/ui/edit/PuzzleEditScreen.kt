@@ -78,6 +78,7 @@ import org.moire.opensudoku.game.SudokuSolver
 import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.suid.SuidGenerator3F
 import org.moire.opensudoku.platform.BackHandler
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.board.SudokuBoardCanvas
@@ -488,7 +489,7 @@ fun PuzzleEditScreen(
             val keypadSection = @Composable { buttonSize: Dp ->
                     SudokuKeypad(
                         digitsPlacedCount = digitsCount,
-                        showDigitCount = false,
+                        digitCountMode = DigitCountMode.OFF,
                         selectedCell = currentSelectedCell,
                         boardVersion = boardVersion,
                         isEditMode = true,

@@ -548,8 +548,6 @@
     <string name="move_right_on_insert_off">மதிப்பை உள்ளிட்டதும் வலதுபுறம் நகர்: முடக்கத்தில்</string>
     <string name="move_right_on_insert_on">மதிப்பை உள்ளிட்டதும் வலதுபுறம் நகர்: இயக்கத்தில்</string>
     <string name="highlight_wrong_values_mistakes_summary">தெரியும் முரண்பாடு இல்லாவிட்டாலும், புதிரின் தீர்வுடன் பொருந்தாத எந்த மதிப்பும்</string>
-    <string name="newest_first">புதியவை முதலில்</string>
-    <string name="oldest_first">பழையவை முதலில்</string>
     <string name="highlight_wrong_values_off_summary">தவறான மதிப்புகள் முன்னிலைப்படுத்தப்படாது</string>
     <string name="pencil_marks_title">எழுதுகோல் குறிப்புகள்</string>
     <string name="secondary_pencil_marks_summary">அறை விளிம்புகளில் கூடுதல் எழுதுகோல் குறிப்புகள்</string>
@@ -783,15 +781,9 @@
     <string name="play_again">மீண்டும் விளையாடு</string>
     <string name="game_paused">விளையாட்டு இடைநிறுத்தப்பட்டது</string>
     <string name="board_hidden_while_clock_is_stopped">கடிகாரம் நிறுத்தப்பட்டிருக்கும்போது பலகை மறைக்கப்படும்.</string>
-    <string name="puzzle_ascending">புதிர் எண் (ஏறுவரிசை)</string>
-    <string name="puzzle_descending">புதிர் எண் (இறங்குவரிசை)</string>
-    <string name="playing_time_fastest">விளையாட்டு நேரம் (வேகமானது)</string>
-    <string name="playing_time_longest">விளையாட்டு நேரம் (நீண்டது)</string>
-    <string name="recently_played">சமீபத்தில் விளையாடியவை</string>
-    <string name="difficulty_rating_highest_first">கடினத்தன்மை மதிப்பீடு (அதிகம் முதலில்)</string>
-    <string name="difficulty_rating_lowest_first">கடினத்தன்மை மதிப்பீடு (குறைவு முதலில்)</string>
-    <string name="solved_puzzles_first">தீர்த்த புதிர்கள் முதலில்</string>
-    <string name="unsolved_puzzles_first">தீர்க்காத புதிர்கள் முதலில்</string>
+    <string name="sort_puzzle_number">புதிர் எண்</string>
+    <string name="sort_ascending">ஏறுவரிசை</string>
+    <string name="sort_descending">இறங்குவரிசை</string>
     <string name="export_folder_puzzles">கோப்புறைப் புதிர்களை ஏற்றுமதி செய்</string>
     <string name="loading_puzzles">புதிர்கள் ஏற்றப்படுகின்றன...</string>
     <string name="reset_folder_progress">கோப்புறை முன்னேற்றத்தை மீட்டமை</string>
@@ -1049,8 +1041,6 @@
     <string name="hint_detail_level_cell_coordinates">விவர நிலை 3 / 4: அறை ஆயத்தொலைவுகள்</string>
     <string name="hint_detail_level_full_deduction">விவர நிலை 4 / 4: முழு முடிவு</string>
     <string name="puzzle_generic_title">புதிர்</string>
-    <string name="sort_folders_name_ascending">கோப்புறைகளைப் பெயரின்படி வரிசைப்படுத்து (A–Z)</string>
-    <string name="sort_folders_name_descending">கோப்புறைகளைப் பெயரின்படி வரிசைப்படுத்து (Z–A)</string>
     <string name="folder_progress_count">%2$d இல் %1$d தீர்க்கப்பட்டன (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d நடப்பில்</item>

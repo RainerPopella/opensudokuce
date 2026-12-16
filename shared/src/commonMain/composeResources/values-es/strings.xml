@@ -787,15 +787,9 @@
     <string name="play_again">Jugar de nuevo</string>
     <string name="game_paused">Juego en pausa</string>
     <string name="board_hidden_while_clock_is_stopped">El tablero se oculta mientras el reloj está detenido.</string>
-    <string name="puzzle_ascending">N.º de puzle (ascendente)</string>
-    <string name="puzzle_descending">N.º de puzle (descendente)</string>
-    <string name="playing_time_fastest">Tiempo de juego (más rápido)</string>
-    <string name="playing_time_longest">Tiempo de juego (más largo)</string>
-    <string name="recently_played">Jugados recientemente</string>
-    <string name="difficulty_rating_highest_first">Puntuación de dificultad (mayor primero)</string>
-    <string name="difficulty_rating_lowest_first">Puntuación de dificultad (menor primero)</string>
-    <string name="solved_puzzles_first">Puzles resueltos primero</string>
-    <string name="unsolved_puzzles_first">Puzles sin resolver primero</string>
+    <string name="sort_puzzle_number">N.º de puzle</string>
+    <string name="sort_ascending">Ascendente</string>
+    <string name="sort_descending">Descendente</string>
     <string name="export_folder_puzzles">Exportar puzles de la carpeta</string>
     <string name="loading_puzzles">Cargando puzles...</string>
     <string name="reset_folder_progress">Reiniciar progreso de la carpeta</string>
@@ -1058,8 +1052,6 @@
     <string name="hint_detail_level_cell_coordinates">Nivel de detalle 3 de 4: coordenadas de las celdas</string>
     <string name="hint_detail_level_full_deduction">Nivel de detalle 4 de 4: deducción completa</string>
     <string name="puzzle_generic_title">Puzle</string>
-    <string name="sort_folders_name_ascending">Ordenar carpetas por nombre (A–Z)</string>
-    <string name="sort_folders_name_descending">Ordenar carpetas por nombre (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d resueltos (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d en curso</item>
@@ -1090,8 +1082,6 @@
     <string name="move_right_on_insert_off">Mover a la derecha al insertar un valor: Desactivado</string>
     <string name="move_right_on_insert_on">Mover a la derecha al insertar un valor: Activado</string>
     <string name="highlight_wrong_values_mistakes_summary">Cualquier valor que no coincida con la solución del puzle, aunque no haya ningún conflicto visible</string>
-    <string name="newest_first">Más recientes primero</string>
-    <string name="oldest_first">Más antiguos primero</string>
     <string name="highlight_wrong_values_off_summary">Los valores incorrectos no se resaltan</string>
     <string name="pencil_marks_title">Anotaciones</string>
     <string name="secondary_pencil_marks_summary">Anotaciones adicionales a lo largo de los bordes de la celda</string>

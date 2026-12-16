@@ -235,8 +235,6 @@
     <string name="no_solution_alert">Puzzle ini tidak memiliki solusi.</string>
     <string name="multiple_solutions_alert">Puzzle ini memiliki lebih dari satu solusi.</string>
     <string name="puzzle_generic_title">Puzzle</string>
-    <string name="sort_folders_name_ascending">Urut folder berdasarkan nama (A-Z)</string>
-    <string name="sort_folders_name_descending">Urut folder berdasarkan nama (Z-A)</string>
     <string name="about_feature_no_ads">Tanpa iklan</string>
     <string name="about_feature_file_import_export">Impor dan ekspor dari fail</string>
     <string name="select_light_theme">Pilih Tema Terang</string>
@@ -761,15 +759,9 @@
     <string name="continue">Lanjutkan</string>
     <string name="play_again">Main Lagi</string>
     <string name="board_hidden_while_clock_is_stopped">Papan disembunyikan selama waktu dihentikan.</string>
-    <string name="puzzle_ascending">Puzzle # (Naik)</string>
-    <string name="puzzle_descending">Puzzle # (Turun)</string>
-    <string name="playing_time_fastest">Waktu Bermain (Tercepat)</string>
-    <string name="playing_time_longest">Waktu Bermain (Terlama)</string>
-    <string name="recently_played">Baru Dimainkan</string>
-    <string name="difficulty_rating_highest_first">Penilaian Kesulitan (Tertinggi Dulu)</string>
-    <string name="difficulty_rating_lowest_first">Penilaian Kesulitan (Terendah Dulu)</string>
-    <string name="solved_puzzles_first">Puzzle Terpecahkan Dulu</string>
-    <string name="unsolved_puzzles_first">Puzzle Belum Terpecahkan Dulu</string>
+    <string name="sort_puzzle_number">Puzzle #</string>
+    <string name="sort_ascending">Naik</string>
+    <string name="sort_descending">Turun</string>
     <string name="scan_puzzle_2">Pindai Puzzle</string>
     <string name="export_folder_puzzles">Ekspor Puzzle Folder</string>
     <string name="reset_all_puzzles_2">Reset Semua Puzzle</string>
@@ -1053,8 +1045,6 @@
     <string name="move_right_on_insert_off">Geser ke kanan saat memasukkan nilai: Nonaktif</string>
     <string name="move_right_on_insert_on">Geser ke kanan saat memasukkan nilai: Aktif</string>
     <string name="highlight_wrong_values_mistakes_summary">Setiap nilai yang tidak sesuai dengan solusi puzzle, meskipun tidak ada konflik yang terlihat</string>
-    <string name="newest_first">Terbaru dulu</string>
-    <string name="oldest_first">Terlama dulu</string>
     <string name="highlight_wrong_values_off_summary">Nilai yang salah tidak disorot</string>
     <string name="pencil_marks_title">Tanda Pensil</string>
     <string name="secondary_pencil_marks_summary">Tanda pensil tambahan di sepanjang tepi sel</string>

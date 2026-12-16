@@ -772,15 +772,9 @@
     <string name="play_again">Erneut spielen</string>
     <string name="game_paused">Spiel pausiert</string>
     <string name="board_hidden_while_clock_is_stopped">Das Spielfeld ist ausgeblendet, solange die Uhr angehalten ist.</string>
-    <string name="puzzle_ascending">Rätsel-Nr. (aufsteigend)</string>
-    <string name="puzzle_descending">Rätsel-Nr. (absteigend)</string>
-    <string name="playing_time_fastest">Spielzeit (kürzeste zuerst)</string>
-    <string name="playing_time_longest">Spielzeit (längste zuerst)</string>
-    <string name="recently_played">Zuletzt gespielt</string>
-    <string name="difficulty_rating_highest_first">Schwierigkeit (höchste zuerst)</string>
-    <string name="difficulty_rating_lowest_first">Schwierigkeit (niedrigste zuerst)</string>
-    <string name="solved_puzzles_first">Gelöste Rätsel zuerst</string>
-    <string name="unsolved_puzzles_first">Ungelöste Rätsel zuerst</string>
+    <string name="sort_puzzle_number">Rätsel-Nr.</string>
+    <string name="sort_ascending">Aufsteigend</string>
+    <string name="sort_descending">Absteigend</string>
     <string name="export_folder_puzzles">Rätsel des Ordners exportieren</string>
     <string name="loading_puzzles">Rätsel werden geladen...</string>
     <string name="reset_folder_progress">Fortschritt des Ordners zurücksetzen</string>
@@ -1036,8 +1030,6 @@
     <string name="hint_detail_level_cell_coordinates">Detailstufe 3 von 4: Zellkoordinaten</string>
     <string name="hint_detail_level_full_deduction">Detailstufe 4 von 4: Vollständige Herleitung</string>
     <string name="puzzle_generic_title">Rätsel</string>
-    <string name="sort_folders_name_ascending">Ordner nach Name sortieren (A–Z)</string>
-    <string name="sort_folders_name_descending">Ordner nach Name sortieren (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d gelöst (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d in Bearbeitung</item>
@@ -1067,8 +1059,6 @@
     <string name="move_right_on_insert_off">Nach Eingabe nach rechts springen: Aus</string>
     <string name="move_right_on_insert_on">Nach Eingabe nach rechts springen: An</string>
     <string name="highlight_wrong_values_mistakes_summary">Jeder Wert, der nicht mit der Lösung des Rätsels übereinstimmt, auch ohne sichtbaren Konflikt</string>
-    <string name="newest_first">Neueste zuerst</string>
-    <string name="oldest_first">Älteste zuerst</string>
     <string name="highlight_wrong_values_off_summary">Falsche Werte werden nicht hervorgehoben</string>
     <string name="pencil_marks_title">Kandidaten</string>
     <string name="secondary_pencil_marks_summary">Zusätzliche Kandidaten entlang der Zellränder</string>

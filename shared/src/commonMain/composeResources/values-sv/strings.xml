@@ -774,15 +774,9 @@
     <string name="play_again">Spela igen</string>
     <string name="game_paused">Spelet är pausat</string>
     <string name="board_hidden_while_clock_is_stopped">Brädet är dolt medan klockan är stoppad.</string>
-    <string name="puzzle_ascending">Pussel # (stigande)</string>
-    <string name="puzzle_descending">Pussel # (fallande)</string>
-    <string name="playing_time_fastest">Speltid (snabbast)</string>
-    <string name="playing_time_longest">Speltid (längst)</string>
-    <string name="recently_played">Senast spelade</string>
-    <string name="difficulty_rating_highest_first">Svårighetsgrad (högst först)</string>
-    <string name="difficulty_rating_lowest_first">Svårighetsgrad (lägst först)</string>
-    <string name="solved_puzzles_first">Lösta pussel först</string>
-    <string name="unsolved_puzzles_first">Olösta pussel först</string>
+    <string name="sort_puzzle_number">Pussel #</string>
+    <string name="sort_ascending">Stigande</string>
+    <string name="sort_descending">Fallande</string>
     <string name="export_folder_puzzles">Exportera mappens pussel</string>
     <string name="loading_puzzles">Läser in pussel...</string>
     <string name="reset_folder_progress">Återställ mappens framsteg</string>
@@ -1038,8 +1032,6 @@
     <string name="hint_detail_level_cell_coordinates">Detaljnivå 3 av 4: Cellkoordinater</string>
     <string name="hint_detail_level_full_deduction">Detaljnivå 4 av 4: Fullständig slutledning</string>
     <string name="puzzle_generic_title">Pussel</string>
-    <string name="sort_folders_name_ascending">Sortera mappar efter namn (A–Ö)</string>
-    <string name="sort_folders_name_descending">Sortera mappar efter namn (Ö–A)</string>
     <string name="folder_progress_count">%1$d / %2$d lösta (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d pågår</item>
@@ -1069,8 +1061,6 @@
     <string name="move_right_on_insert_off">Flytta åt höger vid inmatning av värde: Av</string>
     <string name="move_right_on_insert_on">Flytta åt höger vid inmatning av värde: På</string>
     <string name="highlight_wrong_values_mistakes_summary">Alla värden som inte stämmer med pusslets lösning, även utan synlig konflikt</string>
-    <string name="newest_first">Nyaste först</string>
-    <string name="oldest_first">Äldsta först</string>
     <string name="highlight_wrong_values_off_summary">Felaktiga värden markeras inte</string>
     <string name="pencil_marks_title">Blyertsmarkeringar</string>
     <string name="secondary_pencil_marks_summary">Extra blyertsmarkeringar längs cellens kanter</string>

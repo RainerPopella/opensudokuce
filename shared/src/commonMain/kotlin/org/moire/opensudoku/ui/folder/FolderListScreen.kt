@@ -72,10 +72,14 @@ import opensudoku.shared.generated.resources.solved
 import opensudoku.shared.generated.resources.sort_folders_by_folder_date
 import opensudoku.shared.generated.resources.sort_folders_by_name
 import opensudoku.shared.generated.resources.whats_new
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.gui.settings.FolderSortField
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.common.SortDirectionMenuItems
+import org.moire.opensudoku.ui.common.SortMenuItem
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.classic_archives_and_advanced_solving_techniques
@@ -94,8 +98,6 @@ import opensudoku.shared.generated.resources.enter_new_folder_name
 import opensudoku.shared.generated.resources.folder_progress_count
 import opensudoku.shared.generated.resources.puzzles_in_progress_count
 import opensudoku.shared.generated.resources.reset_folder_puzzles_confirmation
-import opensudoku.shared.generated.resources.sort_folders_name_ascending
-import opensudoku.shared.generated.resources.sort_folders_name_descending
 import opensudoku.shared.generated.resources.sort_folders_order_added
 
 @Composable
@@ -133,9 +135,9 @@ fun FolderListScreen(
         when (sortOption) {
             FolderSortOption.NAME_ASC -> folders.sortedBy { it.name.lowercase() }
             FolderSortOption.NAME_DESC -> folders.sortedByDescending { it.name.lowercase() }
-            FolderSortOption.PROGRESS_DESC -> folders.sortedByDescending {
-                if (it.puzzleCount > 0) it.solvedCount.toFloat() / it.puzzleCount else 0f
-            }
+            FolderSortOption.PROGRESS_ASC -> folders.sortedBy { it.solvedShare }
+            FolderSortOption.PROGRESS_DESC -> folders.sortedByDescending { it.solvedShare }
+            FolderSortOption.PUZZLES_COUNT_ASC -> folders.sortedBy { it.puzzleCount }
             FolderSortOption.PUZZLES_COUNT_DESC -> folders.sortedByDescending { it.puzzleCount }
             FolderSortOption.DATE_CREATED_DESC -> folders.sortedByDescending { it.created }
             FolderSortOption.DATE_CREATED_ASC -> folders.sortedBy { it.created }
@@ -164,59 +166,23 @@ fun FolderListScreen(
                             Text(text = "⇅", fontSize = 18.sp, color = colors.keypadButtonContent)
                         }
 
+                        // The menu stays open, so the field and the direction can be set in one go.
+                        fun changeSort(option: FolderSortOption) {
+                            sortOption = option
+                            onSortOptionChanged(option)
+                        }
                         DropdownMenu(
                             expanded = showSortMenu,
-                            onDismissRequest = { showSortMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
+                            onDismissRequest = { showSortMenu = false }
                         ) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.sort_folders_order_added)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.ID_ASC
-                                    onSortOptionChanged(FolderSortOption.ID_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.sort_folders_name_ascending)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.NAME_ASC
-                                    onSortOptionChanged(FolderSortOption.NAME_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.sort_folders_name_descending)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.NAME_DESC
-                                    onSortOptionChanged(FolderSortOption.NAME_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.solved)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.PROGRESS_DESC
-                                    onSortOptionChanged(FolderSortOption.PROGRESS_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.total_puzzles)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.PUZZLES_COUNT_DESC
-                                    onSortOptionChanged(FolderSortOption.PUZZLES_COUNT_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.sort_folders_by_folder_date)) },
-                                onClick = {
-                                    sortOption = FolderSortOption.DATE_CREATED_DESC
-                                    onSortOptionChanged(FolderSortOption.DATE_CREATED_DESC)
-                                    showSortMenu = false
-                                }
-                            )
+                            FolderSortField.entries.forEach { field ->
+                                SortMenuItem(
+                                    text = stringResource(field.label),
+                                    isSelected = sortOption.field == field,
+                                    onClick = { changeSort(FolderSortOption.of(field, sortOption.isAscending)) }
+                                )
+                            }
+                            SortDirectionMenuItems(sortOption.isAscending) { changeSort(FolderSortOption.of(sortOption.field, it)) }
                         }
                     }
 
@@ -753,3 +719,15 @@ private fun CommunitySourceCard(
         }
     }
 }
+
+private val FolderInfo.solvedShare: Float
+    get() = if (puzzleCount > 0) solvedCount.toFloat() / puzzleCount else 0f
+
+private val FolderSortField.label: StringResource
+    get() = when (this) {
+        FolderSortField.ORDER_ADDED -> Res.string.sort_folders_order_added
+        FolderSortField.NAME -> Res.string.sort_folders_by_name
+        FolderSortField.SOLVED -> Res.string.solved
+        FolderSortField.PUZZLE_COUNT -> Res.string.total_puzzles
+        FolderSortField.DATE -> Res.string.sort_folders_by_folder_date
+    }

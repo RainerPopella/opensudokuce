@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.nextstep.HintLevels
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
@@ -155,6 +156,9 @@ import opensudoku.shared.generated.resources.select_digit_first_then_tap_cells_t
 import opensudoku.shared.generated.resources.select_symbol_set_used_to_represent_digits_1_through_9
 import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.show_counts_of_remaining_digits_below_keypad
+import opensudoku.shared.generated.resources.show_number_totals_summary
+import opensudoku.shared.generated.resources.digit_count_placed
+import opensudoku.shared.generated.resources.digit_count_remaining
 import opensudoku.shared.generated.resources.show_hint_recommendations_and_solving_guidance_during_gameplay
 import opensudoku.shared.generated.resources.show_hints
 import opensudoku.shared.generated.resources.show_hints_summary
@@ -241,8 +245,8 @@ fun SettingsScreen(
     var showMistakes by remember {
         mutableStateOf(settingsRepository?.isShowMistakeCounter ?: true)
     }
-    var showNumberTotals by remember {
-        mutableStateOf(settingsRepository?.isShowNumberTotals ?: false)
+    var digitCountMode by remember {
+        mutableStateOf(settingsRepository?.digitCountMode ?: DigitCountMode.OFF)
     }
     var highlightTouched by remember {
         mutableStateOf(settingsRepository?.highlightTouchedCell ?: true)
@@ -824,13 +828,22 @@ fun SettingsScreen(
             }
 
             item {
-                SettingSwitchRow(
+                SegmentedPickerRow(
                     title = stringResource(Res.string.show_number_totals),
-                    subtitle = stringResource(Res.string.show_counts_of_remaining_digits_below_keypad),
-                    checked = showNumberTotals,
-                    onCheckedChange = { checked ->
-                        showNumberTotals = checked
-                        settingsRepository?.isShowNumberTotals = checked
+                    selectedDescription = when (digitCountMode) {
+                        DigitCountMode.OFF -> null
+                        DigitCountMode.PLACED -> stringResource(Res.string.show_number_totals_summary)
+                        DigitCountMode.REMAINING -> stringResource(Res.string.show_counts_of_remaining_digits_below_keypad)
+                    },
+                    options = listOf(
+                        DigitCountMode.OFF to stringResource(Res.string.secondary_marks_off),
+                        DigitCountMode.PLACED to stringResource(Res.string.digit_count_placed),
+                        DigitCountMode.REMAINING to stringResource(Res.string.digit_count_remaining)
+                    ),
+                    selected = digitCountMode,
+                    onSelectedChange = { newMode ->
+                        digitCountMode = newMode
+                        settingsRepository?.digitCountMode = newMode
                         onSettingsChanged()
                     }
                 )

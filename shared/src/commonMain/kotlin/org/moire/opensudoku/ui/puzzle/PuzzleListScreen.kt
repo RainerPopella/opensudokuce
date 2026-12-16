@@ -70,9 +70,12 @@ import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
 import org.moire.opensudoku.gui.settings.PuzzleListItem
+import org.moire.opensudoku.gui.settings.PuzzleSortField
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
+import org.moire.opensudoku.ui.common.SortDirectionMenuItems
+import org.moire.opensudoku.ui.common.SortMenuItem
 import org.moire.opensudoku.ui.dialog.CopyToClipboardDialog
 import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
@@ -83,14 +86,13 @@ import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 import org.moire.opensudoku.ui.common.localizedUiMessageText
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.copy_to_clipboard
 import opensudoku.shared.generated.resources.delete
 import opensudoku.shared.generated.resources.delete_puzzle_2
 import opensudoku.shared.generated.resources.difficulty_rating_details
-import opensudoku.shared.generated.resources.difficulty_rating_highest_first
-import opensudoku.shared.generated.resources.difficulty_rating_lowest_first
 import opensudoku.shared.generated.resources.edit_note_2
 import opensudoku.shared.generated.resources.edit_puzzle_2
 import opensudoku.shared.generated.resources.export_folder_puzzles
@@ -100,13 +102,6 @@ import opensudoku.shared.generated.resources.import_puzzles
 import opensudoku.shared.generated.resources.loading_puzzles
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.paste_puzzle
-import opensudoku.shared.generated.resources.playing_time_fastest
-import opensudoku.shared.generated.resources.playing_time_longest
-import opensudoku.shared.generated.resources.newest_first
-import opensudoku.shared.generated.resources.oldest_first
-import opensudoku.shared.generated.resources.puzzle_ascending
-import opensudoku.shared.generated.resources.puzzle_descending
-import opensudoku.shared.generated.resources.recently_played
 import opensudoku.shared.generated.resources.reset
 import opensudoku.shared.generated.resources.reset_all
 import opensudoku.shared.generated.resources.reset_all_puzzles_2
@@ -114,8 +109,6 @@ import opensudoku.shared.generated.resources.reset_folder_progress
 import opensudoku.shared.generated.resources.reset_puzzle_2
 import opensudoku.shared.generated.resources.reset_puzzle_confirm_detailed
 import opensudoku.shared.generated.resources.scan_puzzle_2
-import opensudoku.shared.generated.resources.solved_puzzles_first
-import opensudoku.shared.generated.resources.unsolved_puzzles_first
 import opensudoku.shared.generated.resources.with_hints_2
 import opensudoku.shared.generated.resources.with_mistakes_2
 import opensudoku.shared.generated.resources.all_items_count
@@ -128,6 +121,13 @@ import opensudoku.shared.generated.resources.delete_puzzle_number_title
 import opensudoku.shared.generated.resources.mistakes_and_hints_count
 import opensudoku.shared.generated.resources.no_puzzles_in_folder
 import opensudoku.shared.generated.resources.no_puzzles_match_filter
+import opensudoku.shared.generated.resources.clear_filters
+import opensudoku.shared.generated.resources.sort_creation_date
+import opensudoku.shared.generated.resources.sort_puzzle_number
+import opensudoku.shared.generated.resources.sort_play_time
+import opensudoku.shared.generated.resources.sort_last_played
+import opensudoku.shared.generated.resources.difficulty_rating
+import opensudoku.shared.generated.resources.status
 import opensudoku.shared.generated.resources.not_started_items_count
 import opensudoku.shared.generated.resources.note_updated
 import opensudoku.shared.generated.resources.pasted_one_puzzle_from_clipboard
@@ -246,98 +246,24 @@ fun PuzzleListScreen(
                             Text(text = "⇅", fontSize = 18.sp, color = colors.keypadButtonContent)
                         }
 
+                        // The menu stays open, so the field and the direction can be set in one go.
+                        fun changeSort(option: PuzzleSortOption) {
+                            sortOption = option
+                            onSortOptionChanged(option)
+                        }
                         DropdownMenu(
                             expanded = showSortMenu,
                             onDismissRequest = { showSortMenu = false }
                         ) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.newest_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.CREATED_DESC
-                                    onSortOptionChanged(PuzzleSortOption.CREATED_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.oldest_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.CREATED_ASC
-                                    onSortOptionChanged(PuzzleSortOption.CREATED_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.puzzle_ascending)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.NUMBER_ASC
-                                    onSortOptionChanged(PuzzleSortOption.NUMBER_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.puzzle_descending)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.NUMBER_DESC
-                                    onSortOptionChanged(PuzzleSortOption.NUMBER_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.playing_time_fastest)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.TIME_ASC
-                                    onSortOptionChanged(PuzzleSortOption.TIME_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.playing_time_longest)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.TIME_DESC
-                                    onSortOptionChanged(PuzzleSortOption.TIME_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.recently_played)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.LAST_PLAYED_DESC
-                                    onSortOptionChanged(PuzzleSortOption.LAST_PLAYED_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.difficulty_rating_highest_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.RATING_DESC
-                                    onSortOptionChanged(PuzzleSortOption.RATING_DESC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.difficulty_rating_lowest_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.RATING_ASC
-                                    onSortOptionChanged(PuzzleSortOption.RATING_ASC)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.solved_puzzles_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.STATUS_SOLVED_FIRST
-                                    onSortOptionChanged(PuzzleSortOption.STATUS_SOLVED_FIRST)
-                                    showSortMenu = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.unsolved_puzzles_first)) },
-                                onClick = {
-                                    sortOption = PuzzleSortOption.STATUS_UNSOLVED_FIRST
-                                    onSortOptionChanged(PuzzleSortOption.STATUS_UNSOLVED_FIRST)
-                                    showSortMenu = false
-                                }
-                            )
+                            PuzzleSortField.entries.forEach { field ->
+                                SortMenuItem(
+                                    text = stringResource(field.label),
+                                    isSelected = sortOption.field == field,
+                                    isEnabled = field.isUsefulFor(statusFilter),
+                                    onClick = { changeSort(PuzzleSortOption.of(field, sortOption.isAscending)) }
+                                )
+                            }
+                            SortDirectionMenuItems(sortOption.isAscending) { changeSort(PuzzleSortOption.of(sortOption.field, it)) }
                         }
                     }
 
@@ -576,13 +502,31 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(
-                            if (puzzles.isEmpty()) Res.string.no_puzzles_in_folder else Res.string.no_puzzles_match_filter
-                        ),
-                        color = colors.keypadButtonContent.copy(alpha = 0.6f),
-                        fontSize = 15.sp
-                    )
+                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+                    val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = stringResource(
+                                if (isHiddenByFilter) Res.string.no_puzzles_match_filter else Res.string.no_puzzles_in_folder
+                            ),
+                            color = colors.keypadButtonContent.copy(alpha = 0.6f),
+                            fontSize = 15.sp
+                        )
+                        if (isHiddenByFilter) {
+                            TextButton(
+                                onClick = {
+                                    statusFilter = PuzzleStatusFilter.ALL
+                                    filterWithMistakes = false
+                                    filterWithHints = false
+                                    onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                                    onFilterWithMistakesChanged(false)
+                                    onFilterWithHintsChanged(false)
+                                }
+                            ) {
+                                Text(stringResource(Res.string.clear_filters), color = colors.activeModeBackground)
+                            }
+                        }
+                    }
                 }
             } else {
                 val lazyListState = rememberLazyListState()
@@ -805,6 +749,16 @@ fun PuzzleListScreen(
         )
     }
 }
+
+private val PuzzleSortField.label: StringResource
+    get() = when (this) {
+        PuzzleSortField.CREATED -> Res.string.sort_creation_date
+        PuzzleSortField.NUMBER -> Res.string.sort_puzzle_number
+        PuzzleSortField.PLAY_TIME -> Res.string.sort_play_time
+        PuzzleSortField.LAST_PLAYED -> Res.string.sort_last_played
+        PuzzleSortField.DIFFICULTY -> Res.string.difficulty_rating
+        PuzzleSortField.STATUS -> Res.string.status
+    }
 
 /** A filter. Square corners mark an [isIndependent] on/off filter, round ones a choice of one status. */
 @Composable

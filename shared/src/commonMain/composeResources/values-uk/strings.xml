@@ -756,15 +756,9 @@
     <string name="play_again">Грати ще раз</string>
     <string name="game_paused">Гру призупинено</string>
     <string name="board_hidden_while_clock_is_stopped">Поле приховано, поки годинник зупинено.</string>
-    <string name="puzzle_ascending">Пазл № (за зростанням)</string>
-    <string name="puzzle_descending">Пазл № (за спаданням)</string>
-    <string name="playing_time_fastest">Час гри (найшвидші)</string>
-    <string name="playing_time_longest">Час гри (найдовші)</string>
-    <string name="recently_played">Нещодавні ігри</string>
-    <string name="difficulty_rating_highest_first">Оцінка складності (спочатку найвища)</string>
-    <string name="difficulty_rating_lowest_first">Оцінка складності (спочатку найнижча)</string>
-    <string name="solved_puzzles_first">Спочатку розв'язані пазли</string>
-    <string name="unsolved_puzzles_first">Спочатку нерозв'язані пазли</string>
+    <string name="sort_puzzle_number">Пазл №</string>
+    <string name="sort_ascending">За зростанням</string>
+    <string name="sort_descending">За спаданням</string>
     <string name="scan_puzzle_2">Сканувати пазл</string>
     <string name="export_folder_puzzles">Експортувати пазли папки</string>
     <string name="reset_all_puzzles_2">Скинути всі пазли</string>
@@ -1061,8 +1055,6 @@
     <string name="hint_detail_level_cell_coordinates">Рівень деталізації 3 з 4: координати клітинок</string>
     <string name="hint_detail_level_full_deduction">Рівень деталізації 4 з 4: повний висновок</string>
     <string name="puzzle_generic_title">Пазл</string>
-    <string name="sort_folders_name_ascending">Сортувати папки за назвою (А–Я)</string>
-    <string name="sort_folders_name_descending">Сортувати папки за назвою (Я–А)</string>
     <string name="folder_progress_count">Розв'язано %1$d / %2$d (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d у процесі</item>
@@ -1095,8 +1087,6 @@
     <string name="move_right_on_insert_off">Перехід праворуч після введення значення: Вимк.</string>
     <string name="move_right_on_insert_on">Перехід праворуч після введення значення: Увімк.</string>
     <string name="highlight_wrong_values_mistakes_summary">Будь-яке значення, що не збігається з розв’язком пазла, навіть без видимого конфлікту</string>
-    <string name="newest_first">Спочатку нові</string>
-    <string name="oldest_first">Спочатку старі</string>
     <string name="highlight_wrong_values_off_summary">Неправильні значення не підсвічуються</string>
     <string name="pencil_marks_title">Позначки</string>
     <string name="secondary_pencil_marks_summary">Додаткові позначки вздовж країв клітинки</string>

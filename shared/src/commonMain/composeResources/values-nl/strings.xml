@@ -768,15 +768,9 @@
     <string name="play_again">Opnieuw spelen</string>
     <string name="game_paused">Spel gepauzeerd</string>
     <string name="board_hidden_while_clock_is_stopped">Het bord is verborgen zolang de klok stilstaat.</string>
-    <string name="puzzle_ascending">Puzzel # (oplopend)</string>
-    <string name="puzzle_descending">Puzzel # (aflopend)</string>
-    <string name="playing_time_fastest">Speeltijd (snelste eerst)</string>
-    <string name="playing_time_longest">Speeltijd (langste eerst)</string>
-    <string name="recently_played">Onlangs gespeeld</string>
-    <string name="difficulty_rating_highest_first">Moeilijkheidsbeoordeling (hoogste eerst)</string>
-    <string name="difficulty_rating_lowest_first">Moeilijkheidsbeoordeling (laagste eerst)</string>
-    <string name="solved_puzzles_first">Opgeloste puzzels eerst</string>
-    <string name="unsolved_puzzles_first">Onopgeloste puzzels eerst</string>
+    <string name="sort_puzzle_number">Puzzel #</string>
+    <string name="sort_ascending">Oplopend</string>
+    <string name="sort_descending">Aflopend</string>
     <string name="export_folder_puzzles">Puzzels uit map exporteren</string>
     <string name="loading_puzzles">Puzzels laden...</string>
     <string name="reset_folder_progress">Voortgang van map resetten</string>
@@ -1036,8 +1030,6 @@
     <string name="hint_detail_level_cell_coordinates">Detailniveau 3 van 4: Vakjescoördinaten</string>
     <string name="hint_detail_level_full_deduction">Detailniveau 4 van 4: Volledige afleiding</string>
     <string name="puzzle_generic_title">Puzzel</string>
-    <string name="sort_folders_name_ascending">Mappen sorteren op naam (A–Z)</string>
-    <string name="sort_folders_name_descending">Mappen sorteren op naam (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d opgelost (%3$s)</string>
     <plurals name="puzzles_in_progress_count">
         <item quantity="one">%1$d bezig</item>
@@ -1067,8 +1059,6 @@
     <string name="move_right_on_insert_off">Naar rechts na invoeren van waarde: Uit</string>
     <string name="move_right_on_insert_on">Naar rechts na invoeren van waarde: Aan</string>
     <string name="highlight_wrong_values_mistakes_summary">Elke waarde die niet overeenkomt met de oplossing van de puzzel, ook zonder zichtbaar conflict</string>
-    <string name="newest_first">Nieuwste eerst</string>
-    <string name="oldest_first">Oudste eerst</string>
     <string name="highlight_wrong_values_off_summary">Onjuiste waarden worden niet geaccentueerd</string>
     <string name="pencil_marks_title">Kandidaten</string>
     <string name="secondary_pencil_marks_summary">Extra kandidaten langs de randen van de cel</string>

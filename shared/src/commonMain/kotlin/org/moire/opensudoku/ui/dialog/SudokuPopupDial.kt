@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.game.Cell
 import org.moire.opensudoku.ui.board.getCellTintColor
 import org.moire.opensudoku.ui.control.SudokuEditMode
@@ -71,7 +72,7 @@ fun SudokuPopupDial(
     editMode: SudokuEditMode,
     boardVersion: Int = 0,
     digitsPlacedCount: Map<Int, Int> = emptyMap(),
-    showDigitCount: Boolean = false,
+    digitCountMode: DigitCountMode = DigitCountMode.OFF,
     highlightCompletedValues: Boolean = true,
     isColoringEnabled: Boolean = true,
     isDoubleMarksEnabled: Boolean = true,
@@ -205,7 +206,7 @@ fun SudokuPopupDial(
                                 selectedFont = selectedFont,
                                 isSelected = isSelected,
                                 isCompleted = isCompleted,
-                                remainingCount = if (showDigitCount && editMode != SudokuEditMode.COLOR) 9 - placed else null,
+                                digitCount = if (editMode != SudokuEditMode.COLOR) digitCountMode.countFor(placed) else null,
                                 colorTint = colorTint,
                                 onClick = { onDigitSelected(digit) }
                             )
@@ -311,7 +312,7 @@ private fun DialButton(
     isSelected: Boolean,
     isCompleted: Boolean,
     isDimmed: Boolean = false,
-    remainingCount: Int?,
+    digitCount: Int?,
     colorTint: Color? = null,
     onClick: () -> Unit
 ) {
@@ -367,9 +368,9 @@ private fun DialButton(
                 fontWeight = FontWeight.Bold,
                 color = textColor
             )
-            if (remainingCount != null && remainingCount in 1..8) {
+            if (digitCount != null && digitCount in 1..8) {
                 Text(
-                    text = "$remainingCount",
+                    text = "$digitCount",
                     fontSize = 12.sp,
                     lineHeight = 13.sp,
                     color = textColor

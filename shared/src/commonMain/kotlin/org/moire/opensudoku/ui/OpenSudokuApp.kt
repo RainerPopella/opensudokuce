@@ -44,6 +44,7 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.getTimestamp
+import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.TapSafetyZone
@@ -1258,7 +1259,7 @@ private fun PlayScreenContainer(
 
     val showTime = settingsRepository?.isShowTime ?: true
     val showMistakes = settingsRepository?.isShowMistakeCounter ?: true
-    val showNumberTotals = settingsRepository?.isShowNumberTotals ?: false
+    val digitCountMode = settingsRepository?.digitCountMode ?: DigitCountMode.OFF
     val bellEnabled = settingsRepository?.bellEnabled ?: false
     val isHapticEnabled = settingsRepository?.isHapticFeedbackEnabled ?: true
     val screenBorderSize = settingsRepository?.screenBorderSize ?: 0
@@ -1281,7 +1282,7 @@ private fun PlayScreenContainer(
         gameState = gameState,
         showTime = showTime,
         showMistakes = showMistakes,
-        showNumberTotals = showNumberTotals,
+        digitCountMode = digitCountMode,
         bellEnabled = bellEnabled,
         isHapticFeedbackEnabled = isHapticEnabled,
         screenBorderSize = screenBorderSize,
