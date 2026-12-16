@@ -51,6 +51,7 @@ import org.moire.opensudoku.gui.settings.TapSafetyZoneMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
+import org.moire.opensudoku.gui.settings.PuzzleListItem
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.maintenance.IdleMaintenanceRunner
@@ -523,6 +524,10 @@ fun OpenSudokuApp(
                     mutableStateOf(settingsRepository?.puzzleSortOption ?: PuzzleSortOption.CREATED_DESC)
                 }
 
+                var visibleItems by remember(settingsRepository, settingsVersion) {
+                    mutableStateOf(settingsRepository?.visiblePuzzleListItems ?: PuzzleListItem.entries.toSet())
+                }
+
                 var loadedPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
                     mutableStateOf<List<SudokuGame>>(emptyList())
                 }
@@ -624,8 +629,11 @@ fun OpenSudokuApp(
                         filterWithHints = withHints
                         settingsRepository?.isShowWithHints = withHints
                     },
-                    showTime = settingsRepository?.isShowTime ?: true,
-                    showMistakes = settingsRepository?.isShowMistakeCounter ?: true,
+                    visibleItems = visibleItems,
+                    onItemVisibilityChanged = { item, isVisible ->
+                        visibleItems = if (isVisible) visibleItems + item else visibleItems - item
+                        settingsRepository?.setPuzzleListItemVisible(item, isVisible)
+                    },
                     onPuzzleClicked = { puzzleId ->
                         navController.navigateTo(Screen.Play(puzzleId))
                     },

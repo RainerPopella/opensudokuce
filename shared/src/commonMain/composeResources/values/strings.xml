@@ -1269,6 +1269,12 @@ zatrit
     <string name="theme_paper_dark">Paper Dark</string>
     <string name="theme_graph_paper_dark">Graph Paper Dark</string>
     <string name="theme_high_contrast_dark">High Contrast Dark</string>
+    <string name="customize_list">Customize List</string>
+    <string name="show_on_the_list">Show on the List</string>
+    <string name="board_thumbnail">Board Thumbnail</string>
+    <string name="difficulty_rating_item">Difficulty Rating</string>
+    <string name="puzzle_note_item">Note</string>
+    <string name="mistakes_and_hints_item">Mistakes and Hints</string>
     <string name="low_contrast_title">Low Contrast</string>
     <string name="low_contrast_colors">These custom theme colors may be hard to read, because they are too similar to their background:</string>
     <string name="low_contrast_fix_question">Do you want the text colors to be fixed automatically?</string>

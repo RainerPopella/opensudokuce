@@ -20,6 +20,7 @@ import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.PuzzleListItem
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
@@ -496,6 +497,23 @@ class GameSettingsRepository(val settings: Settings) {
     var puzzleSortOption: PuzzleSortOption
         get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.CREATED_DESC.name))
         set(value) = settings.putString(PUZZLE_SORT_OPTION, value.name)
+
+    /** Details shown in the puzzle list rows. */
+    val visiblePuzzleListItems: Set<PuzzleListItem>
+        get() = PuzzleListItem.entries.filterTo(mutableSetOf()) {
+            settings.getBoolean(it.preferenceKey, isShownByDefault(it))
+        }
+
+    fun setPuzzleListItemVisible(item: PuzzleListItem, isVisible: Boolean) {
+        settings.putBoolean(item.preferenceKey, isVisible)
+    }
+
+    /** Until chosen for the list, the playing time follows the gameplay setting that shows it during play. */
+    private fun isShownByDefault(item: PuzzleListItem): Boolean = when (item) {
+        PuzzleListItem.THUMBNAIL, PuzzleListItem.SUID, PuzzleListItem.MISTAKES_AND_HINTS -> false
+        PuzzleListItem.PLAYING_TIME -> isShowTime
+        else -> true
+    }
 
     var puzzleStatusFilter: PuzzleStatusFilter
         get() = PuzzleStatusFilter.fromName(settings.getString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.ALL.name))

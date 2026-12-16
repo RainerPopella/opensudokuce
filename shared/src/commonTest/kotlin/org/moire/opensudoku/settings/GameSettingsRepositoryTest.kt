@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.settings
 
+import org.moire.opensudoku.gui.settings.PuzzleListItem
 import com.russhwolf.settings.MapSettings
 import io.kotest.matchers.shouldBe
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
@@ -306,5 +307,23 @@ class GameSettingsRepositoryTest {
         repository.getLastHintLevel(puzzleId) shouldBe null
         repository.getLastHintSignature(puzzleId) shouldBe null
         repository.getLastHintBoardSnapshot(puzzleId) shouldBe null
+    }
+
+    @Test
+    fun puzzleListItemsHaveDefaultsAndAreStored() {
+        val settings = com.russhwolf.settings.MapSettings()
+        val repository = GameSettingsRepository(settings)
+
+        val hiddenByDefault = setOf(PuzzleListItem.THUMBNAIL, PuzzleListItem.SUID, PuzzleListItem.MISTAKES_AND_HINTS)
+        repository.visiblePuzzleListItems shouldBe PuzzleListItem.entries.toSet() - hiddenByDefault
+
+        repository.isShowTime = false
+        (PuzzleListItem.PLAYING_TIME in repository.visiblePuzzleListItems) shouldBe false
+
+        repository.setPuzzleListItemVisible(PuzzleListItem.PLAYING_TIME, true)
+        repository.setPuzzleListItemVisible(PuzzleListItem.THUMBNAIL, true)
+        repository.setPuzzleListItemVisible(PuzzleListItem.LAST_PLAYED, false)
+        GameSettingsRepository(settings).visiblePuzzleListItems shouldBe PuzzleListItem.entries.toSet() - PuzzleListItem.SUID -
+                PuzzleListItem.LAST_PLAYED - PuzzleListItem.MISTAKES_AND_HINTS
     }
 }

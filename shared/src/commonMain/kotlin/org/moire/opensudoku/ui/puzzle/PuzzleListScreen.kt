@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,11 +63,13 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.formatDateTime
 import org.moire.opensudoku.game.io.ParsedPuzzle
 import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.ui.dialog.PuzzleDetailsDialog
 import org.moire.opensudoku.game.nextstep.StrategyIds
 import org.moire.opensudoku.game.nextstep.StrategyLevelIds
+import org.moire.opensudoku.gui.settings.PuzzleListItem
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
@@ -118,6 +121,8 @@ import opensudoku.shared.generated.resources.with_mistakes_2
 import opensudoku.shared.generated.resources.all_items_count
 import opensudoku.shared.generated.resources.all_puzzles_in_folder_reset
 import opensudoku.shared.generated.resources.copied_to_clipboard
+import opensudoku.shared.generated.resources.customize_list
+import opensudoku.shared.generated.resources.last_played_at
 import opensudoku.shared.generated.resources.delete_puzzle_from_folder_confirmation
 import opensudoku.shared.generated.resources.delete_puzzle_number_title
 import opensudoku.shared.generated.resources.mistakes_and_hints_count
@@ -159,8 +164,8 @@ fun PuzzleListScreen(
     onFilterWithMistakesChanged: (Boolean) -> Unit = {},
     initialFilterWithHints: Boolean = false,
     onFilterWithHintsChanged: (Boolean) -> Unit = {},
-    showTime: Boolean = true,
-    showMistakes: Boolean = true,
+    visibleItems: Set<PuzzleListItem> = PuzzleListItem.entries.toSet(),
+    onItemVisibilityChanged: (PuzzleListItem, Boolean) -> Unit = { _, _ -> },
     onPuzzleClicked: (Long) -> Unit,
     onCreatePuzzle: () -> Unit = {},
     onEditPuzzle: (Long) -> Unit = {},
@@ -201,6 +206,7 @@ fun PuzzleListScreen(
     var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var editingNotePuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var copyingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var showCustomizeListDialog by remember { mutableStateOf(false) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
     var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
@@ -219,6 +225,7 @@ fun PuzzleListScreen(
     val notStartedCount = if (folderInfo != null) (totalCount - solvedCount - playingCount) else remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
 
     val filteredAndSortedPuzzles = puzzles
+    val filterScrollState = rememberScrollState()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -424,6 +431,13 @@ fun PuzzleListScreen(
                                     onExportFolder()
                                 }
                             )
+                            DropdownMenuItem(
+                                text = { Text("👁  " + stringResource(Res.string.customize_list)) },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    showCustomizeListDialog = true
+                                }
+                            )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                             DropdownMenuItem(
                                 text = { Text("🔄  " + stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
@@ -470,12 +484,13 @@ fun PuzzleListScreen(
 
             val displayTotalCount = folderInfo?.puzzleCount ?: totalPuzzleCount
 
-            if (!isLoading) {
+            // Stays in place while a changed filter reloads the list
+            if (!isLoading || folderInfo != null) {
                 // Horizontal Filter Chips Row
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
+                        .horizontalScroll(filterScrollState)
                         .padding(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -513,8 +528,9 @@ fun PuzzleListScreen(
                         }
                     )
 
-                    // Optional refine toggles
+                    // Independent on/off filters, combined with the status chosen above
                     StatusChip(
+                        isIndependent = true,
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
                         onClick = {
@@ -524,6 +540,7 @@ fun PuzzleListScreen(
                         }
                     )
                     StatusChip(
+                        isIndependent = true,
                         label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
                         onClick = {
@@ -594,8 +611,8 @@ fun PuzzleListScreen(
                         PuzzleRow(
                             game = game,
                             stringResolver = stringResolver,
-                            showTime = showTime,
-                            showMistakes = showMistakes,
+                            visibleItems = visibleItems,
+                            onSuidCalculated = { suid -> onUpdatePuzzleSuid?.invoke(game.id, suid) },
                             onClick = { onPuzzleClicked(game.id) },
                             onShowDetails = { detailsPuzzle = game },
                             onEdit = { onEditPuzzle(game.id) },
@@ -630,6 +647,14 @@ fun PuzzleListScreen(
     }
 
     // --- DIALOGS ---
+
+    if (showCustomizeListDialog) {
+        PuzzleListItemsDialog(
+            visibleItems = visibleItems,
+            onItemVisibilityChanged = onItemVisibilityChanged,
+            onDismiss = { showCustomizeListDialog = false }
+        )
+    }
 
     // Puzzle Details Dialog
     detailsPuzzle?.let { game ->
@@ -781,11 +806,13 @@ fun PuzzleListScreen(
     }
 }
 
+/** A filter. Square corners mark an [isIndependent] on/off filter, round ones a choice of one status. */
 @Composable
 private fun StatusChip(
     label: String,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    isIndependent: Boolean = false
 ) {
     val colors = LocalSudokuColors.current
 
@@ -805,7 +832,7 @@ private fun StatusChip(
             selectedContainerColor = colors.activeModeBackground,
             selectedLabelColor = getContrastingContentColor(colors.activeModeBackground)
         ),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(if (isIndependent) 4.dp else 16.dp)
     )
 }
 
@@ -813,8 +840,8 @@ private fun StatusChip(
 private fun PuzzleRow(
     game: SudokuGame,
     stringResolver: StringResolver,
-    showTime: Boolean = true,
-    showMistakes: Boolean = true,
+    visibleItems: Set<PuzzleListItem>,
+    onSuidCalculated: (String) -> Unit = {},
     onClick: () -> Unit,
     onShowDetails: () -> Unit = {},
     onEdit: () -> Unit = {},
@@ -833,10 +860,15 @@ private fun PuzzleRow(
     val seconds = totalSeconds % 60
     val timeFormatted = "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
 
+    val showStatus = PuzzleListItem.STATUS in visibleItems
+    val showTime = PuzzleListItem.PLAYING_TIME in visibleItems
+    val hasPlayingTime = game.state != SudokuGame.GAME_STATE_NOT_STARTED && !game.usedSolver()
+
     val (badgeText, badgeBg, badgeTextColor) = when (game.state) {
         SudokuGame.GAME_STATE_COMPLETED -> {
         val text = when {
             game.usedSolver() -> "⚡ " + stringResource(Res.string.puzzle_solved_solver)
+            !showStatus -> "⏱ $timeFormatted"
             showTime -> "✓ " + stringResource(Res.string.puzzle_solved_with_time, timeFormatted)
             else -> "✓ " + stringResource(Res.string.puzzle_solved)
         }
@@ -865,166 +897,194 @@ private fun PuzzleRow(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(Res.string.puzzle_number_title, game.id),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.uiText
+            if (PuzzleListItem.THUMBNAIL in visibleItems) {
+                PuzzleThumbnail(
+                    game = game,
+                    modifier = Modifier.padding(end = 12.dp).size(72.dp)
                 )
-
-                if (game.ratingLevel > 0) {
-                    val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
-                    val levelColor = when (levelEnum) {
-                        StrategyLevelIds.BASIC -> Color(0xFF2E7D32)
-                        StrategyLevelIds.INTERMEDIATE -> Color(0xFF1976D2)
-                        StrategyLevelIds.ADVANCED -> Color(0xFFE65100)
-                        StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
-                        else -> colors.activeModeBackground
-                    }
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "⭐ " + stringResource(
-                            Res.string.rating_level_value,
-                            levelEnum.getStrategyLevelName(stringResolver),
-                            game.ratingValue
-                        ) + (if (game.ratingVersion < StrategyIds.RATING_VERSION) "  🚫" else ""),
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        // Dimmed until the outdated rating is recalculated, which happens when the puzzle is opened.
-                        color = if (game.ratingVersion < StrategyIds.RATING_VERSION) levelColor.copy(alpha = 0.5f) else levelColor
-                    )
-                }
-
-                if (game.userNote.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "📝 ${game.userNote}",
-                        fontSize = 11.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.85f),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                if (showMistakes && ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0)) {
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(
-                            Res.string.mistakes_and_hints_count,
-                            game.mistakeCounter ?: 0,
-                            game.hintUsage ?: 0
-                        ),
-                        fontSize = 11.sp,
-                        color = colors.keypadButtonContent.copy(alpha = 0.6f)
-                    )
-                }
             }
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                // Status Badge
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(badgeBg)
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = badgeText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = badgeTextColor
-                    )
-                }
-
-                // Context overflow button
-                Box {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .clickable { showMenu = true },
-                        contentAlignment = Alignment.Center
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FlowRow(
+                        modifier = Modifier.weight(1f),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "⋮",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            text = stringResource(Res.string.puzzle_number_title, game.id),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.uiText
                         )
+
+                        // Status and time badge
+                        if (showStatus || (showTime && hasPlayingTime)) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(badgeBg)
+                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = badgeText,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = badgeTextColor
+                                )
+                            }
+                        }
                     }
 
-                    DropdownMenu(
-                        expanded = showMenu,
-                        onDismissRequest = { showMenu = false },
-                        modifier = Modifier.heightIn(max = 460.dp)
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.i_puzzle_details)) },
-                            onClick = {
-                                showMenu = false
-                                onShowDetails()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
-                            onClick = {
-                                showMenu = false
-                                onRate()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("📝  " + stringResource(Res.string.edit_note_2)) },
-                            onClick = {
-                                showMenu = false
-                                onEditNote()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("✏️  " + stringResource(Res.string.edit_puzzle_2)) },
-                            onClick = {
-                                showMenu = false
-                                onEdit()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
-                            onClick = {
-                                showMenu = false
-                                onExport()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
-                            onClick = {
-                                showMenu = false
-                                onCopy()
-                            }
-                        )
-                        if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                    // Context overflow button
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .clickable { showMenu = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "⋮",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false },
+                            modifier = Modifier.heightIn(max = 460.dp)
+                        ) {
                             DropdownMenuItem(
-                                text = { Text("🔄  " + stringResource(Res.string.reset_puzzle_2)) },
+                                text = { Text(stringResource(Res.string.i_puzzle_details)) },
                                 onClick = {
                                     showMenu = false
-                                    onReset()
+                                    onShowDetails()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
+                                onClick = {
+                                    showMenu = false
+                                    onRate()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📝  " + stringResource(Res.string.edit_note_2)) },
+                                onClick = {
+                                    showMenu = false
+                                    onEditNote()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("✏️  " + stringResource(Res.string.edit_puzzle_2)) },
+                                onClick = {
+                                    showMenu = false
+                                    onEdit()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
+                                onClick = {
+                                    showMenu = false
+                                    onExport()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
+                                onClick = {
+                                    showMenu = false
+                                    onCopy()
+                                }
+                            )
+                            if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
+                                DropdownMenuItem(
+                                    text = { Text("🔄  " + stringResource(Res.string.reset_puzzle_2)) },
+                                    onClick = {
+                                        showMenu = false
+                                        onReset()
+                                    }
+                                )
+                            }
+                            DropdownMenuItem(
+                                text = { Text("🗑️  " + stringResource(Res.string.delete_puzzle_2), color = Color(0xFFD32F2F)) },
+                                onClick = {
+                                    showMenu = false
+                                    onDelete()
                                 }
                             )
                         }
-                        DropdownMenuItem(
-                            text = { Text("🗑️  " + stringResource(Res.string.delete_puzzle_2), color = Color(0xFFD32F2F)) },
-                            onClick = {
-                                showMenu = false
-                                onDelete()
-                            }
+                    }
+                }
+
+                // The details use the whole width below the title and share lines where they fit
+                FlowRow(
+                    modifier = Modifier.padding(end = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (PuzzleListItem.DIFFICULTY in visibleItems && game.ratingLevel > 0) {
+                        val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
+                        val levelColor = when (levelEnum) {
+                            StrategyLevelIds.BASIC -> Color(0xFF2E7D32)
+                            StrategyLevelIds.INTERMEDIATE -> Color(0xFF1976D2)
+                            StrategyLevelIds.ADVANCED -> Color(0xFFE65100)
+                            StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
+                            else -> colors.activeModeBackground
+                        }
+                        Text(
+                            text = "⭐ " + stringResource(
+                                Res.string.rating_level_value,
+                                levelEnum.getStrategyLevelName(stringResolver),
+                                game.ratingValue
+                            ) + (if (game.ratingVersion < StrategyIds.RATING_VERSION) "  🚫" else ""),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            // Dimmed until the outdated rating is recalculated, which happens when the puzzle is opened.
+                            color = if (game.ratingVersion < StrategyIds.RATING_VERSION) levelColor.copy(alpha = 0.5f) else levelColor
                         )
                     }
+
+                    if (PuzzleListItem.MISTAKES_AND_HINTS in visibleItems && ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0)) {
+                        Text(
+                            text = stringResource(
+                                Res.string.mistakes_and_hints_count,
+                                game.mistakeCounter ?: 0,
+                                game.hintUsage ?: 0
+                            ),
+                            fontSize = 11.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                        )
+                    }
+
+                    if (PuzzleListItem.LAST_PLAYED in visibleItems && game.lastPlayed > 0L) {
+                        val lastPlayed = remember(game) { formatDateTime(game.lastPlayed) }
+                        Text(
+                            text = stringResource(Res.string.last_played_at, lastPlayed),
+                            fontSize = 11.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.6f)
+                        )
+                    }
+
+                    if (PuzzleListItem.NOTE in visibleItems && game.userNote.isNotBlank()) {
+                        Text(
+                            text = "📝 ${game.userNote}",
+                            fontSize = 11.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.85f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                if (PuzzleListItem.SUID in visibleItems) {
+                    PuzzleSuidText(game = game, onSuidCalculated = onSuidCalculated)
                 }
             }
         }

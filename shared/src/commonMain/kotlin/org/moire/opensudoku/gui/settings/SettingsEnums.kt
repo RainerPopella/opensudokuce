@@ -207,3 +207,15 @@ enum class TapSafetyZoneMode {
         }
     }
 }
+
+/** A detail shown in each row of the puzzle list, which the user can turn on or off. The puzzle title is always shown. */
+enum class PuzzleListItem(val preferenceKey: String) {
+    THUMBNAIL("puzzle_list_show_thumbnail"),
+    STATUS("puzzle_list_show_status"),
+    PLAYING_TIME("puzzle_list_show_time"),
+    LAST_PLAYED("puzzle_list_show_last_played"),
+    DIFFICULTY("puzzle_list_show_difficulty"),
+    MISTAKES_AND_HINTS("puzzle_list_show_mistakes_and_hints"),
+    NOTE("puzzle_list_show_note"),
+    SUID("puzzle_list_show_suid")
+}
