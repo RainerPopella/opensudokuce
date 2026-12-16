@@ -67,18 +67,19 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val context = LocalContext.current
-            val database = remember {
+            val (database, isNewInstallation) = remember {
                 val driver = AndroidDatabaseDriverFactory(context).createDriver()
                 val db = OpenSudokuDatabase(driver)
-                DatabaseSeeder.seedIfEmpty(db)
-                db
+                db to DatabaseSeeder.seedIfEmpty(db)
             }
             val repository = remember(database) {
                 SqlDelightSudokuRepository(database)
             }
             val settingsRepository = remember(context) {
                 val settings = AndroidSettingsFactory(context).createSettings()
-                GameSettingsRepository(settings)
+                GameSettingsRepository(settings).apply {
+                    if (isNewInstallation) sortFoldersByOrderAddedUnlessChosen()
+                }
             }
 
             var externalFile by remember { mutableStateOf<ImportFile?>(null) }

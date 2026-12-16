@@ -1247,6 +1247,7 @@ zatrit
     <string name="hint_detail_level_full_deduction">Detail Level 4 of 4: Full Deduction</string>
     <string name="puzzle_generic_title">Puzzle</string>
     <string name="sort_folders_name_ascending">Sort folders by name (A–Z)</string>
+    <string name="sort_folders_order_added">Sort folders by order added</string>
     <string name="sort_folders_name_descending">Sort folders by name (Z–A)</string>
     <string name="folder_progress_count">%1$d / %2$d solved (%3$s)</string>
     <plurals name="puzzles_in_progress_count">

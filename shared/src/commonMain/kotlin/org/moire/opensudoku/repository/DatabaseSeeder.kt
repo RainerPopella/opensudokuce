@@ -117,14 +117,15 @@ object DatabaseSeeder {
         90L to "000030065460950200000086004003070006004090100500010300200140000007065028630020000"
     )
 
+    /** Adds the initial folders to an empty database. Returns true if they were added. */
     fun seedIfEmpty(
         database: OpenSudokuDatabase,
         easyName: String = "Easy",
         mediumName: String = "Medium",
         hardName: String = "Hard"
-    ) {
+    ): Boolean {
         val existingFolders = database.folderQueries.selectAll().executeAsList()
-        if (existingFolders.isNotEmpty()) return
+        if (existingFolders.isNotEmpty()) return false
 
         val now = currentTimeMillis()
         database.transaction {
@@ -206,5 +207,6 @@ object DatabaseSeeder {
                 )
             }
         }
+        return true
     }
 }

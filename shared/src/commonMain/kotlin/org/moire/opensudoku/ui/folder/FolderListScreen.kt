@@ -96,6 +96,7 @@ import opensudoku.shared.generated.resources.puzzles_in_progress_count
 import opensudoku.shared.generated.resources.reset_folder_puzzles_confirmation
 import opensudoku.shared.generated.resources.sort_folders_name_ascending
 import opensudoku.shared.generated.resources.sort_folders_name_descending
+import opensudoku.shared.generated.resources.sort_folders_order_added
 
 @Composable
 fun FolderListScreen(
@@ -168,6 +169,14 @@ fun FolderListScreen(
                             onDismissRequest = { showSortMenu = false },
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.sort_folders_order_added)) },
+                                onClick = {
+                                    sortOption = FolderSortOption.ID_ASC
+                                    onSortOptionChanged(FolderSortOption.ID_ASC)
+                                    showSortMenu = false
+                                }
+                            )
                             DropdownMenuItem(
                                 text = { Text(stringResource(Res.string.sort_folders_name_ascending)) },
                                 onClick = {

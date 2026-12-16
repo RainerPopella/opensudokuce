@@ -310,6 +310,18 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun newInstallationSortsFoldersByOrderAdded() {
+        val repository = GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        repository.folderSortOption shouldBe FolderSortOption.NAME_ASC
+        repository.sortFoldersByOrderAddedUnlessChosen()
+        repository.folderSortOption shouldBe FolderSortOption.ID_ASC
+
+        repository.folderSortOption = FolderSortOption.NAME_DESC
+        repository.sortFoldersByOrderAddedUnlessChosen()
+        repository.folderSortOption shouldBe FolderSortOption.NAME_DESC
+    }
+
+    @Test
     fun puzzleListItemsHaveDefaultsAndAreStored() {
         val settings = com.russhwolf.settings.MapSettings()
         val repository = GameSettingsRepository(settings)

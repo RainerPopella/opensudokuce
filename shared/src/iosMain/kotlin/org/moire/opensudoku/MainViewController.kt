@@ -51,18 +51,19 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
         enforceStrictPlistSanityCheck = false
     }
 ) {
-    val database = remember {
+    val (database, isNewInstallation) = remember {
         val driver = IosDatabaseDriverFactory().createDriver()
         val db = OpenSudokuDatabase(driver)
-        DatabaseSeeder.seedIfEmpty(db)
-        db
+        db to DatabaseSeeder.seedIfEmpty(db)
     }
     val repository = remember(database) {
         SqlDelightSudokuRepository(database)
     }
     val settingsRepository = remember {
         val settings = IosSettingsFactory().createSettings()
-        GameSettingsRepository(settings)
+        GameSettingsRepository(settings).apply {
+            if (isNewInstallation) sortFoldersByOrderAddedUnlessChosen()
+        }
     }
 
     OpenSudokuApp(

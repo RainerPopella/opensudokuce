@@ -494,6 +494,11 @@ class GameSettingsRepository(val settings: Settings) {
         get() = FolderSortOption.fromName(settings.getString(FOLDER_SORT_OPTION, FolderSortOption.NAME_ASC.name))
         set(value) = settings.putString(FOLDER_SORT_OPTION, value.name)
 
+    /** Keeps the folders of a new installation in the order of their difficulty. A sort order the user chose stays. */
+    fun sortFoldersByOrderAddedUnlessChosen() {
+        if (!settings.hasKey(FOLDER_SORT_OPTION)) folderSortOption = FolderSortOption.ID_ASC
+    }
+
     var puzzleSortOption: PuzzleSortOption
         get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.CREATED_DESC.name))
         set(value) = settings.putString(PUZZLE_SORT_OPTION, value.name)
