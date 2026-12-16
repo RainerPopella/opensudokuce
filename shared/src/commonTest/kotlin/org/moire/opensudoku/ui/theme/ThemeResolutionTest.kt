@@ -15,6 +15,7 @@ package org.moire.opensudoku.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import kotlin.test.Test
@@ -23,7 +24,7 @@ class ThemeResolutionTest {
 
     @Test
     fun testBuiltInLightThemesCountAndProperties() {
-        BuiltInLightThemes.size shouldBe 9
+        BuiltInLightThemes.size shouldBe 10
         for (theme in BuiltInLightThemes) {
             theme.isDark shouldBe false
             theme.name.isNotEmpty() shouldBe true
@@ -131,11 +132,13 @@ class ThemeResolutionTest {
             // Every theme must achieve at least 4.0:1 contrast for highlighted pencil marks
             (ratio >= 4.0f) shouldBe true
         }
+    }
 
-        // Test dynamic fallback when given low-contrast text on pencilMarksBackground
-        val sameColorFallback = getContrastingMarkColor(Color(0xFF37A69C), Color(0xFF37A69C))
-        calculateContrastRatio(sameColorFallback, Color(0xFF37A69C)) shouldBe (calculateContrastRatio(Color(0xFF000000), Color(0xFF37A69C)))
-        (calculateContrastRatio(sameColorFallback, Color(0xFF37A69C)) >= 3.0f) shouldBe true
+    @Test
+    fun touchedBackgroundsLetTheColorsBehindShow() {
+        for (theme in BuiltInLightThemes + BuiltInDarkThemes) {
+            theme.colors.cellTouchedBackground.toArgbInt() ushr 24 shouldBe 0x73
+        }
     }
 
     @Test
@@ -144,7 +147,7 @@ class ThemeResolutionTest {
         val repo = org.moire.opensudoku.settings.GameSettingsRepository(mapSettings)
 
         val lightThemes = getAvailableThemes(isDark = false, repo)
-        lightThemes.size shouldBe 10
+        lightThemes.size shouldBe 11
         lightThemes.last().code shouldBe "custom_light"
         lightThemes.last().name shouldBe "Custom"
 
@@ -240,5 +243,98 @@ class ThemeResolutionTest {
         val contrast = (maxOf(custom.uiText.luminance(), custom.background.luminance()) + 0.05f) /
             (minOf(custom.uiText.luminance(), custom.background.luminance()) + 0.05f)
         (contrast >= 4.5f) shouldBe true
+    }
+
+    @Test
+    fun customThemeUsesTouchedAndEvenBoxColors() {
+        val repo = org.moire.opensudoku.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        repo.setCustomColor(isDark = false, suffix = "MarksText", color = Color.Gray)
+        repo.getCustomColorScheme(isDark = false).textMarkTouched shouldBe Color.Gray
+
+        repo.setCustomColor(isDark = false, suffix = "TouchedMarksText", color = Color.Red)
+        repo.setCustomColor(isDark = false, suffix = "EvenText", color = Color.Green)
+        repo.setCustomColor(isDark = false, suffix = "EvenMarksText", color = Color.Blue)
+        repo.setCustomColor(isDark = false, suffix = "EvenBackground", color = Color.White)
+        repo.setCustomColor(isDark = false, suffix = "EvenGivenValueText", color = Color.Yellow)
+        repo.setCustomColor(isDark = false, suffix = "EvenGivenValueBackground", color = Color.Cyan)
+        repo.setEvenBoxColoringEnabled(isDark = false, enabled = true)
+
+        val scheme = repo.getCustomColorScheme(isDark = false)
+        scheme.textMark shouldBe Color.Gray
+        scheme.textMarkTouched shouldBe Color.Red
+        scheme.textEvenBoxValue shouldBe Color.Green
+        scheme.textEvenBoxMark shouldBe Color.Blue
+        scheme.cellEvenBoxBackground shouldBe Color.White
+        scheme.textEvenBoxGivenValue shouldBe Color.Yellow
+        scheme.cellEvenBoxGivenBackground shouldBe Color.Cyan
+
+        repo.setEvenBoxColoringEnabled(isDark = false, enabled = false)
+        val unshaded = repo.getCustomColorScheme(isDark = false)
+        unshaded.textEvenBoxValue shouldBe unshaded.textValue
+        unshaded.textEvenBoxMark shouldBe unshaded.textMark
+        unshaded.cellEvenBoxBackground shouldBe unshaded.cellBackground
+        unshaded.textEvenBoxGivenValue shouldBe unshaded.textGivenValue
+        unshaded.cellEvenBoxGivenBackground shouldBe unshaded.cellGivenBackground
+    }
+
+    @Test
+    fun builtInTextIsReadable() {
+        for (theme in BuiltInLightThemes + BuiltInDarkThemes) {
+            withClue(theme.code) { theme.colors.lowContrastChecks() shouldBe emptyList() }
+        }
+    }
+
+    @Test
+    fun onlyBeigePaperShadesAlternatingBoxes() {
+        (BuiltInLightThemes + BuiltInDarkThemes).filter { it.colors.isEvenBoxShaded }.map { it.code } shouldBe listOf("beige_paper")
+        val repo = repositoryWithColors()
+        repo.getCustomColorScheme(isDark = false).isEvenBoxShaded shouldBe false
+        repo.setEvenBoxColoringEnabled(isDark = false, true)
+        repo.getCustomColorScheme(isDark = false).isEvenBoxShaded shouldBe true
+    }
+
+    private fun repositoryWithColors(vararg colors: Pair<String, Color>) =
+        org.moire.opensudoku.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings()).apply {
+            for ((suffix, color) in colors) setCustomColor(isDark = false, suffix, color)
+        }
+
+    @Test
+    fun lowContrastIsReportedButColorsAreKept() {
+        val repo = repositoryWithColors("MarksText" to Color.White, "TouchedMarksText" to Color.Black, "Background" to Color.White)
+        repo.getLowContrastChecks(isDark = false) shouldBe listOf(ContrastCheck.PENCIL_MARKS)
+        repo.getCustomColorScheme(isDark = false).textMark shouldBe Color.White
+
+        repo.fixLowContrast(isDark = false, repo.getLowContrastChecks(isDark = false))
+        repo.getCustomColorScheme(isDark = false).textMark shouldBe Color.Black
+        repo.getLowContrastChecks(isDark = false) shouldBe emptyList()
+    }
+
+    @Test
+    fun everyTextColorIsCheckedAgainstItsOwnBackground() {
+        for (check in ContrastCheck.entries) {
+            val repo = repositoryWithColors("EvenBackground" to Color.White, check.textSuffix to Color.White)
+            repo.setEvenBoxColoringEnabled(isDark = false, true)
+            for (suffix in listOf("Background", "GivenValueBackground", "HighlightedBackground", "HighlightedMarksBackground", "TouchedBackground", "BackgroundError", "EvenGivenValueBackground")) {
+                repo.setCustomColor(isDark = false, suffix, Color.White)
+            }
+            (check in repo.getLowContrastChecks(isDark = false)) shouldBe true
+            repo.fixLowContrast(isDark = false, repo.getLowContrastChecks(isDark = false))
+            repo.getLowContrastChecks(isDark = false) shouldBe emptyList()
+
+            if (check.isEvenBox) {
+                repo.setCustomColor(isDark = false, check.textSuffix, Color.White)
+                repo.setEvenBoxColoringEnabled(isDark = false, false)
+                repo.getLowContrastChecks(isDark = false) shouldBe emptyList()
+            }
+        }
+    }
+
+    @Test
+    fun partlyTransparentBackgroundIsCheckedOverTheCell() {
+        val repo = repositoryWithColors(
+            "HighlightedMarksText" to Color.White,
+            "HighlightedMarksBackground" to Color.Black.copy(alpha = 0.1f)
+        )
+        repo.getLowContrastChecks(isDark = false) shouldBe listOf(ContrastCheck.HIGHLIGHTED_PENCIL_MARKS)
     }
 }

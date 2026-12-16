@@ -74,6 +74,10 @@ kotlin {
             implementation(libs.kotest.assertions.core)
             implementation(libs.multiplatform.settings.test)
         }
+        iosTest.dependencies {
+            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+            implementation(compose.uiTest)
+        }
         getByName("androidHostTest") {
             dependencies {
                 implementation(libs.sqldelight.sqlite.driver)

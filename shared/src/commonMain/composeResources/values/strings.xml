@@ -296,6 +296,7 @@
     <string name="theme_graph_paper">Graph Paper</string>
     <string name="theme_light">Light</string>
     <string name="theme_paper_light">Paper Light</string>
+    <string name="theme_beige_paper">Beige Paper</string>
     <string name="theme_graph_paper_light">Graph Paper Light</string>
     <string name="theme_custom_dark">Custom Dark</string>
     <string name="theme_custom_light">Custom Light</string>
@@ -1268,4 +1269,9 @@ zatrit
     <string name="theme_paper_dark">Paper Dark</string>
     <string name="theme_graph_paper_dark">Graph Paper Dark</string>
     <string name="theme_high_contrast_dark">High Contrast Dark</string>
+    <string name="low_contrast_title">Low Contrast</string>
+    <string name="low_contrast_colors">These custom theme colors may be hard to read, because they are too similar to their background:</string>
+    <string name="low_contrast_fix_question">Do you want the text colors to be fixed automatically?</string>
+    <string name="fix_automatically">Fix Automatically</string>
+    <string name="keep_my_colors">Keep My Colors</string>
 </resources>

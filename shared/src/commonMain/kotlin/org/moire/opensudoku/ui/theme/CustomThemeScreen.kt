@@ -71,6 +71,8 @@ import org.moire.opensudoku.ui.dialog.ColorPickerDialog
 import org.moire.opensudoku.ui.dialog.ThemePickerDialog
 import org.moire.opensudoku.ui.dialog.ThemeSwatchChip
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.fix_automatically
+import opensudoku.shared.generated.resources.low_contrast_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.alternating_boxes_shading
@@ -190,6 +192,17 @@ fun CustomThemeScreen(
 
     val currentScheme = remember(themeUpdateVersion, isDark, settingsRepository) {
         settingsRepository?.getCustomColorScheme(isDark) ?: if (isDark) AmoledSudokuColors else LightSudokuColors
+    }
+
+    val lowContrastChecks = remember(themeUpdateVersion, isDark, settingsRepository) {
+        settingsRepository?.getLowContrastChecks(isDark).orEmpty()
+    }
+    // Hard to read colors the user is being asked about, after picking one of them
+    var reportedContrastChecks by remember { mutableStateOf(emptyList<ContrastCheck>()) }
+    val fixLowContrast = { checks: List<ContrastCheck> ->
+        settingsRepository?.fixLowContrast(isDark, checks)
+        themeUpdateVersion++
+        onSettingsChanged()
     }
 
     val currentBaseThemeCode = settingsRepository?.getCustomBaseTheme(isDark) ?: (if (isDark) "amoled" else "opensudoku")
@@ -327,7 +340,9 @@ fun CustomThemeScreen(
                                     onSettingsChanged()
                                 },
                                 onOpenCellColors = { showCellColorsDialog = true },
-                                onColorItemClicked = { item -> activeColorItem = item }
+                                onColorItemClicked = { item -> activeColorItem = item },
+                                lowContrastChecks = lowContrastChecks,
+                                onFixLowContrast = { fixLowContrast(lowContrastChecks) }
                             )
                         }
                     }
@@ -392,7 +407,9 @@ fun CustomThemeScreen(
                                     onSettingsChanged()
                                 },
                                 onOpenCellColors = { showCellColorsDialog = true },
-                                onColorItemClicked = { item -> activeColorItem = item }
+                                onColorItemClicked = { item -> activeColorItem = item },
+                                lowContrastChecks = lowContrastChecks,
+                                onFixLowContrast = { fixLowContrast(lowContrastChecks) }
                             )
                         }
                     }
@@ -412,11 +429,28 @@ fun CustomThemeScreen(
             allowAlpha = item.allowAlpha,
             onColorSelected = { selectedColor ->
                 settingsRepository?.setCustomColor(isDark, item.suffix, selectedColor)
+                reportedContrastChecks = settingsRepository?.getLowContrastChecks(isDark).orEmpty()
+                    .filter { it.dependsOn(item.suffix) }
                 themeUpdateVersion++
                 onSettingsChanged()
                 activeColorItem = null
             },
             onDismiss = { activeColorItem = null }
+        )
+    }
+
+    if (reportedContrastChecks.isNotEmpty()) {
+        LowContrastDialog(
+            checks = reportedContrastChecks,
+            onFix = {
+                settingsRepository?.markLowContrastNoticeSeen(isDark)
+                fixLowContrast(reportedContrastChecks)
+                reportedContrastChecks = emptyList()
+            },
+            onKeep = {
+                settingsRepository?.markLowContrastNoticeSeen(isDark)
+                reportedContrastChecks = emptyList()
+            }
         )
     }
 
@@ -514,8 +548,30 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
     onOpenBaseThemePicker: () -> Unit,
     onToggleEvenBox: (Boolean) -> Unit,
     onOpenCellColors: () -> Unit,
-    onColorItemClicked: (ColorPreferenceItem) -> Unit
+    onColorItemClicked: (ColorPreferenceItem) -> Unit,
+    lowContrastChecks: List<ContrastCheck>,
+    onFixLowContrast: () -> Unit
 ) {
+    if (lowContrastChecks.isNotEmpty()) {
+        item {
+            CategoryCard(title = "⚠️ " + stringResource(Res.string.low_contrast_title)) {
+                Text(
+                    text = lowContrastMessage(lowContrastChecks),
+                    fontSize = 13.sp,
+                    color = currentScheme.uiText,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                )
+                TextButton(onClick = onFixLowContrast) {
+                    Text(
+                        text = stringResource(Res.string.fix_automatically),
+                        color = currentScheme.activeModeBackground,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+
     // 1. Primary Base Theme
     item {
         CategoryCard(title = stringResource(Res.string.base_theme_primary_color)) {
@@ -609,13 +665,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
             )
             ColorSettingRow(
                 title = stringResource(Res.string.touched_pencil_marks_text),
-                color = settingsRepository?.getCustomColor(isDark, "TouchedMarksText", currentScheme.textMark) ?: currentScheme.textMark,
+                color = settingsRepository?.getCustomColor(isDark, "TouchedMarksText", currentScheme.textMarkTouched) ?: currentScheme.textMarkTouched,
                 onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_pencil_marks_text, "TouchedMarksText")) }
             )
             ColorSettingRow(
                 title = stringResource(Res.string.touched_background),
                 color = settingsRepository?.getCustomColor(isDark, "TouchedBackground", currentScheme.cellTouchedBackground) ?: currentScheme.cellTouchedBackground,
-                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_background, "TouchedBackground")) }
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.touched_background, "TouchedBackground", allowAlpha = true)) }
             )
         }
     }
@@ -711,12 +767,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
             if (isEvenBoxEnabled) {
                 ColorSettingRow(
                     title = stringResource(Res.string.even_box_value_text),
-                    color = settingsRepository?.getCustomColor(isDark, "EvenText", currentScheme.textValue) ?: currentScheme.textValue,
+                    color = settingsRepository?.getCustomColor(isDark, "EvenText", currentScheme.textEvenBoxValue) ?: currentScheme.textEvenBoxValue,
                     onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_value_text, "EvenText")) }
                 )
                 ColorSettingRow(
                     title = stringResource(Res.string.even_box_pencil_marks_text),
-                    color = settingsRepository?.getCustomColor(isDark, "EvenMarksText", currentScheme.textMark) ?: currentScheme.textMark,
+                    color = settingsRepository?.getCustomColor(isDark, "EvenMarksText", currentScheme.textEvenBoxMark) ?: currentScheme.textEvenBoxMark,
                     onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_pencil_marks_text, "EvenMarksText")) }
                 )
                 ColorSettingRow(
@@ -726,12 +782,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                 )
                 ColorSettingRow(
                     title = stringResource(Res.string.even_box_clue_text),
-                    color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueText", currentScheme.textGivenValue) ?: currentScheme.textGivenValue,
+                    color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueText", currentScheme.textEvenBoxGivenValue) ?: currentScheme.textEvenBoxGivenValue,
                     onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_clue_text, "EvenGivenValueText")) }
                 )
                 ColorSettingRow(
                     title = stringResource(Res.string.even_box_clue_background),
-                    color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueBackground", currentScheme.cellGivenBackground) ?: currentScheme.cellGivenBackground,
+                    color = settingsRepository?.getCustomColor(isDark, "EvenGivenValueBackground", currentScheme.cellEvenBoxGivenBackground) ?: currentScheme.cellEvenBoxGivenBackground,
                     onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.even_box_clue_background, "EvenGivenValueBackground")) }
                 )
             }
@@ -843,7 +899,7 @@ private fun getFallbackColorForSuffix(suffix: String, fallback: SudokuColorSchem
         "GivenValueText" -> fallback.textGivenValue
         "GivenValueBackground" -> fallback.cellGivenBackground
         "TouchedText" -> fallback.textTouched
-        "TouchedMarksText" -> fallback.textMark
+        "TouchedMarksText" -> fallback.textMarkTouched
         "TouchedBackground" -> fallback.cellTouchedBackground
         "SelectedBackground" -> fallback.cellSelectedBorder
         "HighlightedText" -> fallback.textHighlighted
@@ -852,11 +908,11 @@ private fun getFallbackColorForSuffix(suffix: String, fallback: SudokuColorSchem
         "HighlightedMarksBackground" -> fallback.pencilMarksBackground
         "TextError" -> fallback.textInvalid
         "BackgroundError" -> fallback.cellInvalidBackground
-        "EvenText" -> fallback.textValue
-        "EvenMarksText" -> fallback.textMark
+        "EvenText" -> fallback.textEvenBoxValue
+        "EvenMarksText" -> fallback.textEvenBoxMark
         "EvenBackground" -> fallback.cellEvenBoxBackground
-        "EvenGivenValueText" -> fallback.textGivenValue
-        "EvenGivenValueBackground" -> fallback.cellGivenBackground
+        "EvenGivenValueText" -> fallback.textEvenBoxGivenValue
+        "EvenGivenValueBackground" -> fallback.cellEvenBoxGivenBackground
         else -> Color.Gray
     }
 }

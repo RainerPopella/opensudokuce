@@ -104,6 +104,7 @@ import org.moire.opensudoku.ui.settings.AboutScreen
 import org.moire.opensudoku.ui.settings.SettingsScreen
 import org.moire.opensudoku.ui.theme.CustomThemeScreen
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.theme.LowContrastNotice
 import org.moire.opensudoku.ui.theme.OpenSudokuTheme
 import org.moire.opensudoku.ui.title.TitleScreen
 import opensudoku.shared.generated.resources.Res
@@ -745,6 +746,8 @@ fun OpenSudokuApp(
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
                     },
+                    onSettingsChanged = { settingsVersion++ },
+                    isCustomTheme = themeVariant == (if (isDark) "custom_dark" else "custom_light"),
                     modifier = screenModifier
                 )
             }
@@ -1043,6 +1046,8 @@ private fun PlayScreenContainer(
     onGameStateCreated: ((SudokuGameState, Long) -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
+    onSettingsChanged: () -> Unit,
+    isCustomTheme: Boolean,
     modifier: Modifier = Modifier
 ) {
     @Suppress("UNUSED_EXPRESSION")
@@ -1262,7 +1267,7 @@ private fun PlayScreenContainer(
     val showHints = settingsRepository?.isShowHints ?: true
     val shareService = rememberShareService()
     val coroutineScope = rememberCoroutineScope()
-
+    var isLowContrastNoticeOpen by remember { mutableStateOf(false) }
 
     OpenSudokuPlayScreen(
         gameState = gameState,
@@ -1284,6 +1289,7 @@ private fun PlayScreenContainer(
         showHints = showHints,
         enabledInputMethods = enabledInputMethods,
         highlightTouchedCell = highlightTouchedCell,
+        isClockStopped = isLowContrastNoticeOpen,
         keypadHighlightingEnabled = settingsRepository?.isKeypadHighlightingEnabled ?: true,
         hasSeenLongTapTutorial = settingsRepository?.hasSeenLongTapTutorial ?: true,
         onLongTapTutorialSeen = {
@@ -1317,5 +1323,13 @@ private fun PlayScreenContainer(
             }
         },
         modifier = modifier
+    )
+
+    LowContrastNotice(
+        settingsRepository = settingsRepository,
+        isCustomTheme = isCustomTheme,
+        settingsVersion = settingsVersion,
+        onSettingsChanged = onSettingsChanged,
+        onOpenChanged = { isLowContrastNoticeOpen = it }
     )
 }

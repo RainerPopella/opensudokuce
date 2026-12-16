@@ -32,6 +32,7 @@ import opensudoku.shared.generated.resources.theme_sunrise
 import opensudoku.shared.generated.resources.theme_crystal
 import opensudoku.shared.generated.resources.theme_emerald
 import opensudoku.shared.generated.resources.theme_amethyst
+import opensudoku.shared.generated.resources.theme_beige_paper
 import opensudoku.shared.generated.resources.theme_paper_light
 import opensudoku.shared.generated.resources.theme_graph_paper_light
 import opensudoku.shared.generated.resources.theme_high_contrast
@@ -89,6 +90,7 @@ fun localizedThemeName(code: String, fallback: String): String = when (code) {
     "emerald" -> stringResource(Res.string.theme_emerald)
     "amethyst" -> stringResource(Res.string.theme_amethyst)
     "paper_light" -> stringResource(Res.string.theme_paper_light)
+    "beige_paper" -> stringResource(Res.string.theme_beige_paper)
     "graph_paper_light" -> stringResource(Res.string.theme_graph_paper_light)
     "high_contrast_light" -> stringResource(Res.string.theme_high_contrast)
     "amoled" -> stringResource(Res.string.theme_amoled_pure_black)

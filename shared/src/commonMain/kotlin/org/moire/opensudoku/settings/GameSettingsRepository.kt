@@ -25,10 +25,12 @@ import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import org.moire.opensudoku.ui.theme.ContrastCheck
 import org.moire.opensudoku.ui.theme.SudokuColorScheme
 import org.moire.opensudoku.ui.theme.colorFromArgbInt
 import org.moire.opensudoku.ui.theme.closestBuiltInThemeCode
 import org.moire.opensudoku.ui.theme.generateThemeFromPrimaryColor
+import org.moire.opensudoku.ui.theme.lowContrastChecks
 import org.moire.opensudoku.ui.theme.resolveSudokuColors
 import org.moire.opensudoku.ui.theme.toArgbInt
 import org.moire.opensudoku.gui.settings.TapSafetyZone
@@ -121,6 +123,8 @@ const val UI_MODE_DARK = "dark"
 const val ACTIVE_INPUT_METHOD_INDEX = "active_input_method_index"
 const val HAS_SEEN_LONG_TAP_TUTORIAL = "has_seen_long_tap_tutorial"
 const val SHOW_TUTORIAL = "show_tutorial"
+const val LOW_CONTRAST_NOTICE_SEEN_LIGHT = "low_contrast_notice_seen_light"
+const val LOW_CONTRAST_NOTICE_SEEN_DARK = "low_contrast_notice_seen_dark"
 const val TUTORIAL_STARTED = "tutorial_started"
 const val TUTORIAL_STEP_PREFIX = "tutorial_seen_"
 const val KEYPAD_HIGHLIGHTING_ENABLED = "keypad_highlighting_enabled"
@@ -597,6 +601,26 @@ class GameSettingsRepository(val settings: Settings) {
         settings.remove(getCustomColorKey(isDark, suffix))
     }
 
+    /** True once the user has answered the low contrast question for the custom theme, in the color editor or in a game. */
+    fun isLowContrastNoticeSeen(isDark: Boolean): Boolean =
+        settings.getBoolean(if (isDark) LOW_CONTRAST_NOTICE_SEEN_DARK else LOW_CONTRAST_NOTICE_SEEN_LIGHT, false)
+
+    fun markLowContrastNoticeSeen(isDark: Boolean) =
+        settings.putBoolean(if (isDark) LOW_CONTRAST_NOTICE_SEEN_DARK else LOW_CONTRAST_NOTICE_SEEN_LIGHT, true)
+
+    /** Text colors of the custom theme that are hard to read. */
+    fun getLowContrastChecks(isDark: Boolean): List<ContrastCheck> =
+        getCustomColorScheme(isDark).lowContrastChecks()
+
+    /** Replaces the hard to read text colors of the custom theme with readable ones. */
+    fun fixLowContrast(isDark: Boolean, checks: Collection<ContrastCheck>) {
+        for (check in checks) {
+            // Read again for every color: an unset even box color follows the ordinary one, which may be fixed by now.
+            val scheme = getCustomColorScheme(isDark)
+            if (check.isLow(scheme)) setCustomColor(isDark, check.textSuffix, check.readableTextColor(scheme))
+        }
+    }
+
     fun getCustomBaseTheme(isDark: Boolean): String {
         val key = if (isDark) CUSTOM_DARK_BASE_THEME_KEY else CUSTOM_LIGHT_BASE_THEME_KEY
         return settings.getString(key, if (isDark) THEME_AMOLED else THEME_OPENSUDOKU)
@@ -655,7 +679,7 @@ class GameSettingsRepository(val settings: Settings) {
         setCustomColor(isDark, "GivenValueText", baseScheme.textGivenValue)
         setCustomColor(isDark, "GivenValueBackground", baseScheme.cellGivenBackground)
         setCustomColor(isDark, "TouchedText", baseScheme.textTouched)
-        setCustomColor(isDark, "TouchedMarksText", baseScheme.textMark)
+        setCustomColor(isDark, "TouchedMarksText", baseScheme.textMarkTouched)
         setCustomColor(isDark, "TouchedBackground", baseScheme.cellTouchedBackground)
         setCustomColor(isDark, "SelectedBackground", baseScheme.cellSelectedBorder)
         setCustomColor(isDark, "HighlightedText", baseScheme.textHighlighted)
@@ -664,11 +688,11 @@ class GameSettingsRepository(val settings: Settings) {
         setCustomColor(isDark, "HighlightedMarksBackground", baseScheme.pencilMarksBackground)
         setCustomColor(isDark, "TextError", baseScheme.textInvalid)
         setCustomColor(isDark, "BackgroundError", baseScheme.cellInvalidBackground)
-        setCustomColor(isDark, "EvenText", baseScheme.textValue)
-        setCustomColor(isDark, "EvenMarksText", baseScheme.textMark)
+        setCustomColor(isDark, "EvenText", baseScheme.textEvenBoxValue)
+        setCustomColor(isDark, "EvenMarksText", baseScheme.textEvenBoxMark)
         setCustomColor(isDark, "EvenBackground", baseScheme.cellEvenBoxBackground)
-        setCustomColor(isDark, "EvenGivenValueText", baseScheme.textGivenValue)
-        setCustomColor(isDark, "EvenGivenValueBackground", baseScheme.cellGivenBackground)
+        setCustomColor(isDark, "EvenGivenValueText", baseScheme.textEvenBoxGivenValue)
+        setCustomColor(isDark, "EvenGivenValueBackground", baseScheme.cellEvenBoxGivenBackground)
     }
 
     fun generateCustomThemeFromColor(isDark: Boolean, primaryColor: Color) {
@@ -685,31 +709,44 @@ class GameSettingsRepository(val settings: Settings) {
         val cellBg = getCustomColor(isDark, "Background", fallback.cellBackground)
         val pencilMarksBg = getCustomColor(isDark, "HighlightedMarksBackground", fallback.pencilMarksBackground)
         val selectedBorder = getCustomColor(isDark, "SelectedBackground", fallback.cellSelectedBorder)
+        val givenBackground = getCustomColor(isDark, "GivenValueBackground", fallback.cellGivenBackground)
+        val valueText = getCustomColor(isDark, "ValueText", fallback.textValue)
+        val givenText = getCustomColor(isDark, "GivenValueText", fallback.textGivenValue)
+        val markText = getCustomColor(isDark, "MarksText", fallback.textMark)
+        val isEvenBoxColored = isEvenBoxColoringEnabled(isDark)
+        fun evenBoxColor(suffix: String, unset: Color, ordinary: Color): Color =
+            if (isEvenBoxColored) getCustomColor(isDark, suffix, unset) else ordinary
 
         return SudokuColorScheme(
             background = fallback.background,
             surface = fallback.surface,
             cellBackground = cellBg,
-            cellEvenBoxBackground = getCustomColor(isDark, "EvenBackground", fallback.cellEvenBoxBackground),
-            cellGivenBackground = getCustomColor(isDark, "GivenValueBackground", fallback.cellGivenBackground),
+            cellEvenBoxBackground = evenBoxColor("EvenBackground", fallback.cellEvenBoxBackground, cellBg),
+            cellGivenBackground = givenBackground,
             cellTouchedBackground = getCustomColor(isDark, "TouchedBackground", fallback.cellTouchedBackground),
             cellHighlightedBackground = getCustomColor(isDark, "HighlightedBackground", fallback.cellHighlightedBackground),
             cellInvalidBackground = getCustomColor(isDark, "BackgroundError", fallback.cellInvalidBackground),
             cellSelectedBorder = selectedBorder,
             gridLine = getCustomColor(isDark, "Line", fallback.gridLine),
             sectorLine = getCustomColor(isDark, "SectorLine", fallback.sectorLine),
-            textValue = getCustomColor(isDark, "ValueText", fallback.textValue),
-            textGivenValue = getCustomColor(isDark, "GivenValueText", fallback.textGivenValue),
+            textValue = valueText,
+            textGivenValue = givenText,
             textTouched = getCustomColor(isDark, "TouchedText", fallback.textTouched),
             textHighlighted = getCustomColor(isDark, "HighlightedText", fallback.textHighlighted),
             textInvalid = getCustomColor(isDark, "TextError", fallback.textInvalid),
-            textMark = getCustomColor(isDark, "MarksText", fallback.textMark),
+            textMark = markText,
             textMarkHighlighted = getCustomColor(isDark, "HighlightedMarksText", fallback.textMarkHighlighted),
             keypadButtonBackground = fallback.keypadButtonBackground,
             keypadButtonContent = fallback.keypadButtonContent,
             activeModeBackground = fallback.activeModeBackground,
             pencilMarksBackground = pencilMarksBg,
-            isDark = isDark
+            isDark = isDark,
+            isEvenBoxShaded = isEvenBoxColored,
+            textMarkTouched = getCustomColor(isDark, "TouchedMarksText", markText),
+            textEvenBoxValue = evenBoxColor("EvenText", valueText, valueText),
+            textEvenBoxMark = evenBoxColor("EvenMarksText", markText, markText),
+            textEvenBoxGivenValue = evenBoxColor("EvenGivenValueText", givenText, givenText),
+            cellEvenBoxGivenBackground = evenBoxColor("EvenGivenValueBackground", givenBackground, givenBackground)
         )
     }
 }

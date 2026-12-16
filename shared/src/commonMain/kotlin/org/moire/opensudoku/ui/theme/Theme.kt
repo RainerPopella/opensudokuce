@@ -66,6 +66,7 @@ fun resolveSudokuColors(
             "emerald" -> EmeraldSudokuColors
             "amethyst" -> AmethystSudokuColors
             "paper_light", "paper" -> PaperSudokuColors
+            "beige_paper" -> BeigePaperSudokuColors
             "graph_paper_light", "graph_paper", "graphpaper" -> GraphPaperLightSudokuColors
             "high_contrast_light", "high_contrast", "highcontrast" -> HighContrastSudokuColors
             else -> LightSudokuColors

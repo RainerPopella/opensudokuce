@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.changedToUp
@@ -51,7 +52,7 @@ import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.SameValueHighlightMode
 import org.moire.opensudoku.gui.settings.WrongValueHighlightMode
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
-import org.moire.opensudoku.ui.theme.getContrastingMarkColor
+import org.moire.opensudoku.ui.theme.SudokuColorScheme
 
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.LocalGameSettingsRepository
@@ -235,25 +236,20 @@ fun SudokuBoardCanvas(
                 val isSameMark = shouldHighlightSameMark(cell, effectiveHighlightedValue, sameValueHighlightMode, doubleMarksMode)
 
                 val cellTint = if (effectiveIsBackgroundColorEnabled) getCellTintColor(cell.color, colors.isDark, settingsRepo) else null
-                val backgroundColor = when {
-                    isHintError -> colors.cellInvalidBackground
-                    isInvalid -> colors.cellInvalidBackground
-                    cell.hintHighlight == HintHighlight.TARGET -> colors.cellSelectedBorder.copy(alpha = 0.35f)
-                    cell.hintHighlight == HintHighlight.CAUSE -> colors.cellTouchedBackground
-                    cell.hintHighlight == HintHighlight.REGION -> colors.cellHighlightedBackground
-                    isSameValue -> colors.cellHighlightedBackground
-                    isSameMark -> colors.pencilMarksBackground
-                    cellTint != null -> cellTint
-                    isTouched -> colors.cellTouchedBackground
-                    isEvenBoxColoringEnabled && (boxNumber % 2 == 0) -> {
-                        if (cell.isEditable) colors.cellEvenBoxBackground else colors.cellGivenBackground
-                    }
-                    !cell.isEditable -> colors.cellGivenBackground
-                    else -> colors.cellBackground
-                }
+                val cellColors = resolveCellColors(
+                    colors = colors,
+                    isError = isHintError || isInvalid,
+                    hintHighlight = cell.hintHighlight,
+                    isTouched = isTouched,
+                    isSameValue = isSameValue,
+                    isSameMark = isSameMark,
+                    cellTint = cellTint,
+                    isEvenBox = isEvenBoxColoringEnabled && colors.isEvenBoxShaded && (boxNumber % 2 == 0),
+                    isGiven = !cell.isEditable
+                )
 
                 drawRect(
-                    color = backgroundColor,
+                    color = cellColors.background,
                     topLeft = Offset(cellLeft, cellTop),
                     size = Size(cellWidth, cellHeight)
                 )
@@ -284,21 +280,13 @@ fun SudokuBoardCanvas(
 
                 // Draw cell value
                 if (cell.value != 0 && (effectiveBlinkingDigit == 0 || cell.value != effectiveBlinkingDigit)) {
-                    val textColor = when {
-                        isHintError -> colors.textInvalid
-                        isInvalid -> colors.textInvalid
-                        isSameValue -> colors.textHighlighted
-                        isTouched -> colors.textTouched
-                        !cell.isEditable -> colors.textGivenValue
-                        else -> colors.textValue
-                    }
                     val fontWeight = if (!cell.isEditable) FontWeight.SemiBold else FontWeight.Normal
 
                     val textLayout = textMeasurer.measure(
                         text = formatSudokuDigit(cell.value, selectedFont),
                         style = TextStyle(
                             fontSize = mainTextSizeSp,
-                            color = textColor,
+                            color = cellColors.valueText,
                             fontWeight = fontWeight
                         )
                     )
@@ -327,6 +315,7 @@ fun SudokuBoardCanvas(
                         isStrategyHighlightActive = isStrategyHighlightActive,
                         markTextSizeSp = markTextSizeSp,
                         colors = colors,
+                        markTextColor = cellColors.markText,
                         textMeasurer = textMeasurer
                     )
                 }
@@ -623,6 +612,69 @@ internal fun getCellMarkXY(
     return Offset(posX, posY)
 }
 
+internal data class CellColors(
+    val background: Color,
+    val valueText: Color,
+    val markText: Color
+)
+
+/**
+ * Chooses the colors of one board cell. Errors and hints come first, then the touched row and column,
+ * then same-value highlighting, then the user's cell color. A partly transparent touched color is blended with the
+ * color the cell would have otherwise.
+ */
+internal fun resolveCellColors(
+    colors: SudokuColorScheme,
+    isError: Boolean = false,
+    hintHighlight: HintHighlight = HintHighlight.NONE,
+    isTouched: Boolean = false,
+    isSameValue: Boolean = false,
+    isSameMark: Boolean = false,
+    cellTint: Color? = null,
+    isEvenBox: Boolean = false,
+    isGiven: Boolean = false
+): CellColors {
+    val ordinaryBackground = when {
+        isEvenBox && isGiven -> colors.cellEvenBoxGivenBackground
+        isEvenBox -> colors.cellEvenBoxBackground
+        isGiven -> colors.cellGivenBackground
+        else -> colors.cellBackground
+    }
+    val ordinaryValueText = when {
+        isEvenBox && isGiven -> colors.textEvenBoxGivenValue
+        isEvenBox -> colors.textEvenBoxValue
+        isGiven -> colors.textGivenValue
+        else -> colors.textValue
+    }
+    val untouchedBackground = when {
+        isSameValue -> colors.cellHighlightedBackground
+        isSameMark -> colors.pencilMarksBackground
+        cellTint != null -> cellTint
+        else -> ordinaryBackground
+    }
+    return CellColors(
+        background = when {
+            isError -> colors.cellInvalidBackground
+            hintHighlight == HintHighlight.TARGET -> colors.cellSelectedBorder.copy(alpha = 0.35f)
+            hintHighlight == HintHighlight.CAUSE -> colors.cellTouchedBackground.compositeOver(ordinaryBackground)
+            hintHighlight == HintHighlight.REGION -> colors.cellHighlightedBackground
+            isTouched -> colors.cellTouchedBackground.compositeOver(untouchedBackground)
+            else -> untouchedBackground
+        },
+        valueText = when {
+            isError -> colors.textInvalid
+            isTouched -> colors.textTouched
+            isSameValue -> colors.textHighlighted
+            else -> ordinaryValueText
+        },
+        markText = when {
+            isTouched -> colors.textMarkTouched
+            isEvenBox -> colors.textEvenBoxMark
+            else -> colors.textMark
+        }
+    )
+}
+
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     cell: Cell,
     cellLeft: Float,
@@ -637,12 +689,12 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     candidateMarks: Set<Int>?,
     isStrategyHighlightActive: Boolean,
     markTextSizeSp: androidx.compose.ui.unit.TextUnit,
-    colors: org.moire.opensudoku.ui.theme.SudokuColorScheme,
+    colors: SudokuColorScheme,
+    markTextColor: Color,
     textMeasurer: androidx.compose.ui.text.TextMeasurer
 ) {
-    val highlightedMarkTextColor = getContrastingMarkColor(colors.textMarkHighlighted, colors.pencilMarksBackground)
     val candidateHighlightColor = Color(0xFFFF9800)
-    val candidateMarkTextColor = getContrastingMarkColor(Color.Black, candidateHighlightColor)
+    val candidateMarkTextColor = Color.Black
 
     if (doubleMarksMode == DoubleMarksMode.SINGLE) {
         // Single marks mode: positional 3x3 across all 3 rows
@@ -698,8 +750,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             val textColor = when {
                 isCandidate -> candidateMarkTextColor
                 isInvalid -> colors.textInvalid
-                isHighlighted -> highlightedMarkTextColor
-                else -> colors.textMark
+                isHighlighted -> colors.textMarkHighlighted
+                else -> markTextColor
             }
 
             val layout = textMeasurer.measure(
@@ -789,8 +841,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val textColor = when {
                     isCandidate -> candidateMarkTextColor
                     isInvalid -> colors.textInvalid
-                    isHighlighted -> highlightedMarkTextColor
-                    else -> colors.textMark
+                    isHighlighted -> colors.textMarkHighlighted
+                    else -> markTextColor
                 }
 
                 val layout = textMeasurer.measure(
@@ -855,8 +907,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 val textColor = when {
                     isInvalid -> colors.textInvalid
-                    isHighlighted -> highlightedMarkTextColor
-                    else -> colors.textMark
+                    isHighlighted -> colors.textMarkHighlighted
+                    else -> markTextColor
                 }
 
                 val layout = textMeasurer.measure(

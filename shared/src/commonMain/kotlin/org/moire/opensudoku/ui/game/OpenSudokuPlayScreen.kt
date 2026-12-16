@@ -236,6 +236,8 @@ fun OpenSudokuPlayScreen(
     showHints: Boolean = true,
     enabledInputMethods: List<InputMethodMode> = InputMethodMode.entries,
     highlightTouchedCell: Boolean = true,
+    /** Stops the clock without the pause screen, e.g. while a question covers the board. */
+    isClockStopped: Boolean = false,
     keypadHighlightingEnabled: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
@@ -382,8 +384,8 @@ fun OpenSudokuPlayScreen(
     val isAppActive = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
 
     // Active timer loop
-    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed, isAppActive) {
-        if (isAppActive && !gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
+    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed, isAppActive, isClockStopped) {
+        if (isAppActive && !isClockStopped && !gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
             gameState.resume()
             while (true) {
                 // Wake up right after the next whole second of playing time, so the header never lags
