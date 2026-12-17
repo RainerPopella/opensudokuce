@@ -1,0 +1,67 @@
+/*
+ * This file is part of Open Sudoku - an open-source Sudoku game.
+ * Copyright (C) 2026 by Open Sudoku authors.
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+ * Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.moire.opensudoku.ui.folder
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.runComposeUiTest
+import io.kotest.matchers.shouldBe
+import org.moire.opensudoku.game.FolderInfo
+import org.moire.opensudoku.gui.settings.FolderSortOption
+import org.moire.opensudoku.ui.theme.OpenSudokuTheme
+import kotlin.test.Test
+
+@OptIn(ExperimentalTestApi::class)
+class FolderListScreenTest {
+    private val folders = listOf(FolderInfo(1L, "Easy", 0L), FolderInfo(2L, "Hard", 0L))
+
+    @Test
+    fun `a folder cannot be renamed to a name another folder has`() = runComposeUiTest {
+        var renamed: Pair<Long, String>? = null
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                FolderListScreen(
+                    folders = folders,
+                    initialSortOption = FolderSortOption.ID_ASC,
+                    onFolderClicked = { _, _ -> },
+                    onRenameFolder = { id, name -> renamed = id to name },
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        // The menu of the first folder: the top bar, which has its own menu, comes after the list.
+        onAllNodesWithText("⋮")[0].performClick()
+        onAllNodesWithText("Rename", substring = true).onFirst().performClick()
+        waitForIdle()
+        val confirm = onNode(hasText("Rename Folder", ignoreCase = true) and hasClickAction())
+
+        onNode(hasSetTextAction()).performTextReplacement(" hard ")
+        onNodeWithText("already exists", substring = true).assertExists()
+        confirm.assertIsNotEnabled()
+
+        onNode(hasSetTextAction()).performTextReplacement("easy")
+        onNodeWithText("already exists", substring = true).assertDoesNotExist()
+        confirm.assertIsEnabled().performClick()
+        renamed shouldBe (1L to "easy")
+    }
+}

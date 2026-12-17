@@ -95,6 +95,7 @@ import opensudoku.shared.generated.resources.sudoku_exchange_puzzle_bank_2
 import opensudoku.shared.generated.resources.thousands_of_rated_puzzles_easy_to_evil
 import opensudoku.shared.generated.resources.total_puzzles
 import opensudoku.shared.generated.resources.enter_new_folder_name
+import opensudoku.shared.generated.resources.folder_already_exists
 import opensudoku.shared.generated.resources.folder_progress_count
 import opensudoku.shared.generated.resources.puzzles_in_progress_count
 import opensudoku.shared.generated.resources.reset_folder_puzzles_confirmation
@@ -398,6 +399,7 @@ fun FolderListScreen(
     // Add Folder Dialog
     if (showAddDialog) {
         var folderNameInput by remember { mutableStateOf("") }
+        val isNameTaken = folders.any { it.name.equals(folderNameInput.trim(), ignoreCase = true) }
         AlertDialog(
             onDismissRequest = { showAddDialog = false },
             title = { Text(stringResource(Res.string.add_folder)) },
@@ -410,6 +412,8 @@ fun FolderListScreen(
                         onValueChange = { folderNameInput = it },
                         singleLine = true,
                         placeholder = { Text(stringResource(Res.string.e_g_expert)) },
+                        isError = isNameTaken,
+                        supportingText = folderNameError(isNameTaken),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -423,7 +427,7 @@ fun FolderListScreen(
                             showAddDialog = false
                         }
                     },
-                    enabled = folderNameInput.isNotBlank()
+                    enabled = folderNameInput.isNotBlank() && !isNameTaken
                 ) {
                     Text(stringResource(Res.string.add_folder))
                 }
@@ -439,6 +443,7 @@ fun FolderListScreen(
     // Rename Folder Dialog
     renamingFolder?.let { folder ->
         var renameInput by remember(folder) { mutableStateOf(folder.name) }
+        val isNameTaken = folders.any { it.id != folder.id && it.name.equals(renameInput.trim(), ignoreCase = true) }
         AlertDialog(
             onDismissRequest = { renamingFolder = null },
             title = { Text(stringResource(Res.string.rename_folder)) },
@@ -450,6 +455,8 @@ fun FolderListScreen(
                         value = renameInput,
                         onValueChange = { renameInput = it },
                         singleLine = true,
+                        isError = isNameTaken,
+                        supportingText = folderNameError(isNameTaken),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -463,7 +470,7 @@ fun FolderListScreen(
                             renamingFolder = null
                         }
                     },
-                    enabled = renameInput.isNotBlank() && renameInput.trim() != folder.name
+                    enabled = renameInput.isNotBlank() && renameInput.trim() != folder.name && !isNameTaken
                 ) {
                     Text(stringResource(Res.string.rename_folder))
                 }
@@ -730,4 +737,12 @@ private val FolderSortField.label: StringResource
         FolderSortField.SOLVED -> Res.string.solved
         FolderSortField.PUZZLE_COUNT -> Res.string.total_puzzles
         FolderSortField.DATE -> Res.string.sort_folders_by_folder_date
+    }
+
+/** The message under a folder name field when another folder already has the name. */
+private fun folderNameError(isNameTaken: Boolean): (@Composable () -> Unit)? =
+    if (isNameTaken) {
+        { Text(stringResource(Res.string.folder_already_exists)) }
+    } else {
+        null
     }
