@@ -22,12 +22,11 @@ import org.moire.opensudoku.db.IosDatabaseDriverFactory
 import org.moire.opensudoku.game.io.ImportFile
 import org.moire.opensudoku.platform.EXTERNAL_IMPORT_CACHE_NAME
 import org.moire.opensudoku.platform.copyUrlToImportCache
-import org.moire.opensudoku.db.OpenSudokuDatabase
-import org.moire.opensudoku.repository.DatabaseSeeder
-import org.moire.opensudoku.repository.SqlDelightSudokuRepository
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.settings.IosSettingsFactory
 import org.moire.opensudoku.ui.OpenSudokuApp
+import org.moire.opensudoku.ui.startup.DatabaseStartup
+import org.moire.opensudoku.ui.startup.DatabaseStartupGate
 import platform.Foundation.NSURL
 import platform.UIKit.UIViewController
 
@@ -46,32 +45,30 @@ fun handleIncomingFileUrl(url: NSURL, fileName: String?) {
     }
 }
 
+private var processDatabaseStartup: DatabaseStartup? = null
+
 fun MainViewController(): UIViewController = ComposeUIViewController(
     configure = {
         enforceStrictPlistSanityCheck = false
     }
 ) {
-    val (database, isNewInstallation) = remember {
-        val driver = IosDatabaseDriverFactory().createDriver()
-        val db = OpenSudokuDatabase(driver)
-        db to DatabaseSeeder.seedIfEmpty(db)
-    }
-    val repository = remember(database) {
-        SqlDelightSudokuRepository(database)
-    }
-    val settingsRepository = remember {
-        val settings = IosSettingsFactory().createSettings()
-        GameSettingsRepository(settings).apply {
-            if (isNewInstallation) sortFoldersByOrderAddedUnlessChosen()
-        }
+    val settingsRepository = remember { GameSettingsRepository(IosSettingsFactory().createSettings()) }
+    val startup = remember {
+        val startup = processDatabaseStartup ?: DatabaseStartup(
+            createDriverFactory = { IosDatabaseDriverFactory() },
+            onNewInstallation = { settingsRepository.sortFoldersByOrderAddedUnlessChosen() }
+        ).also { processDatabaseStartup = it }
+        startup.apply { waitBriefly() }
     }
 
-    OpenSudokuApp(
-        repository = repository,
-        settingsRepository = settingsRepository,
-        externalFile = IosFileImporter.incomingFile,
-        onExternalFileImported = {
-            IosFileImporter.incomingFile = null
-        }
-    )
+    DatabaseStartupGate(startup, settingsRepository) { repository ->
+        OpenSudokuApp(
+            repository = repository,
+            settingsRepository = settingsRepository,
+            externalFile = IosFileImporter.incomingFile,
+            onExternalFileImported = {
+                IosFileImporter.incomingFile = null
+            }
+        )
+    }
 }

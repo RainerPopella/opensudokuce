@@ -832,6 +832,7 @@
     <string name="paste_puzzle_string_81_digits_dots_or_suid">Paste puzzle string (81 digits, dots, or SUID):</string>
     <string name="total_puzzles">Total Puzzles</string>
     <string name="loading_folders">Loading folders...</string>
+    <string name="updating_puzzle_database">Updating the puzzle database. This happens only once after an update and may take a moment.</string>
     <string name="no_puzzle_folders_available">No puzzle folders available.</string>
     <string name="community_puzzle_sources">Community Puzzle Sources</string>
     <string name="enter_a_name_for_this_puzzle_collection">Enter a name for this puzzle collection:</string>

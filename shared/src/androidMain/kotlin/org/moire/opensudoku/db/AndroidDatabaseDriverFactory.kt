@@ -20,21 +20,24 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlSchema
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 
+/** [onUpdate] is called before an existing database is upgraded or repaired, which can take long. */
 class AndroidDatabaseDriverFactory(
     private val context: Context,
-    private val databaseName: String = "opensudoku"
+    private val databaseName: String = "opensudoku",
+    private val onUpdate: () -> Unit = {}
 ) : DatabaseDriverFactory {
     override fun createDriver(): SqlDriver {
         return AndroidSqliteDriver(
             schema = OpenSudokuDatabase.Schema,
             context = context,
             name = databaseName,
-            callback = OpenSudokuDatabaseCallback(OpenSudokuDatabase.Schema)
+            callback = OpenSudokuDatabaseCallback(OpenSudokuDatabase.Schema, onUpdate)
         )
     }
 
     private class OpenSudokuDatabaseCallback(
-        schema: SqlSchema<QueryResult.Value<Unit>>
+        schema: SqlSchema<QueryResult.Value<Unit>>,
+        private val onUpdate: () -> Unit
     ) : AndroidSqliteDriver.Callback(schema) {
         override fun onUpgrade(
             db: SupportSQLiteDatabase,
@@ -156,6 +159,8 @@ class AndroidDatabaseDriverFactory(
                 arrayOf<Any?>(LEGACY_DATA_REPAIR_KEY)
             ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else 0 }
             if (doneVersion >= LEGACY_DATA_REPAIR_VERSION) return
+            val hasPuzzles = db.query("SELECT 1 FROM puzzles LIMIT 1").use { it.moveToFirst() }
+            if (hasPuzzles) onUpdate()
 
             db.beginTransaction()
             try {

@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import org.moire.opensudoku.db.AndroidDatabaseDriverFactory
-import org.moire.opensudoku.db.OpenSudokuDatabase
 import org.moire.opensudoku.game.io.ImportFile
 import org.moire.opensudoku.gui.Tag
 import org.moire.opensudoku.gui.screen.SudokuScanActivity
@@ -37,11 +36,11 @@ import org.moire.opensudoku.platform.EXTERNAL_IMPORT_CACHE_NAME
 import org.moire.opensudoku.platform.copyToImportCache
 import org.moire.opensudoku.platform.copyUriToImportCache
 import org.moire.opensudoku.platform.queryDisplayName
-import org.moire.opensudoku.repository.DatabaseSeeder
-import org.moire.opensudoku.repository.SqlDelightSudokuRepository
 import org.moire.opensudoku.settings.AndroidSettingsFactory
 import org.moire.opensudoku.settings.GameSettingsRepository
 import org.moire.opensudoku.ui.OpenSudokuApp
+import org.moire.opensudoku.ui.startup.DatabaseStartup
+import org.moire.opensudoku.ui.startup.DatabaseStartupGate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -67,20 +66,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val context = LocalContext.current
-            val (database, isNewInstallation) = remember {
-                val driver = AndroidDatabaseDriverFactory(context).createDriver()
-                val db = OpenSudokuDatabase(driver)
-                db to DatabaseSeeder.seedIfEmpty(db)
-            }
-            val repository = remember(database) {
-                SqlDelightSudokuRepository(database)
-            }
             val settingsRepository = remember(context) {
-                val settings = AndroidSettingsFactory(context).createSettings()
-                GameSettingsRepository(settings).apply {
-                    if (isNewInstallation) sortFoldersByOrderAddedUnlessChosen()
-                }
+                GameSettingsRepository(AndroidSettingsFactory(context).createSettings())
             }
+            val startup = remember { databaseStartup(settingsRepository).apply { waitBriefly() } }
 
             var externalFile by remember { mutableStateOf<ImportFile?>(null) }
 
@@ -88,23 +77,31 @@ class MainActivity : ComponentActivity() {
                 externalFile = withContext(Dispatchers.IO) { copyImportIntentToCache(intent) }
             }
 
-            OpenSudokuApp(
-                repository = repository,
-                settingsRepository = settingsRepository,
-                onScanPuzzle = { folderId, onScanned ->
-                    pendingScanCallback = onScanned
-                    val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
-                        putExtra(Tag.FOLDER_ID, folderId)
+            DatabaseStartupGate(startup, settingsRepository) { repository ->
+                OpenSudokuApp(
+                    repository = repository,
+                    settingsRepository = settingsRepository,
+                    onScanPuzzle = { folderId, onScanned ->
+                        pendingScanCallback = onScanned
+                        val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
+                            putExtra(Tag.FOLDER_ID, folderId)
+                        }
+                        scanLauncher.launch(scanIntent)
+                    },
+                    externalFile = externalFile,
+                    onExternalFileImported = {
+                        externalFile = null
                     }
-                    scanLauncher.launch(scanIntent)
-                },
-                externalFile = externalFile,
-                onExternalFileImported = {
-                    externalFile = null
-                }
-            )
+                )
+            }
         }
     }
+
+    private fun databaseStartup(settingsRepository: GameSettingsRepository): DatabaseStartup =
+        processDatabaseStartup ?: DatabaseStartup(
+            createDriverFactory = { onUpdate -> AndroidDatabaseDriverFactory(applicationContext, onUpdate = onUpdate) },
+            onNewInstallation = { settingsRepository.sortFoldersByOrderAddedUnlessChosen() }
+        ).also { processDatabaseStartup = it }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -143,5 +140,10 @@ class MainActivity : ComponentActivity() {
             null
         }
         return file?.takeIf { it.sizeBytes > 0L }
+    }
+
+    private companion object {
+        /** Kept for the whole process, so a recreated or reopened activity joins a running database update. */
+        var processDatabaseStartup: DatabaseStartup? = null
     }
 }

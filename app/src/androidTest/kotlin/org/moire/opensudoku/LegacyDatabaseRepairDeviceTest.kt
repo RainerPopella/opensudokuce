@@ -24,6 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.moire.opensudoku.db.AndroidDatabaseDriverFactory
 import org.moire.opensudoku.db.OpenSudokuDatabase
+import org.moire.opensudoku.ui.startup.DatabaseStartup
 
 /**
  * Checks that the legacy data repair in [AndroidDatabaseDriverFactory] runs on the first open of a legacy database,
@@ -109,6 +110,21 @@ class LegacyDatabaseRepairDeviceTest {
                 driver.close()
             }
             withRawDb { raw -> assertEquals(1L, repairVersion(raw)) }
+        }
+    }
+
+    @Test
+    fun startupUpdatesLegacyDatabaseOnceAndSaysSo() {
+        createLegacyDatabase()
+        repeat(2) { start ->
+            var isNew = false
+            val startup = DatabaseStartup({ onUpdate -> AndroidDatabaseDriverFactory(context, dbName, onUpdate) }, { isNew = true })
+            val deadline = System.currentTimeMillis() + 10_000
+            while (startup.repository == null && startup.failure == null && System.currentTimeMillis() < deadline) Thread.sleep(10)
+            assertEquals(null, startup.failure)
+            assertEquals(4L, startup.repository!!.countPuzzlesForFolder(1L))
+            assertEquals(start == 0, startup.isUpdating)
+            assertFalse(isNew)
         }
     }
 

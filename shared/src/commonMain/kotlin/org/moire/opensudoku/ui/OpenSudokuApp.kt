@@ -130,6 +130,23 @@ import opensudoku.shared.generated.resources.preparing_export_file_please_wait
 
 private const val DEFAULT_PUZZLE = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
 
+/** Whether the app is shown dark: the user's choice, else [darkTheme] or the system setting. */
+@Composable
+internal fun isAppInDarkTheme(settingsRepository: GameSettingsRepository?, darkTheme: Boolean = false): Boolean {
+    val systemDark = isSystemInDarkTheme()
+    return when (settingsRepository?.uiMode ?: UI_MODE_SYSTEM) {
+        UI_MODE_DARK -> true
+        UI_MODE_LIGHT -> false
+        else -> darkTheme || systemDark
+    }
+}
+
+internal fun themeVariantFor(isDark: Boolean, settingsRepository: GameSettingsRepository?): String = if (isDark) {
+    settingsRepository?.darkTheme ?: THEME_AMOLED
+} else {
+    settingsRepository?.theme ?: THEME_OPENSUDOKU
+}
+
 /**
  * Top-level root application Composable for OpenSudoku across all platforms.
  * Coordinates multi-screen navigation, database operations, and theme settings.
@@ -246,19 +263,8 @@ fun OpenSudokuApp(
 
     // Reactively resolve theme mode and active palette
     settingsVersion // read to trigger recomposition when settings change
-    val systemDark = isSystemInDarkTheme()
-    val uiMode = settingsRepository?.uiMode ?: UI_MODE_SYSTEM
-    val isDark = when (uiMode) {
-        UI_MODE_DARK -> true
-        UI_MODE_LIGHT -> false
-        else -> darkTheme || systemDark
-    }
-
-    val themeVariant = if (isDark) {
-        settingsRepository?.darkTheme ?: THEME_AMOLED
-    } else {
-        settingsRepository?.theme ?: THEME_OPENSUDOKU
-    }
+    val isDark = isAppInDarkTheme(settingsRepository, darkTheme)
+    val themeVariant = themeVariantFor(isDark, settingsRepository)
 
     val canNavigateBack = navController.backStack.size > 1
     BackHandler(enabled = canNavigateBack) {
