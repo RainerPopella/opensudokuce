@@ -56,9 +56,6 @@ const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
 const val SHOW_NUMBER_TOTALS = "show_number_totals"
 const val DIGIT_COUNT_MODE = "digit_count_mode"
-const val FILTER_STATE_NOT_STARTED = "filter" + SudokuGame.GAME_STATE_NOT_STARTED
-const val FILTER_STATE_PLAYING = "filter" + SudokuGame.GAME_STATE_PLAYING
-const val FILTER_STATE_SOLVED = "filter" + SudokuGame.GAME_STATE_COMPLETED
 const val FILTER_STATE_WITH_MISTAKES = "filter_with_mistakes"
 const val FILTER_STATE_WITH_HINTS = "filter_with_hints"
 const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
@@ -73,18 +70,15 @@ const val KEEP_SCREEN_ON = "keep_screen_on"
 const val SCHEMA_VERSION = "schema_version"
 const val SCREEN_BORDER_SIZE = "screen_border_size"
 const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
-const val FILL_IN_VALID_MARKS_ENABLED = "fill_in_marks_enabled"
 const val EDITOR_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
 const val VALIDATE_PENCIL_MARKS = "validate_pencil_marks"
 const val BELL_ENABLED = "bell_enabled"
 const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 const val TAP_SAFETY_ZONE = "tap_safety_zone"
 const val TAP_SAFETY_ZONE_MODE = "tap_safety_zone_mode"
-const val IM_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
 const val IM_POPUP_ENABLED = "im_popup"
 const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
 const val IM_SELECT_ON_TAP_ENABLED = "select_on_tap"
-const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
 const val HIGHLIGHT_SIMILAR = "highlight_similar"
 const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
 const val SHOW_HINTS = "show_hints"
@@ -94,16 +88,8 @@ const val DARK_THEME_KEY = "dark_theme"
 const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
 const val CUSTOM_DARK_BASE_THEME_KEY = "custom_dark_base_theme"
 const val THEME_OPENSUDOKU = "opensudoku"
-const val THEME_LATTE = "latte"
-const val THEME_SUNRISE = "sunrise"
-const val THEME_CRYSTAL = "crystal"
-const val THEME_EMERALD = "emerald"
-const val THEME_AMETHYST = "amethyst"
 const val THEME_PAPER = "paper"
-const val THEME_PAPER_LIGHT = "paper_light"
-const val THEME_GRAPH_PAPER_LIGHT = "graph_paper_light"
 const val THEME_HIGH_CONTRAST = "high_contrast"
-const val THEME_HIGH_CONTRAST_LIGHT = "high_contrast_light"
 
 const val THEME_AMOLED = "amoled"
 const val THEME_ESPRESSO = "espresso"
@@ -224,21 +210,9 @@ class GameSettingsRepository(val settings: Settings) {
         settings.remove(SORT_ORDER)
     }
 
-    var schemaVersion: Int
-        get() = settings.getInt(SCHEMA_VERSION, 20240205)
-        set(value) = settings.putInt(SCHEMA_VERSION, value)
-
     var screenBorderSize: Int
         get() = settings.getInt(SCREEN_BORDER_SIZE, 0)
         set(value) = settings.putInt(SCREEN_BORDER_SIZE, value)
-
-    var sortType: Int
-        get() = settings.getInt(SORT_TYPE, 0)
-        set(value) = settings.putInt(SORT_TYPE, value)
-
-    var isSortAscending: Boolean
-        get() = settings.getBoolean(SORT_ORDER, false)
-        set(value) = settings.putBoolean(SORT_ORDER, value)
 
     var lastGameSelectedRow: Int
         get() = settings.getInt(LAST_GAME_SELECTED_ROW, -1)
@@ -247,10 +221,6 @@ class GameSettingsRepository(val settings: Settings) {
     var lastGameSelectedColumn: Int
         get() = settings.getInt(LAST_GAME_SELECTED_COLUMN, -1)
         set(value) = settings.putInt(LAST_GAME_SELECTED_COLUMN, value)
-
-    var selectedInputMethod: Int
-        get() = settings.getInt(ACTIVE_INPUT_METHOD_INDEX, -1)
-        set(value) = settings.putInt(ACTIVE_INPUT_METHOD_INDEX, value)
 
     var lastGameKeyboardSelectedNumber: Int
         get() = settings.getInt(INPUT_METHOD_SELECTED_NUMBER, 0)
@@ -281,10 +251,6 @@ class GameSettingsRepository(val settings: Settings) {
     var isEditorMoveRightOnInsert: Boolean
         get() = settings.getBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, false)
         set(value) = settings.putBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, value)
-
-    var fillInMarksEnabled: Boolean
-        get() = settings.getBoolean(FILL_IN_VALID_MARKS_ENABLED, false)
-        set(value) = settings.putBoolean(FILL_IN_VALID_MARKS_ENABLED, value)
 
     var isValidatePencilMarks: Boolean
         get() = settings.getBoolean(VALIDATE_PENCIL_MARKS, false)
@@ -353,10 +319,6 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getBoolean(KEYPAD_HIGHLIGHTING_ENABLED, true)
         set(value) = settings.putBoolean(KEYPAD_HIGHLIGHTING_ENABLED, value)
 
-    var isMoveCellSelectionOnPress: Boolean
-        get() = settings.getBoolean(IM_MOVE_RIGHT_ON_INSERT, false)
-        set(value) = settings.putBoolean(IM_MOVE_RIGHT_ON_INSERT, value)
-
     var isPopupEnabled: Boolean
         get() = settings.getBoolean(IM_POPUP_ENABLED, true)
         set(value) = settings.putBoolean(IM_POPUP_ENABLED, value)
@@ -379,10 +341,6 @@ class GameSettingsRepository(val settings: Settings) {
         }
         return list
     }
-
-    var isBidirectionalSelection: Boolean
-        get() = settings.getBoolean(BIDIRECTIONAL_SELECTION, true)
-        set(value) = settings.putBoolean(BIDIRECTIONAL_SELECTION, value)
 
     /** "Board Value Selected Highlighting": selecting a value on the board highlights matching values. */
     var isHighlightSimilar: Boolean
@@ -614,14 +572,6 @@ class GameSettingsRepository(val settings: Settings) {
     fun setCustomColor(isDark: Boolean, suffix: String, color: Color) {
         val key = getCustomColorKey(isDark, suffix)
         settings.putInt(key, color.toArgbInt())
-    }
-
-    fun hasCustomColor(isDark: Boolean, suffix: String): Boolean {
-        return settings.hasKey(getCustomColorKey(isDark, suffix))
-    }
-
-    fun removeCustomColor(isDark: Boolean, suffix: String) {
-        settings.remove(getCustomColorKey(isDark, suffix))
     }
 
     /** True once the user has answered the low contrast question for the custom theme, in the color editor or in a game. */

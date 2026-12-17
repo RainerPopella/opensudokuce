@@ -13,135 +13,29 @@
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit">Edit</string>
-    <string name="edit_puzzle">Edit puzzle</string>
-    <string name="version">Open Sudoku v.%1$s</string>
     <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
     <string name="homepage_introduction">More information (including how to report ideas and issues) can be found on the project's home page:</string>
     <string name="current_developers_label">Open Sudoku Author (since v.4)</string>
-    <string name="current_developers" translatable="false">Bart Uliasz
-    </string>
     <string name="old_developers_label">Previous Authors</string>
-    <string name="old_developers" translatable="false">
-        Óscar García Amor\n
-        Roman Mašek
-    </string>
     <string name="localization_contributors_label">Localization Contributors</string>
-    <string name="localization_contributors" translatable="false">
-        Andreas Pettersson\n
-        Andrei Stepanov\n
-        AndyRn.t.me\n
-        anenasa\n
-        Bart Uliasz\n
-        bebehei\n
-        bittin\n
-        ceskyDJ\n
-        Christian Weiske (cweiske)\n
-        Claudio Strizzolo\n
-        cyclingcat\n
-        Diego Pierotto\n
-        Dragos Miron\n
-        Dream X\n
-        E2EEAES256\n
-        Erik Dorner\n
-        Ettore Atalan\n
-        fabpolli\n
-        gallegonovato\n
-        Gokay Can Kayki\n
-        guy-teube\n
-        hamburger2048\n
-        Jens Persson\n
-        Joan Montané\n
-        Joaquim Pedroto Costa\n
-        Joonas Reinholm\n
-        José M.\n
-        kaajjo\n
-        kahntrazt\n
-        kevinshq\n
-        Laur\n
-        Libor Rejč\n
-        Luan M. D. Lima\n
-        Lula Bye\n
-        madcrow\n
-        Maksim_220 Кабанов\n
-        Manuel Tassi\n
-        Martin Helff\n
-        Martin Sobola\n
-        Michalis\n
-        michte\n
-        Muha Aliss\n
-        Nico\n
-        ONE (LonelyChinaDay)\n
-        Oğuz Ersen\n
-        Paulo Schopf\n
-        Poesty Li\n
-        Porrumentzio\n
-        Rainer Popella\n
-        RainSlide\n
-        Riezchy Amien\n
-        Roman Serov\n
-        ssantos\n
-        Stankendesokies\n
-        Stunkymonkey\n
-        tetify\n
-        Tubix\n
-        Vit Hnilica\n
-        Xavier FORESTIER\n
-        Yurt Page\n
-        zatrit\n
-        Óscar García Amor\n
-        Ștefan Zaharia\n
-        தமிழ்நேரம் (anishprabu.t)\n
-        大王叫我来巡山\n
-    </string>
     <string name="close">Close</string>
     <string name="clear">Clear</string>
     <string name="save">Save</string>
     <string name="discard">Discard</string>
-    <string name="get_more_puzzles_online">Get more puzzles online</string>
-    <string name="name">Name:</string>
     <string name="note">Note:</string>
-    <string name="edit_note">Edit note</string>
     <string name="add_folder">Add folder</string>
     <string name="about">About</string>
     <string name="error">Error</string>
     <string name="rename_folder">Rename folder</string>
     <string name="delete_folder">Delete folder</string>
-    <string name="rename_folder_title">Rename %1$s</string>
-    <string name="delete_folder_title">Delete %1$s</string>
-    <string name="delete_folder_confirm">Are you sure you want to delete this folder?</string>
-    <plurals name="n_puzzles">
-        <item quantity="one">One puzzle</item>
-        <item quantity="other">%1$d puzzles</item>
-    </plurals>
-    <string name="n_unsolved">%1$d unsolved</string>
-    <string name="n_playing">%1$d playing</string>
     <string name="solved">Solved</string>
-    <string name="playing">Playing</string>
-    <string name="with_mistakes">With mistakes</string>
-    <string name="with_hints">With hints</string>
-    <string name="unsolved">Unsolved</string>
-    <string name="not_started">Not started</string>
     <string name="last_played_at">Last played %1$s</string>
-    <string name="created_at">Created %1$s</string>
-    <string name="add_puzzle">Add puzzle</string>
-    <string name="filter">Filter</string>
-    <string name="filter_and_also">And only</string>
-    <string name="folders">Folders</string>
-    <string name="delete_puzzle_confirm">Are you sure you want to delete selected puzzle?</string>
-    <string name="reset_puzzle_confirm">Are you sure you want to reset selected puzzle?</string>
-    <string name="reset_puzzle">Reset puzzle</string>
-    <string name="delete_puzzle">Delete puzzle</string>
-    <string name="filter_active">Showing only: %1$s</string>
     <string name="undo">Undo</string>
-    <string name="clear_all_marks">Clear all pencil marks</string>
-    <string name="fill_in_valid_marks">Fill in valid primary marks</string>
-    <string name="fill_in_valid_marks_option">"Fill in valid primary marks" menu option</string>
     <string name="restart">Restart Puzzle</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %1$s</string>
     <string name="congrats_mistakes">\nMistake count: %1$d</string>
     <string name="congrats_hints">\nHint usage: %1$d points</string>
-    <string name="restart_confirm">Are you sure you want to restart this game?</string>
     <string name="well_done">Well done!</string>
     <string name="clear_all_marks_confirm">Are you sure you want to clear all pencil marks across the entire board?</string>
     <string name="clear_inputted_values_title">Clear Inputted Values</string>
@@ -156,22 +50,16 @@
     <string name="experimental_features">Experimental Features</string>
     <string name="experimental_features_summary">Enable experimental features that are not fully tested or still in development</string>
     <string name="scan_puzzle_with_camera">Scan Puzzle with camera</string>
-    <string name="game_settings">Game Settings</string>
-    <string name="board_view_settings">Sudoku Board View Settings</string>
-    <string name="highlight_directly_wrong_values">Only values directly breaking the Sudoku rules</string>
-    <string name="highlight_indirectly_wrong_values">Values not matching the final solution</string>
     <string name="highlight_wrong_values_off_summary">Incorrect values are not highlighted</string>
     <string name="highlight_wrong_values_conflicts">Conflicts</string>
     <string name="highlight_wrong_values_conflicts_summary">Only values that repeat a digit in the same row, column or box</string>
     <string name="highlight_wrong_values_mistakes_summary">Any value that doesn't match the puzzle's solution, even with no visible conflict</string>
     <string name="secondary_pencil_marks_summary">Extra pencil marks along cell edges</string>
     <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries</string>
-    <string name="input_methods">Input Settings</string>
     <string name="popup">Pop-up</string>
     <string name="insert_on_tap">Insert on cell tap</string>
     <string name="select_on_tap">Select on cell tap</string>
     <string name="move_right_on_insert">Move right on value insert</string>
-    <string name="move_right_on_insert_summary">Moves selection by one cell to the right when a value is applied.</string>
     <string name="move_right_on_insert_on">Move right on value insert: On</string>
     <string name="move_right_on_insert_off">Move right on value insert: Off</string>
     <string name="select_on_tap_abbr">Select on cell tap</string>
@@ -180,15 +68,11 @@
     <string name="welcome">Welcome</string>
     <string name="hint">Hint</string>
     <string name="help">Help</string>
-    <string name="puzzle_info">Puzzle details</string>
     <string name="playing_random_puzzle_toast">Playing puzzle from %1$s folder. Check 'Puzzle details' option for details.</string>
     <string name="that_is_all">That's all</string>
     <string name="first_run_hint">There are several input modes which you can use to fill in the puzzle. In order to help you get familiar with these modes,
         there will be several hints displayed as you go through them. You can disable these hints in the game settings.
     </string>
-    <string name="im_popup_hint">You're now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content. Notice the button in the lower right corner. You can use this button to switch to another input mode.</string>
-    <string name="im_insert_on_tap_hint">You're now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied. Press pencil marks button to enable the cell's pencil marks editing.</string>
-    <string name="im_select_on_tap_hint">You're now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell. Press pencil marks button to enable the cell's pencil marks editing.</string>
     <string name="im_select_on_tap_tutorial">You're now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell.</string>
     <string name="im_insert_on_tap_tutorial">You're now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied.</string>
     <string name="im_popup_tutorial">You're now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content.</string>
@@ -201,61 +85,14 @@
     <string name="got_it">Got it</string>
     <string name="im_disable_modes_hint">Please remember that you don't have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
     <string name="help_text"><b>Keyboard controls</b> Use the arrow keys to move to a cell and then press a number to enter the value. To edit the cell's pencil marks, press the number with Alt (primary pencil marks) or Shift (secondary pencil marks, if enabled). Delete, Backspace, Space or 0 clears the value; together with Alt or Shift it clears the pencil marks. \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can turn off the input modes you do not use in the settings. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. Use it to enter the value, pencil marks or color of the cell. \n<b>Insert on tap mode</b> Select a number on the keypad, then tap the cells in which you want to enter it. \n<b>Select on cell tap mode</b> Select a cell, then tap a number on the keypad to enter it. \n<b>Values, pencil marks and colors</b> The buttons next to the numbers choose what you enter: values, pencil marks or cell colors.</string>
-    <string name="game">Other Game Settings</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
     <string name="show_time">Show Playing Timer</string>
-    <string name="show_time_summary">Show time during solving the puzzle.</string>
-    <string name="puzzle_created">The new puzzle has been saved</string>
-    <string name="puzzle_updated">The puzzle has been updated</string>
-    <plurals name="puzzle_processed_status">
-        <item quantity="one">Processed %1$s puzzle.</item>
-        <item quantity="other">Processed %1$s puzzles.</item>
-    </plurals>
     <string name="import_title">Import</string>
-    <plurals name="found_n_puzzles">
-        <item quantity="one">Found 1 puzzle…</item>
-        <item quantity="other">Found %1$d puzzles…</item>
-    </plurals>
-    <string name="checking_duplicates">Checking existing Sudoku puzzles…</string>
-    <plurals name="target_folders">
-        <item quantity="one">Target folder: %1$s.</item>
-        <item quantity="other">Target folders: %1$s.</item>
-    </plurals>
-    <string name="invalid_format">Invalid format; import was cancelled</string>
-    <string name="no_puzzles_found">No puzzles found</string>
     <string name="unknown_import_error">Unknown error occurred while importing puzzles. Import was interrupted.</string>
-    <string name="screen_border_size">Screen border size</string>
-    <string name="screen_border_size_summary">Some displays do not react to touches on screen edges. This should help in such cases.</string>
-    <string name="highlight_touched_cell">Highlight cells on touch</string>
-    <string name="highlight_touched_cell_summary">Highlights row and column of touched cell.</string>
-    <string name="export">Export</string>
     <string name="export_folder">Export folder</string>
     <string name="export_all_folders">Export all folders</string>
-    <string name="exporting">From folder '%1$s'…</string>
-    <string name="exported_num">Exported %1$d/%2$d puzzles…</string>
     <string name="unknown_export_error">An unknown error occurred while exporting puzzles</string>
-    <string name="highlight_completed_values">Highlight completed numbers</string>
-    <string name="highlight_completed_values_summary">Highlight buttons for numbers which have been entered 9 times. Also blink the numbers on the board.</string>
-    <string name="light_theme">Light Theme</string>
-    <string name="dark_theme">Dark Theme</string>
-    <string name="select_theme">Select theme</string>
-    <plurals name="puzzles_have_been_exported">
-        <item quantity="one">Puzzle has been successfully exported to '%1$s'</item>
-        <item quantity="other">Puzzles have been successfully exported to '%1$s'</item>
-    </plurals>
-    <plurals name="puzzles_have_been_exported_with_corrupted">
-        <item quantity="one">Export task finished but unfortunately 1 puzzle was corrupted and skipped</item>
-        <item quantity="other">Export task finished but unfortunately %1$d puzzles were corrupted and skipped</item>
-    </plurals>
-    <plurals name="corrupted_count">
-        <item quantity="one">Skipped 1 corrupted puzzle</item>
-        <item quantity="other">Skipped %1$d corrupted puzzles</item>
-    </plurals>
-    <string name="difficulty_hard">Hard</string>
-    <string name="difficulty_medium">Medium</string>
-    <string name="difficulty_easy">Easy</string>
-    <string name="what_is_new">Latest changes</string>
     <string name="whats_new">What's New</string>
     <string name="new_badge">NEW</string>
     <string name="pencil_marks_title">Pencil Marks</string>
@@ -268,33 +105,7 @@
     <string name="digit_count_placed">Placed</string>
     <string name="digit_count_remaining">Remaining</string>
     <string name="show_number_totals_summary">Keypad shows how many of each digit are on the board</string>
-    <string name="fill_in_valid_marks_summary">“Fill in valid primary marks” menu item will fill only the valid values into the primary pencil marks.</string>
-    <string name="set_checkpoint">Set checkpoint</string>
-    <string name="undo_to_checkpoint">Undo to checkpoint</string>
     <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the last checkpoint?</string>
-    <string name="highlight_similar_cells">Highlight same value cells</string>
-    <string name="highlight_similar_cells_summary">Highlight cells with the same value as the selected cell.</string>
-    <string name="validate_pencil_marks_title">Highlight clearly wrong pencil marks</string>
-    <string name="validate_pencil_marks_summary">Highlights pencil marks that break basic Sudoku rules (value already in row, column, or box).</string>
-    <string name="bidirectional_selection">Bidirectional selection</string>
-    <string name="bidirectional_selection_summary">In the 'Insert on cell tap' input mode, tapping a non-editable cell automatically selects the cell's value
-        button.
-    </string>
-    <string name="contributors_label">Other Code Contributors</string>
-    <string name="contributors" translatable="false">
-        Rainer Popella\n
-        Nik Clayton\n
-        Sergey Pimanov\n
-        TacoTheDank\n
-        steve3424\n
-        Chris Lane\n
-        Justin Nordin\n
-        Jesus Fuentes\n
-        Daniel\n
-        Роман
-    </string>
-    <string name="theme_paper">Paper</string>
-    <string name="theme_graph_paper">Graph Paper</string>
     <string name="theme_light">Light</string>
     <string name="theme_paper_light">Paper Light</string>
     <string name="theme_beige_paper">Beige Paper</string>
@@ -303,39 +114,17 @@
     <string name="theme_custom_light">Custom Light</string>
     <string name="theme_default">Dark</string>
     <string name="theme_high_contrast">High Contrast</string>
-    <string name="theme_inverted_high_contrast">Inverted High Contrast</string>
     <string name="light_theme_colors_title">Light Theme Colors</string>
     <string name="dark_theme_colors_title">Dark Theme Colors</string>
-    <string name="primary_color_title">Primary color</string>
-    <string name="select_primary_color">Select primary color</string>
-    <string name="primary_color_summary">Select primary color for menus, buttons, etc.</string>
-    <string name="primary_color_explanation">Because of system limitations this color can only be selected from app-predefined color themes.</string>
-    <string name="custom_theme_disabled_summary">Choose "Custom Theme" in "Theme" setting above to enable this section.</string>
-    <string name="cell_border">Cell border</string>
-    <string name="box_border">Box border</string>
-    <string name="cell_value_title">Cell value</string>
-    <string name="even_box_given_cell_value">Even box given cell value</string>
-    <string name="even_box_given_cell_background">Even box given cell background</string>
-    <string name="pencil_marks_text">Pencil mark text</string>
-    <string name="pencil_marks_background">Pencil mark background</string>
-    <string name="background">Background</string>
-    <string name="solve_cell">Solve current cell</string>
-    <string name="solve_puzzle">Solve puzzle</string>
-    <string name="solve_puzzle_confirm">Are you sure you want to see the solution?</string>
     <string name="used_solver">You have used the solver to see the solution!</string>
     <string name="solver_used">Solver used</string>
     <string name="puzzle_has_no_solution">This puzzle has no solution.</string>
     <string name="puzzle_has_multiple_solutions">This is an invalid puzzle because it has multiple solutions.</string>
     <string name="puzzle_already_exists">This puzzle already exists in the %1$s folder.</string>
     <string name="do_you_want_to_save_anyway">Do you want to save it anyway?</string>
-    <string name="do_you_want_to_save">Do you want to save the changes?</string>
     <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you want to continue?</string>
-    <string name="you_cant_modify_this_cell">You can't modify this cell. It's the original puzzle value.</string>
-    <string name="check_validity">Check validity</string>
-    <string name="puzzle_solvable">This puzzle is valid (has only one solution).</string>
     <string name="overwrite_confirmation">This cell already has a value. Do you want to overwrite it?</string>
     <string name="copy_from_existing_theme">Copy from existing theme</string>
-    <string name="theme_amoled" translatable="false">AMOLED</string>
     <string name="theme_latte">Caramel Latte</string>
     <string name="theme_espresso">Espresso</string>
     <string name="theme_sunrise">Sunrise</string>
@@ -345,95 +134,32 @@
     <string name="theme_forest">Forest</string>
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_ruby">Ruby</string>
-    <string name="app_color_primary_title">Primary app Color</string>
-    <string name="app_color_primary_summary">Status bar, buttons, tinting.</string>
-    <string name="app_color_accent_title">Accent Color</string>
-    <string name="app_color_accent_summary">Switches and other widgets.</string>
-    <string name="highlight_similar_marks">Highlight same value pencil marks</string>
-    <string name="highlight_similar_marks_summary">Highlight pencil marks that match the value in the selected cell</string>
     <string name="resume">Resume</string>
-    <string name="puzzle_lists">Puzzle Lists</string>
-    <string name="undo_to_before_mistake">Undo to before mistake</string>
     <string name="no_mistakes_found">The puzzle is still solvable, no mistakes found.</string>
-    <string name="undo_to_before_mistake_confirm">Are you sure you want to undo all actions since
-        the last solvable state?
-    </string>
-    <string name="remove_marks_title">Remove pencil marks on number entry</string>
-    <string name="remove_marks_summary">Automatically remove pencil marks of the entered value from the same column, row, and box.</string>
     <string name="create_from_single_color">Create from single color</string>
-    <string name="show_puzzle_lists_on_startup_title">Show puzzle lists on startup</string>
-    <string name="show_puzzle_lists_on_startup_summary">Show puzzle lists on startup and skip the title screen.</string>
-    <string name="sort">Sort</string>
     <string name="sort_creation_date">Creation date</string>
     <string name="sort_play_time">Play time</string>
-    <string name="sort_rating">Rating</string>
     <string name="sort_last_played">Last played</string>
     <string name="sort_folders_by_name">Name</string>
     <string name="sort_folders_by_folder_date">Date</string>
-    <string name="pasted_from_clipboard">Pasted from clipboard</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
-    <string name="invalid_puzzle_format">Invalid puzzle format</string>
-    <string name="invalid_mime_type">Invalid MIME type, please, check your clipboard contents
-    </string>
     <string name="reset_all_puzzles">Reset all</string>
-    <string name="reset_all_puzzles_confirm">Are you sure you want to reset all puzzles in this
-        folder?
-    </string>
-    <string name="fill_all_marks">Fill in primary marks with 1..9</string>
-    <string name="sort_order_ascending" translatable="false">🔺ASC</string>
-    <string name="sort_order_descending" translatable="false">🔻DESC</string>
-    <string name="ui_mode_title">Interface Mode</string>
     <!-- Options when selecting dark mode -->
-    <string name="dark_mode_light">Light mode</string>
-    <string name="dark_mode_dark">Dark mode</string>
-    <string name="dark_mode_system">Use system light/dark mode</string>
-    <string name="disabled_by_theme">Selected theme sets the mode</string>
     <!-- Options when selecting similar cells highlighting mode -->
-    <string name="values_only">Highlight equal values only</string>
-    <string name="whole_cells">Highlight whole cells</string>
-    <string name="off">Disabled</string>
-    <string name="custom">Custom</string>
-    <string name="pref_border_title">Cell borders</string>
-    <string name="pref_border_summary">Border colors around cells and 3x3 boxes.</string>
-    <string name="pref_touched_title">Touched cells</string>
-    <string name="pref_touched_summary">Cells in the “selection cross”.</string>
-    <string name="pref_selected_title">Selected cell</string>
-    <string name="pref_selected_summary">The selected cell's focus indicator.</string>
-    <string name="pref_highlighted_title">Highlighted</string>
-    <string name="pref_highlighted_summary">Cells/marks with the highlighted value.</string>
-    <string name="pref_error_title">Invalid values</string>
-    <string name="pref_error_summary">Cells containing invalid values.</string>
-    <string name="pref_even_title">Even boxes cells</string>
-    <string name="pref_even_summary">Cells in even-numbered 3x3 boxes.</string>
     <string name="theme_emerald">Emerald</string>
-    <string name="sudocue" translatable="false">SudoCue</string>
-    <string name="sudoku_exchange_puzzle_bank" translatable="false">Sudoku Exchange "Puzzle Bank"</string>
-    <string name="open_sudoku_1" translatable="false">Open Sudoku</string>
     <string name="folder_already_exists">Folder with this name already exists. Please use unique folder name.</string>
-    <string name="sudoku_board_widget">Sudoku board widget</string>
     <string name="folder_name">Folder name</string>
-    <string name="puzzle_selection_position">Puzzle selection position %1$d</string>
-    <string name="user_note_value">Input your note here</string>
     <string name="copy_to_clp">Copy to clipboard</string>
     <string name="puzzle_value_initial">Initial values</string>
     <string name="puzzle_value_current">Current values</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
-    <string name="rating">Rating</string>
-    <string name="rating_puzzle">Rating of the puzzle</string>
-    <string name="rating_puzzle_name">Rating puzzle ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">Rating process stopped after %1$s steps!</string>
     <string name="rating_puzzle_level">Level ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Rating ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Used strategies ➠</string>
-    <string name="rating_used_strategies">Used strategies ➠</string>
-    <string name="cells_solved_of">%1$s cells solved of %2$s</string>
     <string name="sound">Sound Effects</string>
-    <string name="scan_puzzle">Scan puzzle</string>
     <!-- Start of resources for hint / next step -->
 	<string name="hint_strategies_menue_item">Hint - Strategies</string>
-    <string name="hint_strategies_dialog_title">Hint - Strategies</string>
-    <string name="hint_strategies_dialog_header">List of %1$s implemented strategies used for rating and to find a next step:</string>
-    <string name="hint_level_dialog_title">Choose the hint level</string>
     <string name="hint_no_step_found">No next step found using the implemented strategies 😞</string>
     <string name="hint_apply_nextstep">Apply</string>
     <string name="hint_strategy_no_step_found">Next step not found</string>
@@ -614,51 +340,21 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Forced moves ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Impossible cell ➠ %1$s has no valid candidates</string>
     <!-- End of resources for hint / next step -->
-    <string name="permission_denied">Permission DENIED</string>
-    <string name="cannot_start_web_activity_please_open_the_webpage_manually">Cannot start Web activity. Please open the webpage manually: %1$s</string>
-    <string name="sudoku_puzzle">Sudoku Puzzle</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="privacy_policy_url" translatable="false">https://opensudoku.moire.org/privacy/</string>
-    <plurals name="imported_new_puzzles_count">
-        <item quantity="one">Imported one new puzzle.</item>
-        <item quantity="other">Imported %1$d new puzzles.</item>
-    </plurals>
-    <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">Skipped one already existing puzzle.</item>
-        <item quantity="other">Skipped %1$d already existing puzzles.</item>
-    </plurals>
-    <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="one">Updated one existing puzzle with saved in-progress game.</item>
-        <item quantity="other">Updated %1$d existing puzzles with saved in-progress games.</item>
-    </plurals>
-    <string name="import_strategy_title">Default import strategy</string>
-    <string name="import_strategy_summary">Define import strategy</string>
     <string name="import_strategy_no_duplicates">No duplicates: if the puzzle already exists in any folder it won't be imported</string>
     <string name="import_strategy_no_duplicates_name">No duplicates</string>
     <string name="import_strategy_clean">Clean: import puzzle without progress state and history</string>
     <string name="import_strategy_clean_name">Clean</string>
     <string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
     <string name="import_strategy_sync_name">Synchronize</string>
-    <string name="import_strategy_used">Used import strategy: %1$s</string>
-    <string name="show_mistake_counter_summary">Show number of incorrect inputs and hints showed during solving the puzzle.</string>
-    <string name="show_mistake_counter">Show mistake and hint counters</string>
-    <string name="audio_service_is_not_available">Audio service is not available</string>
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
     <string name="open_folder">Open folder</string>
     <string name="challenge">Challenge</string>
-    <string name="error_could_not_find_puzzle_in_database">Error: Could not find puzzle in the database.</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
-    <string name="changes_in_v4_3">- New "Empty Rectangle" "Hint" strategy [Rainer Popella]\n- New translation to Finnish! [Joonas Reinholm]\n- New translation to Tamil! [தமிழ்நேரம் (anishprabu.t)]\n- New alert when player starts playing an unsolvable puzzle [Bart Uliasz]\n- Import/export screen rotation issues and cancellation on back button fix [Bart Uliasz]\n- Puzzle Editor fixes [Bart Uliasz]:\n\t- Fixed multiple puzzles crated on a new puzzle Save option usage\n\t- Fixed custom theme not being used in editor (Issue #107)\n\t- Fixed inconsistency in Save dialogs (Issue #127)\n- Fixed behaviour when user inputs current cell value (Issue #125) [Bart Uliasz]\n- Fixed physical keyboard value input did not enable highlighting of similar values [Bart Uliasz]\n- Fixed error on some devices that don't support ToneGenerator correctly [Bart Uliasz]\n- Solver fixes [Bart Uliasz]\n- Application responsiveness improved [Bart Uliasz]\n- Updated "About" and "What's new" dialogs [Bart Uliasz]\n- Settings UI improvements [Bart Uliasz]\n- Code refactors [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]</string>
-    <string name="changes_in_v4_4">- New "Hint" strategies: Remote Pair, B.U.G. (Bi-value Universal Grave), Unique Rectangle types 1, 1-, 2, 3, 4, 5, 6 and 7, Chute Remote Pair [Rainer Popella]\n- Existing "Hint" strategies improvements [Rainer Popella] \n- New "Play random unsolved puzzle" button if there's no resume [ReisMiner]\n- New SUID (Sudoku Unique ID) to identify any valid puzzle. You can copy it to clipboard (long-press puzzle to copy from list) and paste (within a folder or in the built-in puzzle editor) [Bart Uliasz]\n- New translation to Romanian! [Dragos Miron]\n- UI updates [Bart Uliasz]\n- Removed unnecessary cell deselection on digit press in Insert On Tap mode [Bart Uliasz]\n- New title screen menu option to save debug Logs [Bart Uliasz]\n- Bugfixes and improvements [Bart Uliasz, ILikeYourHat]\n- Translations updates [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart Uliasz, Dream X, Ettore Atalan, Erik Dorner, Joonas Reinholm, Libor Rejč, Lula Bye, Manuel Tassi, Maksim_220 Кабанов, michte, Óscar García Amor, Rainer Popella, Yurt Page]</string>
-    <string name="changes_in_v4_5">- Puzzle difficulty rating function introduced [Rainer Popella]\n- Themes functionality reimplemented [Bart Uliasz]\n- Reworked pencil marks look and behaviour [Bart Uliasz]\n- New "Hint" strategies (Simple Coloring Type 1 and 2, X-Chain, XY-Chain) [Rainer Popella]\n- Existing "Hint" strategies improvements [Rainer Popella]\n- Hint usage added to puzzle stats [Bart Uliasz, Rainer Popella]\n- Added option to choose filters when random puzzle button is clicked [Bart Uliasz]\n- Visual keyboard improvements and fixes [Bart Uliasz]\n- Lots of bugfixes and improvements [Bart Uliasz, Rainer Popella]\n- New translation to Arabic! [E2EEAES256]\n- New translation to Galician! [José M.]\n- Translations updates [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-    <string name="changes_in_v4_6_0">- New folders sorting feature [Rainer Popella] \n- New translation to Catalan! [Joan Montané] \n- Bugfixes/improvements [Bart Uliasz] \n- Translations updates [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
-    <string name="changes_in_v4_7_0">- New Puzzle Rating feature [Rainer Popella]\n- New feature to select fonts for digits [Andras Porjesz]\n- New translation to Greek! [Michalis]\n- Bugfixes/improvements [Bart Uliasz]\n- Translations updates [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
-    <string name="changes_in_v4_8_0">- New 'Puzzle info' option in game screen menu [Bart Uliasz]\n- New 'Experimental Functions' option in Settings [Bart Uliasz]\n- New puzzle scanning using camera experimental feature [Bart Uliasz, Nik Clayton]\n- New cell coloring experimental feature [Andras Porjesz]\n- New cell value overwrite confirmation [Bart Uliasz]\n- New 'Apply' button for hint function [Rainer Popella]\n- Added random puzzle folder info toast [Bart Uliasz]\n- Performance improvements by caching SUID and solutions [Bart Uliasz]\n- Fixed database stability issues [Bart Uliasz]\n- Bugfixes and stability improvements [Bart Uliasz, Rainer Popella]\n- Translations updates [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="changes_in_v4_9_0">- Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) [Bart Uliasz]\n- New 'with mistakes' and 'with hints' filter options [Bart Uliasz]\n- Improved primary color selection for custom themes [Bart Uliasz]\n- Full edge-to-edge support for all major screens [Bart Uliasz]\n- Updated targetSdk to 37 [Bart Uliasz]\n- Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
     <string name="changes_in_v5_0_6">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Optional tap safety zone for "Insert on tap" [Bart Uliasz]\n- Smaller saved games; faster puzzle lists, import and export [Bart Uliasz]\n- Keypad interactions, streamed large folder exports, memory optimizations, and stability fixes [Bart Uliasz]\n- Numerous bug fixes [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="changes_in_v5_0_2">- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Refined hint-chain selection [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="changes_in_v5_0_0">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Translations updates [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="changes_in_v4_11_3">- Fix crash on 16 KB page size compatible devices [Bart Uliasz]</string>
     <string name="changes_in_v4_11_2">- Improvements to puzzle rating and strategy storage [Rainer Popella]\n- Translations updates [RainSlide]</string>
     <string name="changes_in_v4_11_1">- Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
@@ -666,44 +362,10 @@
     <string name="changes_in_v4_10_0">- New 'Validate pencil marks' feature to highlight clearly invalid marks [Bart Uliasz]\n- Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Fix App Not Responding issues during batch undo operations [Bart Uliasz]\n- Performance optimizations [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
-    <string name="puzzle_already_saved">Puzzle already saved</string>
-    <string name="in_order_to_create_your_own_puzzle">In order to create your own puzzle select this option from the target folder in which you want to the new puzzle to be saved.</string>
-    <string name="highlight_wrong_values">Highlight cells with wrong values</string>
     <string name="play_random_puzzle">Play random puzzle</string>
-    <string name="invalid_puzzle">Invalid puzzle</string>
     <string name="save_logs">Save Logs</string>
-    <string name="logs_saved">Debug logs saved</string>
-    <string name="operation_cancelled">Operation cancelled</string>
-    <string name="could_not_find_any_puzzle_matching_the_criteria">Could not find any puzzle matching the criteria.</string>
-    <string name="pref_enable_even_box_coloring_title">Enable Even/Odd Box coloring</string>
-    <string name="pref_enable_even_box_coloring_summary">Apply custom colors to alternating boxes</string>
-    <string name="given_value_digits">Given cell value digits</string>
-    <string name="do_you_want_to_restore_the_old_colors">It seems that you have old Custom Colors saved but also created a new one. Do you want to replace the new ones with colors saved before version 4.5.0?</string>
-    <string name="ask_me_later">Ask me later</string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
-    <string name="single_pencil_marks">Single pencil marks</string>
-    <string name="font_latin_numbers" translatable="false">123456789</string>
-    <string name="font_alphabet" translatable="false">ABCDEFGHI</string>
-    <string name="font_arabic_numbers" translatable="false">١٢٣٤٥٦٧٨٩</string>
-    <string name="font_chinese_numbers" translatable="false">一二三四五六七八九</string>
-    <string name="font_greek_letters" translatable="false">αβγδεζηθι</string>
     <string name="cell_coloring">Cell Coloring</string>
-    <string name="background_colors_title">Modify Cell Coloring Colors</string>
-    <string name="enable_background_colors">Enable cell coloring</string>
-    <string name="enable_background_colors_summary">Enables a fourth edit mode to paint cell backgrounds using the custom colors set.</string>
-    <string name="choose_background_color_for">Choose background color for %1$s</string>
     <string name="reset">Reset</string>
-    <string name="colors">Colors</string>
-    <string name="board_symbols">Board symbols</string>
-    <string name="select_the_character_set_to_use">Select the character set to use</string>
-    <string name="select_which_types_of_pencil_marks_you_want_to_enable">Select which types of pencil marks you want to enable</string>
-    <string name="enable_input_modes">Enable input modes</string>
-    <string name="enable_input_modes_you_want_to_use">Enable input modes you want to use</string>
-    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">Choose which input modes do you want to be able to switch between during the game play.</string>
-    <string name="editable_cells">Editable cells</string>
-    <string name="camera_initialization_failed">Camera initialization failed!</string>
-    <string name="suid_prefix">"SUID: "</string>
     <!-- Multiplatform UI Strings -->
     <string name="browse_puzzles">Browse Puzzles</string>
     <string name="browse_puzzles_subtitle">Browse and manage your puzzle folders</string>
@@ -714,9 +376,7 @@
         <item quantity="one">Are you sure you want to delete '%1$s' and the 1 puzzle inside it? This cannot be undone.</item>
         <item quantity="other">Are you sure you want to delete '%1$s' and all %2$d puzzles inside it? This cannot be undone.</item>
     </plurals>
-    <string name="reset_folder_confirm_detailed">Are you sure you want to reset all puzzles in '%1$s'? All completion records and ongoing timers will be cleared.</string>
     <string name="reset_puzzle_confirm_detailed">Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed play time will be cleared.</string>
-    <string name="delete_puzzle_confirm_detailed">Are you sure you want to delete this puzzle from '%1$s'? This action cannot be undone.</string>
     <string name="secondary_pencil_marks">Secondary Pencil Marks</string>
     <string name="secondary_marks_off">Off</string>
     <string name="secondary_marks_positional">Positional</string>
@@ -728,15 +388,11 @@
     <string name="difficulty_rating_details">Assess and show Difficulty Rating</string>
     <string name="rating_score">Rating Score</string>
     <string name="clean_open_source_sudoku">Clean, open-source Sudoku</string>
-    <string name="sound_effects">Sound Effects</string>
     <string name="sound_on">Sound: On</string>
     <string name="sound_off">Sound: Off</string>
     <string name="resume_puzzle">Continue Game</string>
     <string name="select_target_folder">Select Target Folder</string>
-    <string name="create_new_folder">Create new folder</string>
-    <string name="choose_existing_folder">Choose existing folder</string>
     <string name="target_folder_defined_in_file">Folder defined in file</string>
-    <string name="target_folder_defined_in_file_desc">Puzzles will be imported into the folders specified in the file.</string>
     <plurals name="import_puzzles_from_file">
         <item quantity="one">Importing 1 puzzle from %2$s</item>
         <item quantity="other">Importing %1$d puzzles from %2$s</item>
@@ -809,7 +465,6 @@
     <string name="paste_puzzle">Paste Puzzle</string>
     <string name="clear_board">Clear Board</string>
     <string name="save_to_folder">Save to Folder</string>
-    <string name="tap_a_cell_then_pick_a_number_1_9">Tap a cell then pick a number (1-9)</string>
     <string name="save_incomplete_puzzle">Save Incomplete Puzzle?</string>
     <string name="sudoku">Sudoku</string>
     <string name="create_new_folder_option">Create New Folder</string>
@@ -1089,34 +744,17 @@ zatrit
     <string name="saturation_percent">Saturation: %1$d%</string>
     <string name="lightness_percent">Lightness: %1$d%</string>
     <string name="opacity_percent">Opacity: %1$d%</string>
-    <string name="import_count">Import (%1$d)</string>
-    <string name="import_analyzing">Analyzing...</string>
-    <string name="folder_value">Folder: %1$s</string>
-    <string name="processed_items_progress">Processed %1$d of %2$d (%3$d%%)</string>
-    <string name="imported_items_count">Imported: %1$d</string>
-    <string name="duplicate_items_count">Duplicates: %1$d</string>
-    <string name="updated_items_count">Updated: %1$d</string>
     <string name="import_cancelled">Import Cancelled</string>
     <string name="import_complete">Import Complete</string>
-    <string name="import_cancelled_message">Import was cancelled.</string>
-    <string name="puzzles_processed_for_folder">Puzzles processed for "%1$s":</string>
-    <string name="new_puzzles_imported">• %1$d new puzzles imported.</string>
-    <string name="duplicate_puzzles_skipped">• %1$d duplicates skipped.</string>
-    <string name="puzzles_updated">• %1$d puzzles updated.</string>
     <string name="import_strategy_label">Import strategy: %1$s</string>
     <string name="copied">Copied</string>
     <string name="not_available">N/A</string>
     <string name="never">Never</string>
     <string name="unfiled">Unfiled</string>
-    <string name="solver_used_status">Solver used ⚡</string>
     <string name="active_status">Active</string>
     <string name="add_note">Add Note</string>
-    <string name="paused">Paused</string>
-    <string name="mistakes_count">Mistakes: %1$d</string>
-    <string name="hints_count">Hints: %1$d</string>
     <string name="enter_new_folder_name">Enter a new name for "%1$s":</string>
     <string name="reset_folder_puzzles_confirmation">Are you sure you want to reset all puzzles in "%1$s"? All completion records and ongoing timers will be cleared.</string>
-    <string name="reset_folder_puzzles_detailed_confirmation">Are you sure you want to reset all puzzles in "%1$s"? All completion records, pencil marks, and ongoing timers will be cleared.</string>
     <string name="delete_puzzle_from_folder_confirmation">Are you sure you want to delete this puzzle from "%1$s"? This action cannot be undone.</string>
     <string name="puzzle_number_title">Puzzle #%1$d</string>
     <string name="all_items_count">All (%1$d)</string>
@@ -1132,18 +770,9 @@ zatrit
     <string name="note_updated">Note updated</string>
     <string name="all_puzzles_in_folder_reset">All puzzles in folder reset</string>
     <string name="exported_puzzle">Exported puzzle</string>
-    <string name="input_mode_control_panel_title">Cell-First (Select on Tap)</string>
-    <string name="input_mode_insert_on_tap_title">Digit-First (Insert on Tap)</string>
-    <string name="input_mode_popup_dial_title">Popup (Pop-up on Tap)</string>
     <string name="input_mode_control_panel_short">Cell-First</string>
     <string name="input_mode_insert_on_tap_short">Digit-First</string>
     <string name="input_mode_popup_dial_short">Popup</string>
-    <string name="import_strategy_no_duplicates_title">No Duplicates</string>
-    <string name="import_strategy_clean_title">Clean</string>
-    <string name="import_strategy_synchronize_title">Synchronize</string>
-    <string name="import_strategy_no_duplicates_summary">If the puzzle already exists in any folder it won't be imported</string>
-    <string name="import_strategy_clean_summary">Import puzzle without progress state and history</string>
-    <string name="import_strategy_synchronize_summary">Mirror puzzles, progress state, and history</string>
     <string name="select_color">Select Color</string>
     <string name="pasted_one_puzzle_from_clipboard">Pasted 1 puzzle from clipboard</string>
     <string name="pasted_puzzles_from_clipboard">Pasted %1$d puzzles from clipboard</string>
@@ -1202,10 +831,6 @@ zatrit
     <string name="invalid_empty_puzzle">Cannot save an empty puzzle. Please enter clues.</string>
     <string name="pasted_puzzle_from_clipboard">Pasted puzzle from clipboard!</string>
     <string name="invalid_puzzle_format_paste">Invalid puzzle format. Provide an 81-character puzzle string or SUID.</string>
-    <plurals name="import_folder_processed">
-        <item quantity="one">Puzzles processed for "%1$s":</item>
-        <item quantity="other">Puzzles processed for "%1$s":</item>
-    </plurals>
     <string name="import_was_cancelled">Import was cancelled.</string>
     <plurals name="import_summary_new_puzzles">
         <item quantity="one">%1$d new puzzle imported.</item>
@@ -1225,8 +850,6 @@ zatrit
     <string name="import_duplicates_count">Duplicates: %1$d</string>
     <string name="import_updated_count">Updated: %1$d</string>
     <string name="import_summary_header">Puzzles processed for "%1$s":</string>
-    <string name="create_puzzle_title">Create Puzzle</string>
-    <string name="edit_puzzle_number_title">Edit Puzzle #%1$d</string>
     <string name="completed_progress_value">%1$d (%2$d% done)</string>
     <string name="sudoku_title">Sudoku</string>
     <string name="clipboard_empty_puzzle_hint">Clipboard is empty. Copy an 81-character puzzle string, SUID, or OpenSudoku puzzle to paste here.</string>

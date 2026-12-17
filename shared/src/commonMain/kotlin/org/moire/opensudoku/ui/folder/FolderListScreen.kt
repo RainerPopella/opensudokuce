@@ -66,7 +66,6 @@ import opensudoku.shared.generated.resources.import_title
 import opensudoku.shared.generated.resources.rename_folder
 import org.jetbrains.compose.resources.pluralStringResource
 import opensudoku.shared.generated.resources.reset_all_puzzles
-import opensudoku.shared.generated.resources.reset_folder_confirm_detailed
 import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.solved
 import opensudoku.shared.generated.resources.sort_folders_by_folder_date

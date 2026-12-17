@@ -42,18 +42,13 @@ class GameSettingsRepositoryTest {
 
     @Test
     fun testDefaultValues() {
-        repository.schemaVersion shouldBe 20240205
         repository.screenBorderSize shouldBe 0
-        repository.sortType shouldBe 0
-        repository.isSortAscending shouldBe false
         repository.lastGameSelectedRow shouldBe -1
         repository.lastGameSelectedColumn shouldBe -1
-        repository.selectedInputMethod shouldBe -1
         repository.lastGameKeyboardSelectedNumber shouldBe 0
         repository.lastGameKeyboardEditMode shouldBe 0
         repository.lastGamePuzzleId shouldBe 0L
 
-        repository.fillInMarksEnabled shouldBe false
         repository.isValidatePencilMarks shouldBe false
         repository.bellEnabled shouldBe false
         repository.highlightWrongValues shouldBe WrongValueHighlightMode.INDIRECT
@@ -63,8 +58,6 @@ class GameSettingsRepositoryTest {
         repository.isShowMistakeCounter shouldBe true
         repository.isHighlightCompletedValues shouldBe true
         repository.hasSeenLongTapTutorial shouldBe false
-        repository.isMoveCellSelectionOnPress shouldBe false
-        repository.isBidirectionalSelection shouldBe true
         repository.isHighlightSimilar shouldBe true
         repository.digitCountMode shouldBe DigitCountMode.OFF
         repository.doubleMarksMode shouldBe DoubleMarksMode.SINGLE
@@ -93,11 +86,7 @@ class GameSettingsRepositoryTest {
         repository.bellEnabled = true
         repository.bellEnabled shouldBe true
 
-        repository.isSortAscending = true
-        repository.isSortAscending shouldBe true
 
-        repository.sortType = 2
-        repository.sortType shouldBe 2
 
         repository.highlightWrongValues = WrongValueHighlightMode.DIRECT
         repository.highlightWrongValues shouldBe WrongValueHighlightMode.DIRECT

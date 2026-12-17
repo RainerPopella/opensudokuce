@@ -12,8 +12,6 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">سودوكو مفتوح</string>
-    <string name="edit_puzzle">تحليل اللغز</string>
-    <string name="version">سودوكو مفتوح الإصدار %1$s</string>
     <string name="homepage_introduction">يمكن العثور على مزيد من المعلومات (بما في ذلك كيفية الإبلاغ عن الأفكار والمشكلات) على الصفحة الرئيسية للمشروع:</string>
     <string name="current_developers_label">مطور سودوكو المفتوح (منذ الإصدار 4)</string>
     <string name="old_developers_label">المطورون السابقون</string>
@@ -22,64 +20,28 @@
     <string name="clear">مسح</string>
     <string name="save">حفظ</string>
     <string name="discard">تجاهل</string>
-    <string name="get_more_puzzles_online">احصل على المزيد من الألغاز عبر الإنترنت</string>
-    <string name="name">الاسم:</string>
     <string name="note">ملاحظة:</string>
-    <string name="edit_note">تحرير الملاحظة</string>
     <string name="add_folder">إضافة مجلد</string>
     <string name="about">حول</string>
     <string name="error">خطأ</string>
     <string name="rename_folder">إعادة تسمية المجلد</string>
     <string name="delete_folder">حذف المجلد</string>
-    <string name="rename_folder_title">إعادة تسمية %1$s</string>
-    <string name="delete_folder_title">حذف %1$s</string>
-    <string name="delete_folder_confirm">هل أنت متأكد من أنك تريد حذف هذا المجلد؟</string>
-    <plurals name="n_puzzles">
-        <item quantity="one">لغز واحد</item>
-        <item quantity="other">%1$d ألغاز</item>
-    </plurals>
-    <string name="n_unsolved">%1$d غير محلولة</string>
-    <string name="n_playing">%1$d قيد اللعب</string>
     <string name="solved">تم الحل</string>
-    <string name="playing">قيد اللعب</string>
-    <string name="with_mistakes">بأخطاء</string>
-    <string name="with_hints">بمساعدات</string>
-    <string name="unsolved">غير محلولة</string>
-    <string name="not_started">لم تبدأ بعد</string>
     <string name="last_played_at">آخر مرة لُعبت %1$s</string>
-    <string name="created_at">تم الإنشاء %1$s</string>
-    <string name="add_puzzle">إضافة لغز</string>
-    <string name="filter">تصفية</string>
-    <string name="folders">المجلدات</string>
-    <string name="delete_puzzle_confirm">هل أنت متأكد من أنك تريد حذف اللغز المحدد؟</string>
-    <string name="reset_puzzle_confirm">هل أنت متأكد من أنك تريد إعادة تعيين اللغز المحدد؟</string>
-    <string name="reset_puzzle">إعادة تعيين اللغز</string>
-    <string name="delete_puzzle">حذف اللغز</string>
-    <string name="filter_active">عرض فقط: %1$s</string>
     <string name="undo">تراجع</string>
-    <string name="clear_all_marks">مسح كل علامات القلم الرصاص</string>
-    <string name="fill_in_valid_marks">ملء العلامات الأولية الصالحة</string>
-    <string name="fill_in_valid_marks_option">خيار القائمة "ملء العلامات الأولية الصالحة"</string>
     <string name="restart">إعادة البدء</string>
     <string name="congrats">تهانينا، لقد قمت بحل اللغز!</string>
     <string name="congrats_duration">\nالمدة: %1$s</string>
     <string name="congrats_mistakes">\nعدد الأخطاء: %1$d</string>
     <string name="congrats_hints">\nعدد المساعدات: %1$d</string>
-    <string name="restart_confirm">هل أنت متأكد من أنك تريد إعادة بدء هذه اللعبة؟</string>
     <string name="well_done">أحسنت!</string>
     <string name="clear_all_marks_confirm">هل أنت متأكد من أنك تريد مسح كل علامات القلم الرصاص؟</string>
     <string name="settings">الإعدادات</string>
-    <string name="game_settings">إعدادات اللعبة</string>
-    <string name="board_view_settings">إعدادات عرض لوحة السودوكو</string>
-    <string name="highlight_directly_wrong_values">القيم التي تُخالف قواعد السودوكو مباشرة فقط</string>
-    <string name="highlight_indirectly_wrong_values">القيم التي لا تطابق الحل النهائي</string>
     <string name="highlight_wrong_values_summary">تمييز الخلايا ذات إدخالات القيم غير الصحيحة</string>
-    <string name="input_methods">إعدادات الإدخال</string>
     <string name="popup">منبثقة</string>
     <string name="insert_on_tap">إدخال عند النقر على الخلية</string>
     <string name="select_on_tap">تحديد عند النقر على الخلية</string>
     <string name="move_right_on_insert">الانتقال لليمين عند إدخال القيمة</string>
-    <string name="move_right_on_insert_summary">ينقل التحديد بخلية واحدة إلى اليمين عند تطبيق قيمة.</string>
     <string name="select_on_tap_abbr">تحديد عند النقر</string>
     <string name="popup_abbr">منبثقة عند النقر</string>
     <string name="insert_on_tap_abbr">إدخال عند النقر</string>
@@ -89,15 +51,6 @@
     <string name="that_is_all">هذا كل شيء</string>
     <string name="first_run_hint">هناك عدة أوضاع إدخال يمكنك استخدامها لملء اللغز. لمساعدتك على التعرف على هذه الأوضاع، سيتم عرض عدة تلميحات أثناء تجربتك لها.
 		يمكنك تعطيل هذه التلميحات في إعدادات اللعبة.
-	</string>
-    <string name="im_popup_hint">أنت الآن في وضع الإدخال <i>المنبثقة</i>. اختر أي خلية بالنقر لتحرير محتواها. لاحظ الزر في الزاوية اليمنى السفلية. يمكنك استخدام
-		هذا الزر للتبديل إلى وضع إدخال آخر.
-	</string>
-    <string name="im_insert_on_tap_hint">أنت الآن في وضع الإدخال <i>إدخال عند النقر على الخلية</i>. أولاً، حدد أي زر مفتاح بالضغط عليه. ثم انقر ببساطة على
-		الخلايا التي تريد تطبيق المفتاح المحدد عليها. اضغط على زر علامات القلم الرصاص لتمكين تحرير علامات القلم الرصاص للخلية.
-	</string>
-    <string name="im_select_on_tap_hint">أنت الآن في وضع الإدخال <i>تحديد عند النقر على الخلية</i>. تعمل الأزرار كلوحة مفاتيح قياسية. تحتاج أولاً إلى تحديد
-		الخلية بالنقر عليها، ثم الضغط على الزر لتعديل الخلية المحددة. اضغط على زر علامات القلم الرصاص لتمكين تحرير علامات القلم الرصاص للخلية.
 	</string>
     <string name="im_select_on_tap_tutorial">أنت الآن في وضع الإدخال <i>تحديد عند النقر على الخلية</i>. تعمل الأزرار كلوحة مفاتيح قياسية. تحتاج أولاً إلى تحديد الخلية بالنقر عليها، ثم الضغط على الزر لتعديل الخلية المحددة.</string>
     <string name="im_insert_on_tap_tutorial">أنت الآن في وضع الإدخال <i>إدخال عند النقر على الخلية</i>. أولاً، حدد أي زر مفتاح بالضغط عليه. ثم انقر ببساطة على الخلايا التي تريد تطبيق المفتاح المحدد عليها.</string>
@@ -117,111 +70,24 @@
 		على الخلية التي تريد إدخال الرقم المحدد فيها. \n<b>وضع التحديد عند النقر على الخلية</b> تعمل الأزرار كلوحة مفاتيح رقمية قياسية. \nفي أي وضع، اضغط على زر
 		علامات القلم الرصاص لتبديل تحرير علامات القلم الرصاص للخلية.
 	</string>
-    <string name="game">إعدادات لعبة أخرى</string>
     <string name="show_hints">تلميحات الإطلاق الأولى</string>
     <string name="show_hints_summary">إظهار التلميحات التي ترشدك خلال عناصر التحكم في التطبيق.</string>
     <string name="show_time">إظهار الوقت</string>
-    <string name="show_time_summary">إظهار الوقت أثناء حل اللغز.</string>
-    <string name="puzzle_created">تم حفظ اللغز الجديد</string>
-    <string name="puzzle_updated">تم تحديث اللغز</string>
-    <plurals name="puzzle_processed_status">
-        <item quantity="one">تمت معالجة %1$s لغز.</item>
-        <item quantity="other">تمت معالجة %1$s ألغاز.</item>
-    </plurals>
     <string name="import_title">استيراد</string>
-    <plurals name="found_n_puzzles">
-        <item quantity="zero">لم يتم العثور على ألغاز…</item>
-        <item quantity="one">تم العثور على لغز واحد…</item>
-        <item quantity="two">تم العثور على لغزين…</item>
-        <item quantity="few">تم العثور على %1$d ألغاز…</item>
-        <item quantity="many">تم العثور على %1$d لغزًا…</item>
-        <item quantity="other">تم العثور على %1$d ألغاز…</item>
-    </plurals>
-    <string name="checking_duplicates">التحقق من ألغاز السودوكو الموجودة…</string>
-    <plurals name="target_folders">
-        <item quantity="one">المجلد الهدف: %1$s.</item>
-        <item quantity="other">المجلدات الهدف: %1$s.</item>
-    </plurals>
-    <string name="invalid_format">تنسيق غير صالح؛ تم إلغاء الاستيراد</string>
-    <string name="no_puzzles_found">لم يتم العثور على ألغاز</string>
     <string name="unknown_import_error">حدث خطأ غير معروف أثناء استيراد الألغاز. تم مقاطعة الاستيراد.</string>
-    <string name="screen_border_size">حجم حدود الشاشة</string>
-    <string name="screen_border_size_summary">بعض الشاشات لا تستجيب للمسات على حواف الشاشة. هذا يجب أن يساعد في مثل هذه الحالات.</string>
-    <string name="highlight_touched_cell">تمييز الخلايا عند اللمس</string>
-    <string name="highlight_touched_cell_summary">يميز الصف والعمود للخلية التي تم لمسها.</string>
-    <string name="export">تصدير</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
-    <string name="exporting">من المجلد '%1$s'…</string>
-    <string name="exported_num">تم تصدير %1$d/%2$d ألغاز…</string>
     <string name="unknown_export_error">حدث خطأ غير معروف أثناء تصدير الألغاز</string>
-    <string name="highlight_completed_values">تمييز الأرقام المكتملة</string>
-    <string name="highlight_completed_values_summary">تمييز أزرار الأرقام التي تم إدخالها 9 مرات. أيضًا، جعل الأرقام على اللوحة تومض.</string>
-    <string name="select_theme">اختر المظهر</string>
-    <plurals name="puzzles_have_been_exported">
-        <item quantity="zero">لم يتم تصدير أي ألغاز إلى الملف '%1$s'</item>
-        <item quantity="one">تم تصدير اللغز بنجاح إلى الملف '%1$s'</item>
-        <item quantity="two">تم تصدير اللغزين بنجاح إلى الملف '%1$s'</item>
-        <item quantity="few">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
-        <item quantity="many">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
-        <item quantity="other">تم تصدير الألغاز بنجاح إلى الملف '%1$s'</item>
-    </plurals>
-    <plurals name="puzzles_have_been_exported_with_corrupted">
-        <item quantity="zero">انتهت مهمة التصدير دون تخطي أي ألغاز تالفة</item>
-        <item quantity="one">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي لغز تالف واحد</item>
-        <item quantity="two">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي لغزين تالفين</item>
-        <item quantity="few">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d ألغاز تالفة</item>
-        <item quantity="many">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d لغزًا تالفًا</item>
-        <item quantity="other">انتهت مهمة التصدير ولكن لسوء الحظ تم تخطي %1$d ألغاز تالفة</item>
-    </plurals>
-    <plurals name="corrupted_count">
-        <item quantity="zero">لم يتم تخطي أي ألغاز تالفة</item>
-        <item quantity="one">تم تخطي لغز تالف واحد</item>
-        <item quantity="two">تم تخطي لغزين تالفين</item>
-        <item quantity="few">تم تخطي %1$d ألغاز تالفة</item>
-        <item quantity="many">تم تخطي %1$d لغزًا تالفًا</item>
-        <item quantity="other">تم تخطي %1$d ألعاب تالفة</item>
-    </plurals>
-    <string name="difficulty_hard">صعب</string>
-    <string name="difficulty_medium">متوسط</string>
-    <string name="difficulty_easy">سهل</string>
-    <string name="what_is_new">أحدث التغييرات</string>
     <string name="show_number_totals">إظهار المجاميع الرقمية</string>
     <string name="show_number_totals_summary">يعرض عدد كل رقم موضوعة على لوحة المفاتيح.</string>
-    <string name="fill_in_valid_marks_summary">عنصر القائمة "ملء العلامات الأولية الصالحة" سيملأ فقط القيم الصالحة في علامات قلم الرصاص الأولية.</string>
-    <string name="set_checkpoint">تعيين نقطة فحص</string>
-    <string name="undo_to_checkpoint">تراجع إلى نقطة الفحص</string>
     <string name="undo_to_checkpoint_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ آخر نقطة فحص؟</string>
-    <string name="highlight_similar_cells">تمييز الخلايا ذات القيمة المماثلة</string>
-    <string name="highlight_similar_cells_summary">تمييز الخلايا التي لها نفس قيمة الخلية المحددة.</string>
-    <string name="bidirectional_selection">تحديد ثنائي الاتجاه</string>
-    <string name="bidirectional_selection_summary">في وضع الإدخال 'إدخال عند النقر على الخلية'، يؤدي النقر على خلية غير قابلة للتحرير إلى تحديد زر قيمة الخلية
-		تلقائيًا.
-	</string>
-    <string name="contributors_label">مساهمو التعليمات البرمجية الآخرون</string>
-    <string name="theme_paper">ورقي</string>
-    <string name="theme_graph_paper">ورق رسم</string>
     <string name="theme_high_contrast">تباين عال</string>
-    <string name="theme_inverted_high_contrast">تباين عال معكوس</string>
-    <string name="custom">مظهر مخصص</string>
-    <string name="cell_border">حدود الخلية</string>
-    <string name="box_border">حدود المربع</string>
-    <string name="cell_value_title">قيمة الخلية</string>
-    <string name="pencil_marks_text">نص علامة القلم الرصاص</string>
-    <string name="background">الخلفية</string>
-    <string name="solve_cell">حل الخلية الحالية</string>
-    <string name="solve_puzzle">حل اللغز</string>
-    <string name="solve_puzzle_confirm">هل أنت متأكد من أنك تريد رؤية الحل؟</string>
     <string name="used_solver">لقد استخدمت أداة الحل لرؤية الحل!</string>
     <string name="puzzle_has_no_solution">هذا اللغز ليس له حل.</string>
     <string name="puzzle_has_multiple_solutions">هذا لغز غير صالح لأنه يحتوي على حلول متعددة.</string>
     <string name="puzzle_already_exists">هذا اللغز موجود بالفعل في مجلد %1$s.</string>
     <string name="do_you_want_to_save_anyway">هل تريد حفظه على أي حال؟</string>
-    <string name="do_you_want_to_save">هل تريد حفظ التغييرات؟</string>
     <string name="hint_confirm">سيؤدي هذا إلى ملء القيمة الصحيحة للخلية المحددة. هل تريد المتابعة؟</string>
-    <string name="you_cant_modify_this_cell">لا يمكنك تعديل هذه الخلية. إنها قيمة اللغز الأصلية.</string>
-    <string name="check_validity">التحقق من الصحة</string>
-    <string name="puzzle_solvable">هذا اللغز صالح (لديه حل واحد فقط).</string>
     <string name="copy_from_existing_theme">نسخ من مظهر موجود</string>
     <string name="theme_latte">لاتيه كراميل</string>
     <string name="theme_espresso">إسبريسو</string>
@@ -232,74 +98,25 @@
     <string name="theme_forest">غابة</string>
     <string name="theme_amethyst">جمشت</string>
     <string name="theme_ruby">روبي</string>
-    <string name="app_color_primary_title">لون التطبيق الأساسي</string>
-    <string name="app_color_primary_summary">شريط الحالة، الأزرار، التلوين.</string>
-    <string name="app_color_accent_title">لون التمييز</string>
-    <string name="app_color_accent_summary">المفاتيح والأدوات الأخرى.</string>
-    <string name="highlight_similar_marks">تمييز علامات القلم الرصاص ذات القيمة المماثلة</string>
-    <string name="highlight_similar_marks_summary">تمييز علامات القلم الرصاص التي لها قيمة مساوية للخلية المحددة</string>
     <string name="resume">متابعة</string>
-    <string name="puzzle_lists">قوائم الألغاز</string>
-    <string name="undo_to_before_mistake">تراجع إلى ما قبل الخطأ</string>
     <string name="no_mistakes_found">اللغز لا يزال قابلاً للحل، لم يتم العثور على أخطاء.</string>
-    <string name="undo_to_before_mistake_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ
-		آخر حالة قابلة للحل؟
-	</string>
-    <string name="remove_marks_title">إزالة علامات القلم الرصاص عند إدخال رقم</string>
-    <string name="remove_marks_summary">إزالة علامات قلم الرصاص للقيمة المدخلة تلقائيًا من نفس العمود والصف والمربع.</string>
     <string name="create_from_single_color">إنشاء من لون واحد</string>
-    <string name="show_puzzle_lists_on_startup_title">إظهار قوائم الألغاز عند البدء</string>
-    <string name="show_puzzle_lists_on_startup_summary">إظهار قوائم الألغاز عند البدء وتخطي شاشة العنوان.</string>
-    <string name="sort">فرز</string>
     <string name="sort_creation_date">تاريخ الإنشاء</string>
     <string name="sort_play_time">وقت اللعب</string>
     <string name="sort_last_played">آخر مرة لُعبت</string>
-    <string name="pasted_from_clipboard">تم اللصق من الحافظة</string>
     <string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
-    <string name="invalid_puzzle_format">تنسيق لغز غير صالح</string>
-    <string name="invalid_mime_type">نوع MIME غير صالح، يرجى التحقق من محتويات الحافظة الخاصة بك
-	</string>
     <string name="reset_all_puzzles">إعادة تعيين الكل</string>
-    <string name="reset_all_puzzles_confirm">هل أنت متأكد من أنك تريد إعادة تعيين جميع الألغاز في هذا
-		المجلد؟
-	</string>
-    <string name="fill_all_marks">ملء العلامات الأولية بـ 1..9</string>
-    <string name="ui_mode_title">وضع الواجهة</string>
     <!-- Options when selecting dark mode -->
-    <string name="dark_mode_light">الوضع الفاتح</string>
-    <string name="dark_mode_dark">الوضع الداكن</string>
-    <string name="dark_mode_system">استخدام وضع الضوء/الظلام للنظام</string>
-    <string name="disabled_by_theme">المظهر المحدد يضبط الوضع</string>
     <!-- Options when selecting similar cells highlighting mode -->
-    <string name="values_only">تمييز القيم المتساوية فقط</string>
-    <string name="whole_cells">تمييز الخلايا كاملة</string>
-    <string name="off">معطل</string>
-    <string name="pref_border_title">حدود الخلايا</string>
-    <string name="pref_border_summary">ألوان الحدود حول الخلايا ومربعات 3x3.</string>
-    <string name="pref_touched_title">الخلايا الملموسة</string>
-    <string name="pref_touched_summary">الخلايا في "صليب التحديد".</string>
-    <string name="pref_selected_title">الخلية المحددة</string>
-    <string name="pref_selected_summary">مؤشر التركيز للخلية المحددة.</string>
-    <string name="pref_highlighted_title">مميز</string>
-    <string name="pref_highlighted_summary">الخلايا المطابقة للخلية المحددة.</string>
-    <string name="pref_error_title">قيم غير صالحة</string>
-    <string name="pref_error_summary">الخلايا التي تحتوي على قيم غير صالحة.</string>
-    <string name="pref_even_title">خلايا زوجية</string>
-    <string name="pref_even_summary">الخلايا في مربعات 3x3 ذات الأرقام الزوجية.</string>
     <string name="theme_emerald">زمردي</string>
     <string name="folder_already_exists">مجلد بهذا الاسم موجود بالفعل. يرجى استخدام اسم مجلد فريد.</string>
-    <string name="sudoku_board_widget">أداة لوحة السودوكو</string>
     <string name="folder_name">اسم المجلد</string>
-    <string name="puzzle_selection_position">موضع تحديد اللغز %1$d</string>
-    <string name="user_note_value">أدخل ملاحظتك هنا</string>
     <string name="copy_to_clp">نسخ إلى الحافظة</string>
     <string name="puzzle_value_initial">القيم الأولية</string>
     <string name="puzzle_value_current">القيم الحالية</string>
     <string name="puzzle_value_suid">SUID (معرف فريد للسودوكو)</string>
     <string name="sound">صوت</string>
-    <string name="scan_puzzle">مسح اللغز</string>
     <!-- Start of resources for hint / next step -->
-    <string name="hint_level_dialog_title">اختر مستوى التلميح</string>
     <string name="hint_no_step_found">لم يتم العثور على خطوة باستخدام الإستراتيجيات المطبقة :-(</string>
     <string name="hint_strategy_wrong_value">قيمة خاطئة</string>
     <string name="hint_strategy_wrong_value_cell">⊞ خلية ➠ %1$s</string>
@@ -432,60 +249,20 @@
     <string name="hint_strategy_chute_remote_pair_pair">⊞ زوج بعيد ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_check">⊞ خلايا فحص ➠ %1$s</string>
     <!-- End of resources for hint / next step -->
-    <string name="permission_denied">تم رفض الإذن</string>
-    <string name="cannot_start_web_activity_please_open_the_webpage_manually">لا يمكن بدء نشاط الويب. يرجى فتح صفحة الويب يدويًا: %1$s</string>
-    <string name="sudoku_puzzle">لغز سودوكو</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
-    <plurals name="imported_new_puzzles_count">
-        <item quantity="one">تم استيراد لغز جديد واحد.</item>
-        <item quantity="other">تم استيراد %1$d ألغاز جديدة.</item>
-    </plurals>
-    <plurals name="skipped_already_existing_puzzles_count">
-        <item quantity="one">تم تخطي لغز موجود مسبقًا.</item>
-        <item quantity="other">تم تخطي %1$d ألغاز موجودة مسبقًا.</item>
-    </plurals>
-    <plurals name="updated_existing_puzzles_with_saved_in_progress_games_count">
-        <item quantity="one">تم تحديث لغز موجود واحد مع لعبة قيد التقدم محفوظة.</item>
-        <item quantity="other">تم تحديث %1$d ألغاز موجودة مع ألعاب قيد التقدم محفوظة.</item>
-    </plurals>
-    <string name="import_strategy_title">إستراتيجية الاستيراد</string>
-    <string name="import_strategy_summary">تحديد إستراتيجية الاستيراد</string>
     <string name="import_strategy_no_duplicates">بدون تكرارات: إذا كان اللغز موجودًا بالفعل في أي مجلد فلن يتم استيراده</string>
     <string name="import_strategy_no_duplicates_name">بدون تكرارات</string>
     <string name="import_strategy_clean">نظيف: استيراد اللغز بدون حالة التقدم والسجل</string>
     <string name="import_strategy_clean_name">نظيف</string>
     <string name="import_strategy_sync">مزامنة: استخدام لعكس الألغاز وحالة التقدم والسجل</string>
     <string name="import_strategy_sync_name">مزامنة</string>
-    <string name="import_strategy_used">إستراتيجية الاستيراد المستخدمة: %1$s</string>
-    <string name="show_mistake_counter_summary">إظهار عدد المدخلات غير الصحيحة والتلميحات التي تم عرضها أثناء حل اللغز.</string>
-    <string name="show_mistake_counter">إظهار عدادات الأخطاء والتلميحات</string>
-    <string name="audio_service_is_not_available">خدمة الصوت غير متاحة</string>
     <string name="xmas_challenge">🎄🎅تحدي الكريسماس🎅🎄</string>
     <string name="challenge">تحدي</string>
-    <string name="error_could_not_find_puzzle_in_database">خطأ: تعذر العثور على اللغز في قاعدة البيانات.</string>
     <string name="home_page_label">الصفحة الرئيسية</string>
     <string name="short_app_description">سودوكو مفتوح هو لعبة سودوكو مفتوحة المصدر.</string>
-    <string name="changes_in_v4_3">- إستراتيجية "تلميح" جديدة "مستطيل فارغ" [Rainer Popella]\n- ترجمة جديدة إلى الفنلندية! [Joonas Reinholm]\n- ترجمة جديدة
-		إلى التاميلية! [தமிழ்நேரம் (anishprabu.t)]\n- تنبيه جديد عندما يبدأ اللاعب بلعب لغز غير قابل للحل [Bart Uliasz]\n- إصلاح مشكلات دوران شاشة
-		الاستيراد/التصدير والإلغاء عند زر الرجوع [Bart Uliasz]\n- إصلاحات محرر الألغاز [Bart Uliasz]:\n\t- إصلاح إنشاء ألغاز متعددة عند استخدام خيار حفظ لغز
-		جديد\n\t- إصلاح عدم استخدام المظهر المخصص في المحرر (الإصدار #107)\n\t- إصلاح عدم الاتساق في مربعات حوار الحفظ (الإصدار #127)\n- إصلاح السلوك عندما يدخل
-		المستخدم قيمة الخلية الحالية (الإصدار #125) [Bart Uliasz]\n- إصلاح إدخال قيمة لوحة المفاتيح المادية الذي لم يمكن تمييز القيم المماثلة [Bart Uliasz]\n-
-		إصلاح خطأ في بعض الأجهزة التي لا تدعم ToneGenerator بشكل صحيح [Bart Uliasz]\n- إصلاحات أداة الحل [Bart Uliasz]\n- تحسين استجابة التطبيق [Bart Uliasz]\n-
-		تحديث مربعات حوار "حول" و"ما الجديد" [Bart Uliasz]\n- تحسينات واجهة مستخدم الإعدادات [Bart Uliasz]\n- إعادة هيكلة التعليمات البرمجية [Bart Uliasz,
-		Rainer Popella]\n- تحديثات الترجمة [Bart Uliasz, Joonas Reinholm, Óscar García Amor, Rainer Popella]
-	</string>
-    <string name="changes_in_v4_4">- إستراتيجيات "تلميح" جديدة: زوج بعيد، B.U.G. (قبر ثنائي القيمة العالمي)، أنواع المستطيل الفريد 1، 2، 4 و 5 [Rainer\n\t\tPopella]\n- زر جديد "لعب لغز عشوائي غير محلول" إذا لم يكن هناك استئناف [ReisMiner]\n- معرف فريد جديد للسودوكو (SUID) لتحديد أي لغز صالح. يمكنك نسخه\n\t\tإلى الحافظة (اضغط مطولاً على اللغز للنسخ من القائمة) ولصقه (داخل مجلد أو في محرر الألغاز المدمج) [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات [Bart\n\t\tUliasz]\n- تحديثات واجهة المستخدم [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Joonas Reinholm, Libor Rejč, Lula Bye, Rainer Popella]\n- إستراتيجيات تلميح جديدة: أنواع المستطيل الفريد 6 و 7 [Rainer Popella]\n- ترجمة جديدة إلى الرومانية! [Dragos Miron]\n-\n\t\tخيار جديد في قائمة شاشة العنوان لحفظ السجلات [Bart Uliasz]\n- إصلاحات أخطاء [Bart Uliasz]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Ettore Atalan,\n\t\tErik Dorner]\n- إستراتيجية "تلميح" جديدة (المستطيل الفريد النوع 3) [Rainer Popella] \n- تحسينات في إستراتيجيات "تلميح" الحالية\n\t\t[Rainer Popella] \n- إصلاحات أخطاء وتحسينات في التعليمات البرمجية [ILikeYourHat] \n- تحديثات الترجمة [AndyRn.t.me, தமிழ்நேரம் (anishprabu.t), Bart\n\t\tUliasz, Dream X, Joonas Reinholm, Lula Bye, Maksim_220 Кабанов, Óscar García Amor, Rainer Popella, Yurt Page]\n- إستراتيجيات "تلميح" جديدة (المستطيل الفريد 1-، زوج بعيد ممر) [Rainer Popella]\n- تحسينات في إستراتيجيات "تلميح"\n\t\tالحالية [Rainer Popella]\n- إزالة إلغاء تحديد الخلية غير الضروري عند الضغط على رقم في وضع الإدخال عند النقر [Bart Uliasz]\n- تحديثات الترجمة\n\t\t[AndyRn.t.me, தமிழ்நேரம் anishprabu.t, Bart Uliasz, Joonas Reinholm, Manuel Tassi, michte, Rainer Popella]</string>
     <string name="full_change_log">إصدار كامل من سجل التغييرات للإصدارات السابقة متاح في ملف CHANGELOG.md عبر الإنترنت:</string>
-    <string name="puzzle_already_saved">تم حفظ اللغز بالفعل</string>
-    <string name="in_order_to_create_your_own_puzzle">لإنشاء لغزك الخاص، حدد هذا الخيار من المجلد الهدف الذي تريد حفظ اللغز الجديد فيه.</string>
-    <string name="highlight_wrong_values">تمييز الخلايا ذات القيم الخاطئة</string>
     <string name="play_random_puzzle">لعب لغز عشوائي</string>
-    <string name="invalid_puzzle">لغز غير صالح</string>
     <string name="save_logs">حفظ سجلات التصحيح</string>
-    <string name="logs_saved">تم حفظ سجلات التصحيح</string>
-    <string name="operation_cancelled">تم إلغاء العملية</string>
-    <string name="could_not_find_any_puzzle_matching_the_criteria">تعذر العثور على أي لغز يطابق المعايير.</string>
-    <string name="sound_effects">صوت</string>
     <string name="resume_puzzle">متابعة</string>
 
     <string name="cell_border_2">حدود الخلية</string>
@@ -497,9 +274,6 @@
     <string name="edit_puzzle_2">تحليل اللغز</string>
     <string name="highlight_completed_numbers">تمييز الأرقام المكتملة</string>
     <string name="highlight_touched_cell_2">تمييز الخلايا عند اللمس</string>
-    <string name="import_strategy_clean_title">نظيف</string>
-    <string name="import_strategy_no_duplicates_title">بدون تكرارات</string>
-    <string name="import_strategy_synchronize_title">مزامنة</string>
     <string name="input_mode_popup_dial_short">منبثقة</string>
     <string name="input_your_note_here">أدخل ملاحظتك هنا</string>
     <string name="last_played">آخر مرة لُعبت</string>
@@ -528,7 +302,6 @@
     <string name="with_hints_2">بمساعدات</string>
     <string name="with_mistakes_2">بأخطاء</string>
     <string name="edit">تحرير</string>
-    <string name="filter_and_also">وفقط</string>
     <string name="clear_inputted_values_title">مسح القيم المُدخلة</string>
     <string name="clear_inputted_values_confirm">هل تريد مسح كل القيم المُدخلة على اللوحة؟</string>
     <string name="clear_primary_pencil_marks_title">مسح علامات القلم الرصاص الأولية</string>
@@ -540,21 +313,16 @@
     <string name="experimental_features">الميزات التجريبية</string>
     <string name="experimental_features_summary">تمكين الميزات التجريبية التي لم تُختبر بالكامل أو لا تزال قيد التطوير</string>
     <string name="scan_puzzle_with_camera">مسح اللغز بالكاميرا</string>
-    <string name="puzzle_info">تفاصيل اللغز</string>
     <string name="playing_random_puzzle_toast">يتم لعب لغز من المجلد %1$s. راجع خيار 'تفاصيل اللغز' لمزيد من التفاصيل.</string>
     <string name="long_tap_tutorial_title">اضغط مطولاً على رقم</string>
     <string name="long_tap_tutorial_message">ميزة جديدة: اضغط مطولاً على رقم في لوحة المفاتيح لتمييز القيم المطابقة على اللوحة. النقر العادي لا يزال يعمل كالمعتاد في وضع الإدخال هذا.</string>
     <string name="long_tap_tutorial_intro">اضغط مطولاً على رقم في لوحة المفاتيح لتمييز القيم المطابقة على اللوحة. النقر العادي لا يزال يعمل كالمعتاد في وضع الإدخال هذا.</string>
     <string name="long_tap_tutorial_settings_hint">يمكنك إيقاف هذا في الإعدادات ← تمييز القيم المتماثلة.</string>
     <string name="got_it">فهمت</string>
-    <string name="light_theme">المظهر الفاتح</string>
-    <string name="dark_theme">المظهر الداكن</string>
     <string name="whats_new">ما الجديد</string>
     <string name="new_badge">جديد</string>
     <string name="view_full_changelog_online">عرض سجل التغييرات الكامل عبر الإنترنت</string>
     <string name="ok">موافق</string>
-    <string name="validate_pencil_marks_title">تمييز علامات القلم الرصاص الخاطئة بوضوح</string>
-    <string name="validate_pencil_marks_summary">يميز علامات القلم الرصاص التي تخالف قواعد السودوكو الأساسية (القيمة موجودة بالفعل في الصف أو العمود أو المربع).</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_paper_light">ورقي فاتح</string>
     <string name="theme_graph_paper_light">ورق رسم فاتح</string>
@@ -563,31 +331,15 @@
     <string name="theme_default">داكن</string>
     <string name="light_theme_colors_title">ألوان المظهر الفاتح</string>
     <string name="dark_theme_colors_title">ألوان المظهر الداكن</string>
-    <string name="primary_color_title">اللون الأساسي</string>
-    <string name="select_primary_color">اختر اللون الأساسي</string>
-    <string name="primary_color_summary">اختر اللون الأساسي للقوائم والأزرار وغيرها.</string>
-    <string name="primary_color_explanation">بسبب قيود النظام، لا يمكن اختيار هذا اللون إلا من مظاهر الألوان المحددة مسبقًا في التطبيق.</string>
-    <string name="custom_theme_disabled_summary">اختر "مظهر مخصص" في إعداد "المظهر" أعلاه لتمكين هذا القسم.</string>
-    <string name="even_box_given_cell_value">قيمة الخلية المعطاة في المربع الزوجي</string>
-    <string name="even_box_given_cell_background">خلفية الخلية المعطاة في المربع الزوجي</string>
-    <string name="pencil_marks_background">خلفية علامة القلم الرصاص</string>
     <string name="solver_used">تم استخدام أداة الحل</string>
     <string name="overwrite_confirmation">تحتوي هذه الخلية على قيمة بالفعل. هل تريد استبدالها؟</string>
-    <string name="sort_rating">التقييم</string>
     <string name="sort_folders_by_name">الاسم</string>
     <string name="sort_folders_by_folder_date">التاريخ</string>
-    <string name="rating">التقييم</string>
-    <string name="rating_puzzle">تقييم اللغز</string>
-    <string name="rating_puzzle_name">تقييم اللغز ➠ %1$s</string>
     <string name="rating_stop_after_n_steps">توقفت عملية التقييم بعد %1$s خطوة!</string>
     <string name="rating_puzzle_level">المستوى ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">التقييم ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">الإستراتيجيات المستخدمة ➠</string>
-    <string name="rating_used_strategies">الإستراتيجيات المستخدمة ➠</string>
-    <string name="cells_solved_of">تم حل %1$s خلية من %2$s</string>
     <string name="hint_strategies_menue_item">تلميح - الإستراتيجيات</string>
-    <string name="hint_strategies_dialog_title">تلميح - الإستراتيجيات</string>
-    <string name="hint_strategies_dialog_header">قائمة الإستراتيجيات المطبقة (%1$s) المستخدمة للتقييم ولإيجاد الخطوة التالية:</string>
     <string name="hint_apply_nextstep">تطبيق</string>
     <string name="hint_strategy_no_step_found">لم يتم العثور على الخطوة التالية</string>
     <string name="hint_strategy_naked_group">مجموعة عارية بحجم %1$s</string>
@@ -636,42 +388,14 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ نقلة إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ نقلات إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ خلية مستحيلة ➠ %1$s ليس لها مرشحون صالحون</string>
-    <string name="changes_in_v4_5">- إضافة ميزة تقييم صعوبة الألغاز [Rainer Popella]\n- إعادة تنفيذ ميزة المظاهر [Bart Uliasz]\n- إعادة تصميم شكل علامات القلم الرصاص وسلوكها [Bart Uliasz]\n- إستراتيجيات "تلميح" جديدة (تلوين بسيط النوع 1 و2، سلسلة X، سلسلة XY) [Rainer Popella]\n- تحسينات على إستراتيجيات "تلميح" الحالية [Rainer Popella]\n- إضافة استخدام التلميحات إلى إحصائيات اللغز [Bart Uliasz, Rainer Popella]\n- إضافة خيار لاختيار عوامل التصفية عند النقر على زر اللغز العشوائي [Bart Uliasz]\n- تحسينات وإصلاحات للوحة المفاتيح المرئية [Bart Uliasz]\n- الكثير من إصلاحات الأخطاء والتحسينات [Bart Uliasz, Rainer Popella]\n- ترجمة جديدة إلى العربية! [E2EEAES256]\n- ترجمة جديدة إلى الجاليكية! [José M.]\n- تحديثات الترجمة [AndyRn.t.me, Bart Uliasz, Claudio Strizzolo, Ettore Atalan, Joonas Reinholm, Lula Bye, Manuel Tassi, Nico, poesty, Rainer Popella, Stankendesokies, Yurt Page, zatrit]</string>
-    <string name="changes_in_v4_6_0">- ميزة جديدة لفرز المجلدات [Rainer Popella] \n- ترجمة جديدة إلى الكتالونية! [Joan Montané] \n- إصلاحات أخطاء وتحسينات [Bart Uliasz] \n- تحديثات الترجمة [大王叫我来巡山, தமிழ்நேரம், Andreas Pettersson, Bart Uliasz, Manuel Tassi, Óscar García Amor, Rainer Popella]</string>
-    <string name="changes_in_v4_7_0">- ميزة جديدة لتقييم الألغاز [Rainer Popella]\n- ميزة جديدة لاختيار خطوط الأرقام [Andras Porjesz]\n- ترجمة جديدة إلى اليونانية! [Michalis]\n- إصلاحات أخطاء وتحسينات [Bart Uliasz]\n- تحديثات الترجمة [大王叫我来巡山, Andreas Pettersson, Bart Uliasz, Joan Montané, Michalis, ssantos, Ștefan Zaharia]</string>
-    <string name="changes_in_v4_8_0">- خيار جديد 'معلومات اللغز' في قائمة شاشة اللعب [Bart Uliasz]\n- خيار جديد 'الميزات التجريبية' في الإعدادات [Bart Uliasz]\n- ميزة تجريبية جديدة لمسح الألغاز بالكاميرا [Bart Uliasz, Nik Clayton]\n- ميزة تجريبية جديدة لتلوين الخلايا [Andras Porjesz]\n- تأكيد جديد عند استبدال قيمة الخلية [Bart Uliasz]\n- زر 'تطبيق' جديد لميزة التلميح [Rainer Popella]\n- إضافة إشعار بمجلد اللغز العشوائي [Bart Uliasz]\n- تحسينات في الأداء عبر التخزين المؤقت لمعرّف SUID والحلول [Bart Uliasz]\n- إصلاح مشكلات استقرار قاعدة البيانات [Bart Uliasz]\n- إصلاحات أخطاء وتحسينات في الاستقرار [Bart Uliasz, Rainer Popella]\n- تحديثات الترجمة [Bart Uliasz, hamburger2048, Luan M. D. Lima, Rainer Popella]</string>
     <string name="changes_in_v4_9_0">- تحسينات على الميزة التجريبية لمسح الألغاز (دعم المسح في الوضع العمودي، زر 'تحرير' جديد، نقل محرك التعرف الضوئي على الحروف إلى TensorFlow Lite المتوافق مع البرمجيات الحرة) [Bart Uliasz]\n- خيارات تصفية جديدة 'بأخطاء' و'بمساعدات' [Bart Uliasz]\n- تحسين اختيار اللون الأساسي للمظاهر المخصصة [Bart Uliasz]\n- دعم كامل للعرض من الحافة إلى الحافة في جميع الشاشات الرئيسية [Bart Uliasz]\n- تحديث targetSdk إلى 37 [Bart Uliasz]\n- تحديثات الترجمة [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v5_0_2">- ترحيل بنية Android وiOS إلى نواة Kotlin Multiplatform (KMP) مشتركة [Bart Uliasz]\n- دعم أصلي كامل لمنصة iOS باستخدام Compose Multiplatform [Bart Uliasz]\n- إستراتيجية تلميح احتياطية جديدة &quot;سلسلة إجبار ديناميكية&quot; مع عرض مرئي للروابط [Bart Uliasz]\n- تحسين استيراد الألغاز وتصديرها مع اختيار إستراتيجية لكل عملية استيراد وتقييمات الصعوبة [Bart Uliasz, Rainer Popella]\n- تحسينات في الواجهة وتجربة الاستخدام: تخطيط مربع للوحة المفاتيح، تخطيط أفقي لشاشة العنوان، والاحتفاظ بحالة اللعب عند التنقل [Bart Uliasz]\n- تحسين اختيار سلاسل التلميحات [Bart Uliasz]\n- محرك قاعدة بيانات SQLite موحد باستخدام SQLDelight مع ترحيل تلقائي للمخطط [Bart Uliasz]\n- تحديثات الترجمة [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="changes_in_v5_0_0">- دعم أصلي كامل لمنصة iOS باستخدام Compose Multiplatform [Bart Uliasz]\n- ترحيل بنية Android وiOS إلى نواة Kotlin Multiplatform (KMP) مشتركة [Bart Uliasz]\n- محرك قاعدة بيانات SQLite موحد باستخدام SQLDelight مع ترحيل تلقائي للمخطط [Bart Uliasz]\n- إستراتيجية تلميح احتياطية جديدة "سلسلة إجبار ديناميكية" مع عرض مرئي للروابط [Bart Uliasz]\n- تحسين استيراد الألغاز وتصديرها مع اختيار إستراتيجية لكل عملية استيراد وتقييمات الصعوبة [Bart Uliasz, Rainer Popella]\n- تحسينات في الواجهة وتجربة الاستخدام: تخطيط مربع للوحة المفاتيح، تخطيط أفقي لشاشة العنوان، والاحتفاظ بحالة اللعب عند التنقل [Bart Uliasz]\n- تحديثات الترجمة [Andrei Stepanov, Bart Uliasz, hamburger2048, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="changes_in_v4_11_3">- إصلاح تعطل التطبيق على الأجهزة المتوافقة مع حجم صفحة 16 كيلوبايت [Bart Uliasz]</string>
     <string name="changes_in_v4_11_2">- تحسينات في تقييم الألغاز وتخزين الإستراتيجيات [Rainer Popella]\n- تحديثات الترجمة [RainSlide]</string>
     <string name="changes_in_v4_11_1">- تحديثات تخطيط العرض من الحافة إلى الحافة لتلبية متطلبات Play Console [Bart Uliasz]\n- تحديثات الترجمة [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
     <string name="changes_in_v4_11_0">- إستراتيجيات "تلميح" جديدة: SDC (Sue de Coq) النوع 1 والنوع 2 [Rainer Popella]\n- ميزة جديدة 'فرز الألغاز حسب التقييم' [Rainer Popella]\n- تحديثات الترجمة [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="changes_in_v4_10_0">- ميزة جديدة 'التحقق من علامات القلم الرصاص' لتمييز العلامات غير الصالحة بوضوح [Bart Uliasz]\n- إصلاح عدة مشكلات في الظهور في الوضع الأفقي (اللوحة ولوحة المفاتيح) [Bart Uliasz]\n- تحسين التوافق مع العرض من الحافة إلى الحافة وإصلاح تداخلات الواجهة [Bart Uliasz]\n- تحسين واجهة اختيار المظهر ومعاينة اللون الأساسي في المظاهر المخصصة [Bart Uliasz]\n- إصلاح مشكلات عدم استجابة التطبيق أثناء عمليات التراجع الجماعية [Bart Uliasz]\n- تحسينات في الأداء [Bart Uliasz]\n- تحديثات الترجمة [Bart Uliasz, Michalis, hamburger2048]</string>
-    <string name="pref_enable_even_box_coloring_title">تمكين تلوين المربعات الزوجية/الفردية</string>
-    <string name="pref_enable_even_box_coloring_summary">تطبيق ألوان مخصصة على المربعات بالتناوب</string>
-    <string name="given_value_digits">أرقام قيم الخلايا المعطاة</string>
-    <string name="do_you_want_to_restore_the_old_colors">يبدو أن لديك ألوانًا مخصصة قديمة محفوظة، لكنك أنشأت ألوانًا جديدة أيضًا. هل تريد استبدال الألوان الجديدة بالألوان المحفوظة قبل الإصدار 4.5.0؟</string>
-    <string name="ask_me_later">اسألني لاحقًا</string>
-    <string name="yes">نعم</string>
-    <string name="no">لا</string>
-    <string name="single_pencil_marks">علامات قلم رصاص مفردة</string>
     <string name="cell_coloring">تلوين الخلايا</string>
-    <string name="background_colors_title">تعديل ألوان تلوين الخلايا</string>
-    <string name="enable_background_colors">تمكين تلوين الخلايا</string>
-    <string name="enable_background_colors_summary">يُمكّن وضع تحرير إضافيًا لتلوين خلفيات الخلايا باستخدام مجموعة الألوان المخصصة.</string>
-    <string name="choose_background_color_for">اختر لون الخلفية لـ %1$s</string>
     <string name="reset">إعادة تعيين</string>
-    <string name="colors">الألوان</string>
-    <string name="board_symbols">رموز اللوحة</string>
-    <string name="select_the_character_set_to_use">اختر مجموعة الأحرف المراد استخدامها</string>
-    <string name="select_which_types_of_pencil_marks_you_want_to_enable">اختر أنواع علامات القلم الرصاص التي تريد تمكينها</string>
-    <string name="enable_input_modes">تمكين أوضاع الإدخال</string>
-    <string name="enable_input_modes_you_want_to_use">مكّن أوضاع الإدخال التي تريد استخدامها</string>
-    <string name="choose_which_input_modes_do_you_want_to_be_able_to_switch_between_during_the_game_play">اختر أوضاع الإدخال التي تريد التبديل بينها أثناء اللعب.</string>
-    <string name="editable_cells">الخلايا القابلة للتحرير</string>
-    <string name="camera_initialization_failed">فشلت تهيئة الكاميرا!</string>
-    <string name="suid_prefix">"SUID: "</string>
     <string name="browse_puzzles">تصفح الألغاز</string>
     <string name="browse_puzzles_subtitle">تصفح مجلدات ألغازك وأدِرها</string>
     <string name="resume_puzzle_subtitle">تابع آخر لغز لك</string>
@@ -685,9 +409,7 @@
         <item quantity="many">هل أنت متأكد من أنك تريد حذف '%1$s' وجميع الألغاز الموجودة فيه (%2$d لغزًا)؟ لا يمكن التراجع عن هذا.</item>
         <item quantity="other">هل أنت متأكد من أنك تريد حذف '%1$s' وجميع الألغاز الموجودة فيه (%2$d لغز)؟ لا يمكن التراجع عن هذا.</item>
     </plurals>
-    <string name="reset_folder_confirm_detailed">هل أنت متأكد من أنك تريد إعادة تعيين جميع الألغاز في '%1$s'؟ سيتم مسح جميع سجلات الإكمال والمؤقتات الجارية.</string>
     <string name="reset_puzzle_confirm_detailed">هل أنت متأكد من أنك تريد إعادة تعيين هذا اللغز؟ سيتم مسح جميع القيم المُدخلة وعلامات القلم الرصاص ووقت اللعب المنقضي.</string>
-    <string name="delete_puzzle_confirm_detailed">هل أنت متأكد من أنك تريد حذف هذا اللغز من '%1$s'؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="secondary_pencil_marks">علامات القلم الرصاص الثانوية</string>
     <string name="secondary_marks_off">معطل</string>
     <string name="secondary_marks_positional">موضعية</string>
@@ -702,10 +424,7 @@
     <string name="sound_on">الصوت: مشغّل</string>
     <string name="sound_off">الصوت: متوقف</string>
     <string name="select_target_folder">اختر المجلد الهدف</string>
-    <string name="create_new_folder">إنشاء مجلد جديد</string>
-    <string name="choose_existing_folder">اختيار مجلد موجود</string>
     <string name="target_folder_defined_in_file">المجلد المحدد في الملف</string>
-    <string name="target_folder_defined_in_file_desc">سيتم استيراد الألغاز إلى المجلدات المحددة في الملف.</string>
     <plurals name="import_puzzles_from_file">
         <item quantity="zero">لا توجد ألغاز للاستيراد من %2$s</item>
         <item quantity="one">جارٍ استيراد لغز واحد من %2$s</item>
@@ -782,7 +501,6 @@
     <string name="paste_puzzle">لصق لغز</string>
     <string name="clear_board">مسح اللوحة</string>
     <string name="save_to_folder">حفظ في مجلد</string>
-    <string name="tap_a_cell_then_pick_a_number_1_9">انقر على خلية ثم اختر رقمًا (1-9)</string>
     <string name="save_incomplete_puzzle">حفظ لغز غير مكتمل؟</string>
     <string name="sudoku">سودوكو</string>
     <string name="create_new_folder_option">إنشاء مجلد جديد</string>
@@ -958,34 +676,17 @@
     <string name="saturation_percent">التشبع: %1$d%</string>
     <string name="lightness_percent">السطوع: %1$d%</string>
     <string name="opacity_percent">العتامة: %1$d%</string>
-    <string name="import_count">استيراد (%1$d)</string>
-    <string name="import_analyzing">جارٍ التحليل...</string>
-    <string name="folder_value">المجلد: %1$s</string>
-    <string name="processed_items_progress">تمت معالجة %1$d من %2$d (%3$d%%)</string>
-    <string name="imported_items_count">تم الاستيراد: %1$d</string>
-    <string name="duplicate_items_count">المكررات: %1$d</string>
-    <string name="updated_items_count">تم التحديث: %1$d</string>
     <string name="import_cancelled">تم إلغاء الاستيراد</string>
     <string name="import_complete">اكتمل الاستيراد</string>
-    <string name="import_cancelled_message">تم إلغاء الاستيراد.</string>
-    <string name="puzzles_processed_for_folder">الألغاز التي تمت معالجتها للمجلد "%1$s":</string>
-    <string name="new_puzzles_imported">• ألغاز جديدة مستوردة: %1$d.</string>
-    <string name="duplicate_puzzles_skipped">• مكررات تم تخطيها: %1$d.</string>
-    <string name="puzzles_updated">• ألغاز تم تحديثها: %1$d.</string>
     <string name="import_strategy_label">إستراتيجية الاستيراد: %1$s</string>
     <string name="copied">تم النسخ</string>
     <string name="not_available">غير متاح</string>
     <string name="never">أبدًا</string>
     <string name="unfiled">غير مصنف</string>
-    <string name="solver_used_status">تم استخدام أداة الحل ⚡</string>
     <string name="active_status">نشط</string>
     <string name="add_note">إضافة ملاحظة</string>
-    <string name="paused">متوقف مؤقتًا</string>
-    <string name="mistakes_count">الأخطاء: %1$d</string>
-    <string name="hints_count">التلميحات: %1$d</string>
     <string name="enter_new_folder_name">أدخل اسمًا جديدًا لـ "%1$s":</string>
     <string name="reset_folder_puzzles_confirmation">هل أنت متأكد من أنك تريد إعادة تعيين جميع الألغاز في "%1$s"؟ سيتم مسح جميع سجلات الإكمال والمؤقتات الجارية.</string>
-    <string name="reset_folder_puzzles_detailed_confirmation">هل أنت متأكد من أنك تريد إعادة تعيين جميع الألغاز في "%1$s"؟ سيتم مسح جميع سجلات الإكمال وعلامات القلم الرصاص والمؤقتات الجارية.</string>
     <string name="delete_puzzle_from_folder_confirmation">هل أنت متأكد من أنك تريد حذف هذا اللغز من "%1$s"؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="puzzle_number_title">اللغز رقم %1$d</string>
     <string name="all_items_count">الكل (%1$d)</string>
@@ -1000,14 +701,8 @@
     <string name="note_updated">تم تحديث الملاحظة</string>
     <string name="all_puzzles_in_folder_reset">تمت إعادة تعيين جميع الألغاز في المجلد</string>
     <string name="exported_puzzle">تم تصدير اللغز</string>
-    <string name="input_mode_control_panel_title">الخلية أولاً (تحديد عند النقر)</string>
-    <string name="input_mode_insert_on_tap_title">الرقم أولاً (إدخال عند النقر)</string>
-    <string name="input_mode_popup_dial_title">منبثقة (نافذة منبثقة عند النقر)</string>
     <string name="input_mode_control_panel_short">الخلية أولاً</string>
     <string name="input_mode_insert_on_tap_short">الرقم أولاً</string>
-    <string name="import_strategy_no_duplicates_summary">إذا كان اللغز موجودًا بالفعل في أي مجلد فلن يتم استيراده</string>
-    <string name="import_strategy_clean_summary">استيراد اللغز بدون حالة التقدم والسجل</string>
-    <string name="import_strategy_synchronize_summary">مطابقة الألغاز وحالة التقدم والسجل</string>
     <string name="select_color">اختر اللون</string>
     <string name="pasted_one_puzzle_from_clipboard">تم لصق لغز واحد من الحافظة</string>
     <string name="pasted_puzzles_from_clipboard">تم لصق ألغاز من الحافظة: %1$d</string>
@@ -1061,14 +756,6 @@
     <string name="invalid_empty_puzzle">لا يمكن حفظ لغز فارغ. يرجى إدخال الأرقام المعطاة.</string>
     <string name="pasted_puzzle_from_clipboard">تم لصق اللغز من الحافظة!</string>
     <string name="invalid_puzzle_format_paste">تنسيق لغز غير صالح. أدخل نص لغز من 81 حرفًا أو SUID.</string>
-    <plurals name="import_folder_processed">
-        <item quantity="zero">الألغاز التي تمت معالجتها للمجلد "%1$s":</item>
-        <item quantity="one">اللغز الذي تمت معالجته للمجلد "%1$s":</item>
-        <item quantity="two">اللغزان اللذان تمت معالجتهما للمجلد "%1$s":</item>
-        <item quantity="few">الألغاز التي تمت معالجتها للمجلد "%1$s":</item>
-        <item quantity="many">الألغاز التي تمت معالجتها للمجلد "%1$s":</item>
-        <item quantity="other">الألغاز التي تمت معالجتها للمجلد "%1$s":</item>
-    </plurals>
     <string name="import_was_cancelled">تم إلغاء الاستيراد.</string>
     <plurals name="import_summary_new_puzzles">
         <item quantity="zero">لم يتم استيراد أي ألغاز جديدة.</item>
@@ -1100,8 +787,6 @@
     <string name="import_duplicates_count">المكررات: %1$d</string>
     <string name="import_updated_count">تم التحديث: %1$d</string>
     <string name="import_summary_header">الألغاز التي تمت معالجتها للمجلد "%1$s":</string>
-    <string name="create_puzzle_title">إنشاء لغز</string>
-    <string name="edit_puzzle_number_title">تحرير اللغز رقم %1$d</string>
     <string name="completed_progress_value">%1$d (اكتمل %2$d%)</string>
     <string name="sudoku_title">سودوكو</string>
     <string name="clipboard_empty_puzzle_hint">الحافظة فارغة. انسخ نص لغز من 81 حرفًا أو SUID أو لغز OpenSudoku للصقه هنا.</string>
