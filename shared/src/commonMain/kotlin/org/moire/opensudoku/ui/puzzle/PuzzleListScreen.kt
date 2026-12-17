@@ -13,6 +13,15 @@
 
 package org.moire.opensudoku.ui.puzzle
 
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.filterNotNull
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.boundsInParent
+import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -34,6 +43,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -228,6 +239,22 @@ fun PuzzleListScreen(
 
     val filteredAndSortedPuzzles = puzzles
     val filterScrollState = rememberScrollState()
+
+    // The last active filter in the row is scrolled into view when the folder opens.
+    // This waits for the folder's counts, because they change the widths of the buttons.
+    var activeFilterBounds by remember { mutableStateOf<Rect?>(null) }
+    val activeFilterModifier = Modifier.onPlaced { activeFilterBounds = it.boundsInParent() }
+    val rowPadding = with(LocalDensity.current) { 16.dp.toPx() }
+    val areCountsLoaded = folderInfo != null
+    LaunchedEffect(areCountsLoaded) {
+        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+        if (!areCountsLoaded || !isFiltered) return@LaunchedEffect
+        withFrameNanos { } // lets buttons that are already shown get their new widths
+        val bounds = snapshotFlow { activeFilterBounds.takeIf { filterScrollState.viewportSize > 0 } }.filterNotNull().first()
+        // The bounds do not include the row's start padding; the same space is left after the button.
+        val scrollToShowEnd = bounds.right + 2 * rowPadding - filterScrollState.viewportSize
+        if (scrollToShowEnd > filterScrollState.value) filterScrollState.scrollTo(scrollToShowEnd.roundToInt())
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -434,6 +461,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.not_started_items_count, notStartedCount),
                         selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
+                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.NOT_STARTED
                             onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
@@ -442,6 +470,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.playing_items_count, playingCount),
                         selected = statusFilter == PuzzleStatusFilter.PLAYING,
+                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.PLAYING
                             onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
@@ -450,6 +479,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.solved_items_count, solvedCount),
                         selected = statusFilter == PuzzleStatusFilter.SOLVED,
+                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.SOLVED
                             onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
@@ -457,20 +487,20 @@ fun PuzzleListScreen(
                     )
 
                     // Independent on/off filters, combined with the status chosen above
-                    StatusChip(
-                        isIndependent = true,
+                    CheckboxChip(
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
+                        modifier = if (filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithMistakes
                             filterWithMistakes = next
                             onFilterWithMistakesChanged(next)
                         }
                     )
-                    StatusChip(
-                        isIndependent = true,
+                    CheckboxChip(
                         label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
+                        modifier = if (filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithHints
                             filterWithHints = next
@@ -760,33 +790,65 @@ private val PuzzleSortField.label: StringResource
         PuzzleSortField.STATUS -> Res.string.status
     }
 
-/** A filter. Square corners mark an [isIndependent] on/off filter, round ones a choice of one status. */
+/** Chooses the one status to list. */
 @Composable
 private fun StatusChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
-    isIndependent: Boolean = false
+    modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
 
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = {
-            Text(
-                text = label,
-                fontSize = 12.sp,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
-            )
-        },
+        modifier = modifier,
+        label = { Text(text = label, fontSize = 12.sp) },
         colors = FilterChipDefaults.filterChipColors(
             containerColor = colors.keypadButtonBackground,
             labelColor = colors.uiText,
             selectedContainerColor = colors.activeModeBackground,
             selectedLabelColor = getContrastingContentColor(colors.activeModeBackground)
         ),
-        shape = RoundedCornerShape(if (isIndependent) 4.dp else 16.dp)
+        shape = RoundedCornerShape(16.dp)
+    )
+}
+
+/** An independent on/off filter: only its checkbox shows that it is on. */
+@Composable
+private fun CheckboxChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier,
+        label = { Text(text = label, fontSize = 12.sp) },
+        leadingIcon = {
+            Checkbox(
+                checked = selected,
+                onCheckedChange = null,
+                colors = CheckboxDefaults.colors(
+                    checkedColor = colors.activeModeBackground,
+                    checkmarkColor = getContrastingContentColor(colors.activeModeBackground),
+                    uncheckedColor = colors.uiTextSecondary
+                )
+            )
+        },
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = colors.keypadButtonBackground,
+            labelColor = colors.uiText,
+            selectedContainerColor = colors.keypadButtonBackground,
+            selectedLabelColor = colors.uiText
+        ),
+        border = FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
+        shape = RoundedCornerShape(4.dp)
     )
 }
 

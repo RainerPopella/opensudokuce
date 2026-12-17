@@ -13,6 +13,11 @@
 
 package org.moire.opensudoku.ui.puzzle
 
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
+import org.moire.opensudoku.game.FolderInfo
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
@@ -110,6 +115,63 @@ class PuzzleListScreenTest {
         isLoading = false
         waitForIdle()
         onNodeWithText("With Hints").assertIsDisplayed()
+    }
+
+    private fun ComposeUiTest.openNarrowFolder(status: PuzzleStatusFilter, withMistakes: Boolean = false, withHints: Boolean = false, folderInfo: () -> FolderInfo?) = setContent {
+        OpenSudokuTheme(darkTheme = false) {
+            Box(Modifier.width(250.dp)) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    folderInfo = folderInfo(),
+                    initialStatusFilter = status,
+                    initialFilterWithMistakes = withMistakes,
+                    initialFilterWithHints = withHints,
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+    }
+
+    private fun ComposeUiTest.isWhollyVisible(label: String): Boolean {
+        val bounds = onNode(hasText(label, substring = true) and hasClickAction()).getUnclippedBoundsInRoot()
+        return bounds.left >= 0.dp && bounds.right <= 250.dp
+    }
+
+    private val countedFolder = FolderInfo(1L, "Folder", 0L).apply { puzzleCount = 123_456; solvedCount = 23_456; playingCount = 3_456 }
+
+    @Test
+    fun `an opened folder shows its active filter`() = runComposeUiTest {
+        var folderInfo by mutableStateOf<FolderInfo?>(null)
+        openNarrowFolder(PuzzleStatusFilter.SOLVED) { folderInfo }
+        waitForIdle()
+        folderInfo = countedFolder
+        waitForIdle()
+        isWhollyVisible("Solved (23456)") shouldBe true
+    }
+
+    @Test
+    fun `an opened folder shows the ticked With Hints before any other filter`() = runComposeUiTest {
+        openNarrowFolder(PuzzleStatusFilter.SOLVED, withMistakes = true, withHints = true) { countedFolder }
+        waitForIdle()
+        isWhollyVisible("With Hints") shouldBe true
+    }
+
+    @Test
+    fun `an opened folder shows the ticked With Mistakes before the status`() = runComposeUiTest {
+        openNarrowFolder(PuzzleStatusFilter.NOT_STARTED, withMistakes = true) { countedFolder }
+        waitForIdle()
+        isWhollyVisible("With Mistakes") shouldBe true
+    }
+
+    @Test
+    fun `an opened folder without filters starts at the first one`() = runComposeUiTest {
+        openNarrowFolder(PuzzleStatusFilter.ALL) { countedFolder }
+        waitForIdle()
+        isWhollyVisible("All (123456)") shouldBe true
+        isWhollyVisible("With Hints") shouldBe false
     }
 
     @Test
