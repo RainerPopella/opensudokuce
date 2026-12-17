@@ -62,7 +62,7 @@
     <string name="unknown_export_error">导出谜题时发生未知错误</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">显示数字总数</string>
-    <string name="show_number_totals_summary">键盘显示每个数字在棋盘上的个数</string>
+    <string name="show_number_totals_summary">键盘显示游戏板上每个数字的数量</string>
     <string name="undo_to_checkpoint_confirm">你确定想撤销从上次检查点开始的所有操作吗？</string>
     <string name="theme_light">浅色</string>
     <string name="theme_paper_light">浅色墙纸</string>
@@ -573,7 +573,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">点击单元格打开弹出式数字盘</string>
     <string name="track_and_show_elapsed_time_during_gameplay">游戏时记录并显示已用时间</string>
     <string name="count_and_display_number_of_incorrect_inputs">统计并显示错误输入的次数</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">键盘显示每个数字还缺少的个数</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">键盘显示还缺失的每个数字的数量</string>
     <string name="skip_title_screen">跳过标题屏幕</string>
     <string name="open_puzzle_folders_directly_on_application_launch">启动应用时直接打开谜题文件夹</string>
     <string name="keep_screen_awake">保持屏幕常亮</string>
@@ -785,23 +785,23 @@
     <string name="pencil_marks_title">铅笔记号</string>
     <string name="secondary_pencil_marks_summary">沿单元格边缘的额外铅笔记号</string>
     <string name="tutorial_switch_input_method">注意右下角的按钮。你可以用它切换到其他输入模式。</string>
-    <string name="digit_count_placed">已填</string>
+    <string name="digit_count_placed">已放置</string>
     <string name="digit_count_remaining">剩余</string>
-    <string name="theme_beige_paper">米色墙纸</string>
-    <string name="updating_puzzle_database">正在更新谜题数据库。此操作仅在更新后进行一次，可能需要一些时间。</string>
-    <string name="clear_filters">清除筛选</string>
-    <string name="sort_folders_order_added">添加顺序</string>
+    <string name="theme_beige_paper">浅褐色纸张</string>
+    <string name="updating_puzzle_database">正在更新谜题数据库。更新后只发生一次，但可能需要一会儿才能完成。</string>
+    <string name="clear_filters">清除筛选器</string>
+    <string name="sort_folders_order_added">添加了顺序</string>
     <string name="customize_list">自定义列表</string>
-    <string name="show_on_the_list">在列表中显示</string>
-    <string name="board_thumbnail">棋盘缩略图</string>
+    <string name="show_on_the_list">在列表上显示</string>
+    <string name="board_thumbnail">游戏板缩略图</string>
     <string name="difficulty_rating_item">难度评级</string>
-    <string name="puzzle_note_item">笔记</string>
-    <string name="mistakes_and_hints_item">错误和提示</string>
-    <string name="low_contrast_title">对比度低</string>
-    <string name="low_contrast_colors">以下自定义主题颜色与其背景过于接近，可能难以辨认：</string>
-    <string name="low_contrast_fix_question">是否自动修复文本颜色？</string>
+    <string name="puzzle_note_item">附注</string>
+    <string name="mistakes_and_hints_item">失误和提示</string>
+    <string name="low_contrast_title">低对比度</string>
+    <string name="low_contrast_colors">这些自定义主题色可能难以辨认，因为它们和背景色太像了：</string>
+    <string name="low_contrast_fix_question">要自动修复文本颜色吗？</string>
     <string name="fix_automatically">自动修复</string>
     <string name="keep_my_colors">保留我的颜色</string>
-    <string name="tutorial_color_button">点击此按钮可为单元格着色而不是输入数字，例如用于追踪候选数链。您可以在设置中关闭单元格着色。</string>
+    <string name="tutorial_color_button">轻按此按钮给格子添加颜色而不是输入数字以追踪候选数字链。可以在设置中关闭。</string>
     <string name="open_folder">打开文件夹</string>
 </resources>
