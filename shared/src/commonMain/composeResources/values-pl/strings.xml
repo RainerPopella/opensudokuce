@@ -350,7 +350,7 @@
     <string name="secondary_marks_corners_first">Najpierw Narożniki</string>
     <string name="secondary_pencil_marks_disabled">Adnotacje dodatkowe wyłączone (tylko adnotacje główne)</string>
     <string name="gameplay_highlighting">Rozgrywka i podświetlanie</string>
-    <string name="difficulty_rating_details">Szczegóły oceny trudności</string>
+    <string name="difficulty_rating_details">Oceń i pokaż poziom trudności</string>
     <string name="rating_score">Wynik Oceny</string>
     <string name="clean_open_source_sudoku">Czyste, otwartoźródłowe Sudoku</string>
     <string name="sound_on">Dzięk: Włączony</string>
@@ -467,7 +467,7 @@
     <string name="mistakes">Pomyłki</string>
     <string name="hints_used">Użyte podpowiedzi</string>
     <string name="checkpoint">Punkt kontrolny</string>
-    <string name="difficulty_rating">Ocena trudności</string>
+    <string name="difficulty_rating">Trudność</string>
     <string name="rating_updates_when_opened">Ta ocena jest nieaktualna i zostanie odświeżona po otwarciu łamigłówki.</string>
     <string name="puzzle_difficulty_rating">Ocena trudności łamigłówki</string>
     <string name="analyzing_solving_strategies">Analizowanie strategii rozwiązywania...</string>
@@ -798,7 +798,7 @@
     <string name="theme_paper_dark">Ciemny papier</string>
     <string name="theme_graph_paper_dark">Ciemny papier milimetrowy</string>
     <string name="theme_high_contrast_dark">Ciemny wysoki kontrast</string>
-    <string name="changes_in_v5_0_7">- Pełna natywna obsługa iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Migracja architektury Androida i iOS do wspólnego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ujednolicony silnik bazy danych SQLite oparty na SQLDelight z automatyczną migracją schematu [Bart Uliasz]\n- Nowa awaryjna strategia podpowiedzi Dynamic Forcing Chain z wizualizacją powiązań [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Dopracowanie interfejsu: kwadratowy układ klawiatury, poziomy układ ekranu tytułowego i zachowanie rozgrywki przy cofaniu [Bart Uliasz]\n- Opcjonalna strefa bezpieczeństwa przy dotykaniu komórek [Bart Uliasz]\n- Mniejsze zapisane gry; szybsze listy, import i eksport [Bart Uliasz]\n- Konfigurowalna lista łamigłówek, czytelniejsze sortowanie i filtry oraz liczba pozostałych cyfr na klawiaturze [Bart Uliasz]\n- Obsługa klawiatury, strumieniowy eksport dużych folderów, optymalizacje pamięci i poprawki stabilności [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v5_0_7">- Pełna natywna obsługa iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Migracja architektury Androida i iOS do wspólnego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ujednolicony silnik bazy danych SQLite oparty na SQLDelight z automatyczną migracją schematu [Bart Uliasz]\n- Nowa awaryjna strategia podpowiedzi Dynamic Forcing Chain z wizualizacją powiązań [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Dopracowanie interfejsu: kwadratowy układ klawiatury, poziomy układ ekranu tytułowego i zachowanie rozgrywki przy cofaniu [Bart Uliasz]\n- Opcjonalna strefa bezpieczeństwa przy dotykaniu komórek [Bart Uliasz]\n- Mniejsze zapisane gry; szybsze listy, import i eksport [Bart Uliasz]\n- Konfigurowalna lista łamigłówek, czytelniejsze sortowanie i filtry oraz liczba pozostałych cyfr na klawiaturze [Bart Uliasz]\n- Obsługa klawiatury, strumieniowy eksport dużych folderów, optymalizacje pamięci i poprawki stabilności [Bart Uliasz]\n- Liczne poprawki błędów [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts">Konflikty</string>
     <string name="highlight_wrong_values_conflicts_summary">Tylko wartości powtarzające cyfrę w tym samym wierszu, kolumnie lub bloku</string>
     <string name="tutorial_explore_features">Jest jeszcze wiele funkcji do odkrycia, a dużą część gry możesz dostosować do swoich upodobań w Ustawieniach. Miłego odkrywania!</string>
