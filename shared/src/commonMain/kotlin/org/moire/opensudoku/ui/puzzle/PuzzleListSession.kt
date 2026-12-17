@@ -30,7 +30,7 @@ import org.moire.opensudoku.repository.SudokuRepository
 
 /** What the puzzle list shows: its filters and order. */
 data class PuzzleListQuery(
-    val statusFilter: PuzzleStatusFilter,
+    val statusFilters: Set<PuzzleStatusFilter>,
     val withMistakes: Boolean,
     val withHints: Boolean,
     val sortOption: PuzzleSortOption
@@ -66,7 +66,7 @@ class PuzzleListSession(val folderId: Long) {
         }
         val rowCount = maxOf(PAGE_SIZE, puzzles.size)
         val (count, rows) = withContext(Dispatchers.Default) {
-            repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints).toInt() to
+            repository.countPuzzlesForFolder(folderId, query.statusFilters, query.withMistakes, query.withHints).toInt() to
                 repository.loadRows(query, rowCount, offset = 0)
         }
         totalCount = count
@@ -91,7 +91,7 @@ class PuzzleListSession(val folderId: Long) {
 
     private fun SudokuRepository.loadRows(query: PuzzleListQuery, limit: Int, offset: Int): List<SudokuGame> = getPuzzlesForFolder(
         folderId = folderId,
-        statusFilter = query.statusFilter,
+        statusFilters = query.statusFilters,
         withMistakes = query.withMistakes,
         withHints = query.withHints,
         sortOption = query.sortOption,

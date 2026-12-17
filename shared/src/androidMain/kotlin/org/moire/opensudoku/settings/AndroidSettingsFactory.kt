@@ -18,6 +18,9 @@ import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.SharedPreferencesSettings
+import org.moire.opensudoku.gui.settings.DoubleMarksMode
+import org.moire.opensudoku.gui.settings.InputMethodMode
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 
 class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
     override fun createSettings(): Settings {
@@ -36,9 +39,42 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
             } catch (_: Exception) {
             }
         }
+        migrateVersion4Settings(sp)
         migrateExperimentalFeatures(sp)
         migrateLegacyTutorialProgress(sp)
         return SharedPreferencesSettings(sp)
+    }
+
+    // Version 4 stored some choices differently. They are converted once, on the first start after an upgrade:
+    // installations that already ran version 5 have its "changelog_5..." mark and may have made new choices.
+    private fun migrateVersion4Settings(sp: SharedPreferences) {
+        val isUpgrade = sp.contains(SCHEMA_VERSION) && !sp.contains(VERSION_4_MIGRATED) && sp.all.keys.none { it.startsWith("changelog_5") }
+        if (!isUpgrade) return
+        val editor = sp.edit().putBoolean(VERSION_4_MIGRATED, true)
+
+        when (sp.getInt(ACTIVE_INPUT_METHOD_INDEX, -1)) {
+            0 -> editor.putInt(ACTIVE_INPUT_METHOD_INDEX, InputMethodMode.POPUP_DIAL.id)
+            1 -> editor.putInt(ACTIVE_INPUT_METHOD_INDEX, InputMethodMode.INSERT_ON_TAP.id)
+            2 -> editor.putInt(ACTIVE_INPUT_METHOD_INDEX, InputMethodMode.CONTROL_PANEL.id)
+        }
+
+        // Secondary pencil marks were on, with corners first, unless the user chose otherwise.
+        val marksMode = when {
+            sp.contains(LEGACY_DOUBLE_MARKS_ENABLED) ->
+                if (sp.getBoolean(LEGACY_DOUBLE_MARKS_ENABLED, true)) DoubleMarksMode.WITH_CORNER else DoubleMarksMode.SINGLE
+            else -> when (sp.getString(DOUBLE_MARKS_MODE_KEY, null)) {
+                "single" -> DoubleMarksMode.SINGLE
+                "positional" -> DoubleMarksMode.WITH_POSITIONAL
+                else -> DoubleMarksMode.WITH_CORNER
+            }
+        }
+        editor.putString(DOUBLE_MARKS_MODE_KEY, marksMode.toPreferenceValue()).remove(LEGACY_DOUBLE_MARKS_ENABLED)
+
+        val statuses = PuzzleStatusFilter.entries.filter { sp.getBoolean(LEGACY_STATUS_FILTER_PREFIX + it.state, true) }.toSet()
+        if (statuses.size < PuzzleStatusFilter.entries.size) {
+            editor.putString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.toPreferenceValue(statuses))
+        }
+        editor.apply()
     }
 
     // Older versions stored the enabled experimental features as a set of names.
@@ -75,6 +111,10 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
     }
 
     private companion object {
+        const val SCHEMA_VERSION = "schema_version"
+        const val VERSION_4_MIGRATED = "version_4_settings_migrated"
+        const val LEGACY_DOUBLE_MARKS_ENABLED = "double_marks_enabled"
+        const val LEGACY_STATUS_FILTER_PREFIX = "filter"
         const val LEGACY_EXPERIMENTAL_FEATURES = "experimental_features_v2"
         const val LEGACY_HINTS_PREFS = "hints"
         val LEGACY_TUTORIAL_STEPS = mapOf(

@@ -56,7 +56,6 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.PuzzleListItem
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
-import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.maintenance.IdleMaintenanceRunner
 import org.moire.opensudoku.maintenance.StoredHistoryCompaction
 import org.moire.opensudoku.maintenance.UserActivityTracker
@@ -539,8 +538,8 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
-                var statusFilter by remember(screen.folderId, settingsRepository) {
-                    mutableStateOf(settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL)
+                var statusFilters by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.puzzleStatusFilters ?: emptySet())
                 }
                 var filterWithMistakes by remember(screen.folderId, settingsRepository) {
                     mutableStateOf(settingsRepository?.isShowWithMistakes ?: false)
@@ -561,7 +560,7 @@ fun OpenSudokuApp(
                 }
                 SideEffect { activeListSession = listSession }
 
-                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes, filterWithHints, sortOption)
+                val listQuery = PuzzleListQuery(statusFilters, filterWithMistakes, filterWithHints, sortOption)
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
                     if (repository != null) listSession.load(repository, listQuery)
                 }
@@ -583,10 +582,10 @@ fun OpenSudokuApp(
                         sortOption = option
                         settingsRepository?.puzzleSortOption = option
                     },
-                    initialStatusFilter = statusFilter,
-                    onStatusFilterChanged = { filter ->
-                        statusFilter = filter
-                        settingsRepository?.puzzleStatusFilter = filter
+                    initialStatusFilters = statusFilters,
+                    onStatusFiltersChanged = { statuses ->
+                        statusFilters = statuses
+                        settingsRepository?.puzzleStatusFilters = statuses
                     },
                     initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->

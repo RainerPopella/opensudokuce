@@ -117,14 +117,14 @@ class PuzzleListScreenTest {
         onNodeWithText("With Hints").assertIsDisplayed()
     }
 
-    private fun ComposeUiTest.openNarrowFolder(status: PuzzleStatusFilter, withMistakes: Boolean = false, withHints: Boolean = false, folderInfo: () -> FolderInfo?) = setContent {
+    private fun ComposeUiTest.openNarrowFolder(statuses: Set<PuzzleStatusFilter>, withMistakes: Boolean = false, withHints: Boolean = false, folderInfo: () -> FolderInfo?) = setContent {
         OpenSudokuTheme(darkTheme = false) {
             Box(Modifier.width(250.dp)) {
                 PuzzleListScreen(
                     folderName = "Folder",
                     puzzles = listOf(listedGame()),
                     folderInfo = folderInfo(),
-                    initialStatusFilter = status,
+                    initialStatusFilters = statuses,
                     initialFilterWithMistakes = withMistakes,
                     initialFilterWithHints = withHints,
                     onPuzzleClicked = {},
@@ -145,7 +145,7 @@ class PuzzleListScreenTest {
     @Test
     fun `an opened folder shows its active filter`() = runComposeUiTest {
         var folderInfo by mutableStateOf<FolderInfo?>(null)
-        openNarrowFolder(PuzzleStatusFilter.SOLVED) { folderInfo }
+        openNarrowFolder(setOf(PuzzleStatusFilter.SOLVED)) { folderInfo }
         waitForIdle()
         folderInfo = countedFolder
         waitForIdle()
@@ -154,21 +154,49 @@ class PuzzleListScreenTest {
 
     @Test
     fun `an opened folder shows the ticked With Hints before any other filter`() = runComposeUiTest {
-        openNarrowFolder(PuzzleStatusFilter.SOLVED, withMistakes = true, withHints = true) { countedFolder }
+        openNarrowFolder(setOf(PuzzleStatusFilter.SOLVED), withMistakes = true, withHints = true) { countedFolder }
         waitForIdle()
         isWhollyVisible("With Hints") shouldBe true
     }
 
     @Test
     fun `an opened folder shows the ticked With Mistakes before the status`() = runComposeUiTest {
-        openNarrowFolder(PuzzleStatusFilter.NOT_STARTED, withMistakes = true) { countedFolder }
+        openNarrowFolder(setOf(PuzzleStatusFilter.NOT_STARTED), withMistakes = true) { countedFolder }
         waitForIdle()
         isWhollyVisible("With Mistakes") shouldBe true
     }
 
     @Test
+    fun `statuses combine and All clears them`() = runComposeUiTest {
+        val changes = mutableListOf<Set<PuzzleStatusFilter>>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    folderInfo = countedFolder,
+                    onStatusFiltersChanged = { changes += it },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        for (label in listOf("Not started (", "Playing (", "All (", "Playing (", "Playing (")) {
+            onNode(hasText(label, substring = true, ignoreCase = true) and hasClickAction()).performClick()
+        }
+        changes shouldBe listOf(
+            setOf(PuzzleStatusFilter.NOT_STARTED),
+            setOf(PuzzleStatusFilter.NOT_STARTED, PuzzleStatusFilter.PLAYING),
+            emptySet(),
+            setOf(PuzzleStatusFilter.PLAYING),
+            emptySet()
+        )
+    }
+
+    @Test
     fun `an opened folder without filters starts at the first one`() = runComposeUiTest {
-        openNarrowFolder(PuzzleStatusFilter.ALL) { countedFolder }
+        openNarrowFolder(emptySet()) { countedFolder }
         waitForIdle()
         isWhollyVisible("All (123456)") shouldBe true
         isWhollyVisible("With Hints") shouldBe false

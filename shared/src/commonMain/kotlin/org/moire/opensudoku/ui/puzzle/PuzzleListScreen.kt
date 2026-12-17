@@ -171,8 +171,8 @@ fun PuzzleListScreen(
     listState: LazyListState = rememberLazyListState(),
     initialSortOption: PuzzleSortOption = PuzzleSortOption.CREATED_DESC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
-    initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
-    onStatusFilterChanged: (PuzzleStatusFilter) -> Unit = {},
+    initialStatusFilters: Set<PuzzleStatusFilter> = emptySet(),
+    onStatusFiltersChanged: (Set<PuzzleStatusFilter>) -> Unit = {},
     initialFilterWithMistakes: Boolean = false,
     onFilterWithMistakesChanged: (Boolean) -> Unit = {},
     initialFilterWithHints: Boolean = false,
@@ -204,7 +204,7 @@ fun PuzzleListScreen(
     val emptyClipboardMessage = stringResource(Res.string.clipboard_empty_puzzle_hint)
     val unrecognizedClipboardMessage = stringResource(Res.string.clipboard_unrecognized_puzzle_hint)
 
-    var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
+    var statusFilters by remember(initialStatusFilters) { mutableStateOf(initialStatusFilters) }
     var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
     var filterWithHints by remember(initialFilterWithHints) { mutableStateOf(initialFilterWithHints) }
 
@@ -247,7 +247,7 @@ fun PuzzleListScreen(
     val rowPadding = with(LocalDensity.current) { 16.dp.toPx() }
     val areCountsLoaded = folderInfo != null
     LaunchedEffect(areCountsLoaded) {
-        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+        val isFiltered = statusFilters.isNotEmpty() || filterWithMistakes || filterWithHints
         if (!areCountsLoaded || !isFiltered) return@LaunchedEffect
         withFrameNanos { } // lets buttons that are already shown get their new widths
         val bounds = snapshotFlow { activeFilterBounds.takeIf { filterScrollState.viewportSize > 0 } }.filterNotNull().first()
@@ -288,7 +288,7 @@ fun PuzzleListScreen(
                                 SortMenuItem(
                                     text = stringResource(field.label),
                                     isSelected = sortOption.field == field,
-                                    isEnabled = field.isUsefulFor(statusFilter),
+                                    isEnabled = field.isUsefulFor(statusFilters),
                                     onClick = { changeSort(PuzzleSortOption.of(field, sortOption.isAscending)) }
                                 )
                             }
@@ -452,41 +452,31 @@ fun PuzzleListScreen(
                 ) {
                     StatusChip(
                         label = stringResource(Res.string.all_items_count, displayTotalCount),
-                        selected = statusFilter == PuzzleStatusFilter.ALL,
+                        selected = statusFilters.isEmpty(),
                         onClick = {
-                            statusFilter = PuzzleStatusFilter.ALL
-                            onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                            statusFilters = emptySet()
+                            onStatusFiltersChanged(emptySet())
                         }
                     )
-                    StatusChip(
-                        label = stringResource(Res.string.not_started_items_count, notStartedCount),
-                        selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.NOT_STARTED
-                            onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
-                        }
+                    val statusCounts = mapOf(
+                        PuzzleStatusFilter.NOT_STARTED to stringResource(Res.string.not_started_items_count, notStartedCount),
+                        PuzzleStatusFilter.PLAYING to stringResource(Res.string.playing_items_count, playingCount),
+                        PuzzleStatusFilter.SOLVED to stringResource(Res.string.solved_items_count, solvedCount)
                     )
-                    StatusChip(
-                        label = stringResource(Res.string.playing_items_count, playingCount),
-                        selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.PLAYING
-                            onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
-                        }
-                    )
-                    StatusChip(
-                        label = stringResource(Res.string.solved_items_count, solvedCount),
-                        selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.SOLVED
-                            onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
-                        }
-                    )
+                    val lastActiveStatus = statusFilters.maxOrNull().takeIf { !filterWithMistakes && !filterWithHints }
+                    for ((status, label) in statusCounts) {
+                        StatusChip(
+                            label = label,
+                            selected = status in statusFilters,
+                            modifier = if (status == lastActiveStatus) activeFilterModifier else Modifier,
+                            onClick = {
+                                statusFilters = PuzzleStatusFilter.toggle(statusFilters, status)
+                                onStatusFiltersChanged(statusFilters)
+                            }
+                        )
+                    }
 
-                    // Independent on/off filters, combined with the status chosen above
+                    // Independent on/off filters, combined with the statuses chosen above
                     CheckboxChip(
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
@@ -534,7 +524,7 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+                    val isFiltered = statusFilters.isNotEmpty() || filterWithMistakes || filterWithHints
                     val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -547,10 +537,10 @@ fun PuzzleListScreen(
                         if (isHiddenByFilter) {
                             TextButton(
                                 onClick = {
-                                    statusFilter = PuzzleStatusFilter.ALL
+                                    statusFilters = emptySet()
                                     filterWithMistakes = false
                                     filterWithHints = false
-                                    onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                                    onStatusFiltersChanged(emptySet())
                                     onFilterWithMistakesChanged(false)
                                     onFilterWithHintsChanged(false)
                                 }

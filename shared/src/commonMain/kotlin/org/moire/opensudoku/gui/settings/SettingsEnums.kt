@@ -13,6 +13,7 @@
 
 package org.moire.opensudoku.gui.settings
 
+import org.moire.opensudoku.game.SudokuGame
 enum class WrongValueHighlightMode {
     OFF,
     DIRECT,
@@ -160,15 +161,24 @@ enum class FolderSortOption(val field: FolderSortField, val isAscending: Boolean
     }
 }
 
-enum class PuzzleStatusFilter {
-    ALL,
-    NOT_STARTED,
-    PLAYING,
-    SOLVED;
+/** A status the puzzle list can be limited to. Several can be chosen together; none means all puzzles. Saved by name, so the names must stay stable. */
+enum class PuzzleStatusFilter(val state: Int) {
+    NOT_STARTED(SudokuGame.GAME_STATE_NOT_STARTED),
+    PLAYING(SudokuGame.GAME_STATE_PLAYING),
+    SOLVED(SudokuGame.GAME_STATE_COMPLETED);
 
     companion object {
-        fun fromName(name: String?): PuzzleStatusFilter {
-            return entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: ALL
+        /** Turns [status] on or off in [chosen]. Choosing every status is the same as choosing none. */
+        fun toggle(chosen: Set<PuzzleStatusFilter>, status: PuzzleStatusFilter): Set<PuzzleStatusFilter> {
+            val toggled = if (status in chosen) chosen - status else chosen + status
+            return if (toggled.size == entries.size) emptySet() else toggled
+        }
+
+        fun toPreferenceValue(chosen: Set<PuzzleStatusFilter>): String = chosen.sorted().joinToString(",") { it.name }
+
+        fun fromPreferenceValue(value: String): Set<PuzzleStatusFilter> {
+            val names = value.split(",")
+            return entries.filter { it.name in names }.toSet()
         }
     }
 }
@@ -181,10 +191,10 @@ enum class PuzzleSortField {
     DIFFICULTY,
     STATUS;
 
-    /** False when every puzzle shown by [filter] has the same value in this field, so sorting by it changes nothing. */
-    fun isUsefulFor(filter: PuzzleStatusFilter): Boolean = when (this) {
-        STATUS -> filter == PuzzleStatusFilter.ALL
-        PLAY_TIME, LAST_PLAYED -> filter != PuzzleStatusFilter.NOT_STARTED
+    /** False when every puzzle with the chosen [statuses] has the same value in this field, so sorting by it changes nothing. */
+    fun isUsefulFor(statuses: Set<PuzzleStatusFilter>): Boolean = when (this) {
+        STATUS -> statuses.size != 1
+        PLAY_TIME, LAST_PLAYED -> statuses != setOf(PuzzleStatusFilter.NOT_STARTED)
         CREATED, NUMBER, DIFFICULTY -> true
     }
 }

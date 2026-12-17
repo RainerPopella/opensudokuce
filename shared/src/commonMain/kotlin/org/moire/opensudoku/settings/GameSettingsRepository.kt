@@ -442,18 +442,6 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getBoolean(KEEP_SCREEN_ON, true)
         set(value) = settings.putBoolean(KEEP_SCREEN_ON, value)
 
-    var isShowNotStarted: Boolean
-        get() = settings.getBoolean(FILTER_STATE_NOT_STARTED, true)
-        set(value) = settings.putBoolean(FILTER_STATE_NOT_STARTED, value)
-
-    var isShowPlaying: Boolean
-        get() = settings.getBoolean(FILTER_STATE_PLAYING, true)
-        set(value) = settings.putBoolean(FILTER_STATE_PLAYING, value)
-
-    var isShowCompleted: Boolean
-        get() = settings.getBoolean(FILTER_STATE_SOLVED, true)
-        set(value) = settings.putBoolean(FILTER_STATE_SOLVED, value)
-
     var isShowWithMistakes: Boolean
         get() = settings.getBoolean(FILTER_STATE_WITH_MISTAKES, false)
         set(value) = settings.putBoolean(FILTER_STATE_WITH_MISTAKES, value)
@@ -532,9 +520,9 @@ class GameSettingsRepository(val settings: Settings) {
         else -> true
     }
 
-    var puzzleStatusFilter: PuzzleStatusFilter
-        get() = PuzzleStatusFilter.fromName(settings.getString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.ALL.name))
-        set(value) = settings.putString(PUZZLE_STATUS_FILTER, value.name)
+    var puzzleStatusFilters: Set<PuzzleStatusFilter>
+        get() = PuzzleStatusFilter.fromPreferenceValue(settings.getString(PUZZLE_STATUS_FILTER, ""))
+        set(value) = settings.putString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.toPreferenceValue(value))
 
     var activeInputMethod: InputMethodMode
         get() = InputMethodMode.fromId(settings.getInt(ACTIVE_INPUT_METHOD_INDEX, 0))

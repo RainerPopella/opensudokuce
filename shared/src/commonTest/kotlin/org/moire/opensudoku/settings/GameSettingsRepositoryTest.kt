@@ -73,9 +73,6 @@ class GameSettingsRepositoryTest {
         repository.isShowPuzzleListOnStartup shouldBe false
         repository.keepScreenOn shouldBe true
 
-        repository.isShowNotStarted shouldBe true
-        repository.isShowPlaying shouldBe true
-        repository.isShowCompleted shouldBe true
         repository.isShowWithMistakes shouldBe false
         repository.isShowWithHints shouldBe false
 
@@ -207,9 +204,9 @@ class GameSettingsRepositoryTest {
         repository.puzzleSortOption = PuzzleSortOption.RATING_DESC
         repository.puzzleSortOption shouldBe PuzzleSortOption.RATING_DESC
 
-        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.ALL
-        repository.puzzleStatusFilter = PuzzleStatusFilter.PLAYING
-        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.PLAYING
+        repository.puzzleStatusFilters shouldBe emptySet()
+        repository.puzzleStatusFilters = setOf(PuzzleStatusFilter.SOLVED, PuzzleStatusFilter.PLAYING)
+        repository.puzzleStatusFilters shouldBe setOf(PuzzleStatusFilter.PLAYING, PuzzleStatusFilter.SOLVED)
 
         repository.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
