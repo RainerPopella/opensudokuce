@@ -117,6 +117,7 @@ import org.moire.opensudoku.ui.dialog.EditUserNoteDialog
 import org.moire.opensudoku.ui.dialog.PuzzleRatingDialog
 import org.moire.opensudoku.ui.dialog.SudokuPopupDial
 import org.moire.opensudoku.ui.common.LocalizedUiMessage
+import org.moire.opensudoku.ui.common.verticalScrollIndicator
 import org.moire.opensudoku.ui.common.localizedUiMessageText
 import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
 import org.moire.opensudoku.ui.common.replaceDigitsInBraces
@@ -1275,12 +1276,22 @@ fun OpenSudokuPlayScreen(
                 onDismissRequest = { showHelpDialog = false },
                 title = { Text(stringResource(Res.string.help)) },
                 text = {
+                    val helpScroll = rememberScrollState()
                     Column(
-                        modifier = Modifier.verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier
+                            .verticalScrollIndicator(helpScroll, colors.uiTextSecondary)
+                            .verticalScroll(helpScroll),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         stringResource(Res.string.help_text).lines().filter { it.isNotBlank() }.forEach { paragraph ->
-                            Text(styledTutorialText(paragraph), fontSize = 14.sp)
+                            // A paragraph starting with a bold part has it as its heading, shown on a line of its own.
+                            val heading = Regex("^\\s*<b>(.*?)</b>").find(paragraph)
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                if (heading != null) {
+                                    Text(heading.groupValues[1].trim(), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                }
+                                Text(styledTutorialText(paragraph.substring(heading?.range?.last?.plus(1) ?: 0)), fontSize = 14.sp)
+                            }
                         }
                     }
                 },
@@ -1369,7 +1380,8 @@ fun OpenSudokuPlayScreen(
                     gameState.game.playingDuration = 0L
                 }
                 AlertDialog(
-                    onDismissRequest = onNavigateBack,
+                    // Tapping outside shows the solved board, as when a solved puzzle is opened.
+                    onDismissRequest = { gameState.viewSolvedBoard() },
                     title = { Text("⚡ " + stringResource(Res.string.solver_used)) },
                     text = {
                         Text(stringResource(Res.string.used_solver))
@@ -1420,7 +1432,8 @@ fun OpenSudokuPlayScreen(
                 }
 
                 AlertDialog(
-                    onDismissRequest = onNavigateBack,
+                    // Tapping outside shows the solved board, as when a solved puzzle is opened.
+                    onDismissRequest = { gameState.viewSolvedBoard() },
                     title = { Text(stringResource(Res.string.well_done)) },
                     text = {
                         Text(summaryMessage)
@@ -1450,7 +1463,8 @@ fun OpenSudokuPlayScreen(
                 isPaused = gameState.isPaused,
                 hasCheckpoint = gameState.hasCheckpoint,
                 onDismiss = { showInfoDialog = false },
-                onEditNote = { showEditNoteDialog = true }
+                onEditNote = { showEditNoteDialog = true },
+                onRate = { showRatingDialog = true }
             )
         }
 

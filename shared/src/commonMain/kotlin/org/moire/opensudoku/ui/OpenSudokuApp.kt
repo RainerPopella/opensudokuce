@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
+import org.moire.opensudoku.game.currentTimeMillis
 import org.moire.opensudoku.game.getTimestamp
 import org.moire.opensudoku.game.isDecember
 import org.moire.opensudoku.ui.common.LocalizedUiMessage
@@ -56,6 +57,7 @@ import org.moire.opensudoku.game.io.SudokuImportExport
 import org.moire.opensudoku.gui.settings.FolderSortOption
 import org.moire.opensudoku.gui.settings.PuzzleListItem
 import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
 import org.moire.opensudoku.maintenance.IdleMaintenanceRunner
 import org.moire.opensudoku.maintenance.StoredHistoryCompaction
 import org.moire.opensudoku.maintenance.UserActivityTracker
@@ -538,8 +540,8 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
-                var statusFilters by remember(screen.folderId, settingsRepository) {
-                    mutableStateOf(settingsRepository?.puzzleStatusFilters ?: emptySet())
+                var statusFilter by remember(screen.folderId, settingsRepository) {
+                    mutableStateOf(settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL)
                 }
                 var filterWithMistakes by remember(screen.folderId, settingsRepository) {
                     mutableStateOf(settingsRepository?.isShowWithMistakes ?: false)
@@ -560,7 +562,9 @@ fun OpenSudokuApp(
                 }
                 SideEffect { activeListSession = listSession }
 
-                val listQuery = PuzzleListQuery(statusFilters, filterWithMistakes, filterWithHints, sortOption)
+                // Puzzles that were not started have no mistakes or hints, so those filters are off for them.
+                val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED
+                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes && canHaveProgress, filterWithHints && canHaveProgress, sortOption)
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
                     if (repository != null) listSession.load(repository, listQuery)
                 }
@@ -582,10 +586,10 @@ fun OpenSudokuApp(
                         sortOption = option
                         settingsRepository?.puzzleSortOption = option
                     },
-                    initialStatusFilters = statusFilters,
-                    onStatusFiltersChanged = { statuses ->
-                        statusFilters = statuses
-                        settingsRepository?.puzzleStatusFilters = statuses
+                    initialStatusFilter = statusFilter,
+                    onStatusFilterChanged = { filter ->
+                        statusFilter = filter
+                        settingsRepository?.puzzleStatusFilter = filter
                     },
                     initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->
@@ -667,9 +671,20 @@ fun OpenSudokuApp(
                         repository?.resetAllPuzzles(screen.folderId)
                         refreshTrigger++
                     },
-                    onImportParsedPuzzles = { list ->
+                    findFolderWithPuzzle = { clues -> repository?.findFolderNameOfPuzzle(clues) },
+                    onImportParsedPuzzles = { list, asCopies ->
                         coroutineScope.launch(Dispatchers.Default) {
-                            repository?.batchInsertPuzzles(
+                            if (asCopies) {
+                                // The user chose to add the puzzles even though some already exist.
+                                list.forEach { puzzle ->
+                                    repository?.insertPuzzle(
+                                        SudokuGame(SudokuBoard.fromString(puzzle.originalValues, false)).apply {
+                                            folderId = screen.folderId
+                                            created = currentTimeMillis()
+                                        }
+                                    )
+                                }
+                            } else repository?.batchInsertPuzzles(
                                 targetFolderId = screen.folderId,
                                 puzzles = list,
                                 importStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES

@@ -50,6 +50,7 @@ import opensudoku.shared.generated.resources.implemented_strategies_summary
 import opensudoku.shared.generated.resources.copy
 import opensudoku.shared.generated.resources.copied
 import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 @Composable
 fun HintStrategiesDialog(
@@ -115,7 +116,7 @@ fun HintStrategiesDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState()),
+                        .verticalScrollWithIndicator(),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     rawItems.forEach { rawItem ->

@@ -68,6 +68,8 @@ import opensudoku.shared.generated.resources.rating_score
 import opensudoku.shared.generated.resources.unable_to_rate_puzzle
 import opensudoku.shared.generated.resources.no_valid_solution_resolved
 import opensudoku.shared.generated.resources.strategies_required_steps
+import androidx.compose.foundation.lazy.rememberLazyListState
+import org.moire.opensudoku.ui.common.verticalScrollIndicator
 
 @Composable
 fun PuzzleRatingDialog(
@@ -212,8 +214,11 @@ fun PuzzleRatingDialog(
 
                     Spacer(modifier = Modifier.height(6.dp))
 
+                    val listState = rememberLazyListState()
                     LazyColumn(
+                        state = listState,
                         modifier = Modifier
+                            .verticalScrollIndicator(listState, colors.uiTextSecondary)
                             .fillMaxWidth()
                             .heightIn(max = 220.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)

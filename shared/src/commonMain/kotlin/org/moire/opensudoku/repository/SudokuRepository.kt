@@ -41,7 +41,7 @@ interface SudokuRepository {
     fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean = false,
-        statusFilters: Set<PuzzleStatusFilter> = emptySet(),
+        statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
         withHints: Boolean = false,
         sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
@@ -50,7 +50,7 @@ interface SudokuRepository {
     ): List<SudokuGame>
     fun countPuzzlesForFolder(
         folderId: Long,
-        statusFilters: Set<PuzzleStatusFilter> = emptySet(),
+        statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
         withHints: Boolean = false
     ): Long

@@ -49,6 +49,8 @@ import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.provides_fallback_colors_and_overall_styling_for_unspecified_elements
 import opensudoku.shared.generated.resources.select_primary_base_theme
 import org.moire.opensudoku.ui.common.localizedThemeName
+import androidx.compose.foundation.lazy.rememberLazyListState
+import org.moire.opensudoku.ui.common.verticalScrollIndicator
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,8 +89,11 @@ fun BaseThemePickerDialog(
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            val listState = rememberLazyListState()
             LazyColumn(
+                state = listState,
                 modifier = Modifier
+                    .verticalScrollIndicator(listState, colors.uiTextSecondary)
                     .fillMaxWidth()
                     .heightIn(max = 420.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)

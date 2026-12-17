@@ -120,13 +120,19 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
     override fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean,
-        statusFilters: Set<PuzzleStatusFilter>,
+        statusFilter: PuzzleStatusFilter,
         withMistakes: Boolean,
         withHints: Boolean,
         sortOption: PuzzleSortOption,
         limit: Int,
         offset: Int
     ): List<SudokuGame> {
+        val statusState = when (statusFilter) {
+            PuzzleStatusFilter.ALL -> -1L
+            PuzzleStatusFilter.NOT_STARTED -> SudokuGame.GAME_STATE_NOT_STARTED.toLong()
+            PuzzleStatusFilter.PLAYING -> SudokuGame.GAME_STATE_PLAYING.toLong()
+            PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
+        }
         val sortCode = when (sortOption) {
             PuzzleSortOption.NUMBER_ASC -> 0L
             PuzzleSortOption.NUMBER_DESC -> 1L
@@ -143,7 +149,7 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         }
         return puzzleQueries.selectByFolderIdFiltered(
             folderId = folderId,
-            states = statusFilters.toStates(),
+            statusState = statusState,
             withMistakes = if (withMistakes) 1L else 0L,
             withHints = if (withHints) 1L else 0L,
             sortOption = sortCode,
@@ -157,13 +163,19 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
 
     override fun countPuzzlesForFolder(
         folderId: Long,
-        statusFilters: Set<PuzzleStatusFilter>,
+        statusFilter: PuzzleStatusFilter,
         withMistakes: Boolean,
         withHints: Boolean
     ): Long {
+        val statusState = when (statusFilter) {
+            PuzzleStatusFilter.ALL -> -1L
+            PuzzleStatusFilter.NOT_STARTED -> SudokuGame.GAME_STATE_NOT_STARTED.toLong()
+            PuzzleStatusFilter.PLAYING -> SudokuGame.GAME_STATE_PLAYING.toLong()
+            PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
+        }
         return puzzleQueries.countPuzzlesByFolderFiltered(
             folderId = folderId,
-            states = statusFilters.toStates(),
+            statusState = statusState,
             withMistakes = if (withMistakes) 1L else 0L,
             withHints = if (withHints) 1L else 0L
         ).executeAsOne()
@@ -673,9 +685,6 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             updatedCount = updated
         )
     }
-
-    private fun Set<PuzzleStatusFilter>.toStates(): List<Long> =
-        ifEmpty { PuzzleStatusFilter.entries }.map { it.state.toLong() }
 
     private companion object {
         const val DECEMBER_CHALLENGE = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"

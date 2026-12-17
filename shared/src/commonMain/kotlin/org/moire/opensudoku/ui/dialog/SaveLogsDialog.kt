@@ -64,6 +64,7 @@ import opensudoku.shared.generated.resources.copied
 import opensudoku.shared.generated.resources.generating_diagnostics
 import opensudoku.shared.generated.resources.save_share
 import opensudoku.shared.generated.resources.system_diagnostics_and_debug_logs_you_can_save_to_files_or_copy_to_clipboard_for_troubleshooting
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 @Composable
 fun SaveLogsDialog(
@@ -135,7 +136,7 @@ fun SaveLogsDialog(
                         color = colors.keypadButtonContent,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .verticalScroll(rememberScrollState()),
+                            .verticalScrollWithIndicator(),
                         lineHeight = 15.sp
                     )
                 }

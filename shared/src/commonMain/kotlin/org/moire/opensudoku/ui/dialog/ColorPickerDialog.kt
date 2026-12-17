@@ -74,6 +74,7 @@ import opensudoku.shared.generated.resources.lightness_percent
 import opensudoku.shared.generated.resources.opacity_percent
 import opensudoku.shared.generated.resources.saturation_percent
 import opensudoku.shared.generated.resources.select_color
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 private val PRESET_COLORS = listOf(
     Color(0xFF000000), // Black
@@ -129,7 +130,7 @@ fun ColorPickerDialog(
                 .clip(RoundedCornerShape(16.dp))
                 .background(sudokuColors.surface)
                 .padding(20.dp)
-                .verticalScroll(rememberScrollState())
+                .verticalScrollWithIndicator()
         ) {
             Text(
                 text = title ?: stringResource(Res.string.select_color),

@@ -29,6 +29,7 @@ import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.ok
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 @Composable
 fun AboutDialog(
@@ -44,7 +45,7 @@ fun AboutDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 480.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScrollWithIndicator()
             )
         },
         confirmButton = {

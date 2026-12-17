@@ -914,14 +914,9 @@ class SudokuRepositoryTest {
             paged.map { it.id } shouldBe all.sortedWith(order).map { it.id }
 
             val filtered = repository.getPuzzlesForFolder(
-                folder.id, statusFilters = setOf(PuzzleStatusFilter.SOLVED), withMistakes = true, sortOption = option
+                folder.id, statusFilter = PuzzleStatusFilter.SOLVED, withMistakes = true, sortOption = option
             )
             filtered.map { it.id } shouldBe all.filter { it.state == 2 && it.mistakeCounter == 1 }.sortedWith(order).map { it.id }
-
-            val unsolved = setOf(PuzzleStatusFilter.NOT_STARTED, PuzzleStatusFilter.PLAYING)
-            val expected = all.filter { it.state != 2 }.sortedWith(order).map { it.id }
-            repository.getPuzzlesForFolder(folder.id, statusFilters = unsolved, sortOption = option).map { it.id } shouldBe expected
-            repository.countPuzzlesForFolder(folder.id, statusFilters = unsolved) shouldBe expected.size.toLong()
         }
     }
 
@@ -931,7 +926,7 @@ class SudokuRepositoryTest {
         val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         val ids = List(250) { repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = folder.id }) }
         val session = PuzzleListSession(folder.id)
-        val byNumber = PuzzleListQuery(emptySet(), withMistakes = false, withHints = false, PuzzleSortOption.NUMBER_ASC)
+        val byNumber = PuzzleListQuery(PuzzleStatusFilter.ALL, withMistakes = false, withHints = false, PuzzleSortOption.NUMBER_ASC)
 
         session.load(repository, byNumber)
         session.puzzles.map { it.id } shouldBe ids.take(100)

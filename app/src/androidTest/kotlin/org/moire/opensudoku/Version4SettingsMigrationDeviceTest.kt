@@ -71,10 +71,11 @@ class Version4SettingsMigrationDeviceTest {
 
     @Test
     fun theStatusFiltersStayTheSame() {
-        assertEquals(emptySet<PuzzleStatusFilter>(), openAfterUpgrade { }.puzzleStatusFilters)
+        assertEquals(PuzzleStatusFilter.ALL, openAfterUpgrade { }.puzzleStatusFilter)
+        assertEquals(PuzzleStatusFilter.ALL, openAfterUpgrade { putBoolean("filter2", false) }.puzzleStatusFilter)
         assertEquals(
-            setOf(PuzzleStatusFilter.NOT_STARTED, PuzzleStatusFilter.PLAYING),
-            openAfterUpgrade { putBoolean("filter2", false) }.puzzleStatusFilters
+            PuzzleStatusFilter.SOLVED,
+            openAfterUpgrade { putBoolean("filter0", false).putBoolean("filter1", false) }.puzzleStatusFilter
         )
     }
 

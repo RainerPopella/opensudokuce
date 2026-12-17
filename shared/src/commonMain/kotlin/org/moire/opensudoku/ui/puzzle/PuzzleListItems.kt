@@ -67,6 +67,7 @@ import org.moire.opensudoku.settings.LocalGameSettingsRepository
 import org.moire.opensudoku.ui.board.formatSudokuDigit
 import org.moire.opensudoku.ui.board.resolveCellColors
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 private val PuzzleListItem.label: StringResource
     get() = when (this) {
@@ -91,7 +92,7 @@ internal fun PuzzleListItemsDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.show_on_the_list)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.verticalScrollWithIndicator()) {
                 for (item in PuzzleListItem.entries) {
                     val isVisible = item in visibleItems
                     Row(

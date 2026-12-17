@@ -160,4 +160,56 @@ class SetCellValuePencilMarksTest {
         cell2.primaryMarks.marksValues shouldBe listOf(1, 4)
         cell2.secondaryMarks.marksValues shouldBe listOf(2)
     }
+
+    private fun gameWithMarks(): SudokuGame {
+        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        game.isRemoveMarksOnEntry = true
+        game.setCellPrimaryMarks(game.board.getCell(0, 2), CellMarks().addNumber(1).addNumber(4), true)
+        game.setCellSecondaryMarks(game.board.getCell(0, 2), CellMarks().addNumber(2), true)
+        game.setCellPrimaryMarks(game.board.getCell(0, 3), CellMarks().addNumber(1).addNumber(6), true)
+        return game
+    }
+
+    @Test
+    fun `a value shown as a mistake keeps all pencil marks`() {
+        val game = gameWithMarks()
+        game.isCheckDirectErrors = true
+        game.isCheckIndirectErrors = true
+        val cell = game.board.getCell(0, 2)
+
+        game.setCellValue(cell, 1, true) // the solution is 4
+
+        cell.primaryMarks.marksValues shouldBe listOf(1, 4)
+        cell.secondaryMarks.marksValues shouldBe listOf(2)
+        game.board.getCell(0, 3).primaryMarks.marksValues shouldBe listOf(1, 6)
+        game.setCellValue(cell, 0, true)
+        cell.primaryMarks.marksValues shouldBe listOf(1, 4)
+    }
+
+    @Test
+    fun `a value breaking the rules keeps all pencil marks when conflicts are shown`() {
+        val game = gameWithMarks()
+        game.isCheckDirectErrors = true
+        game.isCheckIndirectErrors = false
+        val cell = game.board.getCell(0, 2)
+
+        game.setCellValue(cell, 5, true) // 5 is already in the row
+
+        cell.primaryMarks.marksValues shouldBe listOf(1, 4)
+        game.board.getCell(0, 3).primaryMarks.marksValues shouldBe listOf(1, 6)
+    }
+
+    @Test
+    fun `a wrong value that is not shown as a mistake removes pencil marks`() {
+        val game = gameWithMarks()
+        game.isCheckDirectErrors = true
+        game.isCheckIndirectErrors = false
+        val cell = game.board.getCell(0, 2)
+
+        game.setCellValue(cell, 1, true) // wrong, but breaks no rule
+
+        cell.primaryMarks.isEmpty.shouldBeTrue()
+        cell.secondaryMarks.isEmpty.shouldBeTrue()
+        game.board.getCell(0, 3).primaryMarks.marksValues shouldBe listOf(6)
+    }
 }

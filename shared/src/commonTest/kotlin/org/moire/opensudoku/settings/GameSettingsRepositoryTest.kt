@@ -193,9 +193,9 @@ class GameSettingsRepositoryTest {
         repository.puzzleSortOption = PuzzleSortOption.RATING_DESC
         repository.puzzleSortOption shouldBe PuzzleSortOption.RATING_DESC
 
-        repository.puzzleStatusFilters shouldBe emptySet()
-        repository.puzzleStatusFilters = setOf(PuzzleStatusFilter.SOLVED, PuzzleStatusFilter.PLAYING)
-        repository.puzzleStatusFilters shouldBe setOf(PuzzleStatusFilter.PLAYING, PuzzleStatusFilter.SOLVED)
+        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.ALL
+        repository.puzzleStatusFilter = PuzzleStatusFilter.PLAYING
+        repository.puzzleStatusFilter shouldBe PuzzleStatusFilter.PLAYING
 
         repository.sameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_CELLS
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_CELLS

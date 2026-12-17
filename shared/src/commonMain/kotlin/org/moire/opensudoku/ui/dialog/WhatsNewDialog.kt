@@ -57,6 +57,7 @@ import opensudoku.shared.generated.resources.whats_new
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.ui.theme.LocalSudokuColors
 import org.moire.opensudoku.ui.theme.getContrastingContentColor
+import org.moire.opensudoku.ui.common.verticalScrollWithIndicator
 
 @Composable
 fun WhatsNewDialog(
@@ -104,7 +105,7 @@ fun WhatsNewDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 420.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScrollWithIndicator()
             ) {
                 ReleaseNotesSection(
                     version = "5.0.0-5.0.6",

@@ -323,14 +323,26 @@ class SudokuGame {
         return tempBoard.originalValues
     }
 
+    /** Whether [value] entered in [cell] would be highlighted as wrong with the current error checking. */
+    private fun isShownAsMistake(cell: Cell, value: Int): Boolean {
+        val conflicts = listOfNotNull(cell.row, cell.column, cell.sector).any { group -> group.cells.any { it !== cell && it.value == value } }
+        if (isCheckDirectErrors && conflicts) return true
+        if (!isCheckIndirectErrors) return false
+        board.solutionCount // fills in the cells' solution
+        return cell.solution != 0 && cell.solution != value
+    }
+
     /**
      * Sets value for the given cell. 0 means empty cell.
+     * A value shown as a mistake changes no pencil marks, neither its own cell's nor its neighbours'.
      */
     fun setCellValue(cell: Cell, value: Int, isManual: Boolean) {
         if (cell.value == value || (!cell.isEditable && !board.isEditMode)) return
         require(!(value < 0 || value > 9)) { @Suppress("HardCodedStringLiteral") "Value must be between 0-9." }
 
-        if (isRemoveMarksOnEntry) {
+        if (isManual && value > 0 && !board.isEditMode && isShownAsMistake(cell, value)) {
+            executeCommand(SetCellValueCommand(cell, value, isKeepingMarks = true), isManual)
+        } else if (isRemoveMarksOnEntry) {
             executeCommand(SetCellValueAndRemoveMarksCommand(cell, value), isManual)
         } else {
             executeCommand(SetCellValueCommand(cell, value), isManual)

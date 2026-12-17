@@ -27,8 +27,12 @@ class SetCellValueCommand : AbstractSingleCellCommand {
     private var oldPrimaryMarks: CellMarks = CellMarks.EMPTY
     private var oldSecondaryMarks: CellMarks = CellMarks.EMPTY
 
-    constructor(cell: Cell, value: Int) : super(cell) {
+    /** A value shown as a mistake keeps the cell's pencil marks, so they are there again once it is erased. */
+    private var isKeepingMarks = false
+
+    constructor(cell: Cell, value: Int, isKeepingMarks: Boolean = false) : super(cell) {
         this.value = value
+        this.isKeepingMarks = isKeepingMarks
     }
 
     internal constructor()
@@ -59,7 +63,7 @@ class SetCellValueCommand : AbstractSingleCellCommand {
         oldValue = cell.value
         oldPrimaryMarks = cell.primaryMarks
         oldSecondaryMarks = cell.secondaryMarks
-        if (value > 0) {
+        if (value > 0 && !isKeepingMarks) {
             cell.primaryMarks = CellMarks.EMPTY
             cell.secondaryMarks = CellMarks.EMPTY
         }

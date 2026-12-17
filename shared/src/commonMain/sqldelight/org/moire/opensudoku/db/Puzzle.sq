@@ -64,7 +64,7 @@ FROM puzzles
 WHERE _id IN (
   SELECT _id FROM puzzles
   WHERE folder_id = :folderId
-    AND state IN :states
+    AND (:statusState < 0 OR state = :statusState)
     AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
     AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
   ORDER BY
@@ -117,7 +117,7 @@ ORDER BY
 countPuzzlesByFolderFiltered:
 SELECT COUNT(*) FROM puzzles
 WHERE folder_id = :folderId
-  AND state IN :states
+  AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0));
 

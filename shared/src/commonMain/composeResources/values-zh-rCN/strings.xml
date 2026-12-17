@@ -49,10 +49,10 @@
     <string name="help">帮助</string>
     <string name="that_is_all">完成</string>
     <string name="first_run_hint">这是你能够用来填写谜题的几种输入模式。 为了帮你熟悉这些种模式，在你使用它们的时候会显示几个提示。你可以在游戏设置中关闭这些提示。</string>
-    <string name="im_insert_on_tap_tutorial">现在是 <i>插入</i> 输入模式。首先按下任意数字键按钮，选中一个数字。然后点击想用所选数字填充的格子即可。</string>
+    <string name="im_insert_on_tap_tutorial">现在是 &lt;i&gt;插入&lt;/i&gt; 输入模式。首先按下任意数字键按钮，选中一个数字。然后点击想用所选数字填充的格子即可。</string>
     <string name="tutorial_pencil_marks_button">按铅笔记号按钮可启用单元格的铅笔记号编辑功能。</string>
     <string name="im_disable_modes_hint">请记住，你不必用所有的输入模式。 你能够在游戏设置中禁用它们中的一些。 你也能用键盘和鼠标控制游戏。 假如你想用键盘输入铅笔记号，按住alt（首选）或shift（次选），再同时按下数字键。</string>
-    <string name="help_text"><b>键盘操控</b> 使用轨迹球导航到所需的格子，然后按键盘上数字来填写值。 如果你想编辑格子的铅笔记号按住 Alt 或 Shift 键的同时按数字键。\n<b>输入模式</b> 你可以用屏幕右下角的按钮在几种输入模式间切换。 你也可以在游戏设置中禁用任何输入模式禁用的模式在游戏期间会被隐藏。\n<b>弹窗输入模式</b> 当你轻按格子，会显示弹出对话框。 你可以用这个对话框编辑格子的内容。\n<b>轻按单元格插入数字模式</b> 首先按下任意数字按钮选中数字。 然后轻按要插入所选数字的格子。\n<b>轻按单元格选中模式</b> 按钮充当标准的数字键盘。\n任何模式下，按铅笔记号按钮开/关单元格的铅笔记号编辑功能。</string>
+    <string name="help_text">&lt;b&gt;键盘操控&lt;/b&gt; 使用轨迹球导航到所需的格子，然后按键盘上数字来填写值。 如果你想编辑格子的铅笔记号按住 Alt 或 Shift 键的同时按数字键。\n&lt;b&gt;输入模式&lt;/b&gt; 你可以用屏幕右下角的按钮在几种输入模式间切换。 你也可以在游戏设置中禁用任何输入模式禁用的模式在游戏期间会被隐藏。\n&lt;b&gt;弹窗输入模式&lt;/b&gt; 当你轻按格子，会显示弹出对话框。 你可以用这个对话框编辑格子的内容。\n&lt;b&gt;轻按单元格插入数字模式&lt;/b&gt; 首先按下任意数字按钮选中数字。 然后轻按要插入所选数字的格子。\n&lt;b&gt;轻按单元格选中模式&lt;/b&gt; 按钮充当标准的数字键盘。\n任何模式下，按铅笔记号按钮开/关单元格的铅笔记号编辑功能。</string>
     <string name="show_hints">首次启动时显示提示</string>
     <string name="show_hints_summary">显示引导你使用应用的提示。</string>
     <string name="show_time">显示时间</string>
@@ -769,8 +769,8 @@
     <string name="highlight_wrong_values_conflicts_summary">仅限在同一行、列或宫中重复数字的数值</string>
     <string name="tutorial_explore_features">还有更多功能等你发现，游戏的许多方面都可以在设置中按你的喜好调整。祝你探索愉快！</string>
     <string name="tutorial_hint_button">卡住了？点击提示按钮，获取下一步可用哪种解题技巧的建议。</string>
-    <string name="im_popup_tutorial">你现在处于<i>弹框</i>输入模式。点击任意单元格即可编辑其内容。</string>
-    <string name="im_select_on_tap_tutorial">你现在处于<i>点击选中</i>输入模式。按钮的作用与普通键盘相同。先点击单元格将其选中，再按按钮修改所选单元格。</string>
+    <string name="im_popup_tutorial">你现在处于&lt;i&gt;弹框&lt;/i&gt;输入模式。点击任意单元格即可编辑其内容。</string>
+    <string name="im_select_on_tap_tutorial">你现在处于&lt;i&gt;点击选中&lt;/i&gt;输入模式。按钮的作用与普通键盘相同。先点击单元格将其选中，再按按钮修改所选单元格。</string>
     <string name="long_tap_tutorial_intro">在键盘上长按某个数字，可高亮盘面上相同的数值。在此输入模式下，普通点击照常有效。</string>
     <string name="move_right_on_insert_off">输入数值后向右移动：关</string>
     <string name="move_right_on_insert_on">输入数值后向右移动：开</string>

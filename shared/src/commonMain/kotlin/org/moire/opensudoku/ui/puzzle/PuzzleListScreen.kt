@@ -43,6 +43,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -114,6 +116,13 @@ import opensudoku.shared.generated.resources.import_puzzles
 import opensudoku.shared.generated.resources.loading_puzzles
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.paste_puzzle
+import opensudoku.shared.generated.resources.some_pasted_puzzles_already_exist
+import opensudoku.shared.generated.resources.only_new_puzzles
+import opensudoku.shared.generated.resources.add_copies
+import opensudoku.shared.generated.resources.add_copy
+import opensudoku.shared.generated.resources.do_you_want_to_add_copies
+import opensudoku.shared.generated.resources.do_you_want_to_add_a_copy
+import opensudoku.shared.generated.resources.puzzle_already_exists
 import opensudoku.shared.generated.resources.reset
 import opensudoku.shared.generated.resources.reset_all
 import opensudoku.shared.generated.resources.reset_all_puzzles_2
@@ -171,8 +180,8 @@ fun PuzzleListScreen(
     listState: LazyListState = rememberLazyListState(),
     initialSortOption: PuzzleSortOption = PuzzleSortOption.CREATED_DESC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
-    initialStatusFilters: Set<PuzzleStatusFilter> = emptySet(),
-    onStatusFiltersChanged: (Set<PuzzleStatusFilter>) -> Unit = {},
+    initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
+    onStatusFilterChanged: (PuzzleStatusFilter) -> Unit = {},
     initialFilterWithMistakes: Boolean = false,
     onFilterWithMistakesChanged: (Boolean) -> Unit = {},
     initialFilterWithHints: Boolean = false,
@@ -192,7 +201,8 @@ fun PuzzleListScreen(
     onUpdatePuzzleSuid: ((puzzleId: Long, suid: String) -> Unit)? = null,
     onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
     onResetFolder: (() -> Unit)? = null,
-    onImportParsedPuzzles: ((List<ParsedPuzzle>) -> Unit)? = null,
+    onImportParsedPuzzles: ((puzzles: List<ParsedPuzzle>, asCopies: Boolean) -> Unit)? = null,
+    findFolderWithPuzzle: (clues: String) -> String? = { null },
     onScanPuzzle: (() -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
@@ -204,7 +214,7 @@ fun PuzzleListScreen(
     val emptyClipboardMessage = stringResource(Res.string.clipboard_empty_puzzle_hint)
     val unrecognizedClipboardMessage = stringResource(Res.string.clipboard_unrecognized_puzzle_hint)
 
-    var statusFilters by remember(initialStatusFilters) { mutableStateOf(initialStatusFilters) }
+    var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
     var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
     var filterWithHints by remember(initialFilterWithHints) { mutableStateOf(initialFilterWithHints) }
 
@@ -222,7 +232,17 @@ fun PuzzleListScreen(
     var showCustomizeListDialog by remember { mutableStateOf(false) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
+    var pendingPaste by remember { mutableStateOf<PendingPaste?>(null) }
     var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
+
+    fun pastePuzzles(puzzles: List<ParsedPuzzle>, asCopies: Boolean) {
+        onImportParsedPuzzles?.invoke(puzzles, asCopies)
+        bannerMessage = if (puzzles.size == 1) {
+            LocalizedUiMessage(Res.string.pasted_one_puzzle_from_clipboard, prefix = "✓ ")
+        } else {
+            LocalizedUiMessage(Res.string.pasted_puzzles_from_clipboard, listOf(puzzles.size), prefix = "✓ ")
+        }
+    }
 
     LaunchedEffect(bannerMessage) {
         if (bannerMessage != null) {
@@ -247,7 +267,7 @@ fun PuzzleListScreen(
     val rowPadding = with(LocalDensity.current) { 16.dp.toPx() }
     val areCountsLoaded = folderInfo != null
     LaunchedEffect(areCountsLoaded) {
-        val isFiltered = statusFilters.isNotEmpty() || filterWithMistakes || filterWithHints
+        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
         if (!areCountsLoaded || !isFiltered) return@LaunchedEffect
         withFrameNanos { } // lets buttons that are already shown get their new widths
         val bounds = snapshotFlow { activeFilterBounds.takeIf { filterScrollState.viewportSize > 0 } }.filterNotNull().first()
@@ -288,7 +308,7 @@ fun PuzzleListScreen(
                                 SortMenuItem(
                                     text = stringResource(field.label),
                                     isSelected = sortOption.field == field,
-                                    isEnabled = field.isUsefulFor(statusFilters),
+                                    isEnabled = field.isUsefulFor(statusFilter),
                                     onClick = { changeSort(PuzzleSortOption.of(field, sortOption.isAscending)) }
                                 )
                             }
@@ -356,15 +376,11 @@ fun PuzzleListScreen(
                                         if (parsed.isEmpty()) {
                                             pasteAlertDialogMessage = unrecognizedClipboardMessage
                                         } else {
-                                            onImportParsedPuzzles?.invoke(parsed)
-                                            bannerMessage = if (parsed.size == 1) {
-                                                LocalizedUiMessage(Res.string.pasted_one_puzzle_from_clipboard, prefix = "✓ ")
+                                            val existing = parsed.mapNotNull { findFolderWithPuzzle(it.originalValues)?.let { folder -> it to folder } }
+                                            if (existing.isEmpty()) {
+                                                pastePuzzles(parsed, false)
                                             } else {
-                                                LocalizedUiMessage(
-                                                    Res.string.pasted_puzzles_from_clipboard,
-                                                    listOf(parsed.size),
-                                                    prefix = "✓ "
-                                                )
+                                                pendingPaste = PendingPaste(parsed, existing.map { it.first }.toSet(), existing.first().second)
                                             }
                                         }
                                     }
@@ -452,35 +468,47 @@ fun PuzzleListScreen(
                 ) {
                     StatusChip(
                         label = stringResource(Res.string.all_items_count, displayTotalCount),
-                        selected = statusFilters.isEmpty(),
+                        selected = statusFilter == PuzzleStatusFilter.ALL,
                         onClick = {
-                            statusFilters = emptySet()
-                            onStatusFiltersChanged(emptySet())
+                            statusFilter = PuzzleStatusFilter.ALL
+                            onStatusFilterChanged(PuzzleStatusFilter.ALL)
                         }
                     )
-                    val statusCounts = mapOf(
-                        PuzzleStatusFilter.NOT_STARTED to stringResource(Res.string.not_started_items_count, notStartedCount),
-                        PuzzleStatusFilter.PLAYING to stringResource(Res.string.playing_items_count, playingCount),
-                        PuzzleStatusFilter.SOLVED to stringResource(Res.string.solved_items_count, solvedCount)
+                    StatusChip(
+                        label = stringResource(Res.string.not_started_items_count, notStartedCount),
+                        selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
+                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED) activeFilterModifier else Modifier,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.NOT_STARTED
+                            onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
+                        }
                     )
-                    val lastActiveStatus = statusFilters.maxOrNull().takeIf { !filterWithMistakes && !filterWithHints }
-                    for ((status, label) in statusCounts) {
-                        StatusChip(
-                            label = label,
-                            selected = status in statusFilters,
-                            modifier = if (status == lastActiveStatus) activeFilterModifier else Modifier,
-                            onClick = {
-                                statusFilters = PuzzleStatusFilter.toggle(statusFilters, status)
-                                onStatusFiltersChanged(statusFilters)
-                            }
-                        )
-                    }
+                    StatusChip(
+                        label = stringResource(Res.string.playing_items_count, playingCount),
+                        selected = statusFilter == PuzzleStatusFilter.PLAYING,
+                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.PLAYING
+                            onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
+                        }
+                    )
+                    StatusChip(
+                        label = stringResource(Res.string.solved_items_count, solvedCount),
+                        selected = statusFilter == PuzzleStatusFilter.SOLVED,
+                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        onClick = {
+                            statusFilter = PuzzleStatusFilter.SOLVED
+                            onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
+                        }
+                    )
 
-                    // Independent on/off filters, combined with the statuses chosen above
+                    // Independent on/off filters, combined with the status chosen above. Puzzles that were not started have no mistakes or hints.
+                    val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED
                     CheckboxChip(
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
-                        modifier = if (filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        enabled = canHaveProgress,
+                        modifier = if (canHaveProgress && filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithMistakes
                             filterWithMistakes = next
@@ -490,7 +518,8 @@ fun PuzzleListScreen(
                     CheckboxChip(
                         label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
-                        modifier = if (filterWithHints) activeFilterModifier else Modifier,
+                        enabled = canHaveProgress,
+                        modifier = if (canHaveProgress && filterWithHints) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithHints
                             filterWithHints = next
@@ -524,7 +553,7 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isFiltered = statusFilters.isNotEmpty() || filterWithMistakes || filterWithHints
+                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
                     val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -537,10 +566,10 @@ fun PuzzleListScreen(
                         if (isHiddenByFilter) {
                             TextButton(
                                 onClick = {
-                                    statusFilters = emptySet()
+                                    statusFilter = PuzzleStatusFilter.ALL
                                     filterWithMistakes = false
                                     filterWithHints = false
-                                    onStatusFiltersChanged(emptySet())
+                                    onStatusFilterChanged(PuzzleStatusFilter.ALL)
                                     onFilterWithMistakesChanged(false)
                                     onFilterWithHintsChanged(false)
                                 }
@@ -632,7 +661,8 @@ fun PuzzleListScreen(
             onEditNote = {
                 detailsPuzzle = null
                 editingNotePuzzle = game
-            }
+            },
+            onRate = { ratingPuzzle = game }
         )
     }
 
@@ -679,6 +709,51 @@ fun PuzzleListScreen(
     }
 
     // Paste Alert Dialog
+    pendingPaste?.let { paste ->
+        val isSingle = paste.puzzles.size == 1
+        AlertDialog(
+            onDismissRequest = { pendingPaste = null },
+            title = {
+                Text(
+                    if (isSingle) {
+                        stringResource(Res.string.puzzle_already_exists, paste.firstFolder)
+                    } else {
+                        stringResource(Res.string.some_pasted_puzzles_already_exist)
+                    },
+                    fontSize = 18.sp
+                )
+            },
+            text = {
+                Text(stringResource(if (isSingle) Res.string.do_you_want_to_add_a_copy else Res.string.do_you_want_to_add_copies), fontSize = 14.sp)
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingPaste = null
+                        pastePuzzles(paste.puzzles, true)
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
+                ) {
+                    Text(stringResource(if (isSingle) Res.string.add_copy else Res.string.add_copies))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        pendingPaste = null
+                        val newPuzzles = paste.puzzles.filter { it !in paste.existing }
+                        if (newPuzzles.isNotEmpty()) pastePuzzles(newPuzzles, false)
+                    }
+                ) {
+                    Text(stringResource(if (isSingle || paste.existing.size == paste.puzzles.size) Res.string.cancel else Res.string.only_new_puzzles))
+                }
+            }
+        )
+    }
+
     pasteAlertDialogMessage?.let { msg ->
         AlertDialog(
             onDismissRequest = { pasteAlertDialogMessage = null },
@@ -781,6 +856,9 @@ private val PuzzleSortField.label: StringResource
     }
 
 /** Chooses the one status to list. */
+/** Pasted puzzles waiting for the answer to the question about the [existing] ones, the first of which is in [firstFolder]. */
+private class PendingPaste(val puzzles: List<ParsedPuzzle>, val existing: Set<ParsedPuzzle>, val firstFolder: String)
+
 @Composable
 private fun StatusChip(
     label: String,
@@ -811,7 +889,8 @@ private fun CheckboxChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     val colors = LocalSudokuColors.current
 
@@ -819,11 +898,13 @@ private fun CheckboxChip(
         selected = selected,
         onClick = onClick,
         modifier = modifier,
+        enabled = enabled,
         label = { Text(text = label, fontSize = 12.sp) },
         leadingIcon = {
             Checkbox(
                 checked = selected,
                 onCheckedChange = null,
+                enabled = enabled,
                 colors = CheckboxDefaults.colors(
                     checkedColor = colors.activeModeBackground,
                     checkmarkColor = getContrastingContentColor(colors.activeModeBackground),
@@ -837,7 +918,7 @@ private fun CheckboxChip(
             selectedContainerColor = colors.keypadButtonBackground,
             selectedLabelColor = colors.uiText
         ),
-        border = FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
+        border = FilterChipDefaults.filterChipBorder(enabled = enabled, selected = false),
         shape = RoundedCornerShape(4.dp)
     )
 }

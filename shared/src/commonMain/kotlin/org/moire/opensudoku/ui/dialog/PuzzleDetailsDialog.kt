@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import org.moire.opensudoku.ui.common.verticalScrollIndicator
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -82,6 +83,7 @@ import opensudoku.shared.generated.resources.add_note
 import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.completed_progress_value
 import org.moire.opensudoku.game.nextstep.StrategyIds
+import opensudoku.shared.generated.resources.difficulty_rating_details
 
 @Composable
 fun PuzzleDetailsDialog(
@@ -93,7 +95,8 @@ fun PuzzleDetailsDialog(
     isPaused: Boolean = false,
     hasCheckpoint: Boolean = false,
     onDismiss: () -> Unit,
-    onEditNote: (() -> Unit)? = null
+    onEditNote: (() -> Unit)? = null,
+    onRate: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
@@ -152,11 +155,13 @@ fun PuzzleDetailsDialog(
             }
         },
         text = {
+            val detailsScroll = rememberScrollState()
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScrollIndicator(detailsScroll, colors.uiTextSecondary)
+                    .verticalScroll(detailsScroll),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 InfoRow(
@@ -230,7 +235,10 @@ fun PuzzleDetailsDialog(
                         )
                     }
                 }
-                if (game.ratingLevel > 0) {
+                val isRatingMissing = game.ratingLevel < 1
+                if (isRatingMissing) {
+                    InfoRow(label = stringResource(Res.string.difficulty_rating), value = stringResource(Res.string.not_available))
+                } else {
                     val stringResolver = rememberLocalizedSolverStringResolver()
                     val levelName = StrategyLevelIds.getStrategyLevel(game.ratingLevel).getStrategyLevelName(stringResolver)
                     val isRatingOutdated = game.ratingVersion < StrategyIds.RATING_VERSION
@@ -238,7 +246,7 @@ fun PuzzleDetailsDialog(
                         label = stringResource(Res.string.difficulty_rating),
                         value = stringResource(Res.string.rating_level_value, levelName, game.ratingValue) + (if (isRatingOutdated) "  🚫" else "")
                     )
-                    if (isRatingOutdated) {
+                    if (isRatingOutdated && onRate == null) {
                         Text(
                             text = stringResource(Res.string.rating_updates_when_opened),
                             fontSize = 12.sp,
@@ -252,6 +260,21 @@ fun PuzzleDetailsDialog(
                             }
                         )
                     }
+                }
+                if (onRate != null && (isRatingMissing || game.ratingVersion < StrategyIds.RATING_VERSION)) {
+                    Text(
+                        text = stringResource(Res.string.difficulty_rating_details),
+                        fontSize = 12.sp,
+                        color = colors.activeModeBackground,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .clickable {
+                                onDismiss()
+                                onRate()
+                            }
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
                 }
             }
         },

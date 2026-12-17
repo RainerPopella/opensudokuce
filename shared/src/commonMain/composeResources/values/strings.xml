@@ -73,9 +73,9 @@
     <string name="first_run_hint">There are several input modes which you can use to fill in the puzzle. In order to help you get familiar with these modes,
         there will be several hints displayed as you go through them. You can disable these hints in the game settings.
     </string>
-    <string name="im_select_on_tap_tutorial">You're now in the <i>Select on cell tap</i> input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell.</string>
-    <string name="im_insert_on_tap_tutorial">You're now in the <i>Insert on cell tap</i> input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied.</string>
-    <string name="im_popup_tutorial">You're now in the <i>Pop-up</i> input mode. Choose any cell with tap to edit its content.</string>
+    <string name="im_select_on_tap_tutorial">You're now in the &lt;i&gt;Select on cell tap&lt;/i&gt; input mode. Buttons act as a standard keyboard. You need first to select cell by tapping it, then press button to modify the selected cell.</string>
+    <string name="im_insert_on_tap_tutorial">You're now in the &lt;i&gt;Insert on cell tap&lt;/i&gt; input mode. First select any key button by pressing it. Then just tap on cells in which you want to have the selected key applied.</string>
+    <string name="im_popup_tutorial">You're now in the &lt;i&gt;Pop-up&lt;/i&gt; input mode. Choose any cell with tap to edit its content.</string>
     <string name="tutorial_switch_input_method">Notice the button in the lower right corner. You can use this button to switch to another input mode.</string>
     <string name="tutorial_pencil_marks_button">Press pencil marks button to enable the cell's pencil marks editing.</string>
     <string name="long_tap_tutorial_title">Long-press a digit</string>
@@ -84,7 +84,7 @@
     <string name="long_tap_tutorial_settings_hint">You can turn this off in Settings → Same Value Highlighting.</string>
     <string name="got_it">Got it</string>
     <string name="im_disable_modes_hint">Please remember that you don't have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
-    <string name="help_text"><b>Keyboard controls</b> Use the arrow keys to move to a cell and then press a number to enter the value. To edit the cell's pencil marks, press the number with Alt (primary pencil marks) or Shift (secondary pencil marks, if enabled). Delete, Backspace, Space or 0 clears the value; together with Alt or Shift it clears the pencil marks. \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can turn off the input modes you do not use in the settings. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. Use it to enter the value, pencil marks or color of the cell. \n<b>Insert on tap mode</b> Select a number on the keypad, then tap the cells in which you want to enter it. \n<b>Select on cell tap mode</b> Select a cell, then tap a number on the keypad to enter it. \n<b>Values, pencil marks and colors</b> The buttons next to the numbers choose what you enter: values, pencil marks or cell colors.</string>
+    <string name="help_text">&lt;b&gt;Keyboard controls&lt;/b&gt; Use the arrow keys to move to a cell and then press a number to enter the value. To edit the cell's pencil marks, press the number with Alt (primary pencil marks) or Shift (secondary pencil marks, if enabled). Delete, Backspace, Space or 0 clears the value; together with Alt or Shift it clears the pencil marks. \n&lt;b&gt;Input modes&lt;/b&gt; You can switch between several input modes using the button in the lower right corner of the screen. You can turn off the input modes you do not use in the settings. \n&lt;b&gt;Pop-up input mode&lt;/b&gt; A pop-up dialog is shown when you tap the cell. Use it to enter the value, pencil marks or color of the cell. \n&lt;b&gt;Insert on tap mode&lt;/b&gt; Select a number on the keypad, then tap the cells in which you want to enter it. \n&lt;b&gt;Select on cell tap mode&lt;/b&gt; Select a cell, then tap a number on the keypad to enter it. \n&lt;b&gt;Values, pencil marks and colors&lt;/b&gt; The buttons next to the numbers choose what you enter: values, pencil marks or cell colors.</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
     <string name="show_time">Show Playing Timer</string>
@@ -121,6 +121,12 @@
     <string name="puzzle_has_no_solution">This puzzle has no solution.</string>
     <string name="puzzle_has_multiple_solutions">This is an invalid puzzle because it has multiple solutions.</string>
     <string name="puzzle_already_exists">This puzzle already exists in the %1$s folder.</string>
+    <string name="do_you_want_to_add_a_copy">Do you want to add a copy of it?</string>
+    <string name="some_pasted_puzzles_already_exist">Some of the pasted puzzles already exist</string>
+    <string name="do_you_want_to_add_copies">Do you want to add copies of the existing ones?</string>
+    <string name="add_copy">Add Copy</string>
+    <string name="add_copies">Add Copies</string>
+    <string name="only_new_puzzles">Only New Ones</string>
     <string name="do_you_want_to_save_anyway">Do you want to save it anyway?</string>
     <string name="hint_confirm">This will fill in the correct value for the selected cell. Do you want to continue?</string>
     <string name="overwrite_confirmation">This cell already has a value. Do you want to overwrite it?</string>

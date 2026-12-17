@@ -18,6 +18,7 @@ import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.SharedPreferencesSettings
+import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.gui.settings.DoubleMarksMode
 import org.moire.opensudoku.gui.settings.InputMethodMode
 import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
@@ -70,10 +71,14 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
         }
         editor.putString(DOUBLE_MARKS_MODE_KEY, marksMode.toPreferenceValue()).remove(LEGACY_DOUBLE_MARKS_ENABLED)
 
-        val statuses = PuzzleStatusFilter.entries.filter { sp.getBoolean(LEGACY_STATUS_FILTER_PREFIX + it.state, true) }.toSet()
-        if (statuses.size < PuzzleStatusFilter.entries.size) {
-            editor.putString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.toPreferenceValue(statuses))
-        }
+        // Version 4 could show any combination of statuses; one shown status is kept, any other combination shows all.
+        val legacyStatusStates = mapOf(
+            PuzzleStatusFilter.NOT_STARTED to SudokuGame.GAME_STATE_NOT_STARTED,
+            PuzzleStatusFilter.PLAYING to SudokuGame.GAME_STATE_PLAYING,
+            PuzzleStatusFilter.SOLVED to SudokuGame.GAME_STATE_COMPLETED
+        )
+        val shownStatuses = legacyStatusStates.filterValues { sp.getBoolean(LEGACY_STATUS_FILTER_PREFIX + it, true) }.keys
+        if (shownStatuses.size == 1) editor.putString(PUZZLE_STATUS_FILTER, shownStatuses.first().name)
         editor.apply()
     }
 

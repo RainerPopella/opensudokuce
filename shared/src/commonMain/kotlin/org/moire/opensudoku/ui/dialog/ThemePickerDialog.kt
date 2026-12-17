@@ -58,6 +58,8 @@ import org.moire.opensudoku.ui.common.localizedThemeName
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.edit
+import androidx.compose.foundation.lazy.rememberLazyListState
+import org.moire.opensudoku.ui.common.verticalScrollIndicator
 
 @Composable
 fun ThemeSwatchChip(
@@ -157,8 +159,11 @@ fun ThemePickerDialog(
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            val listState = rememberLazyListState()
             LazyColumn(
+                state = listState,
                 modifier = Modifier
+                    .verticalScrollIndicator(listState, colors.uiTextSecondary)
                     .fillMaxWidth()
                     .heightIn(max = 420.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)

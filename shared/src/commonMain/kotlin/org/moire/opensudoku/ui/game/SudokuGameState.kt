@@ -120,9 +120,14 @@ class SudokuGameState(
             if (value) elapsedSeconds = game.playingDuration / 1000L
             _isCompleted = value
         }
-    /** The puzzle was already solved when it was opened: its board can be viewed, but not changed until a restart. */
+    /** The puzzle is solved and its board is only viewed: opened already solved, or the solved dialog was closed. It can be changed only after a restart. */
     var isViewingSolved by mutableStateOf(_isCompleted)
         private set
+
+    /** Keeps the just-solved board on screen, read-only, after the solved dialog is closed. */
+    fun viewSolvedBoard() {
+        if (isCompleted) isViewingSolved = true
+    }
     private val isInputBlocked: Boolean get() = isPaused || isViewingSolved
     var highlightWrongValues by mutableStateOf(initialHighlightWrongValues)
     var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)

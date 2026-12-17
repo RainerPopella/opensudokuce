@@ -478,9 +478,9 @@ class GameSettingsRepository(val settings: Settings) {
         else -> true
     }
 
-    var puzzleStatusFilters: Set<PuzzleStatusFilter>
-        get() = PuzzleStatusFilter.fromPreferenceValue(settings.getString(PUZZLE_STATUS_FILTER, ""))
-        set(value) = settings.putString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.toPreferenceValue(value))
+    var puzzleStatusFilter: PuzzleStatusFilter
+        get() = PuzzleStatusFilter.fromName(settings.getString(PUZZLE_STATUS_FILTER, PuzzleStatusFilter.ALL.name))
+        set(value) = settings.putString(PUZZLE_STATUS_FILTER, value.name)
 
     var activeInputMethod: InputMethodMode
         get() = InputMethodMode.fromId(settings.getInt(ACTIVE_INPUT_METHOD_INDEX, 0))

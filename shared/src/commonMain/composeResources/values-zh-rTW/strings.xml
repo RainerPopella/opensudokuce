@@ -92,7 +92,7 @@
     <string name="import_strategy_sync">同步：使用這個策略鏡像謎題、進度和記錄</string>
     <string name="import_strategy_sync_name">同步</string>
     <string name="popup">彈出視窗</string>
-    <string name="help_text"><b>鍵盤控制</b> 使用軌跡球導航到所需的格子，然後按鍵盤上的數字鍵填入值。 如果你想編輯格子的鉛筆標記，按住 alt 或 shift 鍵的同時按下數字鍵。\n<b>輸入模式</b> 你可以用螢幕右下角的按鈕在幾種輸入模式間切換。 你也可以在遊戲設定中停用任何輸入模式，它會在遊戲中隱藏。\n<b>彈出視窗輸入模式</b> 點按格子時會顯示彈出對話框。 你可以用這個對話框編輯格子的內容。\n<b>點按格子輸入模式</b> 按下任意數字按鈕， 然後點按你想用選擇的數字輸入的格子。\n<b>點按格子選取模式</b> 按鈕作為標準的數字鍵盤。\n在任何模式中，可按下<i>中間</i>或<i>角落</i>鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
+    <string name="help_text">&lt;b&gt;鍵盤控制&lt;/b&gt; 使用軌跡球導航到所需的格子，然後按鍵盤上的數字鍵填入值。 如果你想編輯格子的鉛筆標記，按住 alt 或 shift 鍵的同時按下數字鍵。\n&lt;b&gt;輸入模式&lt;/b&gt; 你可以用螢幕右下角的按鈕在幾種輸入模式間切換。 你也可以在遊戲設定中停用任何輸入模式，它會在遊戲中隱藏。\n&lt;b&gt;彈出視窗輸入模式&lt;/b&gt; 點按格子時會顯示彈出對話框。 你可以用這個對話框編輯格子的內容。\n&lt;b&gt;點按格子輸入模式&lt;/b&gt; 按下任意數字按鈕， 然後點按你想用選擇的數字輸入的格子。\n&lt;b&gt;點按格子選取模式&lt;/b&gt; 按鈕作為標準的數字鍵盤。\n在任何模式中，可按下&lt;i&gt;中間&lt;/i&gt;或&lt;i&gt;角落&lt;/i&gt;鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
     <string name="import_strategy_no_duplicates_name">沒有重複</string>
     <string name="import_strategy_clean">乾淨：匯入沒有進度和記錄的謎題</string>
     <string name="theme_graph_paper_light">淺色方格紙</string>
@@ -767,9 +767,9 @@
     <string name="highlight_wrong_values_conflicts_summary">僅限在同一列、行或九宮格中重複數字的值</string>
     <string name="tutorial_explore_features">還有更多功能等你探索，遊戲的許多部分都能在設定中依你的喜好調整。祝你玩得開心！</string>
     <string name="tutorial_hint_button">卡關了嗎？點按提示按鈕，取得下一步可使用哪種解題技巧的建議。</string>
-    <string name="im_insert_on_tap_tutorial">你現在處於<i>點按輸入</i>輸入模式。先按下任一按鈕將其選取，然後點按要套用所選按鈕的格子。</string>
-    <string name="im_popup_tutorial">你現在處於<i>彈出視窗</i>輸入模式。點按任一格子即可編輯其內容。</string>
-    <string name="im_select_on_tap_tutorial">你現在處於<i>點按選取</i>輸入模式。按鈕就像一般鍵盤。先點按格子將其選取，再按按鈕修改所選格子。</string>
+    <string name="im_insert_on_tap_tutorial">你現在處於&lt;i&gt;點按輸入&lt;/i&gt;輸入模式。先按下任一按鈕將其選取，然後點按要套用所選按鈕的格子。</string>
+    <string name="im_popup_tutorial">你現在處於&lt;i&gt;彈出視窗&lt;/i&gt;輸入模式。點按任一格子即可編輯其內容。</string>
+    <string name="im_select_on_tap_tutorial">你現在處於&lt;i&gt;點按選取&lt;/i&gt;輸入模式。按鈕就像一般鍵盤。先點按格子將其選取，再按按鈕修改所選格子。</string>
     <string name="long_tap_tutorial_intro">在數字鍵盤上長按數字，可突顯盤面上相同的值。在此輸入模式下，一般點按仍照常運作。</string>
     <string name="move_right_on_insert_off">輸入數值後向右移動：關閉</string>
     <string name="move_right_on_insert_on">輸入數值後向右移動：開啟</string>

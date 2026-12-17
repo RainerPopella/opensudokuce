@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
@@ -85,7 +86,13 @@ fun CopyToClipboardDialog(
     val noSolutionMessage = stringResource(Res.string.puzzle_has_no_solution_cannot_assign_suid)
     val multipleSolutionsMessage = stringResource(Res.string.puzzle_has_multiple_solutions_cannot_assign_suid)
     val cannotAssignSuidMessage = stringResource(Res.string.puzzle_cannot_be_assigned_suid)
-    var selectedFormat by remember { mutableStateOf(PuzzleCopyFormat.CURRENT_VALUES) }
+    // Without entered values the current values are the clues, so only that option is offered.
+    val hasEnteredValues = remember(game) {
+        (0..8).any { row -> (0..8).any { col -> game.board.getCell(row, col).let { it.isEditable && it.value != 0 } } }
+    }
+    var selectedFormat by remember {
+        mutableStateOf(if (hasEnteredValues) PuzzleCopyFormat.CURRENT_VALUES else PuzzleCopyFormat.INITIAL_VALUES)
+    }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     if (errorMessage != null) {
@@ -137,6 +144,7 @@ fun CopyToClipboardDialog(
                     title = stringResource(Res.string.puzzle_value_current),
                     subtitle = stringResource(Res.string.includes_user_entered_numbers),
                     selected = selectedFormat == PuzzleCopyFormat.CURRENT_VALUES,
+                    enabled = hasEnteredValues,
                     onClick = { selectedFormat = PuzzleCopyFormat.CURRENT_VALUES }
                 )
 
@@ -229,15 +237,17 @@ private fun CopyFormatOption(
     title: String,
     subtitle: String,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true
 ) {
     val colors = LocalSudokuColors.current
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.38f)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 6.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
