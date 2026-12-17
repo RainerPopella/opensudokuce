@@ -48,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.setValue
@@ -156,6 +157,7 @@ fun PuzzleListScreen(
     isLoading: Boolean = false,
     hasMorePuzzles: Boolean = false,
     onLoadMore: () -> Unit = {},
+    listState: LazyListState = rememberLazyListState(),
     initialSortOption: PuzzleSortOption = PuzzleSortOption.CREATED_DESC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
     initialStatusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
@@ -529,24 +531,22 @@ fun PuzzleListScreen(
                     }
                 }
             } else {
-                val lazyListState = rememberLazyListState()
-
-                val shouldLoadMore = remember(lazyListState, puzzles.size, totalPuzzleCount, hasMorePuzzles) {
+                val shouldLoadMore = remember(listState, puzzles.size, totalPuzzleCount, hasMorePuzzles) {
                     derivedStateOf {
-                        val totalItems = lazyListState.layoutInfo.totalItemsCount
-                        val lastVisibleItem = lazyListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                        val totalItems = listState.layoutInfo.totalItemsCount
+                        val lastVisibleItem = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
                         hasMorePuzzles && totalItems > 0 && lastVisibleItem >= totalItems - 15
                     }
                 }
 
-                LaunchedEffect(shouldLoadMore.value) {
+                LaunchedEffect(shouldLoadMore.value, puzzles) {
                     if (shouldLoadMore.value) {
                         onLoadMore()
                     }
                 }
 
                 LazyColumn(
-                    state = lazyListState,
+                    state = listState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)

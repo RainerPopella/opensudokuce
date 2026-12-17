@@ -22,6 +22,9 @@ CREATE TABLE puzzles (
 
 CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
 CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
+-- Holds every column the puzzle list filters and sorts by, so a folder is sorted and counted without reading its rows.
+-- Older databases get it from addPuzzleListIndexIfMissing: keep both definitions equal.
+CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage);
 
 selectAll:
 SELECT * FROM puzzles;
@@ -45,39 +48,66 @@ SELECT * FROM puzzles WHERE folder_id = :folderId AND _id > :afterId ORDER BY _i
 -- Puzzle list page. The undo history (command_stack) is not loaded: the list never needs it,
 -- and a played puzzle's history can be far larger than the rest of the row.
 -- Columns are in table order, so the rows map directly to Puzzles.
+-- The inner query picks the page from puzzles_list_idx alone: it must use only columns of that index.
+-- All sort columns are integers, so a negated value sorts in descending order.
 selectByFolderIdFiltered:
 SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
        last_played, original_values, cells_data, CAST(NULL AS TEXT) AS command_stack, user_note,
        rating_level, rating_value, suid, solution, rating_strategies, rating_version,
        is_solver_used
 FROM puzzles
-WHERE folder_id = :folderId
-  AND (:statusState < 0 OR state = :statusState)
-  AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
-  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+WHERE _id IN (
+  SELECT _id FROM puzzles
+  WHERE folder_id = :folderId
+    AND (:statusState < 0 OR state = :statusState)
+    AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
+    AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+  ORDER BY
+    CASE
+      WHEN :sortOption = 0 THEN _id
+      WHEN :sortOption = 1 THEN -_id
+      WHEN :sortOption = 2 THEN created
+      WHEN :sortOption = 3 THEN -created
+      WHEN :sortOption = 4 THEN time
+      WHEN :sortOption = 5 THEN -time
+      WHEN :sortOption = 6 THEN -state
+      WHEN :sortOption = 7 THEN state
+      WHEN :sortOption = 8 THEN -last_played
+      WHEN :sortOption = 9 THEN last_played
+      WHEN :sortOption = 10 THEN -rating_level
+      WHEN :sortOption = 11 THEN rating_level
+    END,
+    CASE
+      WHEN :sortOption = 7 THEN -last_played
+      WHEN :sortOption = 10 THEN -rating_value
+      WHEN :sortOption = 11 THEN rating_value
+      ELSE 0
+    END,
+    _id
+  LIMIT :limit OFFSET :offset
+)
 ORDER BY
-  CASE WHEN :sortOption = 0 THEN _id END ASC,
-  CASE WHEN :sortOption = 1 THEN _id END DESC,
-  CASE WHEN :sortOption = 2 THEN created END ASC,
-  CASE WHEN :sortOption = 3 THEN created END DESC,
-  CASE WHEN :sortOption = 2 THEN _id END ASC,
-  CASE WHEN :sortOption = 3 THEN _id END ASC,
-  CASE WHEN :sortOption = 4 THEN time END ASC,
-  CASE WHEN :sortOption = 5 THEN time END DESC,
-  CASE WHEN :sortOption = 6 THEN (CASE WHEN state = 2 THEN 0 WHEN state = 1 THEN 1 ELSE 2 END) END ASC,
-  CASE WHEN :sortOption = 6 THEN _id END ASC,
-  CASE WHEN :sortOption = 7 THEN (CASE WHEN state = 0 THEN 0 WHEN state = 1 THEN 1 ELSE 2 END) END ASC,
-  CASE WHEN :sortOption = 7 THEN last_played END DESC,
-  CASE WHEN :sortOption = 7 THEN _id END ASC,
-  CASE WHEN :sortOption = 8 THEN last_played END DESC,
-  CASE WHEN :sortOption = 9 THEN last_played END ASC,
-  CASE WHEN :sortOption = 10 THEN rating_level END DESC,
-  CASE WHEN :sortOption = 10 THEN rating_value END DESC,
-  CASE WHEN :sortOption = 10 THEN _id END ASC,
-  CASE WHEN :sortOption = 11 THEN rating_level END ASC,
-  CASE WHEN :sortOption = 11 THEN rating_value END ASC,
-  CASE WHEN :sortOption = 11 THEN _id END ASC
-LIMIT :limit OFFSET :offset;
+  CASE
+    WHEN :sortOption = 0 THEN _id
+    WHEN :sortOption = 1 THEN -_id
+    WHEN :sortOption = 2 THEN created
+    WHEN :sortOption = 3 THEN -created
+    WHEN :sortOption = 4 THEN time
+    WHEN :sortOption = 5 THEN -time
+    WHEN :sortOption = 6 THEN -state
+    WHEN :sortOption = 7 THEN state
+    WHEN :sortOption = 8 THEN -last_played
+    WHEN :sortOption = 9 THEN last_played
+    WHEN :sortOption = 10 THEN -rating_level
+    WHEN :sortOption = 11 THEN rating_level
+  END,
+  CASE
+    WHEN :sortOption = 7 THEN -last_played
+    WHEN :sortOption = 10 THEN -rating_value
+    WHEN :sortOption = 11 THEN rating_value
+    ELSE 0
+  END,
+  _id;
 
 countPuzzlesByFolderFiltered:
 SELECT COUNT(*) FROM puzzles

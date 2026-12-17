@@ -102,6 +102,8 @@ import org.moire.opensudoku.platform.KeepScreenOn
 import org.moire.opensudoku.platform.rememberShareService
 import org.moire.opensudoku.ui.dialog.WhatsNewDialog
 import org.moire.opensudoku.ui.puzzle.PuzzleListScreen
+import org.moire.opensudoku.ui.puzzle.PuzzleListQuery
+import org.moire.opensudoku.ui.puzzle.PuzzleListSession
 import org.moire.opensudoku.ui.settings.AboutScreen
 import org.moire.opensudoku.ui.settings.SettingsScreen
 import org.moire.opensudoku.ui.theme.CustomThemeScreen
@@ -175,6 +177,7 @@ fun OpenSudokuApp(
     var activePlayGameState by remember { mutableStateOf<SudokuGameState?>(null) }
     var activePlayPuzzleId by remember { mutableStateOf<Long?>(null) }
     var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
+    var activeListSession by remember { mutableStateOf<PuzzleListSession?>(null) }
 
     // Background maintenance of stored puzzles runs only while the user is idle and no import or export runs.
     val userActivity = remember { UserActivityTracker() }
@@ -207,6 +210,9 @@ fun OpenSudokuApp(
         }
         if (navController.backStack.none { it is Screen.Edit }) {
             activeEditSession = null
+        }
+        if (navController.backStack.none { it is Screen.PuzzleList }) {
+            activeListSession = null
         }
     }
 
@@ -529,87 +535,28 @@ fun OpenSudokuApp(
                     mutableStateOf(settingsRepository?.visiblePuzzleListItems ?: PuzzleListItem.entries.toSet())
                 }
 
-                var loadedPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
-                    mutableStateOf<List<SudokuGame>>(emptyList())
+                val listSession = remember(screen.folderId) {
+                    activeListSession?.takeIf { it.folderId == screen.folderId } ?: PuzzleListSession(screen.folderId)
                 }
-                var totalFilteredCount by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints) {
-                    mutableStateOf(0)
-                }
-                var isLoadingPuzzles by remember(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
-                    mutableStateOf(true)
-                }
-                var isLoadingMore by remember { mutableStateOf(false) }
+                SideEffect { activeListSession = listSession }
 
-                val pageSize = 100
-
-                LaunchedEffect(screen.folderId, repository, refreshTrigger, statusFilter, filterWithMistakes, filterWithHints, sortOption) {
-                    if (repository == null) {
-                        isLoadingPuzzles = true
-                        return@LaunchedEffect
-                    }
-                    isLoadingPuzzles = true
-                    val (count, initialList) = withContext(Dispatchers.Default) {
-                        val total = repository.countPuzzlesForFolder(
-                            folderId = screen.folderId,
-                            statusFilter = statusFilter,
-                            withMistakes = filterWithMistakes,
-                            withHints = filterWithHints
-                        ).toInt()
-                        val list = repository.getPuzzlesForFolder(
-                            folderId = screen.folderId,
-                            statusFilter = statusFilter,
-                            withMistakes = filterWithMistakes,
-                            withHints = filterWithHints,
-                            sortOption = sortOption,
-                            limit = pageSize,
-                            offset = 0
-                        )
-                        Pair(total, list)
-                    }
-                    totalFilteredCount = count
-                    loadedPuzzles = initialList
-                    isLoadingPuzzles = false
+                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes, filterWithHints, sortOption)
+                LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
+                    if (repository != null) listSession.load(repository, listQuery)
                 }
-
-                val folderInfo by produceState<org.moire.opensudoku.game.FolderInfo?>(
-                    initialValue = null,
-                    screen.folderId,
-                    repository,
-                    refreshTrigger
-                ) {
-                    if (repository == null) return@produceState
-                    value = withContext(Dispatchers.Default) {
-                        repository.getFolderInfoWithCounts(screen.folderId)
-                    }
+                LaunchedEffect(listSession, repository, refreshTrigger) {
+                    if (repository != null) listSession.loadFolderInfo(repository)
                 }
 
                 PuzzleListScreen(
                     folderName = screen.folderName,
-                    puzzles = loadedPuzzles,
-                    folderInfo = folderInfo,
-                    totalPuzzleCount = totalFilteredCount,
-                    isLoading = isLoadingPuzzles || repository == null,
-                    hasMorePuzzles = loadedPuzzles.size < totalFilteredCount,
-                    onLoadMore = {
-                        if (!isLoadingMore && !isLoadingPuzzles && loadedPuzzles.size < totalFilteredCount) {
-                            isLoadingMore = true
-                            coroutineScope.launch(Dispatchers.Default) {
-                                val nextBatch = repository?.getPuzzlesForFolder(
-                                    folderId = screen.folderId,
-                                    statusFilter = statusFilter,
-                                    withMistakes = filterWithMistakes,
-                                    withHints = filterWithHints,
-                                    sortOption = sortOption,
-                                    limit = pageSize,
-                                    offset = loadedPuzzles.size
-                                ) ?: emptyList()
-                                withContext(Dispatchers.Main) {
-                                    loadedPuzzles = loadedPuzzles + nextBatch
-                                    isLoadingMore = false
-                                }
-                            }
-                        }
-                    },
+                    puzzles = listSession.puzzles,
+                    folderInfo = listSession.folderInfo,
+                    totalPuzzleCount = listSession.totalCount,
+                    isLoading = listSession.isLoading || repository == null,
+                    hasMorePuzzles = listSession.puzzles.size < listSession.totalCount,
+                    onLoadMore = { if (repository != null) listSession.loadMore(coroutineScope, repository) },
+                    listState = listSession.listState,
                     initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
                         sortOption = option

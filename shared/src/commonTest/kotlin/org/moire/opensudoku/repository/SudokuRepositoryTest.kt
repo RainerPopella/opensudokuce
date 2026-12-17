@@ -13,6 +13,13 @@
 
 package org.moire.opensudoku.repository
 
+import org.moire.opensudoku.ui.puzzle.PuzzleListSession
+import org.moire.opensudoku.ui.puzzle.PuzzleListQuery
+import org.moire.opensudoku.gui.settings.PuzzleStatusFilter
+import org.moire.opensudoku.gui.settings.PuzzleSortOption
+import org.moire.opensudoku.gui.settings.PuzzleSortField
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.coroutineScope
 import app.cash.sqldelight.db.SqlDriver
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldHaveSize
@@ -868,5 +875,73 @@ class SudokuRepositoryTest {
         opened.hasSomethingToUndo() shouldBe true
         opened.undo()
         opened.board.getCell(0, 2).value shouldBe 0
+    }
+
+    @Test
+    fun everySortOrderAndPageMatchesTheFolderContent() {
+        val folder = repository.insertFolder("Orders", 1700000000000L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        repeat(60) { i ->
+            val game = SudokuGame(SudokuBoard.fromString(clues, false))
+            game.folderId = folder.id
+            game.state = i % 3
+            game.created = 1000L + i / 7
+            game.playingDuration = (i * 7 % 11).toLong()
+            game.lastPlayed = (i * 5 % 13).toLong()
+            game.ratingLevel = i % 4
+            game.ratingValue = i * 3 % 5
+            game.mistakeCounter = i % 2
+            repository.insertPuzzle(game)
+        }
+        val all = repository.getPuzzlesForFolder(folder.id)
+        all shouldHaveSize 60
+        fun key(field: PuzzleSortField): List<(SudokuGame) -> Long> = when (field) {
+            PuzzleSortField.CREATED -> listOf { it.created }
+            PuzzleSortField.NUMBER -> listOf { it.id }
+            PuzzleSortField.PLAY_TIME -> listOf { it.playingDuration }
+            PuzzleSortField.LAST_PLAYED -> listOf { it.lastPlayed }
+            PuzzleSortField.DIFFICULTY -> listOf({ it.ratingLevel.toLong() }, { it.ratingValue.toLong() })
+            PuzzleSortField.STATUS -> listOf { it.state.toLong() }
+        }
+        for (option in PuzzleSortOption.entries) {
+            val sign = if (option.isAscending) 1 else -1
+            var keys = key(option.field).map { k -> { game: SudokuGame -> sign * k(game) } }
+            if (option == PuzzleSortOption.STATUS_UNSOLVED_FIRST) keys = keys + { game: SudokuGame -> -game.lastPlayed }
+            val order = Comparator<SudokuGame> { a, b ->
+                keys.map { it(a).compareTo(it(b)) }.firstOrNull { it != 0 } ?: a.id.compareTo(b.id)
+            }
+            val paged = (0 until 60 step 25).flatMap { repository.getPuzzlesForFolder(folder.id, sortOption = option, limit = 25, offset = it) }
+            paged.map { it.id } shouldBe all.sortedWith(order).map { it.id }
+
+            val filtered = repository.getPuzzlesForFolder(
+                folder.id, statusFilter = PuzzleStatusFilter.SOLVED, withMistakes = true, sortOption = option
+            )
+            filtered.map { it.id } shouldBe all.filter { it.state == 2 && it.mistakeCounter == 1 }.sortedWith(order).map { it.id }
+        }
+    }
+
+    @Test
+    fun puzzleListSessionKeepsRowsOnReloadAndStartsOverForAnotherQuery(): Unit = runBlocking {
+        val folder = repository.insertFolder("Session", 1700000000000L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val ids = List(250) { repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = folder.id }) }
+        val session = PuzzleListSession(folder.id)
+        val byNumber = PuzzleListQuery(PuzzleStatusFilter.ALL, withMistakes = false, withHints = false, PuzzleSortOption.NUMBER_ASC)
+
+        session.load(repository, byNumber)
+        session.puzzles.map { it.id } shouldBe ids.take(100)
+        coroutineScope { session.loadMore(this, repository) }
+        session.puzzles.map { it.id } shouldBe ids.take(200)
+
+        val position = session.listState
+        repository.deletePuzzle(ids[0])
+        session.load(repository, byNumber)
+        session.puzzles.map { it.id } shouldBe ids.subList(1, 201)
+        session.totalCount shouldBe 249
+        (session.listState === position) shouldBe true
+
+        session.load(repository, byNumber.copy(sortOption = PuzzleSortOption.NUMBER_DESC))
+        session.puzzles.map { it.id } shouldBe ids.reversed().take(100)
+        (session.listState === position) shouldBe false
     }
 }
