@@ -271,9 +271,7 @@
     <string name="fill_in_valid_marks_summary">“Fill in valid primary marks” menu item will fill only the valid values into the primary pencil marks.</string>
     <string name="set_checkpoint">Set checkpoint</string>
     <string name="undo_to_checkpoint">Undo to checkpoint</string>
-    <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the
-        last checkpoint?
-    </string>
+    <string name="undo_to_checkpoint_confirm">Are you sure you want to undo all actions since the last checkpoint?</string>
     <string name="highlight_similar_cells">Highlight same value cells</string>
     <string name="highlight_similar_cells_summary">Highlight cells with the same value as the selected cell.</string>
     <string name="validate_pencil_marks_title">Highlight clearly wrong pencil marks</string>

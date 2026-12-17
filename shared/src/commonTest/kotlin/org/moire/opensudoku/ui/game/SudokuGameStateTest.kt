@@ -275,7 +275,7 @@ class SudokuGameStateTest {
         val emptyCell = game.board.getCell(0, 0)
         emptyCell.value shouldBe 0
 
-        gameState.requestHint()
+        gameState.solveSelectedCell()
         gameState.selectedRow shouldBe 0
         gameState.selectedCol shouldBe 0
         emptyCell.value shouldBe emptyCell.solution
@@ -1476,5 +1476,67 @@ class SudokuGameStateTest {
         gameState.onKeypadDigitClicked(5)
         gameState.selectedKeypadDigit shouldBe 5
         gameState.highlightedValue shouldBe 5
+    }
+
+    private fun stateOf(values: String) = SudokuGameState(SudokuGame(SudokuBoard.fromString(values, false)).apply { playingDuration = 60_000L })
+
+    @Test
+    fun `solving a puzzle without exactly one solution tells why and changes nothing`() {
+        val twoFives = "55" + "0".repeat(79)
+        val almostEmpty = "5" + "0".repeat(80)
+        for ((values, alert) in listOf(twoFives to SolvabilityAlert.NO_SOLUTION, almostEmpty to SolvabilityAlert.MULTIPLE_SOLUTIONS)) {
+            val state = stateOf(values)
+            state.selectCell(4, 4)
+            for (solve in listOf({ state.solveSelectedCell(); Unit }, { state.solvePuzzle() }, { state.undoToBeforeMistake() })) {
+                state.solvabilityAlert = null
+                solve()
+                state.solvabilityAlert shouldBe alert
+                state.selectedCell!!.value shouldBe 0
+                state.isSolverUsed shouldBe false
+                (state.game.playingDuration >= 60_000L) shouldBe true
+            }
+        }
+    }
+
+    @Test
+    fun `an already solved puzzle opens for viewing only until it is restarted`() {
+        val board = SudokuBoard.deserialize(puzzleString, false).first
+        val solvedGame = SudokuGame(board)
+        SudokuGameState(solvedGame).apply {
+            isViewingSolved shouldBe false
+            solutionDigits().forEach { (cell, digit) -> solvedGame.setCellValue(cell, digit, isManual = true) }
+        }
+        solvedGame.state shouldBe SudokuGame.GAME_STATE_COMPLETED
+        solvedGame.lastPlayed = 1234L
+
+        val viewed = SudokuGameState(solvedGame)
+        viewed.isViewingSolved shouldBe true
+        viewed.onCellClicked(0, 0)
+        viewed.onKeypadDigitClicked(1)
+        viewed.pause()
+        viewed.selectedCell shouldBe null
+        solvedGame.lastPlayed shouldBe 1234L
+        solvedGame.board.isSolved shouldBe true
+
+        viewed.restart()
+        viewed.isViewingSolved shouldBe false
+        viewed.onCellClicked(0, 0)
+        viewed.selectedCell.shouldNotBeNull()
+    }
+
+    @Test
+    fun `solving a puzzle by hand does not turn on the viewing mode`() {
+        val state = SudokuGameState(game)
+        state.solutionDigits().forEach { (cell, digit) ->
+            state.selectCell(cell.rowIndex, cell.columnIndex)
+            state.inputDigit(digit)
+        }
+        state.isCompleted shouldBe true
+        state.isViewingSolved shouldBe false
+    }
+
+    private fun SudokuGameState.solutionDigits() = game.board.run {
+        solutionCount shouldBe 1
+        cells.flatMap { row -> row.filter { it.value == 0 }.map { it to it.solution } }
     }
 }

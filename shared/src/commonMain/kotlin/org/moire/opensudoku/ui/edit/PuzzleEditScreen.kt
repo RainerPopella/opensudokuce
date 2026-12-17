@@ -202,7 +202,6 @@ fun PuzzleEditScreen(
     val selectedFont = settingsRepository?.selectedFont ?: "123456789"
     var highlightedValue by session::highlightedValue
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
     var showDiscardDialog by remember { mutableStateOf(false) }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var showSolvabilityDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
@@ -463,6 +462,8 @@ fun PuzzleEditScreen(
                 .focusable()
                 .onKeyEvent(::handleKeyEvent)
         ) {
+            // Requested here, because the Scaffold composes its content only during layout, after the effects of the screen itself.
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
             val isLandscape = screenMaxWidth > screenMaxHeight

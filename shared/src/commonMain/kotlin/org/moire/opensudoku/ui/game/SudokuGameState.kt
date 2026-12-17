@@ -85,8 +85,11 @@ class SudokuGameState(
     var tapSafetyZone = TapSafetyZone.OFF
     var tapSafetyZoneMode = TapSafetyZoneMode.DEAD_ZONE
 
+    /** With secondary pencil marks off, Shift + digit enters the digit as a value. */
+    var areSecondaryMarksEnabled = true
+
     fun onEraseKeyClicked() {
-        if (isPaused) return
+        if (isInputBlocked) return
         val arm = !isEraseArmed
         selectedKeypadDigit = 0
         isEraseArmed = arm
@@ -117,6 +120,10 @@ class SudokuGameState(
             if (value) elapsedSeconds = game.playingDuration / 1000L
             _isCompleted = value
         }
+    /** The puzzle was already solved when it was opened: its board can be viewed, but not changed until a restart. */
+    var isViewingSolved by mutableStateOf(_isCompleted)
+        private set
+    private val isInputBlocked: Boolean get() = isPaused || isViewingSolved
     var highlightWrongValues by mutableStateOf(initialHighlightWrongValues)
     var pendingOverwrite by mutableStateOf<PendingOverwrite?>(null)
     var activeHintCandidates by mutableStateOf<Map<Pair<Int, Int>, Set<Int>>>(emptyMap())
@@ -193,12 +200,7 @@ class SudokuGameState(
     var solvabilityAlert by mutableStateOf<SolvabilityAlert?>(null)
 
     init {
-        val count = game.board.solutionCount
-        if (count == 0) {
-            solvabilityAlert = SolvabilityAlert.NO_SOLUTION
-        } else if (count > 1) {
-            solvabilityAlert = SolvabilityAlert.MULTIPLE_SOLUTIONS
-        }
+        checkSolvable()
 
         if (game.state == SudokuGame.GAME_STATE_NOT_STARTED) {
             game.start()
@@ -298,6 +300,8 @@ class SudokuGameState(
     }
 
     fun pause() {
+        // Viewing a solved puzzle must not change when it was last played.
+        if (isViewingSolved) return
         pendingOverwrite = null
         game.pause()
         elapsedSeconds = game.playingDuration / 1000L
@@ -329,7 +333,7 @@ class SudokuGameState(
      * Returns false when the tap was ignored.
      */
     fun onCellTapped(row: Int, col: Int, xInCell: Float, yInCell: Float): Boolean {
-        if (isPaused) return false
+        if (isInputBlocked) return false
         val target = resolveTapTarget(
             game.board, row, col, xInCell, yInCell, inputMethod, editMode, selectedKeypadDigit, isEraseArmed,
             tapSafetyZone, tapSafetyZoneMode
@@ -340,7 +344,7 @@ class SudokuGameState(
     }
 
     fun onCellClicked(row: Int, col: Int) {
-        if (isPaused) return
+        if (isInputBlocked) return
         val cell = game.board.getCell(row, col)
 
         when (inputMethod) {
@@ -415,7 +419,7 @@ class SudokuGameState(
     }
 
     fun onKeypadDigitClicked(digit: Int) {
-        if (isPaused) return
+        if (isInputBlocked) return
         clearHintHighlights()
         when (inputMethod) {
             InputMethodMode.CONTROL_PANEL -> {
@@ -434,7 +438,7 @@ class SudokuGameState(
     }
 
     fun onKeypadDigitLongClicked(digit: Int) {
-        if (isPaused || !isKeypadHighlightingEnabled) return
+        if (isInputBlocked || !isKeypadHighlightingEnabled) return
         clearHintHighlights()
         if (inputMethod == InputMethodMode.POPUP_DIAL) {
             togglePopupDialHighlightedDigit(digit)
@@ -712,11 +716,18 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
-    fun requestHint() {
-        solveSelectedCell()
+    /** Solving needs exactly one solution. Otherwise tells the user what is wrong with the puzzle and returns false. */
+    fun checkSolvable(): Boolean {
+        solvabilityAlert = when (game.board.solutionCount) {
+            0 -> SolvabilityAlert.NO_SOLUTION
+            1 -> null
+            else -> SolvabilityAlert.MULTIPLE_SOLUTIONS
+        }
+        return solvabilityAlert == null
     }
 
-    fun solveSelectedCell() {
+    fun solveSelectedCell(): Boolean {
+        if (!checkSolvable()) return false
         clearHintHighlights()
         val targetCell = selectedCell?.takeIf { it.isEditable && it.value == 0 } ?: run {
             (0..8).flatMap { r -> (0..8).map { c -> game.board.getCell(r, c) } }
@@ -731,6 +742,7 @@ class SudokuGameState(
             isCompleted = game.board.isSolved
             onStateChanged?.invoke()
         }
+        return true
     }
 
     fun clearAllMarks() {
@@ -803,6 +815,7 @@ class SudokuGameState(
     }
 
     fun undoToBeforeMistake() {
+        if (!checkSolvable()) return
         clearHintHighlights()
         game.undoToBeforeMistake()
         game.lastCommandCell?.let {
@@ -815,6 +828,7 @@ class SudokuGameState(
     }
 
     fun solvePuzzle() {
+        if (!checkSolvable()) return
         clearHintHighlights()
         game.solve()
         pause()
@@ -831,6 +845,7 @@ class SudokuGameState(
         elapsedSeconds = 0L
         boardVersion++
         isCompleted = false
+        isViewingSolved = false
         lastHintLevel = null
         lastHintSignature = ""
         lastHintBoardSnapshot = null
@@ -869,7 +884,7 @@ class SudokuGameState(
     }
 
     fun handleKeyEvent(keyEvent: KeyEvent): Boolean {
-        if (keyEvent.type != KeyEventType.KeyDown) return false
+        if (keyEvent.type != KeyEventType.KeyDown || isInputBlocked) return false
         when (keyEvent.key) {
             Key.DirectionUp -> return moveCellSelection(0, -1)
             Key.DirectionDown -> return moveCellSelection(0, 1)
@@ -882,12 +897,10 @@ class SudokuGameState(
             Key.Delete -> {
                 val cell = selectedCell ?: return false
                 if (!cell.isEditable && !game.board.isEditMode) return false
-                if (keyEvent.isAltPressed) {
-                    clearPrimaryMarks()
-                } else if (keyEvent.isShiftPressed) {
-                    clearSecondaryMarks()
-                } else {
-                    eraseSelectedCell()
+                when {
+                    keyEvent.isAltPressed -> setPrimaryMarksFromKeyboard(cell, CellMarks.EMPTY)
+                    keyEvent.isShiftPressed -> setSecondaryMarksFromKeyboard(cell, CellMarks.EMPTY)
+                    else -> eraseSelectedCell()
                 }
                 return true
             }
@@ -908,23 +921,25 @@ class SudokuGameState(
         if (digit != null) {
             val cell = selectedCell ?: return false
             if (!cell.isEditable && !game.board.isEditMode) return false
-            if (keyEvent.isAltPressed) {
-                val newMarks = cell.primaryMarks.toggleNumber(digit)
-                game.setCellPrimaryMarks(cell, newMarks, true)
-                boardVersion++
-                onStateChanged?.invoke()
-                return true
-            } else if (keyEvent.isShiftPressed) {
-                val newMarks = cell.secondaryMarks.toggleNumber(digit)
-                game.setCellSecondaryMarks(cell, newMarks, true)
-                boardVersion++
-                onStateChanged?.invoke()
-                return true
-            } else {
-                inputDigit(digit)
-                return true
+            when {
+                keyEvent.isAltPressed -> setPrimaryMarksFromKeyboard(cell, cell.primaryMarks.toggleNumber(digit))
+                keyEvent.isShiftPressed && areSecondaryMarksEnabled -> setSecondaryMarksFromKeyboard(cell, cell.secondaryMarks.toggleNumber(digit))
+                else -> inputDigit(digit)
             }
+            return true
         }
         return false
+    }
+
+    private fun setPrimaryMarksFromKeyboard(cell: Cell, marks: CellMarks) {
+        game.setCellPrimaryMarks(cell, marks, isManual = true)
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
+    private fun setSecondaryMarksFromKeyboard(cell: Cell, marks: CellMarks) {
+        game.setCellSecondaryMarks(cell, marks, isManual = true)
+        boardVersion++
+        onStateChanged?.invoke()
     }
 }

@@ -191,9 +191,7 @@
     <string name="fill_in_valid_marks_summary">عنصر القائمة "ملء العلامات الأولية الصالحة" سيملأ فقط القيم الصالحة في علامات قلم الرصاص الأولية.</string>
     <string name="set_checkpoint">تعيين نقطة فحص</string>
     <string name="undo_to_checkpoint">تراجع إلى نقطة الفحص</string>
-    <string name="undo_to_checkpoint_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ
-		آخر نقطة فحص؟
-	</string>
+    <string name="undo_to_checkpoint_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ آخر نقطة فحص؟</string>
     <string name="highlight_similar_cells">تمييز الخلايا ذات القيمة المماثلة</string>
     <string name="highlight_similar_cells_summary">تمييز الخلايا التي لها نفس قيمة الخلية المحددة.</string>
     <string name="bidirectional_selection">تحديد ثنائي الاتجاه</string>

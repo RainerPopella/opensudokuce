@@ -178,9 +178,7 @@
     <string name="fill_in_valid_marks_summary">פריט התפריט "מילוי סימונים ראשיים תקינים" ימלא רק ערכים תקינים בסימוני העיפרון הראשיים.</string>
     <string name="set_checkpoint">קביעת נקודת ביקורת</string>
     <string name="undo_to_checkpoint">חזרה לנקודת הביקורת</string>
-    <string name="undo_to_checkpoint_confirm">לבטל את כל הפעולות מאז נקודת הביקורת
-        האחרונה?
-    </string>
+    <string name="undo_to_checkpoint_confirm">לבטל את כל הפעולות מאז נקודת הביקורת האחרונה?</string>
     <string name="highlight_similar_cells">הדגשת משבצות עם ערך זהה</string>
     <string name="highlight_similar_cells_summary">הדגשת משבצות עם ערך זהה לזה של המשבצת שנבחרה.</string>
     <string name="validate_pencil_marks_title">הדגשת סימוני עיפרון שגויים בבירור</string>

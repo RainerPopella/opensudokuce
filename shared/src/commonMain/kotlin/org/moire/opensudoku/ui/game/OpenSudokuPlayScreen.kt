@@ -176,6 +176,7 @@ import opensudoku.shared.generated.resources.tip_need_more_help_tap_reveal_more_
 import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.undo_to_before_mistake_2
 import opensudoku.shared.generated.resources.undo_to_checkpoint_2
+import opensudoku.shared.generated.resources.undo_to_checkpoint_confirm
 import opensudoku.shared.generated.resources.check_your_work
 import opensudoku.shared.generated.resources.hint_guidance
 import opensudoku.shared.generated.resources.no_logical_next_step
@@ -253,6 +254,8 @@ fun OpenSudokuPlayScreen(
 ) {
     gameState.sameValueHighlightMode = sameValueHighlightMode
     gameState.isKeypadHighlightingEnabled = keypadHighlightingEnabled
+    gameState.areSecondaryMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE
+    val isViewingSolved = gameState.isViewingSolved
     val colors = LocalSudokuColors.current
     val defaultFolderName = stringResource(Res.string.sudoku)
     val localizedPuzzleTitle = if (gameState.game.id > 0) {
@@ -286,7 +289,9 @@ fun OpenSudokuPlayScreen(
         if (tutorialQueue.none { it.key == step.key }) tutorialQueue.add(step)
     }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints, isCellColoringEnabled) {
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints, isCellColoringEnabled, isViewingSolved) {
+        // The tutorial explains the keypad, which a solved puzzle does not show.
+        if (isViewingSolved) return@LaunchedEffect
         val method = gameState.inputMethod
         val longTapApplies = !longTapTutorialSeen && keypadHighlightingEnabled &&
             (method == InputMethodMode.CONTROL_PANEL || method == InputMethodMode.INSERT_ON_TAP)
@@ -343,10 +348,6 @@ fun OpenSudokuPlayScreen(
         onNavigateBack()
     }
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-
     // Audio & blink listeners for completed digits and invalid entries
     DisposableEffect(gameState.game, currentBellEnabled, isHapticFeedbackEnabled, highlightCompletedValues) {
         gameState.game.onDigitFinishedManuallyListener = { digit ->
@@ -375,7 +376,7 @@ fun OpenSudokuPlayScreen(
 
     // Completion celebrations (chime and haptic)
     LaunchedEffect(gameState.isCompleted, currentBellEnabled) {
-        if (gameState.isCompleted && !gameState.game.usedSolver()) {
+        if (gameState.isCompleted && !isViewingSolved && !gameState.game.usedSolver()) {
             if (isHapticFeedbackEnabled) {
                 platformFeedback.playHaptic(HapticFeedbackType.SUCCESS)
             }
@@ -414,6 +415,7 @@ fun OpenSudokuPlayScreen(
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearPencilMarksDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
+    var showUndoToCheckpointDialog by remember { mutableStateOf(false) }
     var showUndoToBeforeMistakeDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
     var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(gameState.getActiveHintLevel(defaultHintLevel)) }
@@ -445,6 +447,10 @@ fun OpenSudokuPlayScreen(
                 .focusable()
                 .onKeyEvent { gameState.handleKeyEvent(it) }
         ) {
+            // Requested here, because the Scaffold composes its content only during layout, after the effects of the screen itself.
+            LaunchedEffect(Unit) {
+                focusRequester.requestFocus()
+            }
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
             val isLandscape = screenMaxWidth > screenMaxHeight
@@ -464,7 +470,7 @@ fun OpenSudokuPlayScreen(
                     isSolverUsed = gameState.isSolverUsed,
                     showTime = showTime,
                     showMistakes = showMistakes,
-                    canUndo = gameState.canUndo && !gameState.isPaused,
+                    canUndo = gameState.canUndo && !gameState.isPaused && !isViewingSolved,
                     onUndoClicked = {
                         if (!gameState.isPaused) {
                             if (isHapticFeedbackEnabled) {
@@ -476,7 +482,7 @@ fun OpenSudokuPlayScreen(
                     onNavigateBack = onNavigateBack,
                     onSettingsClicked = null,
                     onPauseToggleClicked = {
-                        gameState.isPaused = !gameState.isPaused
+                        if (!isViewingSolved) gameState.isPaused = !gameState.isPaused
                     },
                     actions = {
                         Box {
@@ -518,6 +524,7 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("💡  " + stringResource(Res.string.hint_next_step)) },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         if (!gameState.isPaused) {
@@ -534,6 +541,7 @@ fun OpenSudokuPlayScreen(
 
                                 DropdownMenuItem(
                                     text = { Text("✏️  " + stringResource(Res.string.fill_valid_pencil_marks)) },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         gameState.fillInValidMarks()
@@ -542,6 +550,7 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("📝  " + stringResource(Res.string.fill_all_pencil_marks_19)) },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         gameState.fillInAllMarks()
@@ -550,6 +559,7 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("🧹  " + stringResource(Res.string.clear_all_pencil_marks)) },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         showClearPencilMarksDialog = true
@@ -560,6 +570,7 @@ fun OpenSudokuPlayScreen(
 
                                 DropdownMenuItem(
                                     text = { Text("🔖  " + stringResource(Res.string.set_checkpoint_2)) },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         gameState.setCheckpoint()
@@ -568,11 +579,10 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text("↩️  " + stringResource(Res.string.undo_to_checkpoint_2)) },
-                                    enabled = gameState.hasCheckpoint,
+                                    enabled = gameState.hasCheckpoint && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
-                                        gameState.undoToCheckpoint()
-                                        bannerMessage = LocalizedUiMessage(Res.string.restored_to_checkpoint)
+                                        showUndoToCheckpointDialog = true
                                     }
                                 )
                                 val isIndirectHighlight = highlightWrongValues == WrongValueHighlightMode.INDIRECT
@@ -583,7 +593,7 @@ fun OpenSudokuPlayScreen(
                                 }
                                 DropdownMenuItem(
                                     text = { Text("⏪  " + stringResource(Res.string.undo_to_before_mistake_2)) },
-                                    enabled = canUndoToMistake,
+                                    enabled = canUndoToMistake && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
                                         if (!gameState.hasMistakes) {
@@ -599,18 +609,23 @@ fun OpenSudokuPlayScreen(
                                 val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
                                 DropdownMenuItem(
                                     text = { Text("🎯  " + stringResource(Res.string.solve_selected_cell)) },
-                                    enabled = canSolveCell,
+                                    enabled = canSolveCell && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
-                                        gameState.solveSelectedCell()
-                                        bannerMessage = LocalizedUiMessage(Res.string.solved_selected_cell)
+                                        if (gameState.solveSelectedCell()) bannerMessage = LocalizedUiMessage(Res.string.solved_selected_cell)
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("⚡  " + stringResource(Res.string.solve_entire_puzzle), color = Color(0xFFD32F2F)) },
+                                    text = {
+                                        Text(
+                                            text = "⚡  " + stringResource(Res.string.solve_entire_puzzle),
+                                            color = if (isViewingSolved) Color.Unspecified else Color(0xFFD32F2F)
+                                        )
+                                    },
+                                    enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
-                                        showSolvePuzzleDialog = true
+                                        if (gameState.checkSolvable()) showSolvePuzzleDialog = true
                                     }
                                 )
 
@@ -862,7 +877,7 @@ fun OpenSudokuPlayScreen(
                                     .width(landscapeKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                keypadSection(landscapeButtonSize, true)
+                                if (!isViewingSolved) keypadSection(landscapeButtonSize, true)
                             }
                         }
                     }
@@ -901,12 +916,14 @@ fun OpenSudokuPlayScreen(
                     )
 
                     Box(
+                        // The space of the keypad is kept, so the board does not move when a solved puzzle is restarted.
                         modifier = Modifier
                             .fillMaxWidth()
+                            .heightIn(min = portraitHintHeight)
                             .padding(bottom = 2.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (!isViewingSolved) Row(verticalAlignment = Alignment.CenterVertically) {
                             if (showHints && !portraitLayout.isHintAbove) {
                                 SudokuVerticalHintButton(
                                     modifier = Modifier.onGloballyPositioned { tutorialTargetBounds[TutorialTarget.HINT] = it.boundsInRoot() },
@@ -1230,6 +1247,33 @@ fun OpenSudokuPlayScreen(
             )
         }
 
+        // Undo to Checkpoint Confirmation Dialog
+        if (showUndoToCheckpointDialog) {
+            AlertDialog(
+                onDismissRequest = { showUndoToCheckpointDialog = false },
+                title = { Text(stringResource(Res.string.undo_to_checkpoint_2)) },
+                text = {
+                    Text(stringResource(Res.string.undo_to_checkpoint_confirm))
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gameState.undoToCheckpoint()
+                            showUndoToCheckpointDialog = false
+                            bannerMessage = LocalizedUiMessage(Res.string.restored_to_checkpoint)
+                        }
+                    ) {
+                        Text(stringResource(Res.string.undo), color = Color(0xFFD32F2F))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showUndoToCheckpointDialog = false }) {
+                        Text(stringResource(Res.string.cancel))
+                    }
+                }
+            )
+        }
+
         // Undo to Before Mistake Confirmation Dialog
         if (showUndoToBeforeMistakeDialog) {
             AlertDialog(
@@ -1273,7 +1317,7 @@ fun OpenSudokuPlayScreen(
         }
 
         // Completion Dialogs
-        if (gameState.isCompleted) {
+        if (gameState.isCompleted && !isViewingSolved) {
             val usedSolver = gameState.game.usedSolver()
             if (usedSolver) {
                 LaunchedEffect(Unit) {

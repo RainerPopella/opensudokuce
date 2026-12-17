@@ -140,9 +140,7 @@
     <string name="fill_in_valid_marks_summary">Habilitar el elemento del menú “Autorellenar anotaciones primarias” que permite que las anotaciones primarias se cubran de forma automática solamente con valores válidos.</string>
     <string name="set_checkpoint">Crear punto de control</string>
     <string name="undo_to_checkpoint">Deshacer al punto de control</string>
-    <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones
-		desde el último punto de control?
-	</string>
+    <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones desde el último punto de control?</string>
     <string name="highlight_similar_cells">Resaltar celdas con el mismo valor</string>
     <string name="highlight_similar_cells_summary">Resaltar celdas con el mismo valor que la casilla seleccionada.</string>
     <string name="contributors_label">Colaboradores</string>
