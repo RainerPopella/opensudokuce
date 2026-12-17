@@ -88,6 +88,7 @@ const val BIDIRECTIONAL_SELECTION = "bidirectional_selection"
 const val HIGHLIGHT_SIMILAR = "highlight_similar"
 const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
 const val SHOW_HINTS = "show_hints"
+const val SCAN_PUZZLE_ENABLED = "scan_puzzle_enabled"
 const val LIGHT_THEME_KEY = "light_theme"
 const val DARK_THEME_KEY = "dark_theme"
 const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
@@ -423,6 +424,11 @@ class GameSettingsRepository(val settings: Settings) {
     var isBackgroundColorEnabled: Boolean
         get() = settings.getBoolean(BACKGROUND_COLOR_ENABLED, false)
         set(value) = settings.putBoolean(BACKGROUND_COLOR_ENABLED, value)
+
+    /** Experimental: scanning a printed puzzle with the camera. */
+    var isScanPuzzleEnabled: Boolean
+        get() = settings.getBoolean(SCAN_PUZZLE_ENABLED, false)
+        set(value) = settings.putBoolean(SCAN_PUZZLE_ENABLED, value)
 
     var isShowHints: Boolean
         get() = settings.getBoolean(SHOW_HINTS, true)

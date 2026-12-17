@@ -36,8 +36,23 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
             } catch (_: Exception) {
             }
         }
+        migrateExperimentalFeatures(sp)
         migrateLegacyTutorialProgress(sp)
         return SharedPreferencesSettings(sp)
+    }
+
+    // Older versions stored the enabled experimental features as a set of names.
+    private fun migrateExperimentalFeatures(sp: SharedPreferences) {
+        if (!sp.contains(LEGACY_EXPERIMENTAL_FEATURES)) return
+        val features = try {
+            sp.getStringSet(LEGACY_EXPERIMENTAL_FEATURES, null).orEmpty()
+        } catch (_: ClassCastException) {
+            emptySet()
+        }
+        sp.edit()
+            .putBoolean(SCAN_PUZZLE_ENABLED, "scan_puzzle" in features)
+            .remove(LEGACY_EXPERIMENTAL_FEATURES)
+            .apply()
     }
 
     // Moves tutorial progress stored in the separate "hints" preferences file into the main settings.
@@ -60,6 +75,7 @@ class AndroidSettingsFactory(private val context: Context) : SettingsFactory {
     }
 
     private companion object {
+        const val LEGACY_EXPERIMENTAL_FEATURES = "experimental_features_v2"
         const val LEGACY_HINTS_PREFS = "hints"
         val LEGACY_TUTORIAL_STEPS = mapOf(
             "hint_welcome" to "welcome",

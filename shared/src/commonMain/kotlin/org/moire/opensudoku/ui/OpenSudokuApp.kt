@@ -663,7 +663,7 @@ fun OpenSudokuApp(
                             refreshTrigger++
                         }
                     },
-                    onScanPuzzle = onScanPuzzle?.let { scanner ->
+                    onScanPuzzle = onScanPuzzle?.takeIf { settingsRepository?.isScanPuzzleEnabled == true }?.let { scanner ->
                         {
                             scanner(screen.folderId) { scanned ->
                                 navController.navigateTo(
@@ -775,6 +775,7 @@ fun OpenSudokuApp(
                     onNavigateToCustomTheme = { isDarkTheme ->
                         navController.navigateTo(Screen.CustomTheme(isDarkTheme))
                     },
+                    isScanPuzzleAvailable = onScanPuzzle != null,
                     modifier = screenModifier
                 )
             }

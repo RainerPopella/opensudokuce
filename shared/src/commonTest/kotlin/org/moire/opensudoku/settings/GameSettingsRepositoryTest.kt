@@ -358,6 +358,14 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun scanPuzzleIsOffUntilEnabled() {
+        val settings = com.russhwolf.settings.MapSettings()
+        GameSettingsRepository(settings).isScanPuzzleEnabled shouldBe false
+        GameSettingsRepository(settings).isScanPuzzleEnabled = true
+        GameSettingsRepository(settings).isScanPuzzleEnabled shouldBe true
+    }
+
+    @Test
     fun newInstallationSortsFoldersByOrderAdded() {
         val repository = GameSettingsRepository(com.russhwolf.settings.MapSettings())
         repository.folderSortOption shouldBe FolderSortOption.NAME_ASC

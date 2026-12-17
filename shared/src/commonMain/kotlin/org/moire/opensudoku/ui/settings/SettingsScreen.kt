@@ -113,6 +113,8 @@ import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.enable_9_color_pastel_palette_for_cell_marking_and_advanced_solving_techniques
 import opensudoku.shared.generated.resources.enable_hints
 import opensudoku.shared.generated.resources.erase_pencil_marks_in_row_column_and_block_when_digit_is_placed
+import opensudoku.shared.generated.resources.experimental_features
+import opensudoku.shared.generated.resources.experimental_features_summary
 import opensudoku.shared.generated.resources.gameplay_highlighting
 import opensudoku.shared.generated.resources.haptic_feedback
 import opensudoku.shared.generated.resources.highlight_completed_numbers
@@ -143,6 +145,7 @@ import opensudoku.shared.generated.resources.play_audio_feedback_for_mistakes_co
 import opensudoku.shared.generated.resources.popup_2
 import opensudoku.shared.generated.resources.popup_pop_up_on_cell_tap
 import opensudoku.shared.generated.resources.prevent_screen_timeout_while_playing_a_puzzle
+import opensudoku.shared.generated.resources.scan_puzzle_with_camera
 import opensudoku.shared.generated.resources.screen_border_inset
 import opensudoku.shared.generated.resources.secondary_marks_corners_first
 import opensudoku.shared.generated.resources.secondary_marks_off
@@ -194,6 +197,7 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onSettingsChanged: () -> Unit = {},
     onNavigateToCustomTheme: ((isDark: Boolean) -> Unit)? = null,
+    isScanPuzzleAvailable: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -323,6 +327,9 @@ fun SettingsScreen(
     }
     var importStrategy by remember {
         mutableStateOf(settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES)
+    }
+    var scanPuzzleEnabled by remember {
+        mutableStateOf(settingsRepository?.isScanPuzzleEnabled ?: false)
     }
 
     Scaffold(
@@ -995,6 +1002,26 @@ fun SettingsScreen(
                         onSettingsChanged()
                     }
                 )
+            }
+
+            // --- EXPERIMENTAL FEATURES ---
+            if (isScanPuzzleAvailable) {
+                item {
+                    SectionHeader(stringResource(Res.string.experimental_features))
+                }
+
+                item {
+                    SettingSwitchRow(
+                        title = stringResource(Res.string.scan_puzzle_with_camera),
+                        subtitle = stringResource(Res.string.experimental_features_summary),
+                        checked = scanPuzzleEnabled,
+                        onCheckedChange = { checked ->
+                            scanPuzzleEnabled = checked
+                            settingsRepository?.isScanPuzzleEnabled = checked
+                            onSettingsChanged()
+                        }
+                    )
+                }
             }
         }
     }
