@@ -63,7 +63,7 @@
     <string name="long_tap_tutorial_settings_hint">אפשר לכבות זאת בהגדרות ← הדגשת ערכים זהים.</string>
     <string name="got_it">הבנתי</string>
     <string name="im_disable_modes_hint">אין חובה להשתמש בכל מצבי הקלט. אפשר לכבות כל אחד מהם בהגדרות המשחק. אפשר גם לשלוט במשחק בעזרת המקלדת וכדור העקיבה. כדי להזין סימוני עיפרון מהמקלדת, יש ללחוץ על מספר יחד עם Alt (ראשיים) או Shift (משניים, אם מופעלים).</string>
-    <string name="help_text">&lt;b&gt;שליטה במקלדת&lt;/b&gt; בעזרת כדור העקיבה עוברים למשבצת הרצויה, ואז לוחצים על מספר במקלדת כדי למלא את הערך. כדי לערוך את סימון העיפרון של המשבצת, לוחצים על מספר יחד עם Alt (סימונים ראשיים) או Shift (משניים, אם מופעלים). \n&lt;b&gt;מצבי קלט&lt;/b&gt; אפשר לעבור בין כמה מצבי קלט בעזרת הכפתור בפינה הימנית התחתונה של המסך. אפשר גם לכבות כל מצב קלט בהגדרות המשחק, ואז הוא יוסתר במהלך המשחק. \n&lt;b&gt;מצב קלט חלון קופץ&lt;/b&gt; בהקשה על משבצת מוצג חלון קופץ, ובעזרתו אפשר לערוך את תוכן המשבצת. \n&lt;b&gt;מצב הכנסה בהקשה על משבצת&lt;/b&gt; בוחרים מקש כלשהו בלחיצה עליו, ואז מקישים על משבצת שבה רוצים להכניס את המספר שנבחר. \n&lt;b&gt;מצב בחירה בהקשה על משבצת&lt;/b&gt; הכפתורים פועלים כמו מקלדת מספרים רגילה. \nבכל מצב, כפתור סימוני העיפרון מפעיל ומכבה את עריכת סימוני העיפרון של המשבצת.</string>
+    <string name="help_text">&lt;b&gt;שליטה במקלדת&lt;/b&gt; עוברים למשבצת בעזרת מקשי החצים, ואז לוחצים על מספר כדי להזין את הערך. כדי לערוך את סימוני העיפרון של המשבצת, לוחצים על המספר יחד עם Alt (סימונים ראשיים) או Shift (סימונים משניים, אם הם מופעלים). Delete, Backspace, רווח או 0 מוחקים את הערך; יחד עם Alt או Shift הם מוחקים את סימוני העיפרון. \n&lt;b&gt;מצבי קלט&lt;/b&gt; אפשר לעבור בין מצבי הקלט בעזרת הכפתור בפינה הימנית התחתונה של המסך. אפשר לכבות בהגדרות מצבי קלט שאינם בשימוש. \n&lt;b&gt;מצב קלט חלון קופץ&lt;/b&gt; הקשה על משבצת פותחת חלון קופץ. בעזרתו מזינים את הערך, את סימוני העיפרון או את הצבע של המשבצת. \n&lt;b&gt;מצב הכנסה בהקשה על משבצת&lt;/b&gt; בוחרים מספר בלוח המקשים, ואז מקישים על המשבצות שבהן רוצים להזין אותו. \n&lt;b&gt;מצב בחירה בהקשה על משבצת&lt;/b&gt; בוחרים משבצת, ואז מקישים על מספר בלוח המקשים כדי להזין אותו. \n&lt;b&gt;ערכים, סימוני עיפרון וצבעים&lt;/b&gt; הכפתורים שליד המספרים קובעים מה מזינים: ערכים, סימוני עיפרון או צבעי משבצות.</string>
     <string name="show_hints">רמזים בהפעלה ראשונה</string>
     <string name="show_hints_summary">הצגת רמזים שמדריכים אותך בפקדי האפליקציה.</string>
     <string name="show_time">הצגת שעון המשחק</string>
@@ -77,7 +77,7 @@
     <string name="view_full_changelog_online">יומן השינויים המלא ברשת</string>
     <string name="ok">אישור</string>
     <string name="show_number_totals">הצגת ספירת מספרים</string>
-    <string name="show_number_totals_summary">מציג על המקלדת כמה פעמים הוצב כל מספר.</string>
+    <string name="show_number_totals_summary">לוח המקשים מציג כמה פעמים כל ספרה מופיעה על הלוח</string>
     <string name="undo_to_checkpoint_confirm">לבטל את כל הפעולות מאז נקודת הביקורת האחרונה?</string>
     <string name="theme_light">בהיר</string>
     <string name="theme_paper_light">נייר בהיר</string>
@@ -93,6 +93,12 @@
     <string name="puzzle_has_no_solution">לחידה זו אין פתרון.</string>
     <string name="puzzle_has_multiple_solutions">זו חידה לא תקינה כי יש לה כמה פתרונות.</string>
     <string name="puzzle_already_exists">חידה זו כבר קיימת בתיקייה %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">האם להוסיף עותק שלו?</string>
+    <string name="some_pasted_puzzles_already_exist">חלק מהחידות שהודבקו כבר קיימות</string>
+    <string name="do_you_want_to_add_copies">האם להוסיף עותקים של החידות הקיימות?</string>
+    <string name="add_copy">הוסף עותק</string>
+    <string name="add_copies">הוסף עותקים</string>
+    <string name="only_new_puzzles">רק החדשות</string>
     <string name="do_you_want_to_save_anyway">לשמור אותה בכל זאת?</string>
     <string name="hint_confirm">פעולה זו תמלא את הערך הנכון במשבצת שנבחרה. להמשיך?</string>
     <string name="overwrite_confirmation">במשבצת זו כבר יש ערך. להחליף אותו?</string>
@@ -549,7 +555,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">מדידה והצגה של הזמן שחלף במהלך המשחק</string>
     <string name="show_mistake_counter_2">הצגת מונה הטעויות</string>
     <string name="count_and_display_number_of_incorrect_inputs">ספירה והצגה של מספר ההזנות השגויות</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">הצגת מספר הספרות שנותרו מתחת ללוח המקשים</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">לוח המקשים מציג כמה עוד חסר מכל ספרה</string>
     <string name="skip_title_screen">דילוג על מסך הפתיחה</string>
     <string name="open_puzzle_folders_directly_on_application_launch">פתיחת תיקיות החידות ישירות בהפעלת האפליקציה</string>
     <string name="keep_screen_awake">השארת המסך דלוק</string>
@@ -786,4 +792,23 @@
     <string name="pencil_marks_title">סימוני עיפרון</string>
     <string name="secondary_pencil_marks_summary">סימוני עיפרון נוספים לאורך שולי המשבצת</string>
     <string name="tutorial_switch_input_method">שימו לב לכפתור בפינה הימנית התחתונה. בעזרתו אפשר לעבור למצב קלט אחר.</string>
+    <string name="digit_count_placed">הוצבו</string>
+    <string name="digit_count_remaining">נותרו</string>
+    <string name="theme_beige_paper">נייר בז'</string>
+    <string name="updating_puzzle_database">מסד הנתונים של החידות מתעדכן. זה קורה פעם אחת בלבד לאחר עדכון ועשוי להימשך מעט זמן.</string>
+    <string name="clear_filters">ניקוי מסננים</string>
+    <string name="sort_folders_order_added">סדר ההוספה</string>
+    <string name="customize_list">התאמת הרשימה</string>
+    <string name="show_on_the_list">הצגה ברשימה</string>
+    <string name="board_thumbnail">תמונה ממוזערת של הלוח</string>
+    <string name="difficulty_rating_item">דירוג קושי</string>
+    <string name="puzzle_note_item">הערה</string>
+    <string name="mistakes_and_hints_item">טעויות ורמזים</string>
+    <string name="low_contrast_title">ניגודיות נמוכה</string>
+    <string name="low_contrast_colors">ייתכן שיהיה קשה לקרוא את הצבעים הבאים בערכת הנושא המותאמת אישית, כי הם דומים מדי לרקע שלהם:</string>
+    <string name="low_contrast_fix_question">האם לתקן את צבעי הטקסט באופן אוטומטי?</string>
+    <string name="fix_automatically">תיקון אוטומטי</string>
+    <string name="keep_my_colors">שמירת הצבעים שלי</string>
+    <string name="tutorial_color_button">יש להקיש על לחצן זה כדי לצבוע משבצות במקום להזין מספרים, למשל כדי לעקוב אחר שרשרת מועמדים. אפשר לכבות את צביעת המשבצות בהגדרות.</string>
+    <string name="open_folder">פתיחת התיקייה</string>
 </resources>

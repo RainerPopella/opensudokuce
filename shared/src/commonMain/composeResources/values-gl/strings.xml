@@ -74,7 +74,7 @@
     <string name="long_tap_tutorial_settings_hint">Podes desactivalo en Configuración → Destacar os mesmos valores.</string>
     <string name="got_it">Entendido</string>
     <string name="im_disable_modes_hint">Lembra que non tes que usar todos os modos de entrada. Podes desactivar calquera deles na configuración do xogo. Tamén podes usar o teclado e o trackball para controlar o xogo. Se queres introducir marcas do lapis co teclado, preme o número xunto con Alt (primarias) ou Maiús (secundarias, se están activadas).</string>
-    <string name="help_text">&lt;b&gt;Controis do teclado&lt;/b&gt; Usa o trackball para ir ata a cela desexada e despois preme un número no teclado para introducir o valor. Se queres editar as marcas do lapis da cela, preme o número xunto con Alt (marcas primarias) ou Maiús (secundarias, se están activadas). \n&lt;b&gt;Modos de entrada&lt;/b&gt; Podes cambiar entre varios modos de entrada co botón da esquina inferior dereita da pantalla. Tamén podes desactivar calquera modo de entrada na configuración do xogo e así quedará oculto durante a partida. \n&lt;b&gt;Modo de entrada emerxente&lt;/b&gt; Ao tocar a cela aparece un diálogo emerxente co que podes editar o contido da cela. \n&lt;b&gt;Modo inserir ao tocar a cela&lt;/b&gt; Selecciona un botón premendo nel e despois toca a cela na que queiras inserir o número seleccionado. \n&lt;b&gt;Modo seleccionar ao tocar a cela&lt;/b&gt; Os botóns funcionan como un teclado numérico normal. \nEn calquera modo, preme o botón das marcas do lapis para activar ou desactivar a edición das marcas do lapis da cela.</string>
+    <string name="help_text">&lt;b&gt;Controis do teclado&lt;/b&gt; Usa as teclas de frecha para ir a unha cela e despois preme un número para introducir o valor. Para editar as marcas do lapis da cela, preme o número xunto con Alt (marcas primarias) ou Maiús (marcas secundarias, se están activadas). Supr, Retroceso, Espazo ou 0 borra o valor; xunto con Alt ou Maiús borra as marcas do lapis. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Podes cambiar entre varios modos de entrada co botón da esquina inferior dereita da pantalla. Podes desactivar nos axustes os modos de entrada que non uses. \n&lt;b&gt;Modo de entrada emerxente&lt;/b&gt; Ao tocar a cela aparece unha xanela emerxente. Úsaa para introducir o valor, as marcas do lapis ou a cor da cela. \n&lt;b&gt;Modo inserir ao tocar a cela&lt;/b&gt; Selecciona un número no teclado e despois toca as celas nas que o queiras introducir. \n&lt;b&gt;Modo seleccionar ao tocar a cela&lt;/b&gt; Selecciona unha cela e despois toca un número no teclado para introducilo. \n&lt;b&gt;Valores, marcas do lapis e cores&lt;/b&gt; Os botóns a carón dos números escollen o que introduces: valores, marcas do lapis ou cores de cela.</string>
     <string name="show_hints">Consellos do primeiro inicio</string>
     <string name="show_hints_summary">Mostrar consellos que te guían polos controis da aplicación.</string>
     <string name="show_time">Mostrar o cronómetro</string>
@@ -88,7 +88,7 @@
     <string name="view_full_changelog_online">Ver o rexistro completo de cambios en liña</string>
     <string name="ok">Aceptar</string>
     <string name="show_number_totals">Mostrar o reconto de números</string>
-    <string name="show_number_totals_summary">Mostra no teclado cantas veces se colocou cada número.</string>
+    <string name="show_number_totals_summary">O teclado mostra cantas veces aparece cada díxito no taboleiro</string>
     <string name="undo_to_checkpoint_confirm">Tes certeza de querer desfacer todas as accións desde o último punto de control?</string>
     <string name="theme_light">Claro</string>
     <string name="theme_paper_light">Papel claro</string>
@@ -104,6 +104,12 @@
     <string name="puzzle_has_no_solution">Esta partida non ten solución.</string>
     <string name="puzzle_has_multiple_solutions">Esta partida non é válida porque ten varias solucións.</string>
     <string name="puzzle_already_exists">Esta partida xa existe no cartafol %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Queres engadir unha copia?</string>
+    <string name="some_pasted_puzzles_already_exist">Algúns dos sudokus pegados xa existen</string>
+    <string name="do_you_want_to_add_copies">Queres engadir copias dos que xa existen?</string>
+    <string name="add_copy">Engadir copia</string>
+    <string name="add_copies">Engadir copias</string>
+    <string name="only_new_puzzles">Só os novos</string>
     <string name="do_you_want_to_save_anyway">Queres gardala igualmente?</string>
     <string name="hint_confirm">Isto introducirá o valor correcto na cela seleccionada. Queres continuar?</string>
     <string name="overwrite_confirmation">Esta cela xa ten un valor. Queres sobrescribilo?</string>
@@ -549,7 +555,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">Medir e mostrar o tempo transcorrido durante a partida</string>
     <string name="show_mistake_counter_2">Mostrar o contador de erros</string>
     <string name="count_and_display_number_of_incorrect_inputs">Contar e mostrar o número de entradas incorrectas</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Mostrar baixo o teclado numérico cantos díxitos quedan</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">O teclado mostra cantos faltan de cada díxito</string>
     <string name="skip_title_screen">Omitir a pantalla de título</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Abrir directamente os cartafoles de partidas ao iniciar a aplicación</string>
     <string name="keep_screen_awake">Manter a pantalla acesa</string>
@@ -777,4 +783,23 @@
     <string name="pencil_marks_title">Marcas do lapis</string>
     <string name="secondary_pencil_marks_summary">Marcas do lapis adicionais ao longo dos bordos da cela</string>
     <string name="tutorial_switch_input_method">Fíxate no botón da esquina inferior dereita. Podes usar este botón para cambiar a outro modo de entrada.</string>
+    <string name="digit_count_placed">Colocados</string>
+    <string name="digit_count_remaining">Restantes</string>
+    <string name="theme_beige_paper">Papel beixe</string>
+    <string name="updating_puzzle_database">Actualizando a base de datos de crebacabezas. Isto só ocorre unha vez despois dunha actualización e pode tardar un momento.</string>
+    <string name="clear_filters">Borrar filtros</string>
+    <string name="sort_folders_order_added">Orde de adición</string>
+    <string name="customize_list">Personalizar a lista</string>
+    <string name="show_on_the_list">Mostrar na lista</string>
+    <string name="board_thumbnail">Miniatura do taboleiro</string>
+    <string name="difficulty_rating_item">Cualificación de dificultade</string>
+    <string name="puzzle_note_item">Nota</string>
+    <string name="mistakes_and_hints_item">Erros e axudas</string>
+    <string name="low_contrast_title">Contraste baixo</string>
+    <string name="low_contrast_colors">Estas cores do tema personalizado poden ser difíciles de ler porque se parecen demasiado ao seu fondo:</string>
+    <string name="low_contrast_fix_question">Queres que as cores do texto se corrixan automaticamente?</string>
+    <string name="fix_automatically">Corrixir automaticamente</string>
+    <string name="keep_my_colors">Conservar as miñas cores</string>
+    <string name="tutorial_color_button">Toca este botón para colorear celas en lugar de introducir números, por exemplo para seguir unha cadea de candidatos. Podes desactivar a coloración de celas na configuración.</string>
+    <string name="open_folder">Abrir o cartafol</string>
 </resources>

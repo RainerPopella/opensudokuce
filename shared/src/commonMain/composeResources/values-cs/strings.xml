@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">NVšimněte si tlačítka ve spodním pravém rohu. Pomocí tohoto tlačítka se můžete přepnout do dalšího vstupního módu.</string>
     <string name="tutorial_pencil_marks_button">Stiskněte &lt;i&gt;tlačítko s tužkou&lt;/i&gt; k přepnutí do módu, kdy budou vkládány poznámky.</string>
     <string name="im_disable_modes_hint">Pokud nechcete, nemusíte používat všechny vstupní módy. Jakýkoliv ze vstupních módu můžete zakázat v nastavení aplikace. K ovládání hry také můžete používat klávesnici nebo trackball. Pokud chcete zadat poznámku na klávesnici, stiskněte číslo spolu s klávesou alt nebo shift.</string>
-    <string name="help_text">&lt;b&gt;Klávesnice&lt;/b&gt; Dostaňte se pomocí trackballu s ukazatelem na pole, které chcete upravit a stiskněte číslo na klávesnici k vyplnění tohoto pole. Pokud chcete zadávat poznámku, stiskněte číslo zároveň s klávesou alt nebo shift.\n&lt;b&gt;Vstupní módy&lt;/b&gt; Pomocí tlačítka v pravém spodním rohu se můžete přepínat mezi několika vstupními módy. Vstupní mód můžete v nastavení hry zakázat, takový mód pak bude kompletně skryt.\n&lt;b&gt;Vstupní mód Popup&lt;/b&gt; Po ťuknutí na pole je zobrazeno popup okno sloužící k výběru čísla, které má být do pole vyplněno, nebo k úpravě poznámky v poli.\n&lt;b&gt;Vstupní mód Vložit klepnutím&lt;/b&gt; ejprve vyberete číslo ve spodní části obrazovky. Pak už jen ťukáte na pole, v kterých chcete mít číslo vyplněné.\n&lt;b&gt;Vstupní mód Vybrat klepnutím&lt;/b&gt; Tlačítka se chovají jako klávesy na numerické klávesnici.\nK přepnutí mezi úpravou hodnoty a poznámky pole můžete použít &lt;i&gt;tlačítko s tužkou&lt;/i&gt;.</string>
+    <string name="help_text">&lt;b&gt;Klávesnice&lt;/b&gt; Pomocí kláves se šipkami přejděte na pole a stisknutím čísla zadejte hodnotu. Chcete-li upravit poznámky pole, stiskněte číslo spolu s klávesou Alt (hlavní poznámky) nebo Shift (vedlejší poznámky, pokud jsou zapnuté). Delete, Backspace, mezerník nebo 0 vymaže hodnotu; spolu s Alt nebo Shift vymaže poznámky. \n&lt;b&gt;Vstupní módy&lt;/b&gt; Mezi vstupními módy můžete přepínat tlačítkem v pravém dolním rohu obrazovky. Vstupní módy, které nepoužíváte, můžete vypnout v nastavení. \n&lt;b&gt;Vstupní mód Popup&lt;/b&gt; Po klepnutí na pole se zobrazí vyskakovací okno. Zadejte v něm hodnotu, poznámky nebo barvu pole. \n&lt;b&gt;Vstupní mód Vložit klepnutím&lt;/b&gt; Vyberte číslo na klávesnici a potom klepněte na pole, do kterých ho chcete zadat. \n&lt;b&gt;Vstupní mód Vybrat klepnutím&lt;/b&gt; Vyberte pole a potom klepněte na číslo na klávesnici, které do něj chcete zadat. \n&lt;b&gt;Hodnoty, poznámky a barvy&lt;/b&gt; Tlačítky vedle čísel zvolíte, co zadáváte: hodnoty, poznámky nebo barvy polí.</string>
     <string name="show_hints">Nápověda ve hře</string>
     <string name="show_hints_summary">Zobrazuje nápovědu pro rychlé seznámení s ovladáním aplikace.</string>
     <string name="show_time">Zobrazovat čas</string>
@@ -65,7 +65,7 @@
     <string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Zobrazit počet zadaných čísel</string>
-    <string name="show_number_totals_summary">Zobrazuje, kolikrát bylo které číslo zadáno.</string>
+    <string name="show_number_totals_summary">Klávesnice ukazuje, kolikrát je každá číslice na hrací ploše</string>
     <string name="undo_to_checkpoint_confirm">Opravdu chcete zahodit veškeré akce, které jste učinili od posledního záchytného bodu?</string>
     <string name="theme_high_contrast">Vysoký kontrast</string>
     <string name="light_theme_colors_title">Vlastní barvy motivu</string>
@@ -73,6 +73,12 @@
     <string name="puzzle_has_no_solution">Toto sudoku nemá řešení.</string>
     <string name="puzzle_has_multiple_solutions">Toto je neplatná hádanka, protože má více řešení.</string>
     <string name="puzzle_already_exists">Tato křížovka je platná, ale již existuje ve složce %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Chcete přidat jeho kopii?</string>
+    <string name="some_pasted_puzzles_already_exist">Některá vložená sudoku již existují</string>
+    <string name="do_you_want_to_add_copies">Chcete přidat kopie těch existujících?</string>
+    <string name="add_copy">Přidat kopii</string>
+    <string name="add_copies">Přidat kopie</string>
+    <string name="only_new_puzzles">Jen nová</string>
     <string name="hint_confirm">Tato možnost vyplní do vybrané buňky správnou hodnotu. Přejete si pokračovat?</string>
     <string name="copy_from_existing_theme">Zkopírovat z existujícího motivu</string>
     <string name="theme_default">Temný</string>
@@ -94,7 +100,7 @@
     <string name="copied_to_clipboard">Kopírováno do schránky</string>
     <string name="reset_all_puzzles">Resetovat vše</string>
     <string name="theme_custom_light">Vlastní světelný motiv</string>
-    <string name="do_you_want_to_save_anyway">Stiskněte OK, pokud jej přesto chcete uložit.</string>
+    <string name="do_you_want_to_save_anyway">Chcete ji přesto uložit?</string>
     <string name="folder_already_exists">Složka s tímto názvem již existuje. Použijte prosím jedinečný název složky.</string>
     <string name="folder_name">Název složky</string>
     <string name="homepage_introduction">Více informací (včetně toho, jak hlásit potíže nebo náměty) naleznete na domovské stránce projektu:</string>
@@ -577,7 +583,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">Měří a zobrazuje uplynulý čas během hry</string>
     <string name="show_mistake_counter_2">Zobrazit počítadlo chyb</string>
     <string name="count_and_display_number_of_incorrect_inputs">Počítá a zobrazuje počet chybných zadání</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Zobrazuje počty zbývajících číslic pod klávesnicí</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Klávesnice ukazuje, kolik jednotlivých číslic ještě chybí</string>
     <string name="skip_title_screen">Přeskočit úvodní obrazovku</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Po spuštění aplikace rovnou otevře složky se sudoku</string>
     <string name="keep_screen_awake">Nevypínat obrazovku</string>
@@ -807,4 +813,23 @@
     <string name="highlight_wrong_values_off_summary">Chybné hodnoty se nezvýrazňují</string>
     <string name="pencil_marks_title">Značky</string>
     <string name="secondary_pencil_marks_summary">Další značky podél okrajů buňky</string>
+    <string name="digit_count_placed">Zadané</string>
+    <string name="digit_count_remaining">Zbývající</string>
+    <string name="theme_beige_paper">Béžový papír</string>
+    <string name="updating_puzzle_database">Probíhá aktualizace databáze hádanek. Stane se to jen jednou po aktualizaci a může to chvíli trvat.</string>
+    <string name="clear_filters">Zrušit filtry</string>
+    <string name="sort_folders_order_added">Pořadí přidání</string>
+    <string name="customize_list">Přizpůsobit seznam</string>
+    <string name="show_on_the_list">Zobrazit v seznamu</string>
+    <string name="board_thumbnail">Náhled hrací plochy</string>
+    <string name="difficulty_rating_item">Hodnocení obtížnosti</string>
+    <string name="puzzle_note_item">Poznámka</string>
+    <string name="mistakes_and_hints_item">Chyby a tipy</string>
+    <string name="low_contrast_title">Nízký kontrast</string>
+    <string name="low_contrast_colors">Tyto barvy vlastního motivu mohou být špatně čitelné, protože se příliš podobají svému pozadí:</string>
+    <string name="low_contrast_fix_question">Chcete barvy textu opravit automaticky?</string>
+    <string name="fix_automatically">Opravit automaticky</string>
+    <string name="keep_my_colors">Ponechat mé barvy</string>
+    <string name="tutorial_color_button">Klepnutím na toto tlačítko můžete buňky barvit místo zadávání čísel, například při sledování řetězce kandidátů. Barvení buněk lze vypnout v nastavení.</string>
+    <string name="open_folder">Otevřít složku</string>
 </resources>

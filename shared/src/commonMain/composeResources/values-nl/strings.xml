@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">Let op de knop rechtsonder. Je kunt deze knop gebruiken om over te schakelen naar een andere invoermodus.</string>
     <string name="tutorial_pencil_marks_button">Druk op de kandidaten knop om de bewerking van kandidaten in de cel in te schakelen.</string>
     <string name="im_disable_modes_hint">Vergeet niet dat je niet alle invoermodes hoeft te gebruiken. Je kunt ze allemaal uitschakelen in de spelinstellingen. Je kunt ook het toetsenbord en de trackball gebruiken om het spel te besturen. Als je kandidaten wilt invoeren met het toetsenbord, druk je op nummer met alt (primair) of shift (secundair, indien ingeschakeld).</string>
-    <string name="help_text">&lt;b&gt;Keyboard controls&lt;/b&gt; Gebruik de trackball om naar de gewenste cel te navigeren en druk dan op een nummer op het toetsenbord om de waarde in te vullen. Als je de kandidaten van de cel wilt bewerken, druk dan op het nummer met Alt (primaire markeringen) of Shift (secundaire, indien ingeschakeld).\n&lt;b&gt;Invoermodes&lt;/b&gt; Je kunt schakelen tussen verschillende invoermodes met de knop rechtsonder in het scherm. Je kunt ook een invoermodus uitschakelen in de spelinstellingen, deze wordt dan verborgen tijdens het spel.\n&lt;b&gt;Pop-up op cel tikken&lt;/b&gt; Er wordt een pop-up dialoogvenster weergegeven als je op de cel tikt. Je kunt de inhoud van de cel bewerken via het dialoogvenster.\n&lt;b&gt;Invoegen op cel tikken&lt;/b&gt; Selecteer een toets door erop te drukken en tik vervolgens op een cel waarin je het geselecteerde getal wilt laten invoegen.\n&lt;b&gt;Selecteren op cel tikken&lt;/b&gt; Knoppen werken als een standaard numeriek toetsenbord.\nDruk in elke modus op de kandidaten knop om de kandidaten in de cel te bewerken.</string>
+    <string name="help_text">&lt;b&gt;Keyboard controls&lt;/b&gt; Ga met de pijltjestoetsen naar een cel en druk op een cijfer om de waarde in te vullen. Om de kandidaten van de cel te bewerken, druk je op het cijfer samen met Alt (primaire kandidaten) of Shift (secundaire kandidaten, indien ingeschakeld). Delete, Backspace, spatie of 0 wist de waarde; samen met Alt of Shift wist het de kandidaten. \n&lt;b&gt;Invoermodes&lt;/b&gt; Je kunt tussen invoermodi wisselen met de knop rechtsonder in het scherm. Invoermodi die je niet gebruikt, kun je uitschakelen in de instellingen. \n&lt;b&gt;Pop-up op cel tikken&lt;/b&gt; Als je op een cel tikt, verschijnt een pop-upvenster. Vul daarin de waarde, de kandidaten of de kleur van de cel in. \n&lt;b&gt;Invoegen op cel tikken&lt;/b&gt; Kies een cijfer op het toetsenblok en tik daarna op de cellen waarin je het wilt invullen. \n&lt;b&gt;Selecteren op cel tikken&lt;/b&gt; Kies een cel en tik daarna op een cijfer op het toetsenblok om het in te vullen. \n&lt;b&gt;Waarden, kandidaten en kleuren&lt;/b&gt; Met de knoppen naast de cijfers kies je wat je invult: waarden, kandidaten of celkleuren.</string>
     <string name="show_hints">Begin hints</string>
     <string name="show_hints_summary">Hints weergeven die je door de besturingselementen van de app leiden.</string>
     <string name="show_time">Tijd weergeven</string>
@@ -65,7 +65,7 @@
     <string name="export_all_folders">Exporteer alle mappen</string>
     <string name="unknown_export_error">Er is een onbekende fout opgetreden tijdens het exporteren van puzzels</string>
     <string name="show_number_totals">Toon aantal per nummer</string>
-    <string name="show_number_totals_summary">Toont het aantal van elk nummer dat op het toetsenbord is geplaatst.</string>
+    <string name="show_number_totals_summary">Het toetsenbord toont hoe vaak elk cijfer op het bord staat</string>
     <string name="undo_to_checkpoint_confirm">Weet je zeker dat je alles wilt annuleren tot de laatste checkpoint ?</string>
     <string name="theme_light">Licht</string>
     <string name="theme_paper_light">Papier licht</string>
@@ -77,6 +77,12 @@
     <string name="puzzle_has_no_solution">Deze puzzel heeft geen oplossing.</string>
     <string name="puzzle_has_multiple_solutions">Dit is een ongeldige puzzel omdat er meerdere oplossingen zijn.</string>
     <string name="puzzle_already_exists">Deze puzzel bestaat al in de map %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Wil je er een kopie van toevoegen?</string>
+    <string name="some_pasted_puzzles_already_exist">Sommige geplakte puzzels bestaan al</string>
+    <string name="do_you_want_to_add_copies">Wil je kopieën van de bestaande puzzels toevoegen?</string>
+    <string name="add_copy">Kopie toevoegen</string>
+    <string name="add_copies">Kopieën toevoegen</string>
+    <string name="only_new_puzzles">Alleen nieuwe</string>
     <string name="do_you_want_to_save_anyway">Wil je hem toch opslaan?</string>
     <string name="hint_confirm">Dit vult het juiste nummer voor het geselecteerde vakje ingevuld. Wil je doorgaan?</string>
     <string name="copy_from_existing_theme">Kopieer van bestaand thema</string>
@@ -572,7 +578,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Tik op een vakje om de ronde popup-kiezer te openen</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Verstreken tijd bijhouden en tonen tijdens het spel</string>
     <string name="count_and_display_number_of_incorrect_inputs">Aantal foute invoeren tellen en tonen</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Aantal resterende cijfers onder het toetsenbord tonen</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Het toetsenbord toont hoeveel er van elk cijfer nog ontbreken</string>
     <string name="skip_title_screen">Titelscherm overslaan</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Puzzelmappen direct openen bij het starten van de app</string>
     <string name="keep_screen_awake">Scherm aan laten</string>
@@ -788,4 +794,23 @@
     <string name="highlight_wrong_values_off_summary">Onjuiste waarden worden niet geaccentueerd</string>
     <string name="pencil_marks_title">Kandidaten</string>
     <string name="secondary_pencil_marks_summary">Extra kandidaten langs de randen van de cel</string>
+    <string name="digit_count_placed">Geplaatst</string>
+    <string name="digit_count_remaining">Resterend</string>
+    <string name="theme_beige_paper">Beige papier</string>
+    <string name="updating_puzzle_database">De puzzeldatabase wordt bijgewerkt. Dit gebeurt maar één keer na een update en kan even duren.</string>
+    <string name="clear_filters">Filters wissen</string>
+    <string name="sort_folders_order_added">Volgorde van toevoegen</string>
+    <string name="customize_list">Lijst aanpassen</string>
+    <string name="show_on_the_list">In de lijst tonen</string>
+    <string name="board_thumbnail">Miniatuur van het bord</string>
+    <string name="difficulty_rating_item">Moeilijkheidsbeoordeling</string>
+    <string name="puzzle_note_item">Opmerking</string>
+    <string name="mistakes_and_hints_item">Fouten en tips</string>
+    <string name="low_contrast_title">Laag contrast</string>
+    <string name="low_contrast_colors">Deze kleuren van het aangepaste thema zijn mogelijk moeilijk leesbaar, omdat ze te veel op hun achtergrond lijken:</string>
+    <string name="low_contrast_fix_question">Wil je dat de tekstkleuren automatisch worden gecorrigeerd?</string>
+    <string name="fix_automatically">Automatisch corrigeren</string>
+    <string name="keep_my_colors">Mijn kleuren behouden</string>
+    <string name="tutorial_color_button">Tik op deze knop om vakjes te kleuren in plaats van cijfers in te voeren, bijvoorbeeld om een keten van kandidaten te volgen. Je kunt het kleuren van vakjes uitschakelen in de instellingen.</string>
+    <string name="open_folder">Map openen</string>
 </resources>

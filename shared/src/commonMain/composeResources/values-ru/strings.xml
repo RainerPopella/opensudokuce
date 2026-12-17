@@ -69,8 +69,14 @@
     <string name="sort_last_played">Дате последней игры</string>
     <string name="well_done">Так держать!</string>
     <string name="puzzle_has_multiple_solutions">Пазл неверный потому что у него множество решений.</string>
-    <string name="show_number_totals_summary">Отображает количество каждого числа, введенного на клавиатуре.</string>
+    <string name="show_number_totals_summary">Клавиатура показывает, сколько раз каждая цифра стоит на поле</string>
     <string name="puzzle_already_exists">Пазл уже существует в папке %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Добавить его копию?</string>
+    <string name="some_pasted_puzzles_already_exist">Некоторые из вставленных головоломок уже существуют</string>
+    <string name="do_you_want_to_add_copies">Добавить копии уже существующих?</string>
+    <string name="add_copy">Добавить копию</string>
+    <string name="add_copies">Добавить копии</string>
+    <string name="only_new_puzzles">Только новые</string>
     <string name="theme_custom_light">Пользовательская светлая тема</string>
     <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
     <string name="reset_all_puzzles">Сбросить все</string>
@@ -126,7 +132,7 @@
     <string name="im_popup_tutorial">Сейчас вы в режиме &lt;i&gt;всплывающего окна&lt;/i&gt;. Чтобы редактировать ячейку, выберите ее нажав на нее.</string>
     <string name="tutorial_switch_input_method">Обратите внимание на кнопку в правом нижнем углу. Используйте ее, чтобы переключаться между режимами.</string>
     <string name="tutorial_pencil_marks_button">Нажмите кнопку пометок, чтобы перейти в режим их редактирования.</string>
-    <string name="help_text">&lt;b&gt;Настройки клавиатуры&lt;/b&gt; Используйте трекбол для перемещения к нужной ячейке, затем нажмите цифру на клавиатуре, чтобы ввести значение. Для редактирования пометок используйте Alt+цифра (основные пометки) или Shift+цифра (дополнительные пометки, если включены).\n&lt;b&gt;Режимы ввода&lt;/b&gt; Вы можете переключаться между различными режимами ввода с помощью кнопки в правом нижнем углу экрана. Любой режим ввода можно отключить в настройках игры, после чего он будет скрыт во время игры.\n&lt;b&gt;Режим всплывающего ввода&lt;/b&gt; При нажатии на ячейку появляется всплывающее окно, в котором можно редактировать содержимое ячейки.\n&lt;b&gt;Режим вставки по нажатию&lt;/b&gt; Сначала выберите цифру, нажав соответствующую кнопку, затем нажмите на ячейку, в которую хотите вставить выбранное число.\n&lt;b&gt;Режим выбора по нажатию&lt;/b&gt; Кнопки работают как стандартная цифровая клавиатура.\nВо всех режимах нажмите кнопку пометок, чтобы переключиться на редактирование пометок.</string>
+    <string name="help_text">&lt;b&gt;Настройки клавиатуры&lt;/b&gt; Перейдите к ячейке клавишами со стрелками и нажмите цифру, чтобы ввести значение. Чтобы изменить пометки ячейки, нажмите цифру вместе с Alt (основные пометки) или Shift (дополнительные пометки, если включены). Delete, Backspace, пробел или 0 удаляет значение, а вместе с Alt или Shift — пометки. \n&lt;b&gt;Режимы ввода&lt;/b&gt; Переключать режимы ввода можно кнопкой в правом нижнем углу экрана. Ненужные режимы ввода можно отключить в настройках. \n&lt;b&gt;Режим всплывающего ввода&lt;/b&gt; При нажатии на ячейку появляется всплывающее окно. В нём можно ввести значение, пометки или цвет ячейки. \n&lt;b&gt;Режим вставки по нажатию&lt;/b&gt; Выберите цифру на клавиатуре, затем нажимайте на ячейки, в которые хотите её вставить. \n&lt;b&gt;Режим выбора по нажатию&lt;/b&gt; Выберите ячейку, затем нажмите цифру на клавиатуре, чтобы ввести её. \n&lt;b&gt;Значения, пометки и цвета&lt;/b&gt; Кнопки рядом с цифрами определяют, что вы вводите: значения, пометки или цвета ячеек.</string>
     <string name="hint_strategy_empty_rectangle_cell">⊞ Ячейка ➠ %1$s ➠ %2$s</string>
     <string name="hint_remove_candidates_from">✎ удалить кандидатов %1$s из %2$s</string>
     <string name="hint_strategy_unique_rectangle_cells">⊞ УП ячейки ➠ %1$s</string>
@@ -580,7 +586,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Нажмите на ячейку, чтобы открыть всплывающее окно выбора</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Отслеживать и показывать затраченное время во время игры</string>
     <string name="count_and_display_number_of_incorrect_inputs">Подсчитывать и показывать количество неверных вводов</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Показывать под клавиатурой количество оставшихся цифр</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Клавиатура показывает, сколько каждой цифры ещё не хватает</string>
     <string name="skip_title_screen">Пропускать главный экран</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Открывать папки с пазлами сразу при запуске приложения</string>
     <string name="keep_screen_awake">Не выключать экран</string>
@@ -806,4 +812,23 @@
     <string name="highlight_wrong_values_off_summary">Неверные значения не подсвечиваются</string>
     <string name="pencil_marks_title">Пометки</string>
     <string name="secondary_pencil_marks_summary">Дополнительные пометки вдоль краёв ячейки</string>
+    <string name="theme_beige_paper">Бежевая бумага</string>
+    <string name="digit_count_placed">Размещённые</string>
+    <string name="digit_count_remaining">Оставшиеся</string>
+    <string name="updating_puzzle_database">Обновление базы головоломок. Это происходит только один раз после обновления и может занять некоторое время.</string>
+    <string name="clear_filters">Сбросить фильтры</string>
+    <string name="sort_folders_order_added">Порядок добавления</string>
+    <string name="customize_list">Настроить список</string>
+    <string name="show_on_the_list">Показывать в списке</string>
+    <string name="board_thumbnail">Миниатюра поля</string>
+    <string name="difficulty_rating_item">Оценка сложности</string>
+    <string name="puzzle_note_item">Заметка</string>
+    <string name="mistakes_and_hints_item">Ошибки и подсказки</string>
+    <string name="low_contrast_title">Низкая контрастность</string>
+    <string name="low_contrast_colors">Эти цвета пользовательской темы могут плохо читаться, потому что слишком похожи на свой фон:</string>
+    <string name="low_contrast_fix_question">Исправить цвета текста автоматически?</string>
+    <string name="fix_automatically">Исправить автоматически</string>
+    <string name="keep_my_colors">Оставить мои цвета</string>
+    <string name="tutorial_color_button">Нажмите эту кнопку, чтобы раскрашивать ячейки вместо ввода цифр, например чтобы проследить цепочку кандидатов. Раскраску ячеек можно отключить в настройках.</string>
+    <string name="open_folder">Открыть папку</string>
 </resources>

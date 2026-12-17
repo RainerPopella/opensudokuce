@@ -51,7 +51,7 @@
     <string name="tutorial_switch_input_method">Lägg märke till knappen i det nedre högra hörnet. Du kan använda den här knappen för att växla till ett annat inmatningsläge.</string>
     <string name="tutorial_pencil_marks_button">Tryck på knappen med blyertsmarkeringar för att aktivera redigering av cellens blyertsmarkeringar.</string>
     <string name="im_disable_modes_hint">Kom ihåg att du inte behöver använda alla inmatningslägen. Du kan inaktivera vilket som helst av dem i spelinställningarna. Du kan också använda tangentbordet och styrkulan för att styra spelet. Om du vill skriva blyertsmarkeringar med tangentbordet trycker du på siffertangenten tillsammans med alt (primär) eller shift (sekundär, om aktiverad).</string>
-    <string name="help_text">&lt;b&gt;Tangentbordskontroller&lt;/b&gt; Använd styrkulan för att navigera till önskad cell och tryck sedan på en siffra på tangentbordet för att fylla i värdet. Om du vill redigera cellens blyertsanteckning trycker du på siffran med Alt (primära tecken) eller Shift (sekundärt, om aktiverat).\n&lt;b&gt;Inmatningslägen&lt;/b&gt; Du kan växla mellan flera inmatningslägen med hjälp av knappen i skärmens nedre högra hörn. Du kan också inaktivera valfritt inmatningsläge i spelinställningarna, det kommer då att döljas under spelets gång.\n&lt;b&gt;Popup-inmatningsläge&lt;/b&gt; En popup-dialogruta visas när du trycker på cellen. Du kan redigera cellens innehåll med hjälp av dialogrutan.\n&lt;b&gt;Infoga i celltryckläge&lt;/b&gt; Välj valfri tangentknapp genom att trycka på den och tryck sedan bara på en cell där du vill infoga det valda numret.\n&lt;b&gt;Välj i celltryckläge&lt;/b&gt; Knapparna fungerar som ett vanligt numeriskt tangentbord.\nI vilket läge som helst tryck på blyertsanteckningsknappen för att växla mellan redigering av cellens blyertsanteckning.</string>
+    <string name="help_text">&lt;b&gt;Tangentbordskontroller&lt;/b&gt; Gå till en cell med piltangenterna och tryck sedan på en siffra för att fylla i värdet. Om du vill redigera cellens blyertsmarkeringar trycker du på siffran tillsammans med Alt (primära blyertsmarkeringar) eller Skift (sekundära blyertsmarkeringar, om de är aktiverade). Delete, Backsteg, Blanksteg eller 0 tar bort värdet; tillsammans med Alt eller Skift tas blyertsmarkeringarna bort. \n&lt;b&gt;Inmatningslägen&lt;/b&gt; Du kan växla mellan flera inmatningslägen med knappen i skärmens nedre högra hörn. Inmatningslägen som du inte använder kan stängas av i inställningarna. \n&lt;b&gt;Popup-inmatningsläge&lt;/b&gt; När du trycker på en cell visas ett popup-fönster. Där fyller du i cellens värde, blyertsmarkeringar eller färg. \n&lt;b&gt;Infoga i celltryckläge&lt;/b&gt; Välj en siffra på knappsatsen och tryck sedan på de celler där du vill fylla i den. \n&lt;b&gt;Välj i celltryckläge&lt;/b&gt; Välj en cell och tryck sedan på en siffra på knappsatsen för att fylla i den. \n&lt;b&gt;Värden, blyertsmarkeringar och färger&lt;/b&gt; Med knapparna bredvid siffrorna väljer du vad du fyller i: värden, blyertsmarkeringar eller cellfärger.</string>
     <string name="show_hints">Tips för första uppstarten</string>
     <string name="show_hints_summary">Visa tips som vägleder dig genom appkontrollerna.</string>
     <string name="show_time">Visa tid</string>
@@ -66,7 +66,7 @@
     <string name="localization_contributors_label">Översättning</string>
     <string name="old_developers_label">Tidigare utvecklare</string>
     <string name="show_number_totals">Visa totalsummor</string>
-    <string name="show_number_totals_summary">Visar antalet för varje nummer som placerats på tangentbordet.</string>
+    <string name="show_number_totals_summary">Knappsatsen visar hur många av varje siffra som finns på brädet</string>
     <string name="undo_to_checkpoint_confirm">Är du säker på att du vill ångra alla åtgärder sedan den senaste kontrollpunkten?</string>
     <string name="theme_light">Ljus</string>
     <string name="theme_paper_light">Papper Ljus</string>
@@ -78,6 +78,12 @@
     <string name="puzzle_has_no_solution">Det här pusslet har ingen lösning.</string>
     <string name="puzzle_has_multiple_solutions">Detta är ett ogiltigt pussel eftersom det har flera lösningar.</string>
     <string name="puzzle_already_exists">Detta pussel finns redan i mappen %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Vill du lägga till en kopia av det?</string>
+    <string name="some_pasted_puzzles_already_exist">Några av de inklistrade pusslen finns redan</string>
+    <string name="do_you_want_to_add_copies">Vill du lägga till kopior av de som redan finns?</string>
+    <string name="add_copy">Lägg till kopia</string>
+    <string name="add_copies">Lägg till kopior</string>
+    <string name="only_new_puzzles">Bara nya</string>
     <string name="hint_confirm">Detta kommer att fylla i rätt värde för den valda cellen. Vill du fortsätta?</string>
     <string name="copy_from_existing_theme">Kopiera från befintligt tema</string>
     <string name="theme_default">Mörk</string>
@@ -576,7 +582,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Tryck på en cell för att öppna en popup-ratt</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Mät och visa förfluten tid under spelet</string>
     <string name="count_and_display_number_of_incorrect_inputs">Räkna och visa antalet felaktiga inmatningar</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Visa antal återstående siffror under knappsatsen</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Knappsatsen visar hur många av varje siffra som fortfarande saknas</string>
     <string name="skip_title_screen">Hoppa över titelskärmen</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Öppna pusselmapparna direkt när appen startar</string>
     <string name="keep_screen_awake">Håll skärmen tänd</string>
@@ -789,4 +795,23 @@
     <string name="highlight_wrong_values_off_summary">Felaktiga värden markeras inte</string>
     <string name="pencil_marks_title">Blyertsmarkeringar</string>
     <string name="secondary_pencil_marks_summary">Extra blyertsmarkeringar längs cellens kanter</string>
+    <string name="digit_count_placed">Placerade</string>
+    <string name="digit_count_remaining">Återstående</string>
+    <string name="theme_beige_paper">Beige papper</string>
+    <string name="updating_puzzle_database">Pusseldatabasen uppdateras. Det sker bara en gång efter en uppdatering och kan ta en stund.</string>
+    <string name="clear_filters">Rensa filter</string>
+    <string name="sort_folders_order_added">Ordning efter tillägg</string>
+    <string name="customize_list">Anpassa listan</string>
+    <string name="show_on_the_list">Visa i listan</string>
+    <string name="board_thumbnail">Miniatyr av brädet</string>
+    <string name="difficulty_rating_item">Svårighetsgrad</string>
+    <string name="puzzle_note_item">Notering</string>
+    <string name="mistakes_and_hints_item">Misstag och tips</string>
+    <string name="low_contrast_title">Låg kontrast</string>
+    <string name="low_contrast_colors">De här färgerna i det anpassade temat kan vara svåra att läsa eftersom de är för lika sin bakgrund:</string>
+    <string name="low_contrast_fix_question">Vill du att textfärgerna ska åtgärdas automatiskt?</string>
+    <string name="fix_automatically">Åtgärda automatiskt</string>
+    <string name="keep_my_colors">Behåll mina färger</string>
+    <string name="tutorial_color_button">Tryck på den här knappen för att färglägga celler i stället för att ange siffror, till exempel för att följa en kedja av kandidater. Du kan stänga av cellfärgning i inställningarna.</string>
+    <string name="open_folder">Öppna mappen</string>
 </resources>

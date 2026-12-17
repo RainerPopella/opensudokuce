@@ -64,7 +64,7 @@
     <string name="long_tap_tutorial_settings_hint">Це можна вимкнути в Налаштування → Підсвічування однакових значень.</string>
     <string name="got_it">Зрозуміло</string>
     <string name="im_disable_modes_hint">Пам'ятайте, що не обов'язково використовувати всі режими введення. Будь-який із них можна вимкнути в налаштуваннях гри. Керувати грою можна також клавіатурою та трекболом. Щоб вводити позначки з клавіатури, натискайте цифру разом з Alt (основні) або Shift (додаткові, якщо увімкнені).</string>
-    <string name="help_text">&lt;b&gt;Керування з клавіатури&lt;/b&gt; Трекболом перейдіть до потрібної клітинки, а потім натисніть цифру на клавіатурі, щоб ввести значення. Щоб редагувати позначки клітинки, натискайте цифру разом з Alt (основні позначки) або Shift (додаткові, якщо увімкнені). \n&lt;b&gt;Режими введення&lt;/b&gt; Перемикатися між режимами введення можна кнопкою в правому нижньому куті екрана. Будь-який режим введення можна також вимкнути в налаштуваннях гри, тоді він буде прихований під час гри. \n&lt;b&gt;Режим «Спливне вікно»&lt;/b&gt; Після дотику до клітинки з'являється спливне вікно, у якому можна редагувати вміст клітинки. \n&lt;b&gt;Режим «Вставлення дотиком до клітинки»&lt;/b&gt; Виберіть кнопку, натиснувши її, а потім просто торкніться клітинки, у яку хочете вставити вибрану цифру. \n&lt;b&gt;Режим «Вибір дотиком до клітинки»&lt;/b&gt; Кнопки працюють як звичайна цифрова клавіатура. \nУ будь-якому режимі натисніть кнопку позначок, щоб увімкнути або вимкнути редагування позначок клітинки.</string>
+    <string name="help_text">&lt;b&gt;Керування з клавіатури&lt;/b&gt; Перейдіть до клітинки клавішами зі стрілками й натисніть цифру, щоб ввести значення. Щоб редагувати позначки клітинки, натисніть цифру разом з Alt (основні позначки) або Shift (додаткові позначки, якщо увімкнені). Delete, Backspace, пробіл або 0 видаляє значення, а разом з Alt або Shift — позначки. \n&lt;b&gt;Режими введення&lt;/b&gt; Перемикати режими введення можна кнопкою в правому нижньому куті екрана. Непотрібні режими введення можна вимкнути в налаштуваннях. \n&lt;b&gt;Режим «Спливне вікно»&lt;/b&gt; Після дотику до клітинки з'являється спливне вікно. У ньому можна ввести значення, позначки або колір клітинки. \n&lt;b&gt;Режим «Вставлення дотиком до клітинки»&lt;/b&gt; Виберіть цифру на клавіатурі, а потім торкайтеся клітинок, у які хочете її вставити. \n&lt;b&gt;Режим «Вибір дотиком до клітинки»&lt;/b&gt; Виберіть клітинку, а потім торкніться цифри на клавіатурі, щоб ввести її. \n&lt;b&gt;Значення, позначки та кольори&lt;/b&gt; Кнопки поруч із цифрами визначають, що ви вводите: значення, позначки або кольори клітинок.</string>
     <string name="show_hints">Підказки під час першого запуску</string>
     <string name="show_hints_summary">Показувати підказки, що знайомлять з елементами керування програми.</string>
     <string name="show_time">Показувати таймер гри</string>
@@ -78,7 +78,7 @@
     <string name="view_full_changelog_online">Повний список змін онлайн</string>
     <string name="ok">OK</string>
     <string name="show_number_totals">Показувати кількість цифр</string>
-    <string name="show_number_totals_summary">Показує на клавіатурі, скільки разів розміщено кожну цифру.</string>
+    <string name="show_number_totals_summary">Клавіатура показує, скільки разів кожна цифра стоїть на полі</string>
     <string name="undo_to_checkpoint_confirm">Ви впевнені, що хочете скасувати всі дії після останньої контрольної точки?</string>
     <string name="theme_light">Світла</string>
     <string name="theme_paper_light">Світлий папір</string>
@@ -94,6 +94,12 @@
     <string name="puzzle_has_no_solution">Цей пазл не має розв'язку.</string>
     <string name="puzzle_has_multiple_solutions">Це некоректний пазл, бо він має кілька розв'язків.</string>
     <string name="puzzle_already_exists">Цей пазл уже є в папці %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Додати його копію?</string>
+    <string name="some_pasted_puzzles_already_exist">Деякі з вставлених головоломок уже існують</string>
+    <string name="do_you_want_to_add_copies">Додати копії тих, що вже існують?</string>
+    <string name="add_copy">Додати копію</string>
+    <string name="add_copies">Додати копії</string>
+    <string name="only_new_puzzles">Лише нові</string>
     <string name="do_you_want_to_save_anyway">Все одно зберегти його?</string>
     <string name="hint_confirm">Буде вписано правильне значення у вибрану клітинку. Продовжити?</string>
     <string name="overwrite_confirmation">У цій клітинці вже є значення. Перезаписати його?</string>
@@ -553,7 +559,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">Відстежувати й показувати витрачений час під час гри</string>
     <string name="show_mistake_counter_2">Показувати лічильник помилок</string>
     <string name="count_and_display_number_of_incorrect_inputs">Рахувати й показувати кількість неправильних введень</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Показувати кількість цифр, що залишилися, під клавіатурою</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Клавіатура показує, скільки кожної цифри ще бракує</string>
     <string name="skip_title_screen">Пропускати титульний екран</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Відкривати папки з пазлами одразу під час запуску програми</string>
     <string name="keep_screen_awake">Не вимикати екран</string>
@@ -795,4 +801,23 @@
     <string name="pencil_marks_title">Позначки</string>
     <string name="secondary_pencil_marks_summary">Додаткові позначки вздовж країв клітинки</string>
     <string name="tutorial_switch_input_method">Зверніть увагу на кнопку в правому нижньому куті. За її допомогою можна перемкнутися на інший режим введення.</string>
+    <string name="digit_count_placed">Розміщені</string>
+    <string name="digit_count_remaining">Залишилися</string>
+    <string name="theme_beige_paper">Бежевий папір</string>
+    <string name="updating_puzzle_database">Оновлення бази головоломок. Це відбувається лише один раз після оновлення й може тривати деякий час.</string>
+    <string name="clear_filters">Скинути фільтри</string>
+    <string name="sort_folders_order_added">Порядок додавання</string>
+    <string name="customize_list">Налаштувати список</string>
+    <string name="show_on_the_list">Показувати у списку</string>
+    <string name="board_thumbnail">Мініатюра поля</string>
+    <string name="difficulty_rating_item">Оцінка складності</string>
+    <string name="puzzle_note_item">Нотатка</string>
+    <string name="mistakes_and_hints_item">Помилки та підказки</string>
+    <string name="low_contrast_title">Низька контрастність</string>
+    <string name="low_contrast_colors">Ці кольори власної теми може бути важко читати, бо вони надто схожі на своє тло:</string>
+    <string name="low_contrast_fix_question">Виправити кольори тексту автоматично?</string>
+    <string name="fix_automatically">Виправити автоматично</string>
+    <string name="keep_my_colors">Залишити мої кольори</string>
+    <string name="tutorial_color_button">Торкніться цієї кнопки, щоб розфарбовувати клітинки замість введення цифр, наприклад щоб простежити ланцюжок кандидатів. Розфарбовування клітинок можна вимкнути в налаштуваннях.</string>
+    <string name="open_folder">Відкрити папку</string>
 </resources>

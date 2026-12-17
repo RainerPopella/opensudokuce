@@ -117,6 +117,12 @@
     <string name="import_strategy_sync">Synkronisoi: käytä kopioidaksesi pulmia, edistystä ja historiaa</string>
     <string name="puzzle_has_multiple_solutions">Pulma on epäkelpo, koska sillä on monta ratkaisua.</string>
     <string name="puzzle_already_exists">Pulma löytyy jo kansiosta %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Haluatko lisätä siitä kopion?</string>
+    <string name="some_pasted_puzzles_already_exist">Osa liitetyistä ristikoista on jo olemassa</string>
+    <string name="do_you_want_to_add_copies">Haluatko lisätä kopiot jo olemassa olevista?</string>
+    <string name="add_copy">Lisää kopio</string>
+    <string name="add_copies">Lisää kopiot</string>
+    <string name="only_new_puzzles">Vain uudet</string>
     <string name="theme_default">Tumma</string>
     <string name="do_you_want_to_save_anyway">Haluatko tallentaa siitä huolimatta?</string>
     <string name="theme_amethyst">Ametisti</string>
@@ -154,9 +160,9 @@
     <string name="hint_strategy_fish_basic_6n">Valas</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ PerusSetti ➠ %1$s</string>
     <string name="hint_strategy_turbot_crane_row">⊞ Rivi ➠ %1$s ➠ %2$s</string>
-    <string name="show_number_totals_summary">Näyttää syötettyjen numeroiden määrän näppäimistössä.</string>
+    <string name="show_number_totals_summary">Näppäimistö näyttää, montako kutakin numeroa ruudukossa on</string>
     <string name="hint_strategy_turbot_skyscraper">Turbot - Pilvenpiirtäjä</string>
-    <string name="help_text">&lt;b&gt;Näppäimistöohje&lt;/b&gt; Käytä hiirtä navigoidaksesi haluttuun soluun ja paina sitten numeroa näppäimistöllä syöttääksesi arvon. Jos haluat tehdä apumerkinnän, paina numeron kanssa Alt-näppäintä (ensisijaiselle merkinnälle) tai Shift-näppäintä (toissijaiselle merkinnälle, jos käytössä).\n&lt;b&gt;Syöttötilat&lt;/b&gt; Voit vaihtaa useiden syöttötilojen välillä käyttäen näytön oikeassa alakulmassa olevaa painiketta. Voit myös poistaa minkä tahansa syöttötilan käytöstä pelin asetuksista, ja se piilotetaan pelin ajaksi.\n&lt;b&gt;Ikkuna-syöttötila&lt;/b&gt; Ikkuna avautuu joka kerta, kun napautat solua. Voit muokata solun sisältöä käyttäen ilmestyvää dialogia.\n&lt;b&gt;Sijoita solun napautuksella -syöttötila&lt;/b&gt; Valitse ensin numero painamalla ja sijoita se sitten kohdesoluun napauttamalla sitä.\n&lt;b&gt;Valitse solu ja syötä -syöttötila&lt;/b&gt; Painikkeet toimivat kuten normaalissa näppäimistössä.\nPaina kynäpainikkeita missä tahansa syöttötilassa käyttääksesi tai poistaaksesi käytöstä apumerkintöjen muokkaustilan.</string>
+    <string name="help_text">&lt;b&gt;Näppäimistöohje&lt;/b&gt; Siirry soluun nuolinäppäimillä ja syötä arvo painamalla numeroa. Muokkaa solun apumerkintöjä painamalla numeroa yhdessä Alt-näppäimen (ensisijaiset apumerkinnät) tai Shift-näppäimen (toissijaiset apumerkinnät, jos käytössä) kanssa. Delete, askelpalautin, välilyönti tai 0 tyhjentää arvon; yhdessä Alt- tai Shift-näppäimen kanssa se tyhjentää apumerkinnät. \n&lt;b&gt;Syöttötilat&lt;/b&gt; Voit vaihtaa syöttötilaa näytön oikean alakulman painikkeella. Voit poistaa asetuksissa käytöstä syöttötilat, joita et tarvitse. \n&lt;b&gt;Ikkuna-syöttötila&lt;/b&gt; Solun napautus avaa ikkunan, jossa voit syöttää solun arvon, apumerkinnät tai värin. \n&lt;b&gt;Sijoita solun napautuksella -syöttötila&lt;/b&gt; Valitse numero näppäimistöltä ja napauta sitten soluja, joihin haluat syöttää sen. \n&lt;b&gt;Valitse solu ja syötä -syöttötila&lt;/b&gt; Valitse solu ja napauta sitten näppäimistön numeroa, jonka haluat syöttää siihen. \n&lt;b&gt;Arvot, apumerkinnät ja värit&lt;/b&gt; Numeroiden vieressä olevilla painikkeilla valitset, mitä syötät: arvoja, apumerkintöjä tai solujen värejä.</string>
     <string name="full_change_log">Muutoslokin koko version edellisille versioille saatavilla CHANGELOG.md -tiedostossa internetissä:</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Laatikko ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_empty_rectangle">Tyhjä Suorakulmio</string>
@@ -572,7 +578,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Napauta solua avataksesi valintaikkunan</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Seuraa ja näytä kulunut aika pelin aikana</string>
     <string name="count_and_display_number_of_incorrect_inputs">Laske ja näytä väärien syötteiden määrä</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Näytä jäljellä olevien numeroiden määrät näppäimistön alla</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Näppäimistö näyttää, montako kutakin numeroa vielä puuttuu</string>
     <string name="skip_title_screen">Ohita otsikkonäyttö</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Avaa pulmakansiot suoraan sovelluksen käynnistyessä</string>
     <string name="keep_screen_awake">Pidä näyttö päällä</string>
@@ -788,4 +794,23 @@
     <string name="highlight_wrong_values_off_summary">Vääriä numeroita ei korosteta</string>
     <string name="pencil_marks_title">Apumerkinnät</string>
     <string name="secondary_pencil_marks_summary">Lisäapumerkinnät solun reunoilla</string>
+    <string name="digit_count_placed">Asetetut</string>
+    <string name="digit_count_remaining">Jäljellä</string>
+    <string name="theme_beige_paper">Beige paperi</string>
+    <string name="updating_puzzle_database">Päivitetään ristikkotietokantaa. Tämä tehdään vain kerran päivityksen jälkeen ja voi kestää hetken.</string>
+    <string name="clear_filters">Tyhjennä suodattimet</string>
+    <string name="sort_folders_order_added">Lisäysjärjestys</string>
+    <string name="customize_list">Mukauta luetteloa</string>
+    <string name="show_on_the_list">Näytä luettelossa</string>
+    <string name="board_thumbnail">Ruudukon pikkukuva</string>
+    <string name="difficulty_rating_item">Vaikeusarvio</string>
+    <string name="puzzle_note_item">Muistiinpano</string>
+    <string name="mistakes_and_hints_item">Virheet ja vinkit</string>
+    <string name="low_contrast_title">Heikko kontrasti</string>
+    <string name="low_contrast_colors">Näitä mukautetun teeman värejä voi olla vaikea lukea, koska ne muistuttavat liikaa taustaansa:</string>
+    <string name="low_contrast_fix_question">Haluatko, että tekstin värit korjataan automaattisesti?</string>
+    <string name="fix_automatically">Korjaa automaattisesti</string>
+    <string name="keep_my_colors">Säilytä omat värini</string>
+    <string name="tutorial_color_button">Napauta tätä painiketta, kun haluat värittää ruutuja numeroiden syöttämisen sijaan, esimerkiksi seurataksesi ehdokkaiden ketjua. Voit poistaa värityksen käytöstä asetuksissa.</string>
+    <string name="open_folder">Avaa kansio</string>
 </resources>

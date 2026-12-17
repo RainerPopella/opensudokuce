@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">Sağ alt köşedeki düğmeye dikkat edin. Bu düğmeyi kullanarak başka bir giriş kipine geçebilirsiniz.</string>
     <string name="tutorial_pencil_marks_button">Hücredeki not işaretlerini düzenlemek için not düğmesine basın.</string>
     <string name="im_disable_modes_hint">Lütfen tüm giriş kiplerini kullanmak zorunda olmadığınızı unutmayın. Oyun ayarlarından herhangi birini devre dışı bırakabilirsiniz. Oyunu kontrol etmek için klavyeyi ve iztopu'nu(trackball) da kullanabilirsiniz. Klavyeyi kullanarak not girmek istiyorsanız, Alt (birincil) veya Shift (ikincil, etkinse) ile birlikte bir rakama basın.</string>
-    <string name="help_text">&lt;b&gt;Klavye Kontrolleri&lt;/b&gt; İstediğiniz hücreye gitmek için iztopu'nu(trackball) kullanın ve ardından değeri girmek için klavyede bir rakama basın. Hücrenin notunu düzenlemek istiyorsanız, Alt (birincil işaretler) veya Shift (ikincil, etkinse) ile birlikte sayıya basın.\n&lt;b&gt;Giriş Kipleri&lt;/b&gt; Ekranın sağ alt köşesindeki düğmeyi kullanarak çeşitli giriş kipleri arasında geçiş yapabilirsiniz. Ayrıca oyun ayarlarında herhangi bir giriş kipini devre dışı bırakabilirsiniz, bu durumda oyun sırasında gizlenecektir.\n&lt;b&gt;Açılır Pencere Giriş Kipi&lt;/b&gt; Hücreye dokunduğunuzda bir açılır pencere iletişim kutusu gösterilir. Hücrenin içeriğini iletişim kutusunu kullanarak düzenleyebilirsiniz.\n&lt;b&gt;Hücreye Dokunarak Ekleme Kipi&lt;/b&gt; Herhangi bir tuşa basarak seçin, ardından seçilen sayının eklenmesini istediğiniz hücreye dokunun.\n&lt;b&gt;Hücreye Dokunarak Seçme Kipi&lt;/b&gt; Düğmeler standart bir sayısal klavye gibi davranır.\nHerhangi bir kipte, hücrenin kalem işareti düzenlemesini açıp kapatmak için kalem işaretleri düğmesine basın.</string>
+    <string name="help_text">&lt;b&gt;Klavye Kontrolleri&lt;/b&gt; Ok tuşlarıyla bir hücreye gidin, ardından değeri girmek için bir rakama basın. Hücrenin kalem işaretlerini düzenlemek için rakama Alt (birincil kalem işaretleri) veya Shift (etkinse ikincil kalem işaretleri) ile birlikte basın. Delete, Backspace, Boşluk veya 0 değeri siler; Alt veya Shift ile birlikte kalem işaretlerini siler. \n&lt;b&gt;Giriş Kipleri&lt;/b&gt; Ekranın sağ alt köşesindeki düğmeyle giriş kipleri arasında geçiş yapabilirsiniz. Kullanmadığınız giriş kiplerini ayarlardan kapatabilirsiniz. \n&lt;b&gt;Açılır Pencere Giriş Kipi&lt;/b&gt; Hücreye dokunduğunuzda bir açılır pencere görünür. Hücrenin değerini, kalem işaretlerini veya rengini girmek için bunu kullanın. \n&lt;b&gt;Hücreye Dokunarak Ekleme Kipi&lt;/b&gt; Tuş takımında bir rakam seçin, ardından onu girmek istediğiniz hücrelere dokunun. \n&lt;b&gt;Hücreye Dokunarak Seçme Kipi&lt;/b&gt; Bir hücre seçin, ardından girmek için tuş takımında bir rakama dokunun. \n&lt;b&gt;Değerler, kalem işaretleri ve renkler&lt;/b&gt; Rakamların yanındaki düğmeler ne girdiğinizi belirler: değerler, kalem işaretleri veya hücre renkleri.</string>
     <string name="show_hints">Başlangıç ipuçları</string>
     <string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
     <string name="show_time">Süreyi göster</string>
@@ -65,7 +65,7 @@
     <string name="unknown_export_error">Bulmacalar dışa aktarılırken bilinmeyen bir hata oluştu</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Yerleştirilen Rakam Sayısı</string>
-    <string name="show_number_totals_summary">Rakamların kaçar defa yerleştirildiğini gösterir.</string>
+    <string name="show_number_totals_summary">Tuş takımı, her rakamdan tahtada kaç tane olduğunu gösterir</string>
     <string name="undo_to_checkpoint_confirm">Son kontrol noktasından bu yana yapılan tüm işlemleri geri almak istediğinizden emin misiniz?</string>
     <string name="theme_light">Aydınlık</string>
     <string name="theme_paper_light">Kâğıt Parlaklığı</string>
@@ -77,6 +77,12 @@
     <string name="puzzle_has_no_solution">Bu bulmacanın çözümü yok.</string>
     <string name="puzzle_has_multiple_solutions">Bu, birden fazla çözümü olduğu için geçersiz bir bulmacadır.</string>
     <string name="puzzle_already_exists">Bu bulmaca zaten %1$s klasöründe mevcut.</string>
+    <string name="do_you_want_to_add_a_copy">Bir kopyasını eklemek ister misiniz?</string>
+    <string name="some_pasted_puzzles_already_exist">Yapıştırılan bulmacaların bazıları zaten var</string>
+    <string name="do_you_want_to_add_copies">Var olanların kopyalarını eklemek ister misiniz?</string>
+    <string name="add_copy">Kopya Ekle</string>
+    <string name="add_copies">Kopyaları Ekle</string>
+    <string name="only_new_puzzles">Yalnızca Yeniler</string>
     <string name="hint_confirm">Bu işlem, seçilen hücre için doğru değeri otomatik olarak dolduracaktır. Devam etmek istiyor musunuz?</string>
     <string name="copy_from_existing_theme">Mevcut temadan kopyala</string>
     <string name="theme_default">Koyu</string>
@@ -574,7 +580,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Dairesel/açılır seçiciyi açmak için bir hücreye dokunun</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Oyun sırasında geçen süreyi ölç ve göster</string>
     <string name="count_and_display_number_of_incorrect_inputs">Yanlış girişlerin sayısını say ve göster</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Kalan rakam sayılarını tuş takımının altında göster</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Tuş takımı, her rakamdan kaç tane eksik olduğunu gösterir</string>
     <string name="skip_title_screen">Başlık Ekranını Atla</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Uygulama açılışında doğrudan bulmaca klasörlerini aç</string>
     <string name="keep_screen_awake">Ekranı Açık Tut</string>
@@ -789,4 +795,23 @@
     <string name="highlight_wrong_values_off_summary">Yanlış değerler vurgulanmaz</string>
     <string name="pencil_marks_title">Kalem İşaretleri</string>
     <string name="secondary_pencil_marks_summary">Hücre kenarları boyunca ek kalem işaretleri</string>
+    <string name="digit_count_placed">Yerleştirilen</string>
+    <string name="digit_count_remaining">Kalan</string>
+    <string name="theme_beige_paper">Bej Kâğıt</string>
+    <string name="updating_puzzle_database">Bulmaca veritabanı güncelleniyor. Bu, güncellemeden sonra yalnızca bir kez olur ve biraz sürebilir.</string>
+    <string name="clear_filters">Filtreleri Temizle</string>
+    <string name="sort_folders_order_added">Eklenme sırası</string>
+    <string name="customize_list">Listeyi Özelleştir</string>
+    <string name="show_on_the_list">Listede Göster</string>
+    <string name="board_thumbnail">Tahta Küçük Resmi</string>
+    <string name="difficulty_rating_item">Zorluk Değerlendirmesi</string>
+    <string name="puzzle_note_item">Not</string>
+    <string name="mistakes_and_hints_item">Hatalar ve İpuçları</string>
+    <string name="low_contrast_title">Düşük Kontrast</string>
+    <string name="low_contrast_colors">Bu özel tema renkleri arka planlarına çok benzediği için zor okunabilir:</string>
+    <string name="low_contrast_fix_question">Metin renklerinin otomatik olarak düzeltilmesini ister misiniz?</string>
+    <string name="fix_automatically">Otomatik Düzelt</string>
+    <string name="keep_my_colors">Renklerimi Koru</string>
+    <string name="tutorial_color_button">Rakam girmek yerine hücreleri renklendirmek için bu düğmeye dokunun; örneğin bir aday zincirini takip etmek için. Hücre renklendirmeyi Seçenekler'den kapatabilirsiniz.</string>
+    <string name="open_folder">Klasörü aç</string>
 </resources>

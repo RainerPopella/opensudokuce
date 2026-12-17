@@ -54,6 +54,12 @@
     <string name="puzzle_has_no_solution">Aquest puzle no té solució.</string>
     <string name="puzzle_has_multiple_solutions">Això és un puzle no vàlid perquè té múltiples solucions.</string>
     <string name="puzzle_already_exists">Aquest puzle ja existeix a la carpeta %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Vols afegir-ne una còpia?</string>
+    <string name="some_pasted_puzzles_already_exist">Alguns dels sudokus enganxats ja existeixen</string>
+    <string name="do_you_want_to_add_copies">Vols afegir còpies dels que ja existeixen?</string>
+    <string name="add_copy">Afegeix una còpia</string>
+    <string name="add_copies">Afegeix còpies</string>
+    <string name="only_new_puzzles">Només els nous</string>
     <string name="do_you_want_to_save_anyway">Voleu desar-lo igualment?</string>
     <string name="copy_from_existing_theme">Copia d'un tema existent</string>
     <string name="theme_espresso">Cafè exprès</string>
@@ -138,7 +144,7 @@
     <string name="tutorial_pencil_marks_button">Premeu el botó d'anotacions per a habilitar l'edició de les anotacions de la cel·la.</string>
     <string name="im_disable_modes_hint">Recordeu que no heu d'utilitzar tots els modes d'entrada. Podeu desactivar-ne qualsevol a la configuració del joc. També podeu usar el teclat i el ratolí de bola per a controlar el joc. Si voleu introduir anotacions amb el teclat, premeu el número amb Alt (primari) o Maj (secundari, si està activat).</string>
     <string name="unknown_export_error">S'ha produït un error desconegut en exportar puzles</string>
-    <string name="show_number_totals_summary">Mostra el total de vegades que s'ha col·locat cada nombre en el teclat.</string>
+    <string name="show_number_totals_summary">El teclat mostra quantes vegades apareix cada xifra al tauler</string>
     <string name="undo_to_checkpoint_confirm">Esteu segur de voler desfer totes les accions des de l'últim punt de control?</string>
     <string name="hint_confirm">Això trobarà el valor correcte de la cel·la seleccionada. Voleu continuar?</string>
     <string name="theme_latte">Llet de caramel</string>
@@ -174,7 +180,7 @@
     <string name="import_strategy_clean_name">Neta</string>
     <string name="import_strategy_sync">Sincronitza: usa per a clonar puzles, estat de progrés i historial</string>
     <string name="xmas_challenge">🎄🎅Repte de Nadal🎅🎄</string>
-    <string name="help_text">&lt;b&gt;Controls de teclat&lt;/b&gt; Useu el ratolí de bola per a navegar a la cel·la desitjada i després premeu un número al teclat per a omplir el valor. Si voleu editar l'anotació de la cel·la, premeu el número amb Alt (marca primària) o Maj (secundària, si està activada). \n&lt;b&gt;Modes d'entrada&lt;/b&gt; Podeu canviar entre diversos modes d'entrada usant el botó a la cantonada inferior dreta de la pantalla. També podeu desactivar qualsevol mode d'entrada a la configuració del joc, que s'ocultarà durant el joc. \n&lt;b&gt;Mode d'entrada emergent&lt;/b&gt; Es mostra un diàleg emergent quan toqueu la cel·la. Podeu editar-ne el contingut usant el diàleg. \n&lt;b&gt;Mode d'inserció en tocar la cel·la&lt;/b&gt; Seleccioneu qualsevol botó de tecla prement-lo, i després simplement premeu sobre una cel·la en la qual voleu que s'insereixi el número seleccionat. \n&lt;b&gt;Mode de selecció en tocar la cel·la&lt;/b&gt; Els botons actuen com un teclat numèric estàndard. \nEn qualsevol mode, premeu el botó d'anotacions per a canviar l'edició de les anotacions de la cel·la.</string>
+    <string name="help_text">&lt;b&gt;Controls de teclat&lt;/b&gt; Useu les tecles de fletxa per a anar a una cel·la i després premeu un número per a introduir el valor. Per a editar les anotacions de la cel·la, premeu el número amb Alt (anotacions primàries) o Maj (anotacions secundàries, si estan activades). Supr, Retrocés, Espai o 0 esborra el valor; amb Alt o Maj esborra les anotacions. \n&lt;b&gt;Modes d'entrada&lt;/b&gt; Podeu canviar entre diversos modes d'entrada amb el botó de la cantonada inferior dreta de la pantalla. Podeu desactivar a la configuració els modes d'entrada que no utilitzeu. \n&lt;b&gt;Mode d'entrada emergent&lt;/b&gt; En tocar la cel·la es mostra un diàleg emergent. Feu-lo servir per a introduir el valor, les anotacions o el color de la cel·la. \n&lt;b&gt;Mode d'inserció en tocar la cel·la&lt;/b&gt; Seleccioneu un número al teclat numèric i després toqueu les cel·les on el voleu introduir. \n&lt;b&gt;Mode de selecció en tocar la cel·la&lt;/b&gt; Seleccioneu una cel·la i després toqueu un número al teclat numèric per a introduir-lo. \n&lt;b&gt;Valors, anotacions i colors&lt;/b&gt; Els botons del costat dels números trien què introduïu: valors, anotacions o colors de cel·la.</string>
     <string name="resume_puzzle">Reprèn</string>
 
     <string name="cell_border_2">Vora de la cel·la</string>
@@ -566,7 +572,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Toqueu una cel·la per a obrir el selector radial emergent</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Compta i mostra el temps transcorregut durant el joc</string>
     <string name="count_and_display_number_of_incorrect_inputs">Compta i mostra el nombre d'entrades incorrectes</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Mostra el nombre de xifres restants sota el teclat</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">El teclat mostra quantes en falten de cada xifra</string>
     <string name="skip_title_screen">Omet la pantalla de títol</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Obre les carpetes de puzles directament en iniciar l'aplicació</string>
     <string name="keep_screen_awake">Mantén la pantalla encesa</string>
@@ -786,4 +792,23 @@
     <string name="highlight_wrong_values_off_summary">Els valors incorrectes no es ressalten</string>
     <string name="pencil_marks_title">Anotacions</string>
     <string name="secondary_pencil_marks_summary">Anotacions addicionals al llarg de les vores de la cel·la</string>
+    <string name="digit_count_placed">Col·locades</string>
+    <string name="digit_count_remaining">Restants</string>
+    <string name="theme_beige_paper">Paper beix</string>
+    <string name="updating_puzzle_database">S'està actualitzant la base de dades de trencaclosques. Això només passa una vegada després d'una actualització i pot trigar una mica.</string>
+    <string name="clear_filters">Esborra els filtres</string>
+    <string name="sort_folders_order_added">Ordre d'addició</string>
+    <string name="customize_list">Personalitza la llista</string>
+    <string name="show_on_the_list">Mostra a la llista</string>
+    <string name="board_thumbnail">Miniatura del tauler</string>
+    <string name="difficulty_rating_item">Valoració de la dificultat</string>
+    <string name="puzzle_note_item">Nota</string>
+    <string name="mistakes_and_hints_item">Errors i pistes</string>
+    <string name="low_contrast_title">Contrast baix</string>
+    <string name="low_contrast_colors">Aquests colors del tema personalitzat poden ser difícils de llegir perquè s'assemblen massa al seu fons:</string>
+    <string name="low_contrast_fix_question">Voleu que els colors del text es corregeixin automàticament?</string>
+    <string name="fix_automatically">Corregeix automàticament</string>
+    <string name="keep_my_colors">Conserva els meus colors</string>
+    <string name="tutorial_color_button">Toqueu aquest botó per acolorir cel·les en lloc d'introduir nombres, per exemple per seguir una cadena de candidats. Podeu desactivar l'acoloriment de cel·les a la configuració.</string>
+    <string name="open_folder">Obre la carpeta</string>
 </resources>

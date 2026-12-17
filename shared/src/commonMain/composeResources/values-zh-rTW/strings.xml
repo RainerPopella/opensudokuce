@@ -27,7 +27,7 @@
     <string name="import_title">匯入</string>
     <string name="unknown_export_error">匯出謎題時發生未知錯誤</string>
     <string name="show_number_totals">顯示數字總數</string>
-    <string name="show_number_totals_summary">顯示每個數字的計數。</string>
+    <string name="show_number_totals_summary">數字鍵盤顯示每個數字在棋盤上的數量</string>
     <string name="undo_to_checkpoint_confirm">你確定要復原所有上個檢查點後的動作嗎？</string>
     <string name="theme_light">淺色</string>
     <string name="puzzle_has_no_solution">此謎題無解。</string>
@@ -63,7 +63,13 @@
     <string name="light_theme_colors_title">自訂佈景主題顏色</string>
     <string name="used_solver">你使用了求解器看解法！</string>
     <string name="puzzle_already_exists">此謎題已存在於 %1$s 資料夾。</string>
-    <string name="do_you_want_to_save_anyway">如果你仍然想要儲存，請按確定。</string>
+    <string name="do_you_want_to_add_a_copy">是否新增一個副本？</string>
+    <string name="some_pasted_puzzles_already_exist">部分貼上的謎題已存在</string>
+    <string name="do_you_want_to_add_copies">是否為已存在的謎題新增副本？</string>
+    <string name="add_copy">新增副本</string>
+    <string name="add_copies">新增副本</string>
+    <string name="only_new_puzzles">僅新謎題</string>
+    <string name="do_you_want_to_save_anyway">仍要儲存嗎？</string>
     <string name="no_mistakes_found">此謎題還是可解，沒有找到錯誤。</string>
     <string name="copy_from_existing_theme">從已存在的佈景主題複製</string>
     <string name="folder_name">資料夾名稱</string>
@@ -92,7 +98,7 @@
     <string name="import_strategy_sync">同步：使用這個策略鏡像謎題、進度和記錄</string>
     <string name="import_strategy_sync_name">同步</string>
     <string name="popup">彈出視窗</string>
-    <string name="help_text">&lt;b&gt;鍵盤控制&lt;/b&gt; 使用軌跡球導航到所需的格子，然後按鍵盤上的數字鍵填入值。 如果你想編輯格子的鉛筆標記，按住 alt 或 shift 鍵的同時按下數字鍵。\n&lt;b&gt;輸入模式&lt;/b&gt; 你可以用螢幕右下角的按鈕在幾種輸入模式間切換。 你也可以在遊戲設定中停用任何輸入模式，它會在遊戲中隱藏。\n&lt;b&gt;彈出視窗輸入模式&lt;/b&gt; 點按格子時會顯示彈出對話框。 你可以用這個對話框編輯格子的內容。\n&lt;b&gt;點按格子輸入模式&lt;/b&gt; 按下任意數字按鈕， 然後點按你想用選擇的數字輸入的格子。\n&lt;b&gt;點按格子選取模式&lt;/b&gt; 按鈕作為標準的數字鍵盤。\n在任何模式中，可按下&lt;i&gt;中間&lt;/i&gt;或&lt;i&gt;角落&lt;/i&gt;鉛筆標記按鈕開關格子的鉛筆標記編輯。</string>
+    <string name="help_text">&lt;b&gt;鍵盤控制&lt;/b&gt; 使用方向鍵移動到格子，然後按數字鍵填入值。若要編輯格子的鉛筆標記，請按住 Alt（主要鉛筆標記）或 Shift（次要鉛筆標記，如已啟用）的同時按下數字鍵。按 Delete、Backspace、空白鍵或 0 可清除值；同時按住 Alt 或 Shift 則清除鉛筆標記。 \n&lt;b&gt;輸入模式&lt;/b&gt; 你可以使用螢幕右下角的按鈕切換輸入模式。不使用的輸入模式可以在設定中關閉。 \n&lt;b&gt;彈出視窗輸入模式&lt;/b&gt; 點按格子時會顯示彈出視窗，可在其中輸入格子的值、鉛筆標記或顏色。 \n&lt;b&gt;點按格子輸入模式&lt;/b&gt; 先在鍵盤上選擇一個數字，然後點按要填入該數字的格子。 \n&lt;b&gt;點按格子選取模式&lt;/b&gt; 先選擇一個格子，然後點按鍵盤上的數字將其填入。 \n&lt;b&gt;值、鉛筆標記和顏色&lt;/b&gt; 數字旁邊的按鈕用來選擇輸入的內容：值、鉛筆標記或格子顏色。</string>
     <string name="import_strategy_no_duplicates_name">沒有重複</string>
     <string name="import_strategy_clean">乾淨：匯入沒有進度和記錄的謎題</string>
     <string name="theme_graph_paper_light">淺色方格紙</string>
@@ -561,7 +567,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">點按格子以開啟環形/彈出式轉盤</string>
     <string name="track_and_show_elapsed_time_during_gameplay">遊戲中記錄並顯示經過時間</string>
     <string name="count_and_display_number_of_incorrect_inputs">計算並顯示錯誤輸入的次數</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">在數字鍵盤下方顯示各數字的剩餘數量</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">數字鍵盤顯示每個數字還缺少的數量</string>
     <string name="skip_title_screen">略過標題畫面</string>
     <string name="open_puzzle_folders_directly_on_application_launch">啟動應用程式時直接開啟謎題資料夾</string>
     <string name="keep_screen_awake">保持螢幕開啟</string>
@@ -779,4 +785,23 @@
     <string name="pencil_marks_title">鉛筆標記</string>
     <string name="secondary_pencil_marks_summary">沿著格子邊緣的額外鉛筆標記</string>
     <string name="tutorial_switch_input_method">請注意右下角的按鈕。你可以用它切換到其他輸入模式。</string>
+    <string name="digit_count_placed">已填</string>
+    <string name="digit_count_remaining">剩餘</string>
+    <string name="theme_beige_paper">米色紙</string>
+    <string name="updating_puzzle_database">正在更新謎題資料庫。此動作只會在更新後進行一次，可能需要一些時間。</string>
+    <string name="clear_filters">清除篩選</string>
+    <string name="sort_folders_order_added">加入順序</string>
+    <string name="customize_list">自訂清單</string>
+    <string name="show_on_the_list">在清單中顯示</string>
+    <string name="board_thumbnail">棋盤縮圖</string>
+    <string name="difficulty_rating_item">難度評級</string>
+    <string name="puzzle_note_item">筆記</string>
+    <string name="mistakes_and_hints_item">錯誤和提示</string>
+    <string name="low_contrast_title">對比度低</string>
+    <string name="low_contrast_colors">以下自訂主題顏色與其背景過於接近，可能難以辨識：</string>
+    <string name="low_contrast_fix_question">是否自動修正文字顏色？</string>
+    <string name="fix_automatically">自動修正</string>
+    <string name="keep_my_colors">保留我的顏色</string>
+    <string name="tutorial_color_button">點按此按鈕可為格子著色而不是輸入數字，例如用來追蹤候選數鏈。您可以在設定中關閉格子著色。</string>
+    <string name="open_folder">開啟資料夾</string>
 </resources>

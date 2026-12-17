@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">Ikusi behe-eskuin izkineko botoia. Botoi hau beste sarrera modu batera aldatzeko erabil dezakezu.</string>
     <string name="tutorial_pencil_marks_button">Sakatu &lt;i&gt;Arkatz&lt;/i&gt; botoia gelaxketan oharrak gehitzeko.</string>
     <string name="im_disable_modes_hint">Gogoan izan ez dituzula sarrera modu guztiak zertan erabili. Haietako edozein desgaitu dezakezu jolasaren ezarpenetan. Teklatua eta kontrol-bola ere erabil ditzakezu jolasa kontrolatzeko. Teklatua erabiliz oharrik sartu nahi baduzu, sakatu zenbakia Alt edo Maius botoiekin batera.</string>
-    <string name="help_text">&lt;b&gt;Teklatuaren kontrolak&lt;/b&gt; Erabili kontrol-bola nahi duzun gelaxkara joateko eta gero sakatu zenbakia teklatuan balioa txertatzeko. Gelaxkako oharra editatu nahi baduzu, sakatu zenbakia Alt edo Maius botoiekin batera.\n&lt;b&gt;Sarrera moduak&lt;/b&gt; Sarrera modua aldatzeko erabili behe-eskuin izkineko botoia. Edozein sarrera modu desgaitu dezakezu jolasaren ezarpenetan - guztiz ezkutatuko da.\n&lt;b&gt;Leihotxo sarrera modua&lt;/b&gt; Laster-leiho bat agertzen da gelaxka ukitzean. Gelaxkako edukia editatu dezakezu leihotxoa erabiliz.\n&lt;b&gt;Zenbaki bakar sarrera modua&lt;/b&gt; Lehenik, sakatu edozein zenbaki-botoi zenbakia hautatzeko. Gero, ukitu nahi duzun gelaxka hautatutako zenbakiarekin betetzeko.\n&lt;b&gt;Zenbaki-teklatua sarrera modua&lt;/b&gt; Botoiek betiko zenbaki-teklatuek bezala funtzionatzen dute.\nSakatu &lt;i&gt;Arkatz&lt;/i&gt; botoia gelaxketan oharrak gehitzeko.</string>
+    <string name="help_text">&lt;b&gt;Teklatuaren kontrolak&lt;/b&gt; Erabili gezi-teklak gelaxka batera joateko, eta gero sakatu zenbaki bat balioa sartzeko. Gelaxkako oharrak editatzeko, sakatu zenbakia Alt (ohar nagusiak) edo Maius (bigarren mailako oharrak, gaituta badaude) teklarekin batera. Ezabatu, Atzera-tekla, Zuriunea edo 0 sakatuta balioa ezabatzen da; Alt edo Maius teklarekin batera oharrak ezabatzen dira. \n&lt;b&gt;Sarrera moduak&lt;/b&gt; Sarrera moduen artean aldatzeko, erabili pantailaren beheko eskuineko izkinako botoia. Erabiltzen ez dituzun sarrera moduak ezarpenetan desgaitu ditzakezu. \n&lt;b&gt;Leihotxo sarrera modua&lt;/b&gt; Gelaxka ukitzean leiho bat agertzen da. Erabili gelaxkaren balioa, oharrak edo kolorea sartzeko. \n&lt;b&gt;Zenbaki bakar sarrera modua&lt;/b&gt; Hautatu zenbaki bat teklatuan, eta gero ukitu zenbaki hori sartu nahi duzun gelaxkak. \n&lt;b&gt;Zenbaki-teklatua sarrera modua&lt;/b&gt; Hautatu gelaxka bat, eta gero ukitu teklatuko zenbaki bat hura sartzeko. \n&lt;b&gt;Balioak, oharrak eta koloreak&lt;/b&gt; Zenbakien ondoko botoiek zer sartzen duzun aukeratzen dute: balioak, oharrak edo gelaxken koloreak.</string>
     <string name="show_hints">Lehenengo aldiko pistak</string>
     <string name="show_hints_summary">Aplikazio-kontrolak irakasten dizkizuten pistak erakusten ditu</string>
     <string name="show_time">Erakutsi denbora</string>
@@ -65,7 +65,7 @@
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Erakutsi guztizko zenbakiak</string>
-    <string name="show_number_totals_summary">Zenbaki bakoitza zenbat aldiz jarri den erakusten du</string>
+    <string name="show_number_totals_summary">Teklatuak digitu bakoitza taulan zenbat aldiz dagoen erakusten du</string>
     <string name="undo_to_checkpoint_confirm">Ziur azken kontrol-puntuaz geroztiko ekintza guztiak desegin nahi dituzula?</string>
     <string name="theme_light">Argia</string>
     <string name="theme_paper_light">Paper argia</string>
@@ -76,7 +76,13 @@
     <string name="used_solver">Ebaztailea erabili duzu soluzioa ikusteko!</string>
     <string name="puzzle_has_no_solution">Sudoku honek ez du soluziorik.</string>
     <string name="puzzle_has_multiple_solutions">Hau buru-hausgarriak ez dira baliozkoak, irtenbide ugari dituelako.</string>
-    <string name="puzzle_already_exists">Buru-hausgarriak baliozkoak dira, baina dagoeneko %1$s karpetan.</string>
+    <string name="puzzle_already_exists">Buru-hausgarri hau badago lehendik ere %1$s karpetan.</string>
+    <string name="do_you_want_to_add_a_copy">Haren kopia bat gehitu nahi duzu?</string>
+    <string name="some_pasted_puzzles_already_exist">Itsatsitako sudoku batzuk badaude dagoeneko</string>
+    <string name="do_you_want_to_add_copies">Daudenen kopiak gehitu nahi dituzu?</string>
+    <string name="add_copy">Gehitu kopia</string>
+    <string name="add_copies">Gehitu kopiak</string>
+    <string name="only_new_puzzles">Berriak soilik</string>
     <string name="hint_confirm">Honek hautatutako gelaxka balio zuzenarekin osatuko du. Jarraitu nahi al duzu?</string>
     <string name="copy_from_existing_theme">Kopiatu jada badagoen itxuratik</string>
     <string name="theme_default">Iluna</string>
@@ -98,7 +104,7 @@
     <string name="copied_to_clipboard">Arbelean kopiatuta</string>
     <string name="reset_all_puzzles">Berrezarri guztiak</string>
     <string name="theme_custom_light">Argi pertsonalizatuaren gaia</string>
-    <string name="do_you_want_to_save_anyway">Presione OK, dena dela, gorde nahi baduzu.</string>
+    <string name="do_you_want_to_save_anyway">Hala ere gorde nahi duzu?</string>
     <string name="folder_already_exists">Izen honekin karpeta existitzen da. Erabil ezazu karpeta bakar baten izena.</string>
     <string name="folder_name">Karpetaren izena</string>
     <string name="resume_puzzle">Berrekin</string>
@@ -568,7 +574,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">Neurtu eta erakutsi igarotako denbora jolasean zehar</string>
     <string name="show_mistake_counter_2">Erakutsi akatsen kontagailua</string>
     <string name="count_and_display_number_of_incorrect_inputs">Zenbatu eta erakutsi sarrera okerren kopurua</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Erakutsi falta diren zifren kopurua zenbaki-teklatuaren azpian</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Teklatuak digitu bakoitzetik zenbat falta diren erakusten du</string>
     <string name="skip_title_screen">Saltatu hasierako pantaila</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Ireki sudoku-karpetak zuzenean aplikazioa abiaraztean</string>
     <string name="keep_screen_awake">Mantendu pantaila piztuta</string>
@@ -788,4 +794,23 @@
     <string name="highlight_wrong_values_off_summary">Balio okerrak ez dira nabarmentzen</string>
     <string name="pencil_marks_title">Arkatz-markak</string>
     <string name="secondary_pencil_marks_summary">Arkatz-marka gehigarriak gelaxkaren ertzetan</string>
+    <string name="digit_count_placed">Jarritakoak</string>
+    <string name="digit_count_remaining">Falta direnak</string>
+    <string name="theme_beige_paper">Paper beixa</string>
+    <string name="updating_puzzle_database">Puzzleen datu-basea eguneratzen. Eguneratze baten ondoren behin bakarrik gertatzen da, eta une bat iraun dezake.</string>
+    <string name="clear_filters">Garbitu iragazkiak</string>
+    <string name="sort_folders_order_added">Gehitze-ordena</string>
+    <string name="customize_list">Pertsonalizatu zerrenda</string>
+    <string name="show_on_the_list">Erakutsi zerrendan</string>
+    <string name="board_thumbnail">Taularen miniatura</string>
+    <string name="difficulty_rating_item">Zailtasun-balorazioa</string>
+    <string name="puzzle_note_item">Oharra</string>
+    <string name="mistakes_and_hints_item">Akatsak eta pistak</string>
+    <string name="low_contrast_title">Kontraste baxua</string>
+    <string name="low_contrast_colors">Gai pertsonalizatuko kolore hauek irakurtzeko zailak izan daitezke, atzeko planoaren antzekoegiak direlako:</string>
+    <string name="low_contrast_fix_question">Testuaren koloreak automatikoki konpontzea nahi duzu?</string>
+    <string name="fix_automatically">Konpondu automatikoki</string>
+    <string name="keep_my_colors">Mantendu nire koloreak</string>
+    <string name="tutorial_color_button">Ukitu botoi hau zenbakiak sartu ordez gelaxkak koloreztatzeko, adibidez hautagaien kate bati jarraitzeko. Gelaxken koloreztatzea ezarpenetan desaktiba dezakezu.</string>
+    <string name="open_folder">Ireki karpeta</string>
 </resources>

@@ -45,7 +45,7 @@
     <string name="export_all_folders">Εξαγωγή όλων των φακέλων</string>
     <string name="unknown_export_error">Ένα άγνωστο λάθος συνέβη κατά την εξαγωγή των παζλ</string>
     <string name="show_number_totals">Εμφάνιση συνόλων</string>
-    <string name="show_number_totals_summary">Δείχνει πόσες φορές έχει πληκτρολογηθεί κάθε αριθμός στο πληκτρολόγιο.</string>
+    <string name="show_number_totals_summary">Το πληκτρολόγιο δείχνει πόσες φορές υπάρχει κάθε ψηφίο στον πίνακα</string>
     <string name="undo_to_checkpoint_confirm">Είστε σίγουροι ότι θέλετε να αναιρέσετε όλες τις ενέργειες από το τελευταίο σημείο ελέγχου;</string>
     <string name="theme_high_contrast">Υψηλή αντίθεση</string>
     <string name="light_theme_colors_title">Χρώματα ανοιχτού θέματος</string>
@@ -54,6 +54,12 @@
     <string name="puzzle_has_no_solution">Αυτό το παζλ δεν έχει λύση.</string>
     <string name="puzzle_has_multiple_solutions">Αυτό το παζλ δεν είναι έγκυρο, καθώς έχει πολλές λύσεις.</string>
     <string name="puzzle_already_exists">Αυτό το παζλ υπάρχει ήδη στο φάκελο %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Θέλετε να προσθέσετε ένα αντίγραφό του;</string>
+    <string name="some_pasted_puzzles_already_exist">Ορισμένα από τα επικολλημένα παζλ υπάρχουν ήδη</string>
+    <string name="do_you_want_to_add_copies">Θέλετε να προσθέσετε αντίγραφα των υπαρχόντων;</string>
+    <string name="add_copy">Προσθήκη αντιγράφου</string>
+    <string name="add_copies">Προσθήκη αντιγράφων</string>
+    <string name="only_new_puzzles">Μόνο τα νέα</string>
     <string name="do_you_want_to_save_anyway">Θέλετε να το αποθηκεύσετε ούτως ή άλλως;</string>
     <string name="hint_confirm">Αυτό θα συμπληρώσει τη σωστή τιμή για το επιλεγμένο κελί. Θέλετε να συνεχίσετε;</string>
     <string name="copy_from_existing_theme">Αντιγραφή από υπάρχον θέμα</string>
@@ -316,7 +322,7 @@
     <string name="long_tap_tutorial_intro">Πατήστε παρατεταμένα ένα ψηφίο στο πληκτρολόγιο για να επισημάνετε τις ίδιες τιμές στον πίνακα. Το απλό πάτημα λειτουργεί όπως πάντα σε αυτόν τον τρόπο εισαγωγής.</string>
     <string name="long_tap_tutorial_settings_hint">Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις → Επισήμανση ίδιας τιμής.</string>
     <string name="got_it">Κατάλαβα</string>
-    <string name="help_text">&lt;b&gt;Έλεγχος με πληκτρολόγιο&lt;/b&gt; Χρησιμοποιήστε το trackball για να μεταβείτε στο επιθυμητό κελί και πατήστε έναν αριθμό στο πληκτρολόγιο για να συμπληρώσετε την τιμή. Για να επεξεργαστείτε τα σημάδια μολυβιού του κελιού, πατήστε τον αριθμό μαζί με το Alt (πρωτεύοντα σημάδια) ή το Shift (δευτερεύοντα, αν είναι ενεργοποιημένα). \n&lt;b&gt;Τρόποι εισαγωγής&lt;/b&gt; Μπορείτε να εναλλάσσετε τους τρόπους εισαγωγής με το κουμπί στην κάτω δεξιά γωνία της οθόνης. Μπορείτε επίσης να απενεργοποιήσετε οποιονδήποτε τρόπο εισαγωγής στις ρυθμίσεις του παιχνιδιού, οπότε θα κρύβεται κατά το παιχνίδι. \n&lt;b&gt;Αναδυόμενο παράθυρο&lt;/b&gt; Όταν πατάτε ένα κελί εμφανίζεται ένα αναδυόμενο παράθυρο, με το οποίο μπορείτε να επεξεργαστείτε το περιεχόμενο του κελιού. \n&lt;b&gt;Εισαγωγή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε οποιοδήποτε πλήκτρο πατώντας το και, στη συνέχεια, πατήστε το κελί στο οποίο θέλετε να εισαχθεί ο επιλεγμένος αριθμός. \n&lt;b&gt;Επιλογή με πάτημα στο κελί&lt;/b&gt; Τα κουμπιά λειτουργούν ως τυπικό αριθμητικό πληκτρολόγιο. \nΣε οποιονδήποτε τρόπο, πατήστε το κουμπί σημαδιών μολυβιού για να ενεργοποιήσετε ή να απενεργοποιήσετε την επεξεργασία των σημαδιών μολυβιού του κελιού.</string>
+    <string name="help_text">&lt;b&gt;Έλεγχος με πληκτρολόγιο&lt;/b&gt; Χρησιμοποιήστε τα πλήκτρα βέλους για να μεταβείτε σε ένα κελί και πατήστε έναν αριθμό για να εισαγάγετε την τιμή. Για να επεξεργαστείτε τα σημάδια μολυβιού του κελιού, πατήστε τον αριθμό μαζί με το Alt (πρωτεύοντα σημάδια) ή το Shift (δευτερεύοντα σημάδια, αν είναι ενεργοποιημένα). Τα Delete, Backspace, διάστημα ή 0 διαγράφουν την τιμή· μαζί με το Alt ή το Shift διαγράφουν τα σημάδια μολυβιού. \n&lt;b&gt;Τρόποι εισαγωγής&lt;/b&gt; Μπορείτε να αλλάζετε τρόπο εισαγωγής με το κουμπί στην κάτω δεξιά γωνία της οθόνης. Μπορείτε να απενεργοποιήσετε στις ρυθμίσεις τους τρόπους εισαγωγής που δεν χρησιμοποιείτε. \n&lt;b&gt;Αναδυόμενο παράθυρο&lt;/b&gt; Όταν πατάτε ένα κελί, εμφανίζεται ένα αναδυόμενο παράθυρο. Χρησιμοποιήστε το για να εισαγάγετε την τιμή, τα σημάδια μολυβιού ή το χρώμα του κελιού. \n&lt;b&gt;Εισαγωγή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε έναν αριθμό στο πληκτρολόγιο και μετά πατήστε τα κελιά στα οποία θέλετε να τον εισαγάγετε. \n&lt;b&gt;Επιλογή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε ένα κελί και μετά πατήστε έναν αριθμό στο πληκτρολόγιο για να τον εισαγάγετε. \n&lt;b&gt;Τιμές, σημάδια μολυβιού και χρώματα&lt;/b&gt; Τα κουμπιά δίπλα στους αριθμούς καθορίζουν τι εισάγετε: τιμές, σημάδια μολυβιού ή χρώματα κελιών.</string>
     <string name="new_badge">ΝΕΟ</string>
     <string name="view_full_changelog_online">Προβολή πλήρους ιστορικού αλλαγών online</string>
     <string name="ok">OK</string>
@@ -563,7 +569,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Πατήστε ένα κελί για να ανοίξει το κυκλικό αναδυόμενο πληκτρολόγιο</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Καταγραφή και εμφάνιση του χρόνου κατά το παιχνίδι</string>
     <string name="count_and_display_number_of_incorrect_inputs">Καταμέτρηση και εμφάνιση του αριθμού των λανθασμένων καταχωρίσεων</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Εμφάνιση του πλήθους των ψηφίων που απομένουν κάτω από το πληκτρολόγιο</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Το πληκτρολόγιο δείχνει πόσα από κάθε ψηφίο λείπουν ακόμη</string>
     <string name="skip_title_screen">Παράλειψη αρχικής οθόνης</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Άνοιγμα των φακέλων παζλ απευθείας κατά την εκκίνηση της εφαρμογής</string>
     <string name="keep_screen_awake">Οθόνη πάντα ενεργή</string>
@@ -777,4 +783,23 @@
     <string name="highlight_wrong_values_off_summary">Οι λανθασμένες τιμές δεν επισημαίνονται</string>
     <string name="pencil_marks_title">Σημάδια μολυβιού</string>
     <string name="secondary_pencil_marks_summary">Επιπλέον σημάδια μολυβιού κατά μήκος των άκρων του κελιού</string>
+    <string name="digit_count_placed">Τοποθετημένα</string>
+    <string name="digit_count_remaining">Απομένουν</string>
+    <string name="theme_beige_paper">Μπεζ χαρτί</string>
+    <string name="updating_puzzle_database">Ενημέρωση της βάσης δεδομένων των παζλ. Αυτό γίνεται μόνο μία φορά μετά από ενημέρωση και ίσως διαρκέσει λίγο.</string>
+    <string name="clear_filters">Εκκαθάριση φίλτρων</string>
+    <string name="sort_folders_order_added">Σειρά προσθήκης</string>
+    <string name="customize_list">Προσαρμογή λίστας</string>
+    <string name="show_on_the_list">Εμφάνιση στη λίστα</string>
+    <string name="board_thumbnail">Μικρογραφία πίνακα</string>
+    <string name="difficulty_rating_item">Αξιολόγηση δυσκολίας</string>
+    <string name="puzzle_note_item">Σημείωση</string>
+    <string name="mistakes_and_hints_item">Λάθη και υποδείξεις</string>
+    <string name="low_contrast_title">Χαμηλή αντίθεση</string>
+    <string name="low_contrast_colors">Αυτά τα χρώματα του προσαρμοσμένου θέματος ίσως διαβάζονται δύσκολα, επειδή μοιάζουν πολύ με το φόντο τους:</string>
+    <string name="low_contrast_fix_question">Θέλετε να διορθωθούν αυτόματα τα χρώματα του κειμένου;</string>
+    <string name="fix_automatically">Αυτόματη διόρθωση</string>
+    <string name="keep_my_colors">Διατήρηση των χρωμάτων μου</string>
+    <string name="tutorial_color_button">Πατήστε αυτό το κουμπί για να χρωματίζετε κελιά αντί να εισάγετε αριθμούς, για παράδειγμα για να ακολουθήσετε μια αλυσίδα υποψηφίων. Μπορείτε να απενεργοποιήσετε τον χρωματισμό κελιών στις ρυθμίσεις.</string>
+    <string name="open_folder">Άνοιγμα φακέλου</string>
 </resources>

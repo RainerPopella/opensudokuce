@@ -53,7 +53,7 @@
     <string name="im_insert_on_tap_tutorial">Você agora está no modo de entrada &lt;i&gt;Inserir ao tocar na célula&lt;/i&gt;. Primeiro, selecione qualquer tecla pressionando-a. Em seguida, toque nas células nas quais deseja aplicar a tecla selecionada.</string>
     <string name="tutorial_pencil_marks_button">Pressione o botão de anotações a lápis para ativar a edição das anotações a lápis da célula.</string>
     <string name="im_disable_modes_hint">Lembre-se de que não precisa usar todos os modos de entrada. Você pode desativar qualquer um deles nas configurações do jogo. Você também pode usar o teclado e o trackball para controlar o jogo. Se quiser inserir anotações a lápis usando o teclado, pressione os números com a tecla Alt (primária) ou Shift (secundária, se ativada).</string>
-    <string name="help_text">&lt;b&gt;Controles do teclado&lt;/b&gt; Use o trackball para navegar até a célula desejada e pressione um número no teclado para inserir o valor. Se quiser editar a anotação a lápis da célula, pressione o número com Alt (anotações primárias) ou Shift (anotações secundárias, se habilitado).\n\n&lt;b&gt;Modos de entrada&lt;/b&gt; Você pode alternar entre vários modos de entrada usando o botão no canto inferior direito da tela. Você também pode desativar qualquer modo de entrada nas configurações do jogo; ele ficará oculto durante a partida.\n\n&lt;b&gt;Modo de entrada pop-up&lt;/b&gt; Uma caixa de diálogo pop-up é exibida quando você toca na célula. Você pode editar o conteúdo da célula usando a caixa de diálogo.\n\n&lt;b&gt;Modo de inserção ao tocar na célula&lt;/b&gt; Selecione qualquer tecla pressionando-a e, em seguida, toque na célula na qual deseja inserir o número selecionado.\n\n&lt;b&gt;Modo de seleção ao tocar na célula&lt;/b&gt; Os botões funcionam como um teclado numérico padrão.\n\nEm qualquer modo, pressione o botão de anotações a lápis para ativar/desativar a edição das anotações a lápis da célula.</string>
+    <string name="help_text">&lt;b&gt;Controles do teclado&lt;/b&gt; Use as setas para ir até uma célula e pressione um número para inserir o valor. Para editar as marcas de lápis da célula, pressione o número com Alt (marcas primárias) ou Shift (marcas secundárias, se habilitadas). Delete, Backspace, Espaço ou 0 apaga o valor; com Alt ou Shift, apaga as marcas de lápis. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Você pode alternar entre vários modos de entrada com o botão no canto inferior direito da tela. Os modos de entrada que você não usa podem ser desativados nas configurações. \n&lt;b&gt;Modo de entrada pop-up&lt;/b&gt; Ao tocar na célula, uma janela pop-up é exibida. Use-a para inserir o valor, as marcas de lápis ou a cor da célula. \n&lt;b&gt;Modo de inserção ao tocar na célula&lt;/b&gt; Selecione um número no teclado e toque nas células em que deseja inseri-lo. \n&lt;b&gt;Modo de seleção ao tocar na célula&lt;/b&gt; Selecione uma célula e toque em um número no teclado para inseri-lo. \n&lt;b&gt;Valores, marcas de lápis e cores&lt;/b&gt; Os botões ao lado dos números definem o que você insere: valores, marcas de lápis ou cores de célula.</string>
     <string name="show_hints">Mostra dicas ao iniciar</string>
     <string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>
     <string name="show_time">Mostrar horário</string>
@@ -63,7 +63,7 @@
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Mostrar totais dos números</string>
-    <string name="show_number_totals_summary">Exibe a quantidade de cada número digitado no teclado..</string>
+    <string name="show_number_totals_summary">O teclado mostra quantas vezes cada dígito aparece no tabuleiro</string>
     <string name="undo_to_checkpoint_confirm">Quer realmente desfazer tudo até o último checkpoint?</string>
     <string name="theme_light">Light</string>
     <string name="theme_paper_light">Paper Light</string>
@@ -75,6 +75,12 @@
     <string name="puzzle_has_no_solution">Este quebra-cabeça não tem solução.</string>
     <string name="puzzle_has_multiple_solutions">Este é um jogo inválido porquê tem várias soluções.</string>
     <string name="puzzle_already_exists">Este quebra-cabeça é válido, mas já existe na pasta %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Deseja adicionar uma cópia dele?</string>
+    <string name="some_pasted_puzzles_already_exist">Alguns dos quebra-cabeças colados já existem</string>
+    <string name="do_you_want_to_add_copies">Deseja adicionar cópias dos que já existem?</string>
+    <string name="add_copy">Adicionar cópia</string>
+    <string name="add_copies">Adicionar cópias</string>
+    <string name="only_new_puzzles">Apenas os novos</string>
     <string name="hint_confirm">Isso preencherá o valor correto para a célula selecionada. Você quer continuar?</string>
     <string name="copy_from_existing_theme">Copiar do tema existente</string>
     <string name="theme_default">Escuro</string>
@@ -573,7 +579,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Toque em uma célula para abrir o seletor radial/pop-up</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Registra e mostra o tempo decorrido durante o jogo</string>
     <string name="count_and_display_number_of_incorrect_inputs">Conta e mostra o número de entradas incorretas</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Mostra a quantidade de dígitos restantes abaixo do teclado numérico</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">O teclado mostra quantos ainda faltam de cada dígito</string>
     <string name="skip_title_screen">Pular tela inicial</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Abre as pastas de quebra-cabeças diretamente ao iniciar o aplicativo</string>
     <string name="keep_screen_awake">Manter tela ligada</string>
@@ -797,4 +803,23 @@
     <string name="pencil_marks_title">Marcas de lápis</string>
     <string name="secondary_pencil_marks_summary">Marcas de lápis extras ao longo das bordas da célula</string>
     <string name="tutorial_switch_input_method">Observe o botão no canto inferior direito. Você pode usá-lo para mudar para outro modo de entrada.</string>
+    <string name="digit_count_placed">Colocados</string>
+    <string name="digit_count_remaining">Restantes</string>
+    <string name="theme_beige_paper">Papel bege</string>
+    <string name="updating_puzzle_database">Atualizando o banco de dados de quebra-cabeças. Isso acontece apenas uma vez após uma atualização e pode demorar um pouco.</string>
+    <string name="clear_filters">Limpar filtros</string>
+    <string name="sort_folders_order_added">Ordem de adição</string>
+    <string name="customize_list">Personalizar lista</string>
+    <string name="show_on_the_list">Mostrar na lista</string>
+    <string name="board_thumbnail">Miniatura do tabuleiro</string>
+    <string name="difficulty_rating_item">Avaliação de dificuldade</string>
+    <string name="puzzle_note_item">Anotação</string>
+    <string name="mistakes_and_hints_item">Erros e dicas</string>
+    <string name="low_contrast_title">Baixo contraste</string>
+    <string name="low_contrast_colors">Estas cores do tema personalizado podem ser difíceis de ler porque são muito parecidas com o fundo:</string>
+    <string name="low_contrast_fix_question">Deseja que as cores do texto sejam corrigidas automaticamente?</string>
+    <string name="fix_automatically">Corrigir automaticamente</string>
+    <string name="keep_my_colors">Manter minhas cores</string>
+    <string name="tutorial_color_button">Toque neste botão para colorir células em vez de inserir números, por exemplo para seguir uma cadeia de candidatos. Você pode desativar a coloração de células nas configurações.</string>
+    <string name="open_folder">Abrir pasta</string>
 </resources>

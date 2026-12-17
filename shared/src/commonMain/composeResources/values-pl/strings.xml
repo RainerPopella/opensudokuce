@@ -52,7 +52,7 @@
     <string name="im_insert_on_tap_tutorial">Jesteś teraz w trybie wprowadzania &lt;i&gt;Wprowadź przy dotknięciu&lt;/i&gt;. Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić.</string>
     <string name="tutorial_pencil_marks_button">Możesz też użyć przycisku adnotacji aby włączyć tryb edycji adnotacji.</string>
     <string name="im_disable_modes_hint">Nie musisz używać wszystkich trybów wprowadzania. Możesz wyłączyć te, których nie potrzebujesz w ustawieniach gry. Możesz także używać klawiatury fizycznej i/lub trackballa do sterowania grą. Jeśli chcesz wprowadzać adnotacje za pomocą klawiatury, naciśnij cyfrę z Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone).</string>
-    <string name="help_text">&lt;b&gt;Klawiatura&lt;/b&gt; Użyj trackballa aby przejść do wybranego pola a następnie naciśnij wybraną cyfrę na klawiaturze aby wprowadzić tę wartość do wybranego pola. Jeśli chcesz edytować adnotacje wciśnij Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone) z wybraną cyfrą.\n&lt;b&gt;Tryby wprowadzania&lt;/b&gt; Możesz przełączać się pomiędzy trybami wprowadzania przy pomocy przycisku w prawym dolnym rogu ekranu. Możesz też wyłączać wybrane tryby wprowadzania w ustawieniach gry, jeśli ich nie używasz.\n&lt;b&gt;Tryb Pop-up&lt;/b&gt;. Dotknij dowolnego pola aby zmodyfikować jego zawartość.\n&lt;b&gt;Tryb Wprowadź przy dotknięciu&lt;/b&gt; Najpierw wybierz wartość przez dotknięcie przycisku, a następnie wybierz pole, do którego chcesz tę wartość wprowadzić.\n&lt;b&gt;Tryb Wybierz przy dotknięciu&lt;/b&gt;. Przyciski działają podobnie jak standardowa klawiatura: najpierw wybierasz pole które chcesz zmodyfikować a następnie przyciskiem z wybraną wartością je modyfikujesz.\nW dowolnym z tych trybów możesz użyć przycisku adnotacji aby przełączyć się w tryb edycji adnotacji.</string>
+    <string name="help_text">&lt;b&gt;Klawiatura&lt;/b&gt; Klawiszami strzałek przejdź do wybranego pola, a następnie naciśnij cyfrę, aby wprowadzić wartość. Aby edytować adnotacje pola, naciśnij cyfrę razem z Alt (adnotacje główne) lub Shift (adnotacje dodatkowe, jeśli włączone). Delete, Backspace, spacja lub 0 usuwa wartość, a razem z Alt lub Shift usuwa adnotacje. \n&lt;b&gt;Tryby wprowadzania&lt;/b&gt; Tryby wprowadzania możesz przełączać przyciskiem w prawym dolnym rogu ekranu. Nieużywane tryby możesz wyłączyć w ustawieniach. \n&lt;b&gt;Tryb Pop-up&lt;/b&gt; Po dotknięciu pola pojawia się okienko. Możesz w nim wprowadzić wartość, adnotacje lub kolor pola. \n&lt;b&gt;Tryb Wprowadź przy dotknięciu&lt;/b&gt; Wybierz cyfrę na klawiaturze, a następnie dotykaj pól, w które chcesz ją wprowadzić. \n&lt;b&gt;Tryb Wybierz przy dotknięciu&lt;/b&gt; Wybierz pole, a następnie dotknij cyfry na klawiaturze, aby ją wprowadzić. \n&lt;b&gt;Wartości, adnotacje i kolory&lt;/b&gt; Przyciski obok cyfr określają, co wprowadzasz: wartości, adnotacje czy kolory pól.</string>
     <string name="show_hints">Wskazówki przy pierwszym uruchomieniu</string>
     <string name="show_hints_summary">Pokaż wskazówki które zaznajomią cię z obsługą aplikacji.</string>
     <string name="show_time">Pokaż czas</string>
@@ -62,7 +62,7 @@
     <string name="export_all_folders">Eksportuj wszystkie katalogi</string>
     <string name="unknown_export_error">Wystąpił nieznany błąd w trakcie eksportu łamigłówek</string>
     <string name="show_number_totals">Pokaż ilość wprowadzonych</string>
-    <string name="show_number_totals_summary">Wyświetla ilość wprowadzonych wartości na klawiaturze ekranowej.</string>
+    <string name="show_number_totals_summary">Klawiatura pokazuje, ile razy każda cyfra występuje na planszy</string>
     <string name="undo_to_checkpoint_confirm">Czy na pewno chcesz wycofać wszystkie zmiany od ostatniego punktu kontrolnego?</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_paper_light">Jasny papier</string>
@@ -74,6 +74,12 @@
     <string name="puzzle_has_no_solution">Ta łamigłówka nie ma rozwiązania.</string>
     <string name="puzzle_has_multiple_solutions">To jest niepoprawna łamigłówka ponieważ ma więcej niż jedno rozwiązanie.</string>
     <string name="puzzle_already_exists">Ta łamigłówka jest poprawna, ale już istnieje w katalogu %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Czy chcesz dodać jego kopię?</string>
+    <string name="some_pasted_puzzles_already_exist">Niektóre z wklejonych łamigłówek już istnieją</string>
+    <string name="do_you_want_to_add_copies">Czy chcesz dodać kopie tych, które już istnieją?</string>
+    <string name="add_copy">Dodaj kopię</string>
+    <string name="add_copies">Dodaj kopie</string>
+    <string name="only_new_puzzles">Tylko nowe</string>
     <string name="do_you_want_to_save_anyway">Czy chcesz mimo wszystko zapisać?</string>
     <string name="hint_confirm">Ta opcja wypełni wybrane pole poprawną cyfrą. Czy chcesz kontynuować?</string>
     <string name="copy_from_existing_theme">Kopiuj z istniejącego motywu</string>
@@ -580,7 +586,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Dotknij komórki, aby otworzyć okno wyboru cyfry</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Mierz i pokazuj czas gry</string>
     <string name="count_and_display_number_of_incorrect_inputs">Zliczaj i pokazuj liczbę błędnych wpisów</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Pokazuj pod klawiaturą, ile każdej cyfry zostało do wpisania</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Klawiatura pokazuje, ile każdej cyfry jeszcze brakuje</string>
     <string name="skip_title_screen">Pomiń ekran tytułowy</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Otwieraj katalogi łamigłówek od razu po uruchomieniu aplikacji</string>
     <string name="keep_screen_awake">Nie wygaszaj ekranu</string>
@@ -805,4 +811,23 @@
     <string name="pencil_marks_title">Adnotacje</string>
     <string name="secondary_pencil_marks_summary">Dodatkowe adnotacje wzdłuż krawędzi komórki</string>
     <string name="tutorial_switch_input_method">Zwróć uwagę na przycisk w prawym dolnym rogu. Za jego pomocą możesz przełączyć się na inny tryb wprowadzania.</string>
+    <string name="digit_count_placed">Wprowadzone</string>
+    <string name="digit_count_remaining">Pozostałe</string>
+    <string name="theme_beige_paper">Beżowy papier</string>
+    <string name="updating_puzzle_database">Trwa aktualizacja bazy łamigłówek. Dzieje się to tylko raz po aktualizacji aplikacji i może chwilę potrwać.</string>
+    <string name="clear_filters">Wyczyść filtry</string>
+    <string name="sort_folders_order_added">Kolejność dodania</string>
+    <string name="customize_list">Dostosuj listę</string>
+    <string name="show_on_the_list">Pokaż na liście</string>
+    <string name="board_thumbnail">Miniatura planszy</string>
+    <string name="difficulty_rating_item">Ocena trudności</string>
+    <string name="puzzle_note_item">Notatka</string>
+    <string name="mistakes_and_hints_item">Pomyłki i podpowiedzi</string>
+    <string name="low_contrast_title">Niski kontrast</string>
+    <string name="low_contrast_colors">Te kolory motywu użytkownika mogą być trudne do odczytania, ponieważ są zbyt podobne do swojego tła:</string>
+    <string name="low_contrast_fix_question">Czy chcesz, aby kolory tekstu zostały poprawione automatycznie?</string>
+    <string name="fix_automatically">Popraw automatycznie</string>
+    <string name="keep_my_colors">Zachowaj moje kolory</string>
+    <string name="tutorial_color_button">Dotknij tego przycisku, aby kolorować komórki zamiast wprowadzać cyfry, na przykład żeby śledzić łańcuch kandydatów. Kolorowanie komórek można wyłączyć w ustawieniach.</string>
+    <string name="open_folder">Otwórz katalog</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="tutorial_pencil_marks_button">Premi il tasto matita per abilitare l'inserimento a matita dei numeri.</string>
     <string name="tutorial_color_button">Tocca questo pulsante per colorare le celle invece di inserire numeri, ad esempio per seguire una catena di candidati. Puoi disattivare la colorazione delle celle nelle impostazioni.</string>
     <string name="im_disable_modes_hint">Ricorda che non devi usare tutte le modalità di inserimento. Puoi disabilitare alcune di esse nelle impostazioni di gioco. Puoi usare anche la tastiera e la trackball per controllare il gioco. Se vuoi inserire segni a matita usando la tastiera premi il numero insieme a Shift (primario) o Alt (secondario, se abilitato).</string>
-    <string name="help_text">&lt;b&gt;Controlli tastiera&lt;/b&gt; Usa la trackball per navigare nella cella desiderata e poi premi il numero sulla tastiera per riempire il valore. Se vuoi modificare i segni a matita della cella premi il numero insieme a Shift o Alt.\n&lt;b&gt;Modalità inserimento&lt;/b&gt; Puoi selezionare diverse modalità di inserimento usando il tasto presente nella parte inferiore destra dello schermo. Puoi anche disabilitare qualsiasi modalità di inserimento nelle impostazioni di gioco - esse saranno completamente nascoste.\n&lt;b&gt;Modalità inserimento Popup&lt;/b&gt; La finestra di Popup viene mostrata quando premi una cella. Puoi modificare il contenuto della cella usando questa finestra.\n&lt;b&gt;Modalità inserimento Numero Singolo&lt;/b&gt; Prima seleziona qualsiasi tasto numerico premendolo. Poi premi sulle celle che vuoi riempire con i numeri selezionati.\n&lt;b&gt;Modalità inserimento Tastierino Numerico&lt;/b&gt; I tasti funzionano come una normale tastiera numerica.\nUsa il tasto pennello per passare dal valore della cella alla modifica dei segni a matita.</string>
+    <string name="help_text">&lt;b&gt;Controlli tastiera&lt;/b&gt; Usa i tasti freccia per spostarti su una cella, poi premi un numero per inserire il valore. Per modificare i segni a matita della cella, premi il numero insieme ad Alt (segni a matita primari) o Maiusc (segni a matita secondari, se attivati). Canc, Backspace, Spazio o 0 cancella il valore; insieme ad Alt o Maiusc cancella i segni a matita. \n&lt;b&gt;Modalità inserimento&lt;/b&gt; Puoi passare da una modalità di inserimento all'altra con il pulsante nell'angolo in basso a destra dello schermo. Puoi disattivare nelle impostazioni le modalità che non usi. \n&lt;b&gt;Modalità inserimento Popup&lt;/b&gt; Toccando la cella appare una finestra popup. Usala per inserire il valore, i segni a matita o il colore della cella. \n&lt;b&gt;Modalità inserimento Numero Singolo&lt;/b&gt; Seleziona un numero sul tastierino, poi tocca le celle in cui vuoi inserirlo. \n&lt;b&gt;Modalità inserimento Tastierino Numerico&lt;/b&gt; Seleziona una cella, poi tocca un numero sul tastierino per inserirlo. \n&lt;b&gt;Valori, segni a matita e colori&lt;/b&gt; I pulsanti accanto ai numeri scelgono cosa inserisci: valori, segni a matita o colori delle celle.</string>
     <string name="show_hints">Suggerimenti al primo avvio</string>
     <string name="show_hints_summary">Mostra suggerimenti sui controlli del gioco.</string>
     <string name="show_time">Mostra tempo</string>
@@ -69,7 +69,7 @@
     <string name="show_number_totals">Mostra totalizzatori dei numeri</string>
     <string name="digit_count_placed">Inseriti</string>
     <string name="digit_count_remaining">Mancanti</string>
-    <string name="show_number_totals_summary">Visualizza il numero di occorrenze impostate per ciascun numero sulla tastiera.</string>
+    <string name="show_number_totals_summary">Il tastierino mostra quante volte ogni cifra è presente sulla griglia</string>
     <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall'ultimo punto di controllo?</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_paper_light">Carta chiara</string>
@@ -81,6 +81,12 @@
     <string name="puzzle_has_no_solution">Questo rompicapo non ha nessuna soluzione.</string>
     <string name="puzzle_has_multiple_solutions">Questo è un puzzle non valido perché ha più soluzioni.</string>
     <string name="puzzle_already_exists">Questo puzzle è valido ma esiste già nella cartella %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Vuoi aggiungerne una copia?</string>
+    <string name="some_pasted_puzzles_already_exist">Alcuni dei sudoku incollati esistono già</string>
+    <string name="do_you_want_to_add_copies">Vuoi aggiungere copie di quelli già esistenti?</string>
+    <string name="add_copy">Aggiungi copia</string>
+    <string name="add_copies">Aggiungi copie</string>
+    <string name="only_new_puzzles">Solo i nuovi</string>
     <string name="hint_confirm">Verrà inserito il valore corretto nella cella selezionata. Vuoi continuare?</string>
     <string name="copy_from_existing_theme">Copia da tema esistente</string>
     <string name="theme_default">Scuro</string>
@@ -582,7 +588,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Tocca una cella per aprire il selettore popup</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Misura e mostra il tempo trascorso durante il gioco</string>
     <string name="count_and_display_number_of_incorrect_inputs">Conta e mostra il numero di inserimenti errati</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Mostra il numero di cifre rimanenti sotto il tastierino</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Il tastierino mostra quante cifre di ogni tipo mancano ancora</string>
     <string name="skip_title_screen">Salta la schermata iniziale</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Apri direttamente le cartelle dei puzzle all'avvio dell'app</string>
     <string name="keep_screen_awake">Mantieni lo schermo acceso</string>
@@ -804,4 +810,18 @@
     <string name="highlight_wrong_values_off_summary">I valori errati non vengono evidenziati</string>
     <string name="pencil_marks_title">Segni a matita</string>
     <string name="secondary_pencil_marks_summary">Segni a matita aggiuntivi lungo i bordi della cella</string>
+    <string name="theme_beige_paper">Carta beige</string>
+    <string name="updating_puzzle_database">Aggiornamento del database dei puzzle in corso. Avviene una sola volta dopo un aggiornamento e potrebbe richiedere un momento.</string>
+    <string name="customize_list">Personalizza elenco</string>
+    <string name="show_on_the_list">Mostra nell'elenco</string>
+    <string name="board_thumbnail">Miniatura della griglia</string>
+    <string name="difficulty_rating_item">Valutazione difficoltà</string>
+    <string name="puzzle_note_item">Nota</string>
+    <string name="mistakes_and_hints_item">Errori e suggerimenti</string>
+    <string name="low_contrast_title">Contrasto basso</string>
+    <string name="low_contrast_colors">Questi colori del tema personalizzato potrebbero essere difficili da leggere perché sono troppo simili al loro sfondo:</string>
+    <string name="low_contrast_fix_question">Vuoi che i colori del testo vengano corretti automaticamente?</string>
+    <string name="fix_automatically">Correggi automaticamente</string>
+    <string name="keep_my_colors">Mantieni i miei colori</string>
+    <string name="open_folder">Apri cartella</string>
 </resources>

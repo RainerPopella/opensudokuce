@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">Notez le bouton dans le coin en bas à droite. Celui-ci vous permet de changer de mode de saisie.</string>
     <string name="tutorial_pencil_marks_button">Les boutons de notes activent le mode édition de notes.</string>
     <string name="im_disable_modes_hint">Veuillez noter que vous n'êtes pas obligé d'utiliser tous les modes de saisie. Vous pouvez en désactiver dans les paramètres du jeu. Vous pouvez également utiliser le clavier et la trackball pour jouer. Si vous voulez entrer les notes au clavier, appuyez le chiffre avec Alt (principales) ou Maj (secondaires, si activées).</string>
-    <string name="help_text">&lt;b&gt;Contrôles clavier&lt;/b&gt; Utilisez le trackball pour naviguer vers la cellule souhaitée, puis saisissez le chiffre au clavier pour remplir la valeur. Pour éditer la note de la cellule, appuyez le chiffre avec Alt (notes principales) ou Maj (secondaires, si activées). \n&lt;b&gt;Modes de saisie&lt;/b&gt; Vous pouvez basculer d'un mode de saisie à l'autre en appuyant le bouton en bas à droite de l'écran. Vous pouvez également désactiver chacun d'eux dans les paramètres de jeu, ils seront ainsi complètement cachés. \n&lt;b&gt;Mode de saisie Popup&lt;/b&gt; Lorsque vous touchez une cellule, une fenêtre contextuelle s'affiche vous permettant d'éditer le contenu de la cellule. \n&lt;b&gt;Mode de saisie Saisie au touché&lt;/b&gt; Commencez par sélectionner le chiffre en le touchant, puis tapez la cellule dans laquelle vous voulez placer ce chiffre. \n&lt;b&gt;Mode de saisie Sélection au touché&lt;/b&gt; Les boutons fonctionnent comme un clavier numérique. \nLes boutons de notes passent le mode de saisie en prise de notes.</string>
+    <string name="help_text">&lt;b&gt;Contrôles clavier&lt;/b&gt; Utilisez les touches fléchées pour aller à une cellule, puis appuyez sur un chiffre pour saisir la valeur. Pour modifier les notes de la cellule, appuyez sur le chiffre avec Alt (notes principales) ou Maj (notes secondaires, si activées). Suppr, Retour arrière, Espace ou 0 efface la valeur ; avec Alt ou Maj, les notes sont effacées. \n&lt;b&gt;Modes de saisie&lt;/b&gt; Vous pouvez passer d’un mode de saisie à l’autre avec le bouton en bas à droite de l’écran. Vous pouvez désactiver dans les paramètres les modes de saisie que vous n’utilisez pas. \n&lt;b&gt;Mode de saisie Popup&lt;/b&gt; Une fenêtre s’affiche lorsque vous touchez la cellule. Utilisez-la pour saisir la valeur, les notes ou la couleur de la cellule. \n&lt;b&gt;Mode de saisie Saisie au touché&lt;/b&gt; Sélectionnez un chiffre sur le pavé, puis touchez les cellules dans lesquelles vous voulez le saisir. \n&lt;b&gt;Mode de saisie Sélection au touché&lt;/b&gt; Sélectionnez une cellule, puis touchez un chiffre sur le pavé pour le saisir. \n&lt;b&gt;Valeurs, notes et couleurs&lt;/b&gt; Les boutons à côté des chiffres déterminent ce que vous saisissez : valeurs, notes ou couleurs de cellule.</string>
     <string name="show_hints">Conseils premier démarrage</string>
     <string name="show_hints_summary">Afficher les conseils qui vous guideront à contrôler l'application.</string>
     <string name="show_time">Afficher le temps</string>
@@ -65,7 +65,7 @@
     <string name="unknown_export_error">Erreur inconnue lors de l'exportation des grilles</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Afficher les totaux par nombre</string>
-    <string name="show_number_totals_summary">Affiche le compte des chiffres placés sur le clavier.</string>
+    <string name="show_number_totals_summary">Le clavier indique combien de fois chaque chiffre figure sur la grille</string>
     <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
     <string name="theme_light">Clair</string>
     <string name="theme_paper_light">Papier clair</string>
@@ -77,6 +77,12 @@
     <string name="puzzle_has_no_solution">Aucune solution pour cette grille.</string>
     <string name="puzzle_has_multiple_solutions">Il s’agit d’un casse-tête invalide car il a plusieurs solutions.</string>
     <string name="puzzle_already_exists">Cette énigme est valide mais elle existe déjà dans le dossier %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Voulez-vous en ajouter une copie ?</string>
+    <string name="some_pasted_puzzles_already_exist">Certaines des grilles collées existent déjà</string>
+    <string name="do_you_want_to_add_copies">Voulez-vous ajouter des copies de celles qui existent déjà ?</string>
+    <string name="add_copy">Ajouter une copie</string>
+    <string name="add_copies">Ajouter des copies</string>
+    <string name="only_new_puzzles">Seulement les nouvelles</string>
     <string name="hint_confirm">La valeur correcte de le cellule sélectionnée va être complétée. Voulez-vous continuer ?</string>
     <string name="copy_from_existing_theme">Copier le thème existant</string>
     <string name="theme_default">Sombre</string>
@@ -579,7 +585,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Touchez une cellule pour ouvrir le sélecteur popup</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Mesurer et afficher le temps écoulé pendant la partie</string>
     <string name="count_and_display_number_of_incorrect_inputs">Compter et afficher le nombre de saisies incorrectes</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Afficher le nombre de chiffres restants sous le clavier</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Le clavier indique combien il manque encore de chaque chiffre</string>
     <string name="skip_title_screen">Passer l'écran d'accueil</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Ouvrir directement les dossiers de grilles au lancement de l'application</string>
     <string name="keep_screen_awake">Garder l'écran allumé</string>
@@ -798,4 +804,23 @@
     <string name="highlight_wrong_values_off_summary">Les valeurs incorrectes ne sont pas surlignées</string>
     <string name="pencil_marks_title">Notes</string>
     <string name="secondary_pencil_marks_summary">Notes supplémentaires le long des bords de la cellule</string>
+    <string name="digit_count_placed">Placés</string>
+    <string name="digit_count_remaining">Restants</string>
+    <string name="theme_beige_paper">Papier beige</string>
+    <string name="updating_puzzle_database">Mise à jour de la base de données des grilles. Cela n'arrive qu'une fois après une mise à jour et peut prendre un moment.</string>
+    <string name="clear_filters">Effacer les filtres</string>
+    <string name="sort_folders_order_added">Ordre d'ajout</string>
+    <string name="customize_list">Personnaliser la liste</string>
+    <string name="show_on_the_list">Afficher dans la liste</string>
+    <string name="board_thumbnail">Miniature de la grille</string>
+    <string name="difficulty_rating_item">Évaluation de la difficulté</string>
+    <string name="puzzle_note_item">Note</string>
+    <string name="mistakes_and_hints_item">Erreurs et indices</string>
+    <string name="low_contrast_title">Contraste faible</string>
+    <string name="low_contrast_colors">Ces couleurs du thème personnalisé peuvent être difficiles à lire, car elles ressemblent trop à leur arrière-plan :</string>
+    <string name="low_contrast_fix_question">Voulez-vous que les couleurs du texte soient corrigées automatiquement ?</string>
+    <string name="fix_automatically">Corriger automatiquement</string>
+    <string name="keep_my_colors">Garder mes couleurs</string>
+    <string name="tutorial_color_button">Touchez ce bouton pour colorier des cases au lieu de saisir des chiffres, par exemple pour suivre une chaîne de candidats. Vous pouvez désactiver le coloriage des cellules dans les paramètres.</string>
+    <string name="open_folder">Ouvrir le dossier</string>
 </resources>

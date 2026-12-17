@@ -55,7 +55,7 @@
     <string name="tutorial_switch_input_method">Fíjate en el botón de la esquina inferior derecha. Puedes utilizar este botón para cambiar a otro modo de entrada.</string>
     <string name="tutorial_pencil_marks_button">Presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda.</string>
     <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas).</string>
-    <string name="help_text">&lt;b&gt;Controles del teclado&lt;/b&gt; Utiliza el trackball para navegar hasta la celda deseada y, a continuación, pulsa un número en el teclado para rellenar el valor. Si quieres editar la anotación de la celda, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas). \n&lt;b&gt;Modos de entrada&lt;/b&gt; Puedes cambiar entre los diferentes modos de entrada utilizando el botón situado en la esquina inferior derecha de la pantalla. También puedes desactivar cualquiera de estos modos en la configuración del juego y quedará oculto durante el mismo. \n&lt;b&gt;Modo de entrada de ventana emergente&lt;/b&gt; Se muestra un cuadro de diálogo emergente al tocar la celda. Puedes editar el contenido de la misma mediante dicho cuadro. \n&lt;b&gt;Modo insertar en el toque de celda&lt;/b&gt; Selecciona cualquier botón pulsándolo y, a continuación, pulsa la celda en la que quieres que se inserte el número seleccionado. \n&lt;b&gt;Modo seleccionar al tocar la celda&lt;/b&gt; Los botones actúan como un teclado numérico estándar. \nEn cualquier modo, presiona el botón de marcas de lápiz para activar la edición de anotaciones de la celda..</string>
+    <string name="help_text">&lt;b&gt;Controles del teclado&lt;/b&gt; Usa las teclas de flecha para ir a una celda y después pulsa un número para introducir el valor. Para editar las anotaciones de la celda, pulsa el número junto con Alt (anotaciones primarias) o Mayús (anotaciones secundarias, si están activadas). Supr, Retroceso, Espacio o 0 borra el valor; junto con Alt o Mayús borra las anotaciones. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Puedes cambiar entre varios modos de entrada con el botón de la esquina inferior derecha de la pantalla. Puedes desactivar en los ajustes los modos de entrada que no uses. \n&lt;b&gt;Modo de entrada de ventana emergente&lt;/b&gt; Al tocar la celda aparece una ventana emergente. Úsala para introducir el valor, las anotaciones o el color de la celda. \n&lt;b&gt;Modo insertar en el toque de celda&lt;/b&gt; Selecciona un número en el teclado y después toca las celdas en las que quieras introducirlo. \n&lt;b&gt;Modo seleccionar al tocar la celda&lt;/b&gt; Selecciona una celda y después toca un número en el teclado para introducirlo. \n&lt;b&gt;Valores, anotaciones y colores&lt;/b&gt; Los botones junto a los números eligen qué introduces: valores, anotaciones o colores de celda.</string>
     <string name="show_hints">Mostrar sugerencias</string>
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
@@ -65,7 +65,7 @@
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Mostrar totales</string>
-    <string name="show_number_totals_summary">Muestra el total de veces que se ha colocado cada número en el teclado.</string>
+    <string name="show_number_totals_summary">El teclado muestra cuántas veces aparece cada dígito en el tablero</string>
     <string name="undo_to_checkpoint_confirm">¿Estás seguro de querer deshacer todas las acciones desde el último punto de control?</string>
     <string name="theme_light">Claro</string>
     <string name="theme_paper_light">Papel claro</string>
@@ -77,6 +77,12 @@
     <string name="puzzle_has_no_solution">Este puzle no tiene solución.</string>
     <string name="puzzle_has_multiple_solutions">Este es un puzle no válido porque tiene múltiples soluciones.</string>
     <string name="puzzle_already_exists">Este puzle es válido pero ya existe en la carpeta %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">¿Quieres añadir una copia?</string>
+    <string name="some_pasted_puzzles_already_exist">Algunos de los sudokus pegados ya existen</string>
+    <string name="do_you_want_to_add_copies">¿Quieres añadir copias de los que ya existen?</string>
+    <string name="add_copy">Añadir copia</string>
+    <string name="add_copies">Añadir copias</string>
+    <string name="only_new_puzzles">Solo los nuevos</string>
     <string name="hint_confirm">Esto introducirá el valor correcto en la celda seleccionada. ¿Quieres continuar?</string>
     <string name="copy_from_existing_theme">Copiar del tema existente</string>
     <string name="theme_default">Oscuro</string>
@@ -579,7 +585,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Toca una celda para abrir el selector emergente</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Mide y muestra el tiempo transcurrido durante la partida</string>
     <string name="count_and_display_number_of_incorrect_inputs">Cuenta y muestra el número de entradas incorrectas</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Muestra cuántos dígitos quedan por colocar debajo del teclado</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">El teclado muestra cuántos faltan de cada dígito</string>
     <string name="skip_title_screen">Omitir pantalla de título</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Abre directamente las carpetas de puzles al iniciar la aplicación</string>
     <string name="keep_screen_awake">Mantener la pantalla encendida</string>
@@ -798,4 +804,23 @@
     <string name="highlight_wrong_values_off_summary">Los valores incorrectos no se resaltan</string>
     <string name="pencil_marks_title">Anotaciones</string>
     <string name="secondary_pencil_marks_summary">Anotaciones adicionales a lo largo de los bordes de la celda</string>
+    <string name="digit_count_placed">Colocados</string>
+    <string name="digit_count_remaining">Restantes</string>
+    <string name="theme_beige_paper">Papel beige</string>
+    <string name="updating_puzzle_database">Actualizando la base de datos de puzles. Esto solo ocurre una vez después de una actualización y puede tardar un momento.</string>
+    <string name="clear_filters">Quitar filtros</string>
+    <string name="sort_folders_order_added">Orden de adición</string>
+    <string name="customize_list">Personalizar lista</string>
+    <string name="show_on_the_list">Mostrar en la lista</string>
+    <string name="board_thumbnail">Miniatura del tablero</string>
+    <string name="difficulty_rating_item">Puntuación de dificultad</string>
+    <string name="puzzle_note_item">Nota</string>
+    <string name="mistakes_and_hints_item">Errores y sugerencias</string>
+    <string name="low_contrast_title">Contraste bajo</string>
+    <string name="low_contrast_colors">Estos colores del tema personalizado pueden ser difíciles de leer porque se parecen demasiado a su fondo:</string>
+    <string name="low_contrast_fix_question">¿Quieres que los colores del texto se corrijan automáticamente?</string>
+    <string name="fix_automatically">Corregir automáticamente</string>
+    <string name="keep_my_colors">Conservar mis colores</string>
+    <string name="tutorial_color_button">Toca este botón para colorear celdas en lugar de introducir números, por ejemplo para seguir una cadena de candidatos. Puedes desactivar el coloreado de celdas en los ajustes.</string>
+    <string name="open_folder">Abrir carpeta</string>
 </resources>

@@ -53,7 +53,7 @@
     <string name="im_insert_on_tap_tutorial">Most a &lt;i&gt;Bevitel egyesével&lt;/i&gt; üzemmód aktív. Ilyenkor előbb a beírandó számot kell kiválasztanod, majd meg kell érintened a cellát amelybe be szeretnéd írni.</string>
     <string name="tutorial_pencil_marks_button">A &lt;i&gt;Ceruza&lt;/i&gt; gombbal válthatsz az érték és megjegyzés bevitele között.</string>
     <string name="im_disable_modes_hint">Természetesen nem muszáj mindhárom beviteli módot használnod. Bármyelyiket szabadon letilthatod a beállításokban. Billentyűzettel és egérrel is irányíthatod a játékot. Ha fizikai billentyűzetről szeretnél megjegyzéseket beírni, tartsd lenyomva az ALT vagy SHIFT billentyűt.</string>
-    <string name="help_text">&lt;b&gt;Irányítás billentyűzettel és egérrel&lt;/b&gt; Az egérrel válaszd ki a kívánt cellát, majd a billentűzeten nyomd meg a megfelelő számbillentyűt. Ha a számot megjegyzésként szeretnéd beírni, azt az ALT vagy SHIFT + szám kombinációval teheted meg.\n&lt;b&gt;Beviteli módok&lt;/b&gt; Többféle beviteli mód közül választhatsz a jobb alsó sarokban található gommbbal. Ezek közül bármelyiket le is tilthatod a beállításokban. Ilyenkor teljesen el lesz rejtve.\n&lt;b&gt;Felugró ablak beviteli mód&lt;/b&gt; Cella megérintésekor egy felugró ablak jelenik meg. A cella tartalmát ezen keresztül szerkesztheted.\n&lt;b&gt;Bevitel egyesével üzemmód&lt;/b&gt; Először válassz ki egy számot a listából. Majd érintsd meg a cellát, ahová be szeretnéd írni.\n&lt;b&gt;Szám-billentyűzet beviteli mód&lt;/b&gt; Ugyanúgy működik, mint egy hagyományos numerikus billentyűzet. Előbb válaszd ki a cellát, majd írd be a kívánt értéket.\nA &lt;i&gt;Ceruza&lt;/i&gt; gombbal válthatsz az érték és megjegyzés bevitele között.</string>
+    <string name="help_text">&lt;b&gt;Irányítás billentyűzettel és egérrel&lt;/b&gt; A nyílbillentyűkkel lépj egy cellára, majd nyomj meg egy számot az érték beírásához. A cella megjegyzéseinek szerkesztéséhez nyomd meg a számot az Alt (elsődleges megjegyzések) vagy a Shift (másodlagos megjegyzések, ha be vannak kapcsolva) billentyűvel együtt. A Delete, a Backspace, a szóköz vagy a 0 törli az értéket; az Alt vagy a Shift billentyűvel együtt a megjegyzéseket törli. \n&lt;b&gt;Beviteli módok&lt;/b&gt; A beviteli módok között a képernyő jobb alsó sarkában lévő gombbal válthatsz. A nem használt beviteli módokat a beállításokban kikapcsolhatod. \n&lt;b&gt;Felugró ablak beviteli mód&lt;/b&gt; A cellára koppintva felugró ablak jelenik meg. Itt adhatod meg a cella értékét, megjegyzéseit vagy színét. \n&lt;b&gt;Bevitel egyesével üzemmód&lt;/b&gt; Válassz egy számot a billentyűzeten, majd koppints azokra a cellákra, amelyekbe be szeretnéd írni. \n&lt;b&gt;Szám-billentyűzet beviteli mód&lt;/b&gt; Válassz ki egy cellát, majd koppints egy számra a billentyűzeten a beírásához. \n&lt;b&gt;Értékek, megjegyzések és színek&lt;/b&gt; A számok melletti gombokkal választhatod ki, mit írsz be: értékeket, megjegyzéseket vagy cellaszíneket.</string>
     <string name="show_hints">Útmutató</string>
     <string name="show_hints_summary">Bemutatja az alkalmazás kezelését.</string>
     <string name="show_time">Játékidő mutatása</string>
@@ -63,7 +63,7 @@
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Darabszámok kijelzése</string>
-    <string name="show_number_totals_summary">Megmutatja, mely számokból mennyi lett elhelyezve.</string>
+    <string name="show_number_totals_summary">A billentyűzet mutatja, hogy az egyes számjegyekből hány van a táblán</string>
     <string name="undo_to_checkpoint_confirm">Biztosan vissza akarsz vonni minden módosítást, ami a mentés után történt?</string>
     <string name="theme_light">Világos</string>
     <string name="theme_paper_light">Világos papírlap</string>
@@ -75,6 +75,12 @@
     <string name="puzzle_has_no_solution">A feladvány nem oldható meg!</string>
     <string name="puzzle_has_multiple_solutions">Ez érvénytelen rejtvény, mert több megoldása van.</string>
     <string name="puzzle_already_exists">Ez a rejtvény érvényes, de már létezik az %1$s mappában.</string>
+    <string name="do_you_want_to_add_a_copy">Szeretnél hozzáadni egy másolatot belőle?</string>
+    <string name="some_pasted_puzzles_already_exist">A beillesztett rejtvények némelyike már létezik</string>
+    <string name="do_you_want_to_add_copies">Szeretnél másolatot hozzáadni a már meglévőkről?</string>
+    <string name="add_copy">Másolat hozzáadása</string>
+    <string name="add_copies">Másolatok hozzáadása</string>
+    <string name="only_new_puzzles">Csak az újak</string>
     <string name="hint_confirm">A kiválasztott cellában megjelenik a helyes érték. Biztosan ezt szeretnéd?</string>
     <string name="copy_from_existing_theme">Másolás meglévő témából</string>
     <string name="theme_default">Sötét</string>
@@ -96,7 +102,7 @@
     <string name="copied_to_clipboard">Kimásolva a vágólapra</string>
     <string name="reset_all_puzzles">Az összes visszaállítása</string>
     <string name="theme_custom_light">Egyéni fény téma</string>
-    <string name="do_you_want_to_save_anyway">Nyomja meg az OK gombot, ha mindenképpen el szeretné menteni.</string>
+    <string name="do_you_want_to_save_anyway">Mindenképpen el szeretnéd menteni?</string>
     <string name="folder_already_exists">Az ilyen nevű mappa már létezik. Kérjük, használjon egyedi mappanevet.</string>
     <string name="folder_name">Mappa neve</string>
     <string name="hint_remove_candidates_from">✎ távolítsd el a %2$s cellából a következő jelölteket: %1$s</string>
@@ -569,7 +575,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Koppints egy cellára a felugró számválasztó megnyitásához</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Az eltelt idő mérése és kijelzése játék közben</string>
     <string name="count_and_display_number_of_incorrect_inputs">A hibás bevitelek számlálása és kijelzése</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">A hátralévő számok darabszámának kijelzése a billentyűzet alatt</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">A billentyűzet mutatja, hogy az egyes számjegyekből hány hiányzik még</string>
     <string name="skip_title_screen">Kezdőképernyő átugrása</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Indításkor közvetlenül a feladványmappák megnyitása</string>
     <string name="keep_screen_awake">Képernyő ébren tartása</string>
@@ -788,4 +794,23 @@
     <string name="pencil_marks_title">Ceruzajelek</string>
     <string name="secondary_pencil_marks_summary">További ceruzajelek a cella szélei mentén</string>
     <string name="tutorial_switch_input_method">Figyeld meg a jobb alsó sarokban lévő gombot. Ezzel a gombbal másik beviteli módra válthatsz.</string>
+    <string name="digit_count_placed">Elhelyezett</string>
+    <string name="digit_count_remaining">Hátralévő</string>
+    <string name="theme_beige_paper">Bézs papírlap</string>
+    <string name="updating_puzzle_database">A rejtvény-adatbázis frissítése folyamatban. Ez egy frissítés után csak egyszer történik meg, és eltarthat egy ideig.</string>
+    <string name="clear_filters">Szűrők törlése</string>
+    <string name="sort_folders_order_added">Hozzáadás sorrendje</string>
+    <string name="customize_list">Lista testreszabása</string>
+    <string name="show_on_the_list">Megjelenítés a listában</string>
+    <string name="board_thumbnail">Tábla bélyegképe</string>
+    <string name="difficulty_rating_item">Nehézségi értékelés</string>
+    <string name="puzzle_note_item">Megjegyzés</string>
+    <string name="mistakes_and_hints_item">Hibák és segítségek</string>
+    <string name="low_contrast_title">Alacsony kontraszt</string>
+    <string name="low_contrast_colors">Az egyéni téma alábbi színei nehezen olvashatók lehetnek, mert túlságosan hasonlítanak a hátterükre:</string>
+    <string name="low_contrast_fix_question">Szeretné, hogy a szövegszínek automatikusan javítva legyenek?</string>
+    <string name="fix_automatically">Automatikus javítás</string>
+    <string name="keep_my_colors">Saját színek megtartása</string>
+    <string name="tutorial_color_button">Koppintson erre a gombra, ha számok beírása helyett cellákat szeretne színezni, például egy jelöltlánc követéséhez. A cellaszínezés a beállításokban kikapcsolható.</string>
+    <string name="open_folder">Mappa megnyitása</string>
 </resources>

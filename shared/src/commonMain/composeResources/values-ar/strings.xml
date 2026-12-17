@@ -61,15 +61,7 @@
 		المفاتيح ومؤشر المسار للتحكم في اللعبة. إذا كنت تريد إدخال علامات قلم رصاص باستخدام لوحة المفاتيح، اضغط على الرقم مع Alt (العلامات الأولية) أو Shift
 		(الثانوية، إذا كانت ممكّنة).
 	</string>
-    <string name="help_text">
-		&lt;b&gt;عناصر تحكم لوحة المفاتيح&lt;/b&gt;
-		استخدم مؤشر المسار للتنقل إلى الخلية المطلوبة ثم اضغط على رقم على لوحة المفاتيح لملء القيمة. إذا كنت تريد تحرير علامة قلم رصاص للخلية، اضغط على الرقم مع
-		Alt (العلامات الأولية) أو Shift (الثانوية، إذا كانت ممكّنة). \n&lt;b&gt;أوضاع الإدخال&lt;/b&gt; يمكنك التبديل بين عدة أوضاع إدخال باستخدام الزر في الزاوية اليمنى
-		السفلية من الشاشة. يمكنك أيضًا تعطيل أي وضع إدخال في إعدادات اللعبة، وسيصبح مخفيًا أثناء اللعبة. \n&lt;b&gt;وضع الإدخال المنبثقة&lt;/b&gt; يظهر مربع حوار منبثق عند
-		النقر على الخلية. يمكنك تحرير محتوى الخلية باستخدام مربع الحوار. \n&lt;b&gt;وضع الإدخال عند النقر على الخلية&lt;/b&gt; حدد أي زر مفتاح بالضغط عليه، ثم انقر ببساطة
-		على الخلية التي تريد إدخال الرقم المحدد فيها. \n&lt;b&gt;وضع التحديد عند النقر على الخلية&lt;/b&gt; تعمل الأزرار كلوحة مفاتيح رقمية قياسية. \nفي أي وضع، اضغط على زر
-		علامات القلم الرصاص لتبديل تحرير علامات القلم الرصاص للخلية.
-	</string>
+    <string name="help_text">&lt;b&gt;عناصر تحكم لوحة المفاتيح&lt;/b&gt; استخدم مفاتيح الأسهم للانتقال إلى خلية ثم اضغط على رقم لإدخال القيمة. لتحرير علامات القلم الرصاص للخلية، اضغط على الرقم مع Alt (العلامات الأولية) أو Shift (العلامات الثانوية، إذا كانت ممكّنة). يمسح Delete أو Backspace أو مفتاح المسافة أو 0 القيمة، ومع Alt أو Shift يمسح علامات القلم الرصاص. \n&lt;b&gt;أوضاع الإدخال&lt;/b&gt; يمكنك التبديل بين عدة أوضاع إدخال باستخدام الزر في الزاوية اليمنى السفلية من الشاشة. يمكنك إيقاف أوضاع الإدخال التي لا تستخدمها في الإعدادات. \n&lt;b&gt;وضع الإدخال المنبثقة&lt;/b&gt; يظهر مربع حوار منبثق عند النقر على الخلية. استخدمه لإدخال قيمة الخلية أو علامات القلم الرصاص أو لونها. \n&lt;b&gt;وضع الإدخال عند النقر على الخلية&lt;/b&gt; حدد رقمًا على لوحة الأرقام، ثم انقر على الخلايا التي تريد إدخاله فيها. \n&lt;b&gt;وضع التحديد عند النقر على الخلية&lt;/b&gt; حدد خلية، ثم انقر على رقم في لوحة الأرقام لإدخاله. \n&lt;b&gt;القيم وعلامات القلم الرصاص والألوان&lt;/b&gt; تحدد الأزرار الموجودة بجانب الأرقام ما تُدخله: القيم أو علامات القلم الرصاص أو ألوان الخلايا.</string>
     <string name="show_hints">تلميحات الإطلاق الأولى</string>
     <string name="show_hints_summary">إظهار التلميحات التي ترشدك خلال عناصر التحكم في التطبيق.</string>
     <string name="show_time">إظهار الوقت</string>
@@ -79,13 +71,19 @@
     <string name="export_all_folders">تصدير جميع المجلدات</string>
     <string name="unknown_export_error">حدث خطأ غير معروف أثناء تصدير الألغاز</string>
     <string name="show_number_totals">إظهار المجاميع الرقمية</string>
-    <string name="show_number_totals_summary">يعرض عدد كل رقم موضوعة على لوحة المفاتيح.</string>
+    <string name="show_number_totals_summary">تعرض لوحة المفاتيح عدد مرات وجود كل رقم على اللوحة</string>
     <string name="undo_to_checkpoint_confirm">هل أنت متأكد من أنك تريد التراجع عن جميع الإجراءات منذ آخر نقطة فحص؟</string>
     <string name="theme_high_contrast">تباين عال</string>
     <string name="used_solver">لقد استخدمت أداة الحل لرؤية الحل!</string>
     <string name="puzzle_has_no_solution">هذا اللغز ليس له حل.</string>
     <string name="puzzle_has_multiple_solutions">هذا لغز غير صالح لأنه يحتوي على حلول متعددة.</string>
     <string name="puzzle_already_exists">هذا اللغز موجود بالفعل في مجلد %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">هل تريد إضافة نسخة منه؟</string>
+    <string name="some_pasted_puzzles_already_exist">بعض الألغاز الملصقة موجودة بالفعل</string>
+    <string name="do_you_want_to_add_copies">هل تريد إضافة نسخ من الألغاز الموجودة؟</string>
+    <string name="add_copy">إضافة نسخة</string>
+    <string name="add_copies">إضافة نسخ</string>
+    <string name="only_new_puzzles">الجديدة فقط</string>
     <string name="do_you_want_to_save_anyway">هل تريد حفظه على أي حال؟</string>
     <string name="hint_confirm">سيؤدي هذا إلى ملء القيمة الصحيحة للخلية المحددة. هل تريد المتابعة؟</string>
     <string name="copy_from_existing_theme">نسخ من مظهر موجود</string>
@@ -601,7 +599,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">انقر على خلية لفتح القرص الدائري المنبثق</string>
     <string name="track_and_show_elapsed_time_during_gameplay">تتبع الوقت المنقضي وعرضه أثناء اللعب</string>
     <string name="count_and_display_number_of_incorrect_inputs">حساب عدد المدخلات غير الصحيحة وعرضه</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">عرض أعداد الأرقام المتبقية أسفل لوحة المفاتيح</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">تعرض لوحة المفاتيح العدد المتبقي من كل رقم</string>
     <string name="skip_title_screen">تخطي شاشة العنوان</string>
     <string name="open_puzzle_folders_directly_on_application_launch">فتح مجلدات الألغاز مباشرة عند تشغيل التطبيق</string>
     <string name="keep_screen_awake">إبقاء الشاشة قيد التشغيل</string>
@@ -837,4 +835,23 @@
     <string name="highlight_wrong_values_off_summary">لا يتم تمييز القيم غير الصحيحة</string>
     <string name="pencil_marks_title">علامات القلم الرصاص</string>
     <string name="secondary_pencil_marks_summary">علامات قلم رصاص إضافية على طول حواف الخلية</string>
+    <string name="digit_count_placed">الموضوعة</string>
+    <string name="digit_count_remaining">المتبقية</string>
+    <string name="theme_beige_paper">ورقي بيج</string>
+    <string name="updating_puzzle_database">جارٍ تحديث قاعدة بيانات الألغاز. يحدث هذا مرة واحدة فقط بعد التحديث وقد يستغرق بعض الوقت.</string>
+    <string name="clear_filters">مسح عوامل التصفية</string>
+    <string name="sort_folders_order_added">ترتيب الإضافة</string>
+    <string name="customize_list">تخصيص القائمة</string>
+    <string name="show_on_the_list">العرض في القائمة</string>
+    <string name="board_thumbnail">صورة مصغرة للوحة</string>
+    <string name="difficulty_rating_item">تقييم الصعوبة</string>
+    <string name="puzzle_note_item">ملاحظة</string>
+    <string name="mistakes_and_hints_item">الأخطاء والمساعدات</string>
+    <string name="low_contrast_title">تباين منخفض</string>
+    <string name="low_contrast_colors">قد تصعب قراءة ألوان المظهر المخصص التالية لأنها قريبة جدًا من لون خلفيتها:</string>
+    <string name="low_contrast_fix_question">هل تريد إصلاح ألوان النص تلقائيًا؟</string>
+    <string name="fix_automatically">إصلاح تلقائي</string>
+    <string name="keep_my_colors">الاحتفاظ بألواني</string>
+    <string name="tutorial_color_button">انقر هذا الزر لتلوين الخلايا بدلًا من إدخال الأرقام، مثلًا لتتبع سلسلة من المرشحين. يمكنك إيقاف تلوين الخلايا من الإعدادات.</string>
+    <string name="open_folder">فتح المجلد</string>
 </resources>

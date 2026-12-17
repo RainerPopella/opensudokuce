@@ -51,7 +51,7 @@
     <string name="tutorial_switch_input_method">Beachten Sie den Schalter in der unteren rechten Ecke. Über diese können Sie jederzeit den Eingabe-Modus wechseln.</string>
     <string name="tutorial_pencil_marks_button">Drücken Sie die Kandidaten-Schaltfläche, um Kandidaten in einer Zelle zu bearbeiten.</string>
     <string name="im_disable_modes_hint">Bitte beachten Sie, das Sie nicht alle Eingabe-Modi verwenden müssen. Sie können einzelnen Eingabe-Modi in den Einstellungen deaktivieren. Sie können den Trackball oder die Tastatur zur Steuerung des Spiels verwenden. Wenn Sie Kandidaten über die Tastatur eingeben möchten, drücken Zahl und gleichzeitig die Alt-Taste für die Haupt-Kandidaten und wenn eingeschaltet die Umschalt-Taste für die Zusatz-Kandidaten.</string>
-    <string name="help_text">&lt;b&gt;Tastatur-Steuerung&lt;/b&gt; Verwenden Sie den Trackball, um zur gewünschten Zelle zu navigieren und drücken Sie dann eine Zahl auf der Tastatur. Um eine Kandidatenliste zu bearbeiten, drücken Sie die Ziffer und &lt;i&gt;Alt (für Hauptkandidaten)&lt;/i&gt; oder &lt;i&gt;Shift (für Zusatzkandidaten, wenn eingeschaltet)&lt;/i&gt; um die Ziffer der Liste hinzuzufügen oder zu entfernen.\n&lt;b&gt;Eingabe-Modi&lt;/b&gt; Über die Schaltfläche in der rechten unteren Ecke können Sie zwischen verschiedenen Eingabe-Modi wechseln. Sie können jeden der Eingabe-Modi in den Einstellungen deaktivieren.\n&lt;b&gt;Popup-Modus&lt;/b&gt; Tippen Sie die Zeile an, um diese in einem Dialogfeld zu bearbeiten.\n&lt;b&gt;Zuerst Zahl auswählen&lt;/b&gt; Wählen Sie zunächst eine Zahl aus. Dann tippen Sie die Zelle an, in die Sie die Zahl eintragen möchten.\n&lt;b&gt;Zuerst Zelle auswählen&lt;/b&gt; Wählen Sie zunächst die Zelle aus. Dann tippen Sie auf die Zahl. welche Sie in die Zelle eintragen möchten. In jedem Eingabe-Modus können sie zwischen der Bearbeitung der Zahlen und Kandidaten über die entsprechende Taste umschalten.</string>
+    <string name="help_text">&lt;b&gt;Tastatur-Steuerung&lt;/b&gt; Gehen Sie mit den Pfeiltasten zu einer Zelle und drücken Sie dann eine Zahl, um den Wert einzugeben. Um die Kandidatenliste der Zelle zu bearbeiten, drücken Sie die Zahl zusammen mit Alt (Hauptkandidaten) oder Umschalt (Zusatzkandidaten, wenn eingeschaltet). Entf, Rücktaste, Leertaste oder 0 löscht den Wert; zusammen mit Alt oder Umschalt werden die Kandidaten gelöscht. \n&lt;b&gt;Eingabe-Modi&lt;/b&gt; Mit der Schaltfläche in der unteren rechten Ecke des Bildschirms können Sie zwischen mehreren Eingabemodi wechseln. Nicht benötigte Eingabemodi können Sie in den Einstellungen ausschalten. \n&lt;b&gt;Popup-Modus&lt;/b&gt; Beim Antippen einer Zelle erscheint ein Popup-Fenster. Geben Sie dort den Wert, die Kandidaten oder die Farbe der Zelle ein. \n&lt;b&gt;Zuerst Zahl auswählen&lt;/b&gt; Wählen Sie eine Zahl auf dem Tastenfeld und tippen Sie dann auf die Zellen, in die Sie sie eingeben möchten. \n&lt;b&gt;Zuerst Zelle auswählen&lt;/b&gt; Wählen Sie eine Zelle und tippen Sie dann auf eine Zahl auf dem Tastenfeld, um sie einzugeben. \n&lt;b&gt;Werte, Kandidaten und Farben&lt;/b&gt; Mit den Schaltflächen neben den Zahlen wählen Sie, was Sie eingeben: Werte, Kandidaten oder Zellfarben.</string>
     <string name="show_hints">Zeige Bedienungsanleitung</string>
     <string name="show_hints_summary">Zeige Hinweise zur Nutzung der Anwendungselemente.</string>
     <string name="show_time">Zeige Spielzeit</string>
@@ -65,7 +65,7 @@
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
     <string name="old_developers_label">Ehemalige Autoren</string>
     <string name="show_number_totals">Zeige Anzahl gesetzter Zahlen</string>
-    <string name="show_number_totals_summary">Zeigt auf der Tastatur, wie oft die jeweilige Zahl schon gesetzt wurde.</string>
+    <string name="show_number_totals_summary">Das Tastenfeld zeigt, wie oft jede Ziffer auf dem Spielfeld steht</string>
     <string name="undo_to_checkpoint_confirm">Sind Sie sicher, alle Eingaben bis zum letzten Sicherungspunkt zu verwerfen?</string>
     <string name="theme_light">Hell</string>
     <string name="theme_paper_light">Papier Hell</string>
@@ -93,6 +93,12 @@
     <string name="create_from_single_color">Aus einzelner Farbe erstellen</string>
     <string name="puzzle_has_multiple_solutions">Dies ist ein ungültiges Rätsel, da es mehrere Lösungen gibt.</string>
     <string name="puzzle_already_exists">Dieses Rätsel ist gültig, aber es existiert bereits im Ordner %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Möchtest du eine Kopie davon hinzufügen?</string>
+    <string name="some_pasted_puzzles_already_exist">Einige der eingefügten Rätsel sind bereits vorhanden</string>
+    <string name="do_you_want_to_add_copies">Möchtest du Kopien der vorhandenen Rätsel hinzufügen?</string>
+    <string name="add_copy">Kopie hinzufügen</string>
+    <string name="add_copies">Kopien hinzufügen</string>
+    <string name="only_new_puzzles">Nur neue</string>
     <string name="hint_confirm">Dies wird den richtigen Wert in das gewählte Feld eintragen. Möchten Sie das?</string>
     <string name="puzzle_has_no_solution">Dieses Rätsel hat KEINE Lösung.</string>
     <string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
@@ -575,7 +581,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">Tippen Sie auf eine Zelle, um das Popup-Wählfeld zu öffnen</string>
     <string name="track_and_show_elapsed_time_during_gameplay">Spielzeit während des Spiels messen und anzeigen</string>
     <string name="count_and_display_number_of_incorrect_inputs">Anzahl falscher Eingaben zählen und anzeigen</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Anzahl der verbleibenden Zahlen unter dem Tastenfeld anzeigen</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">Das Tastenfeld zeigt, wie oft jede Ziffer noch fehlt</string>
     <string name="skip_title_screen">Titelbildschirm überspringen</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Beim Start der App direkt die Rätselordner öffnen</string>
     <string name="keep_screen_awake">Bildschirm eingeschaltet lassen</string>
@@ -788,4 +794,23 @@
     <string name="highlight_wrong_values_off_summary">Falsche Werte werden nicht hervorgehoben</string>
     <string name="pencil_marks_title">Kandidaten</string>
     <string name="secondary_pencil_marks_summary">Zusätzliche Kandidaten entlang der Zellränder</string>
+    <string name="digit_count_placed">Gesetzt</string>
+    <string name="digit_count_remaining">Verbleibend</string>
+    <string name="theme_beige_paper">Beiges Papier</string>
+    <string name="updating_puzzle_database">Die Rätsel-Datenbank wird aktualisiert. Das geschieht nur einmal nach einem Update und kann einen Moment dauern.</string>
+    <string name="clear_filters">Filter zurücksetzen</string>
+    <string name="sort_folders_order_added">Reihenfolge des Hinzufügens</string>
+    <string name="customize_list">Liste anpassen</string>
+    <string name="show_on_the_list">In der Liste anzeigen</string>
+    <string name="board_thumbnail">Spielfeld-Vorschau</string>
+    <string name="difficulty_rating_item">Schwierigkeitsbewertung</string>
+    <string name="puzzle_note_item">Notiz</string>
+    <string name="mistakes_and_hints_item">Fehler und Hinweise</string>
+    <string name="low_contrast_title">Geringer Kontrast</string>
+    <string name="low_contrast_colors">Diese Farben des eigenen Designs sind möglicherweise schwer lesbar, weil sie ihrem Hintergrund zu ähnlich sind:</string>
+    <string name="low_contrast_fix_question">Sollen die Textfarben automatisch korrigiert werden?</string>
+    <string name="fix_automatically">Automatisch korrigieren</string>
+    <string name="keep_my_colors">Meine Farben behalten</string>
+    <string name="tutorial_color_button">Tippe auf diese Taste, um Zellen einzufärben, statt Zahlen einzugeben, zum Beispiel um einer Kette von Kandidaten zu folgen. Das Einfärben von Zellen kann in den Einstellungen ausgeschaltet werden.</string>
+    <string name="open_folder">Ordner öffnen</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="im_insert_on_tap_tutorial">现在是 &lt;i&gt;插入&lt;/i&gt; 输入模式。首先按下任意数字键按钮，选中一个数字。然后点击想用所选数字填充的格子即可。</string>
     <string name="tutorial_pencil_marks_button">按铅笔记号按钮可启用单元格的铅笔记号编辑功能。</string>
     <string name="im_disable_modes_hint">请记住，你不必用所有的输入模式。 你能够在游戏设置中禁用它们中的一些。 你也能用键盘和鼠标控制游戏。 假如你想用键盘输入铅笔记号，按住alt（首选）或shift（次选），再同时按下数字键。</string>
-    <string name="help_text">&lt;b&gt;键盘操控&lt;/b&gt; 使用轨迹球导航到所需的格子，然后按键盘上数字来填写值。 如果你想编辑格子的铅笔记号按住 Alt 或 Shift 键的同时按数字键。\n&lt;b&gt;输入模式&lt;/b&gt; 你可以用屏幕右下角的按钮在几种输入模式间切换。 你也可以在游戏设置中禁用任何输入模式禁用的模式在游戏期间会被隐藏。\n&lt;b&gt;弹窗输入模式&lt;/b&gt; 当你轻按格子，会显示弹出对话框。 你可以用这个对话框编辑格子的内容。\n&lt;b&gt;轻按单元格插入数字模式&lt;/b&gt; 首先按下任意数字按钮选中数字。 然后轻按要插入所选数字的格子。\n&lt;b&gt;轻按单元格选中模式&lt;/b&gt; 按钮充当标准的数字键盘。\n任何模式下，按铅笔记号按钮开/关单元格的铅笔记号编辑功能。</string>
+    <string name="help_text">&lt;b&gt;键盘操控&lt;/b&gt; 使用方向键移动到单元格，然后按数字键填写值。要编辑单元格的铅笔记号，请按住 Alt（主要铅笔记号）或 Shift（辅助铅笔记号，如已启用）的同时按数字键。按 Delete、Backspace、空格或 0 可清除值；同时按住 Alt 或 Shift 则清除铅笔记号。 \n&lt;b&gt;输入模式&lt;/b&gt; 您可以使用屏幕右下角的按钮切换输入模式。不使用的输入模式可以在设置中关闭。 \n&lt;b&gt;弹窗输入模式&lt;/b&gt; 轻按单元格时会显示弹窗，可在其中输入单元格的值、铅笔记号或颜色。 \n&lt;b&gt;轻按单元格插入数字模式&lt;/b&gt; 先在键盘上选择一个数字，然后轻按要填入该数字的单元格。 \n&lt;b&gt;轻按单元格选中模式&lt;/b&gt; 先选择一个单元格，然后轻按键盘上的数字将其填入。 \n&lt;b&gt;值、铅笔记号和颜色&lt;/b&gt; 数字旁边的按钮用于选择输入的内容：值、铅笔记号或单元格颜色。</string>
     <string name="show_hints">首次启动时显示提示</string>
     <string name="show_hints_summary">显示引导你使用应用的提示。</string>
     <string name="show_time">显示时间</string>
@@ -62,7 +62,7 @@
     <string name="unknown_export_error">导出谜题时发生未知错误</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">显示数字总数</string>
-    <string name="show_number_totals_summary">显示每个置于键盘上数字的计数。</string>
+    <string name="show_number_totals_summary">键盘显示每个数字在棋盘上的个数</string>
     <string name="undo_to_checkpoint_confirm">你确定想撤销从上次检查点开始的所有操作吗？</string>
     <string name="theme_light">浅色</string>
     <string name="theme_paper_light">浅色墙纸</string>
@@ -74,6 +74,12 @@
     <string name="puzzle_has_no_solution">此谜题无解。</string>
     <string name="puzzle_has_multiple_solutions">由于存在多种解法，此谜题无效。</string>
     <string name="puzzle_already_exists">此谜题已存在于 %1$s 文件夹中。</string>
+    <string name="do_you_want_to_add_a_copy">是否添加一个副本？</string>
+    <string name="some_pasted_puzzles_already_exist">部分粘贴的谜题已存在</string>
+    <string name="do_you_want_to_add_copies">是否为已存在的谜题添加副本？</string>
+    <string name="add_copy">添加副本</string>
+    <string name="add_copies">添加副本</string>
+    <string name="only_new_puzzles">仅新谜题</string>
     <string name="hint_confirm">将为所选格子填写正确的值。你想继续吗？</string>
     <string name="copy_from_existing_theme">加载已保存的主题</string>
     <string name="theme_default">深色</string>
@@ -567,7 +573,7 @@
     <string name="tap_a_cell_to_open_radial_pop_up_dial">点击单元格打开弹出式数字盘</string>
     <string name="track_and_show_elapsed_time_during_gameplay">游戏时记录并显示已用时间</string>
     <string name="count_and_display_number_of_incorrect_inputs">统计并显示错误输入的次数</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">在键盘下方显示各数字的剩余个数</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">键盘显示每个数字还缺少的个数</string>
     <string name="skip_title_screen">跳过标题屏幕</string>
     <string name="open_puzzle_folders_directly_on_application_launch">启动应用时直接打开谜题文件夹</string>
     <string name="keep_screen_awake">保持屏幕常亮</string>
@@ -779,4 +785,23 @@
     <string name="pencil_marks_title">铅笔记号</string>
     <string name="secondary_pencil_marks_summary">沿单元格边缘的额外铅笔记号</string>
     <string name="tutorial_switch_input_method">注意右下角的按钮。你可以用它切换到其他输入模式。</string>
+    <string name="digit_count_placed">已填</string>
+    <string name="digit_count_remaining">剩余</string>
+    <string name="theme_beige_paper">米色墙纸</string>
+    <string name="updating_puzzle_database">正在更新谜题数据库。此操作仅在更新后进行一次，可能需要一些时间。</string>
+    <string name="clear_filters">清除筛选</string>
+    <string name="sort_folders_order_added">添加顺序</string>
+    <string name="customize_list">自定义列表</string>
+    <string name="show_on_the_list">在列表中显示</string>
+    <string name="board_thumbnail">棋盘缩略图</string>
+    <string name="difficulty_rating_item">难度评级</string>
+    <string name="puzzle_note_item">笔记</string>
+    <string name="mistakes_and_hints_item">错误和提示</string>
+    <string name="low_contrast_title">对比度低</string>
+    <string name="low_contrast_colors">以下自定义主题颜色与其背景过于接近，可能难以辨认：</string>
+    <string name="low_contrast_fix_question">是否自动修复文本颜色？</string>
+    <string name="fix_automatically">自动修复</string>
+    <string name="keep_my_colors">保留我的颜色</string>
+    <string name="tutorial_color_button">点击此按钮可为单元格着色而不是输入数字，例如用于追踪候选数链。您可以在设置中关闭单元格着色。</string>
+    <string name="open_folder">打开文件夹</string>
 </resources>

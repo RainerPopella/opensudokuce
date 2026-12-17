@@ -53,7 +53,7 @@
     <string name="im_insert_on_tap_tutorial">Agora está no modo de entrada &lt;i&gt;Inserir ao tocar na célula&lt;/i&gt;. Primeiro, selecione qualquer tecla a pressioná-la. Depois toque nas células nas quais deseja aplicar a tecla selecionada.</string>
     <string name="tutorial_pencil_marks_button">Pressione o botão de anotações a lápis para ativar a edição das anotações a lápis da célula.</string>
     <string name="im_disable_modes_hint">Lembre-se de que não precisa usar todos os modos de entrada. Pode desativar qualquer um deles nas configurações do jogo. Também pode usar o teclado e o trackball para controlar o jogo. Se quiser inserir anotações a lápis usando o teclado, pressione os números com a tecla Alt (primária) ou Shift (secundária, se ativada).</string>
-    <string name="help_text">&lt;b&gt;Controle de teclado&lt;/b&gt; Use o trackball para navegar para a célula desejada e pressione o número no teclado para preencher com o valor. Para editar a observação da célula, pressione o número com ALT ou SHIFT. \n&lt;b&gt; Modos de entrada&lt;/b&gt; Você pode alternar entre os modos de entrada usando o botão no canto inferior direito da tela. Você pode também desabilitar qualquer modo de entrada nas configurações do jogo - isso irá escondê-los totalmente. \n&lt;b&gt;Modo de entrada Popup&lt;/b&gt; Uma janela popup é mostrada ao pressionar uma célula. Você pode editar o valor da célula ou da observação usando esta janela. \n&lt;b&gt;Modo de entrada Número Simples&lt;/b&gt; Inicialmente selecione qualquer número pressionando-o. Então toque na célula para ter o conteúdo preenchido com o número. \n&lt;b&gt;Modo de entrada Teclado&lt;/b&gt; Os botões agem como um teclado numérico padrão. \nUse o botão com um &lt;i&gt;Lápis&lt;/i&gt; para alternar entre a edição do valor ou da observação.</string>
+    <string name="help_text">&lt;b&gt;Controle de teclado&lt;/b&gt; Use as teclas de seta para ir até uma célula e depois prima um número para introduzir o valor. Para editar as marcas de lápis da célula, prima o número com Alt (marcas primárias) ou Shift (marcas secundárias, se ativadas). Delete, Backspace, Espaço ou 0 apaga o valor; com Alt ou Shift, apaga as marcas de lápis. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Pode alternar entre vários modos de entrada com o botão no canto inferior direito do ecrã. Pode desativar nas definições os modos de entrada que não usa. \n&lt;b&gt;Modo de entrada Popup&lt;/b&gt; Ao tocar na célula, aparece uma janela pop-up. Use-a para introduzir o valor, as marcas de lápis ou a cor da célula. \n&lt;b&gt;Modo de entrada Número Simples&lt;/b&gt; Selecione um número no teclado e depois toque nas células em que o quer introduzir. \n&lt;b&gt;Modo de entrada Teclado&lt;/b&gt; Selecione uma célula e depois toque num número no teclado para o introduzir. \n&lt;b&gt;Valores, marcas de lápis e cores&lt;/b&gt; Os botões ao lado dos números definem o que introduz: valores, marcas de lápis ou cores de célula.</string>
     <string name="show_hints">Mostra dicas ao iniciar</string>
     <string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>
     <string name="show_time">Mostrar horário</string>
@@ -63,7 +63,7 @@
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
     <!-- localization of default folder names -->
     <string name="show_number_totals">Mostrar totais dos números</string>
-    <string name="show_number_totals_summary">Exibe a quantidade de cada número digitado no teclado..</string>
+    <string name="show_number_totals_summary">O teclado mostra quantas vezes cada dígito aparece no tabuleiro</string>
     <string name="undo_to_checkpoint_confirm">Quer realmente desfazer tudo até o último checkpoint?</string>
     <string name="theme_light">Light</string>
     <string name="theme_paper_light">Paper Light</string>
@@ -75,6 +75,12 @@
     <string name="puzzle_has_no_solution">Este quebra-cabeça não tem solução.</string>
     <string name="puzzle_has_multiple_solutions">Este é um quebra-cabeça inválido porque tem várias soluções.</string>
     <string name="puzzle_already_exists">Este puzzle é válido, mas já existe na pasta %1$s.</string>
+    <string name="do_you_want_to_add_a_copy">Pretende adicionar uma cópia?</string>
+    <string name="some_pasted_puzzles_already_exist">Alguns dos puzzles colados já existem</string>
+    <string name="do_you_want_to_add_copies">Pretende adicionar cópias dos que já existem?</string>
+    <string name="add_copy">Adicionar cópia</string>
+    <string name="add_copies">Adicionar cópias</string>
+    <string name="only_new_puzzles">Apenas os novos</string>
     <string name="hint_confirm">Isso preencherá o valor correto para a célula selecionada. Você quer continuar?</string>
     <string name="copy_from_existing_theme">Copiar do tema existente</string>
     <string name="theme_default">Escuro</string>
@@ -96,7 +102,7 @@
     <string name="copied_to_clipboard">Copiado para a área de transferência</string>
     <string name="reset_all_puzzles">Reiniciar tudo</string>
     <string name="theme_custom_light">Custom Light Theme</string>
-    <string name="do_you_want_to_save_anyway">Pressione OK se quiser salvá-lo de qualquer maneira.</string>
+    <string name="do_you_want_to_save_anyway">Quer guardá-lo mesmo assim?</string>
     <string name="folder_already_exists">Pasta com este nome já existe. Use o nome exclusivo da pasta.</string>
     <string name="folder_name">Nome da pasta</string>
     <string name="homepage_introduction">Mais informações (incluindo como reportar ideias e problemas) encontram-se na página inicial do projeto:</string>
@@ -572,7 +578,7 @@
     <string name="track_and_show_elapsed_time_during_gameplay">Contar e mostrar o tempo decorrido durante o jogo</string>
     <string name="show_mistake_counter_2">Mostrar contador de erros</string>
     <string name="count_and_display_number_of_incorrect_inputs">Contar e mostrar o número de entradas incorretas</string>
-    <string name="show_counts_of_remaining_digits_below_keypad">Mostrar a quantidade de dígitos restantes por baixo do teclado</string>
+    <string name="show_counts_of_remaining_digits_below_keypad">O teclado mostra quantos ainda faltam de cada dígito</string>
     <string name="skip_title_screen">Saltar ecrã inicial</string>
     <string name="open_puzzle_folders_directly_on_application_launch">Abrir as pastas de puzzles diretamente ao iniciar a aplicação</string>
     <string name="keep_screen_awake">Manter o ecrã ligado</string>
@@ -798,4 +804,23 @@
     <string name="pencil_marks_title">Marcas de lápis</string>
     <string name="secondary_pencil_marks_summary">Marcas de lápis adicionais ao longo das margens da célula</string>
     <string name="tutorial_switch_input_method">Repare no botão no canto inferior direito. Pode usar este botão para mudar para outro modo de entrada.</string>
+    <string name="digit_count_placed">Colocados</string>
+    <string name="digit_count_remaining">Restantes</string>
+    <string name="theme_beige_paper">Papel bege</string>
+    <string name="updating_puzzle_database">A atualizar a base de dados de puzzles. Isto acontece apenas uma vez após uma atualização e pode demorar um pouco.</string>
+    <string name="clear_filters">Limpar filtros</string>
+    <string name="sort_folders_order_added">Ordem de adição</string>
+    <string name="customize_list">Personalizar lista</string>
+    <string name="show_on_the_list">Mostrar na lista</string>
+    <string name="board_thumbnail">Miniatura do tabuleiro</string>
+    <string name="difficulty_rating_item">Classificação de dificuldade</string>
+    <string name="puzzle_note_item">Anotação</string>
+    <string name="mistakes_and_hints_item">Erros e dicas</string>
+    <string name="low_contrast_title">Baixo contraste</string>
+    <string name="low_contrast_colors">Estas cores do tema personalizado podem ser difíceis de ler porque são demasiado parecidas com o fundo:</string>
+    <string name="low_contrast_fix_question">Pretende que as cores do texto sejam corrigidas automaticamente?</string>
+    <string name="fix_automatically">Corrigir automaticamente</string>
+    <string name="keep_my_colors">Manter as minhas cores</string>
+    <string name="tutorial_color_button">Toque neste botão para colorir células em vez de introduzir números, por exemplo para seguir uma cadeia de candidatos. Pode desativar a coloração de células nas configurações.</string>
+    <string name="open_folder">Abrir pasta</string>
 </resources>
