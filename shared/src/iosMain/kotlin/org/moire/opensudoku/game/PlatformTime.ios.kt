@@ -17,6 +17,7 @@ import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterMediumStyle
 import platform.Foundation.NSDateFormatterShortStyle
+import platform.Foundation.NSLocale
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.timeIntervalSince1970
 
@@ -24,6 +25,8 @@ actual fun currentTimeMillis(): Long = (NSDate().timeIntervalSince1970 * 1000.0)
 
 actual fun getTimestamp(): String {
     val formatter = NSDateFormatter()
+    // Keeps the Gregorian calendar, plain digits and the 24-hour clock whatever the device settings are.
+    formatter.locale = NSLocale("en_US_POSIX")
     formatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
     return formatter.stringFromDate(NSDate())
 }

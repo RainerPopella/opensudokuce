@@ -35,6 +35,11 @@ SELECT * FROM puzzles WHERE _id = :id;
 selectByOriginalValues:
 SELECT * FROM puzzles WHERE original_values = :originalValues LIMIT 1;
 
+selectFolderNameByOriginalValues:
+SELECT folders.name FROM puzzles JOIN folders ON folders._id = puzzles.folder_id
+WHERE puzzles.original_values = :originalValues AND puzzles._id != :exceptPuzzleId
+LIMIT 1;
+
 selectByFolderAndOriginalValues:
 SELECT * FROM puzzles WHERE folder_id = :folderId AND original_values = :originalValues LIMIT 1;
 

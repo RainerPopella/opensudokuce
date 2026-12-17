@@ -64,6 +64,7 @@ import opensudoku.shared.generated.resources.resume_puzzle
 import opensudoku.shared.generated.resources.resume_puzzle_subtitle
 import opensudoku.shared.generated.resources.save_logs
 import opensudoku.shared.generated.resources.whats_new
+import opensudoku.shared.generated.resources.xmas_challenge
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.moire.opensudoku.ui.common.OpenSudokuTopBar
@@ -81,6 +82,8 @@ fun TitleScreen(
     onWhatsNewClicked: () -> Unit = {},
     onSaveLogsClicked: () -> Unit = {},
     onHintStrategiesClicked: () -> Unit = {},
+    /** Opens the December challenge. Null outside December, when its button is hidden. */
+    onChallengeClicked: (() -> Unit)? = null,
     hasResumePuzzle: Boolean = false,
     resumePuzzleTitle: String? = null,
     modifier: Modifier = Modifier
@@ -235,6 +238,7 @@ fun TitleScreen(
                                 onFoldersClicked = onFoldersClicked,
                                 onWhatsNewClicked = onWhatsNewClicked,
                                 onAboutClicked = onAboutClicked,
+                                onChallengeClicked = onChallengeClicked,
                                 isCompact = isCompact
                             )
                         }
@@ -262,6 +266,7 @@ fun TitleScreen(
                         onFoldersClicked = onFoldersClicked,
                         onWhatsNewClicked = onWhatsNewClicked,
                         onAboutClicked = onAboutClicked,
+                        onChallengeClicked = onChallengeClicked,
                         isCompact = false
                     )
                 }
@@ -317,6 +322,7 @@ private fun TitleActionButtonsSection(
     onFoldersClicked: () -> Unit,
     onWhatsNewClicked: () -> Unit,
     onAboutClicked: () -> Unit,
+    onChallengeClicked: (() -> Unit)?,
     isCompact: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -356,6 +362,16 @@ private fun TitleActionButtonsSection(
             },
             isCompact = isCompact
         )
+
+        if (onChallengeClicked != null) {
+            TitleActionButton(
+                title = stringResource(Res.string.xmas_challenge),
+                subtitle = null,
+                isPrimary = false,
+                onClick = onChallengeClicked,
+                isCompact = isCompact
+            )
+        }
 
         TitleActionButton(
             title = "📂  " + stringResource(Res.string.browse_puzzles),
@@ -421,7 +437,7 @@ private fun TitleActionButtonsSection(
 @Composable
 private fun TitleActionButton(
     title: String,
-    subtitle: String,
+    subtitle: String?,
     isPrimary: Boolean,
     onClick: () -> Unit,
     trailingIcon: (@Composable () -> Unit)? = null,
@@ -473,12 +489,14 @@ private fun TitleActionButton(
                     fontWeight = FontWeight.Bold,
                     color = textCol
                 )
-                Spacer(modifier = Modifier.height(if (isCompact) 1.dp else 2.dp))
-                Text(
-                    text = subtitle,
-                    fontSize = subtitleFontSize,
-                    color = subTextCol
-                )
+                if (subtitle != null) {
+                    Spacer(modifier = Modifier.height(if (isCompact) 1.dp else 2.dp))
+                    Text(
+                        text = subtitle,
+                        fontSize = subtitleFontSize,
+                        color = subTextCol
+                    )
+                }
             }
             if (trailingIcon != null) {
                 trailingIcon()

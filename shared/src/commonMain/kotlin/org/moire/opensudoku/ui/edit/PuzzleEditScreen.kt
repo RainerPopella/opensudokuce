@@ -46,6 +46,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -110,6 +111,8 @@ import opensudoku.shared.generated.resources.paste_puzzle_string
 import opensudoku.shared.generated.resources.paste_puzzle_string_81_digits_dots_or_suid
 import opensudoku.shared.generated.resources.save
 import opensudoku.shared.generated.resources.settings
+import opensudoku.shared.generated.resources.do_you_want_to_save_anyway
+import opensudoku.shared.generated.resources.puzzle_already_exists
 import opensudoku.shared.generated.resources.save_anyway
 import opensudoku.shared.generated.resources.save_incomplete_puzzle
 import opensudoku.shared.generated.resources.save_to_folder
@@ -143,6 +146,7 @@ fun PuzzleEditScreen(
     onSavePuzzle: (SudokuGame, Long) -> Unit,
     onNavigateBack: () -> Unit,
     onSettingsClicked: (() -> Unit)? = null,
+    findFolderWithPuzzle: (clues: String) -> String? = { null },
     editSession: PuzzleEditSession? = null,
     modifier: Modifier = Modifier
 ) {
@@ -159,6 +163,10 @@ fun PuzzleEditScreen(
     var unsavedValues by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
     var savedPickedFolderId by rememberSaveable(puzzleId) { mutableStateOf<Long?>(null) }
     var savedIsModified by rememberSaveable(puzzleId) { mutableStateOf(false) }
+
+    // Read before the session's unsaved edits are put on the board.
+    val savedClues = remember(puzzleId, initialGame) { initialGame?.takeIf { puzzleId != null && session.game == null }?.clues ?: session.savedClues }
+    SideEffect { session.savedClues = savedClues }
 
     val game = remember(session, initialGame) {
         session.game ?: (initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
@@ -186,7 +194,7 @@ fun PuzzleEditScreen(
         savedIsModified = isModified
         savedPickedFolderId = pickedFolderId
         if (isModified) {
-            unsavedValues = game.board.cells.joinToString("") { row -> row.joinToString("") { it.value.toString() } }
+            unsavedValues = game.clues
         }
     }
 
@@ -205,6 +213,7 @@ fun PuzzleEditScreen(
     var showDiscardDialog by remember { mutableStateOf(false) }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var showSolvabilityDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
+    var folderWithSamePuzzle by remember { mutableStateOf<String?>(null) }
     var showSaveWarningDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
     var showCopyDialog by remember { mutableStateOf(false) }
     var showPasteDialog by remember { mutableStateOf(false) }
@@ -263,12 +272,19 @@ fun PuzzleEditScreen(
     }
 
     // A puzzle saved for the first time asks for its folder; an existing one stays in its folder.
-    fun executeSave() {
+    fun savePuzzle() {
         if (isCreatingNew && availableFolders.isNotEmpty()) {
             showFolderDialog = true
         } else {
             saveToFolder()
         }
+    }
+
+    /** Asks first if another puzzle has the same clues, unless the clues of an existing puzzle did not change. */
+    fun executeSave() {
+        val clues = game.clues
+        val folderName = if (clues == savedClues) null else findFolderWithPuzzle(clues)
+        if (folderName == null) savePuzzle() else folderWithSamePuzzle = folderName
     }
 
     fun clearSelectedCell() {
@@ -675,6 +691,34 @@ fun PuzzleEditScreen(
         )
     }
 
+    // Same Puzzle Exists Dialog
+    folderWithSamePuzzle?.let { folderName ->
+        AlertDialog(
+            onDismissRequest = { folderWithSamePuzzle = null },
+            title = { Text(stringResource(Res.string.puzzle_already_exists, folderName), fontSize = 18.sp) },
+            text = { Text(stringResource(Res.string.do_you_want_to_save_anyway), fontSize = 14.sp) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        folderWithSamePuzzle = null
+                        savePuzzle()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.activeModeBackground,
+                        contentColor = getContrastingContentColor(colors.activeModeBackground)
+                    )
+                ) {
+                    Text(stringResource(Res.string.save_anyway))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { folderWithSamePuzzle = null }) {
+                    Text(stringResource(Res.string.cancel))
+                }
+            }
+        )
+    }
+
     // Discard Confirmation Dialog
     if (showDiscardDialog) {
         AlertDialog(
@@ -843,12 +887,18 @@ fun PuzzleEditScreen(
 /** Editor state kept by the app while the editor is on the back stack, so leaving for Settings loses nothing. */
 class PuzzleEditSession {
     var game: SudokuGame? = null
+
+    /** The clues of an existing puzzle as they are stored, without the unsaved edits. */
+    var savedClues: String? = null
     var isModified by mutableStateOf(false)
     var pickedFolderId by mutableStateOf<Long?>(null)
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
     var highlightedValue by mutableStateOf(0)
 }
+
+private val SudokuGame.clues: String
+    get() = board.cells.joinToString("") { row -> row.joinToString("") { it.value.toString() } }
 
 private val arrowKeys = setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
 

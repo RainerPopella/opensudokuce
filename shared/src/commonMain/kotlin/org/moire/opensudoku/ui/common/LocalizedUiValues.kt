@@ -53,7 +53,8 @@ import org.moire.opensudoku.gui.settings.InputMethodMode
 data class LocalizedUiMessage(
     val resource: StringResource,
     val arguments: List<Any> = emptyList(),
-    val prefix: String = ""
+    val prefix: String = "",
+    val durationMillis: Long = 2000L
 )
 
 @Composable
@@ -105,4 +106,21 @@ fun localizedThemeName(code: String, fallback: String): String = when (code) {
     "custom_light" -> stringResource(Res.string.theme_custom_light)
     "custom_dark" -> stringResource(Res.string.theme_custom_dark)
     else -> fallback
+}
+
+/**
+ * Shows the digit values of a hint text, which are always written in braces, with the chosen board symbols.
+ * Digits outside of braces are row and column numbers and stay as they are.
+ */
+internal fun replaceDigitsInBraces(text: String, symbols: String): String {
+    var isInBraces = false
+    return buildString(text.length) {
+        for (char in text) {
+            when (char) {
+                '{' -> isInBraces = true
+                '}' -> isInBraces = false
+            }
+            append(if (isInBraces && char in '1'..'9') symbols.getOrElse(char - '1') { char } else char)
+        }
+    }
 }

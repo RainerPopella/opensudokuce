@@ -200,7 +200,7 @@
     <string name="long_tap_tutorial_settings_hint">You can turn this off in Settings → Same Value Highlighting.</string>
     <string name="got_it">Got it</string>
     <string name="im_disable_modes_hint">Please remember that you don't have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
-    <string name="help_text"><b>Keyboard controls</b> Use trackball to navigate to the desired cell and then press a number on the keyboard to fill in the value. If you want to edit the cell's pencil mark, press number with Alt (primary marks) or Shift (secondary, if enabled). \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can also disable any input mode in the game settings, it will become then hidden during game. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. You can edit cell's content using the dialog. \n<b>Insert on cell tap mode</b> Select any key button by pressing it, then just tap on a cell in which you want to have the selected number inserted. \n<b>Select on cell tap mode</b> Buttons act as a standard numeric keyboard. \nIn any mode press pencil marks button to toggle the cell's pencil marks editing.</string>
+    <string name="help_text"><b>Keyboard controls</b> Use the arrow keys to move to a cell and then press a number to enter the value. To edit the cell's pencil marks, press the number with Alt (primary pencil marks) or Shift (secondary pencil marks, if enabled). Delete, Backspace, Space or 0 clears the value; together with Alt or Shift it clears the pencil marks. \n<b>Input modes</b> You can switch between several input modes using the button in the lower right corner of the screen. You can turn off the input modes you do not use in the settings. \n<b>Pop-up input mode</b> A pop-up dialog is shown when you tap the cell. Use it to enter the value, pencil marks or color of the cell. \n<b>Insert on tap mode</b> Select a number on the keypad, then tap the cells in which you want to enter it. \n<b>Select on cell tap mode</b> Select a cell, then tap a number on the keypad to enter it. \n<b>Values, pencil marks and colors</b> The buttons next to the numbers choose what you enter: values, pencil marks or cell colors.</string>
     <string name="game">Other Game Settings</string>
     <string name="show_hints">First launch hints</string>
     <string name="show_hints_summary">Show hints that guide you through application controls.</string>
@@ -644,6 +644,7 @@
     <string name="show_mistake_counter">Show mistake and hint counters</string>
     <string name="audio_service_is_not_available">Audio service is not available</string>
     <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
+    <string name="open_folder">Open folder</string>
     <string name="challenge">Challenge</string>
     <string name="error_could_not_find_puzzle_in_database">Error: Could not find puzzle in the database.</string>
     <string name="home_page_label">Home page</string>

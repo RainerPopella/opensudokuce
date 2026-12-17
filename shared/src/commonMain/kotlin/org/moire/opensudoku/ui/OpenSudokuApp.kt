@@ -44,6 +44,8 @@ import org.moire.opensudoku.game.FolderInfo
 import org.moire.opensudoku.game.SudokuBoard
 import org.moire.opensudoku.game.SudokuGame
 import org.moire.opensudoku.game.getTimestamp
+import org.moire.opensudoku.game.isDecember
+import org.moire.opensudoku.ui.common.LocalizedUiMessage
 import org.moire.opensudoku.gui.settings.DigitCountMode
 import org.moire.opensudoku.gui.settings.ImportStrategy
 import org.moire.opensudoku.gui.settings.InputMethodMode
@@ -112,7 +114,10 @@ import org.moire.opensudoku.ui.theme.LowContrastNotice
 import org.moire.opensudoku.ui.theme.OpenSudokuTheme
 import org.moire.opensudoku.ui.title.TitleScreen
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.challenge
+import opensudoku.shared.generated.resources.playing_random_puzzle_toast
 import opensudoku.shared.generated.resources.puzzle_number_title
+import opensudoku.shared.generated.resources.xmas_challenge
 import opensudoku.shared.generated.resources.puzzle_generic_title
 import opensudoku.shared.generated.resources.sudoku
 import org.jetbrains.compose.resources.StringResource
@@ -193,6 +198,8 @@ fun OpenSudokuApp(
     var showSaveLogsDialog by remember { mutableStateOf(false) }
     var activePlayGameState by remember { mutableStateOf<SudokuGameState?>(null) }
     var activePlayPuzzleId by remember { mutableStateOf<Long?>(null) }
+    // A random puzzle that was just chosen: the play screen tells which folder it is from.
+    var announcedPuzzleId by remember { mutableStateOf<Long?>(null) }
     var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
     var activeListSession by remember { mutableStateOf<PuzzleListSession?>(null) }
 
@@ -359,7 +366,8 @@ fun OpenSudokuApp(
                             duplicatesCount = result.duplicatesCount,
                             updatedCount = result.updatedCount,
                             isComplete = true,
-                            isCancelled = result.isCancelled
+                            isCancelled = result.isCancelled,
+                            singleFolder = result.affectedFolderIds.singleOrNull()?.let { repository.getFolderInfo(it) }
                         )
                     } else {
                         importProgressState = importProgressState?.copy(
@@ -387,6 +395,9 @@ fun OpenSudokuApp(
                 val lastPuzzle = if (lastPuzzleId > 0L) repository?.getPuzzle(lastPuzzleId) else null
                 val hasResumePuzzle = lastPuzzle != null && lastPuzzle.state != SudokuGame.GAME_STATE_COMPLETED
 
+                val challengeText = stringResource(Res.string.xmas_challenge)
+                val challengeFolderName = stringResource(Res.string.challenge)
+
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
                     resumePuzzleTitle = if (hasResumePuzzle) {
@@ -408,6 +419,7 @@ fun OpenSudokuApp(
                             withHints = withHints
                         )
                         if (randomId != null) {
+                            announcedPuzzleId = randomId
                             navController.navigateTo(Screen.Play(randomId))
                         } else {
                             showNoRandomPuzzleDialog = true
@@ -433,6 +445,9 @@ fun OpenSudokuApp(
                     },
                     onHintStrategiesClicked = {
                         showHintStrategiesDialog = true
+                    },
+                    onChallengeClicked = if (repository == null || !isDecember()) null else {
+                        { navController.navigateTo(Screen.Play(repository.findOrAddDecemberChallenge(challengeFolderName, challengeText))) }
                     },
                     modifier = screenModifier
                 )
@@ -709,6 +724,8 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Settings)
                     },
                     onSettingsChanged = { settingsVersion++ },
+                    isFolderAnnounced = announcedPuzzleId == screen.puzzleId,
+                    onFolderAnnounced = { announcedPuzzleId = null },
                     isCustomTheme = themeVariant == (if (isDark) "custom_dark" else "custom_light"),
                     modifier = screenModifier
                 )
@@ -758,6 +775,7 @@ fun OpenSudokuApp(
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
                     },
+                    findFolderWithPuzzle = { clues -> repository?.findFolderNameOfPuzzle(clues, exceptPuzzleId = screen.puzzleId) },
                     editSession = editSession,
                     modifier = screenModifier
                 )
@@ -838,6 +856,8 @@ fun OpenSudokuApp(
         }
 
         importProgressState?.let { state ->
+            val singleFolder = state.singleFolder
+            val isFolderOpen = (navController.currentScreen as? Screen.PuzzleList)?.folderId == singleFolder?.id
             ImportProgressDialog(
                 state = state,
                 onCancel = {
@@ -845,6 +865,12 @@ fun OpenSudokuApp(
                 },
                 onDone = {
                     importProgressState = null
+                },
+                onOpenFolder = if (singleFolder == null || isFolderOpen) null else {
+                    {
+                        importProgressState = null
+                        navController.navigateTo(Screen.PuzzleList(singleFolder.id, singleFolder.name))
+                    }
                 }
             )
         }
@@ -867,6 +893,7 @@ fun OpenSudokuApp(
                         withHints = withHints
                     )
                     if (randomId != null) {
+                        announcedPuzzleId = randomId
                         navController.navigateTo(Screen.Play(randomId))
                     } else {
                         showNoRandomPuzzleDialog = true
@@ -998,6 +1025,21 @@ private fun restoreKeypadState(gameState: SudokuGameState, puzzleId: Long, setti
     }
 }
 
+/**
+ * Selects the cell that was selected when the puzzle played last was left, or the cell of the last move.
+ * Must run before [GameSettingsRepository.lastGamePuzzleId] is updated, which resets the saved state.
+ */
+internal fun restoreSelectedCell(gameState: SudokuGameState, puzzleId: Long, settingsRepository: GameSettingsRepository?) {
+    if (settingsRepository == null || gameState.isViewingSolved) return
+    val row = settingsRepository.lastGameSelectedRow
+    val column = settingsRepository.lastGameSelectedColumn
+    if (settingsRepository.lastGamePuzzleId == puzzleId && row in 0..8 && column in 0..8) {
+        gameState.selectCell(row, column)
+    } else {
+        gameState.game.lastCommandCell?.let { gameState.selectCell(it.rowIndex, it.columnIndex) }
+    }
+}
+
 @Composable
 private fun PlayScreenContainer(
     puzzleId: Long,
@@ -1010,6 +1052,8 @@ private fun PlayScreenContainer(
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     onSettingsChanged: () -> Unit,
+    isFolderAnnounced: Boolean,
+    onFolderAnnounced: () -> Unit,
     isCustomTheme: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -1063,6 +1107,7 @@ private fun PlayScreenContainer(
                 initialHintBoardSnapshot = persistedHintSnapshot
             ).apply {
                 restoreKeypadState(this, puzzleId, settingsRepository)
+                restoreSelectedCell(this, puzzleId, settingsRepository)
                 onStateChanged = {
                     repository?.updatePuzzle(game)
                 }
@@ -1193,6 +1238,12 @@ private fun PlayScreenContainer(
         settingsRepository?.lastGameKeyboardSelectedNumber = gameState.selectedKeypadDigit
     }
 
+    // Persist the selected cell, restored when this puzzle is opened again
+    LaunchedEffect(gameState.selectedRow, gameState.selectedCol) {
+        settingsRepository?.lastGameSelectedRow = gameState.selectedRow
+        settingsRepository?.lastGameSelectedColumn = gameState.selectedCol
+    }
+
     // Persist as last played
     remember(puzzleId) {
         settingsRepository?.lastGamePuzzleId = puzzleId
@@ -1253,6 +1304,16 @@ private fun PlayScreenContainer(
         enabledInputMethods = enabledInputMethods,
         highlightTouchedCell = highlightTouchedCell,
         isClockStopped = isLowContrastNoticeOpen,
+        openingMessage = if (isFolderAnnounced) {
+            LocalizedUiMessage(
+                Res.string.playing_random_puzzle_toast,
+                listOf(gameState.folderName.ifEmpty { defaultFolderName }),
+                durationMillis = 4000L
+            )
+        } else {
+            null
+        },
+        onOpeningMessageShown = onFolderAnnounced,
         keypadHighlightingEnabled = settingsRepository?.isKeypadHighlightingEnabled ?: true,
         hasSeenLongTapTutorial = settingsRepository?.hasSeenLongTapTutorial ?: true,
         onLongTapTutorialSeen = {

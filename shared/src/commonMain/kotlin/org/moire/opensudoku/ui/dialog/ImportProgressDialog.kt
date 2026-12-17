@@ -49,6 +49,8 @@ import opensudoku.shared.generated.resources.import_summary_updated
 import opensudoku.shared.generated.resources.import_cancelled
 import opensudoku.shared.generated.resources.import_complete
 import opensudoku.shared.generated.resources.import_strategy_label
+import opensudoku.shared.generated.resources.open_folder
+import org.moire.opensudoku.game.FolderInfo
 import org.jetbrains.compose.resources.pluralStringResource
 
 data class ImportProgressState(
@@ -60,14 +62,18 @@ data class ImportProgressState(
     val updatedCount: Int = 0,
     val strategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     val isComplete: Boolean = false,
-    val isCancelled: Boolean = false
+    val isCancelled: Boolean = false,
+    /** The folder all the imported and updated puzzles are in. Null when there are several, or none. */
+    val singleFolder: FolderInfo? = null
 )
 
 @Composable
 fun ImportProgressDialog(
     state: ImportProgressState,
     onCancel: () -> Unit,
-    onDone: () -> Unit
+    onDone: () -> Unit,
+    /** Opens the folder that received all the puzzles. Null when there is no such folder, or it is already open. */
+    onOpenFolder: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
 
@@ -208,6 +214,13 @@ fun ImportProgressDialog(
                     )
                 ) {
                     Text(stringResource(Res.string.ok))
+                }
+            },
+            dismissButton = onOpenFolder?.let {
+                {
+                    TextButton(onClick = it) {
+                        Text(stringResource(Res.string.open_folder))
+                    }
                 }
             }
         )

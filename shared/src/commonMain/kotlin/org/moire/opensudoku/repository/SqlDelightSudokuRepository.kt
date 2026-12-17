@@ -104,6 +104,19 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         return puzzleQueries.selectByOriginalValues(originalValues).executeAsOneOrNull()?.toSudokuGame(isEditMode)
     }
 
+    override fun findFolderNameOfPuzzle(originalValues: String, exceptPuzzleId: Long?): String? =
+        puzzleQueries.selectFolderNameByOriginalValues(originalValues, exceptPuzzleId ?: -1L).executeAsOneOrNull()
+
+    override fun findOrAddDecemberChallenge(folderName: String, userNote: String): Long {
+        puzzleQueries.selectByOriginalValues(DECEMBER_CHALLENGE).executeAsOneOrNull()?.let { return it._id }
+        val challenge = SudokuGame(SudokuBoard.fromString(DECEMBER_CHALLENGE, false)).apply {
+            folderId = insertFolder(folderName).id
+            created = currentTimeMillis()
+            this.userNote = userNote
+        }
+        return insertPuzzle(challenge)
+    }
+
     override fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean,
@@ -671,5 +684,9 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             affectedFolderIds = affectedFolders,
             updatedCount = updated
         )
+    }
+
+    private companion object {
+        const val DECEMBER_CHALLENGE = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
     }
 }

@@ -18,5 +18,8 @@ expect fun currentTimeMillis(): Long
 /** Returns a compact timestamp string for export file names, e.g. "2026-10-18_13-15-34". */
 expect fun getTimestamp(): String
 
+/** Whether it is December in the device's time zone. */
+fun isDecember(timestamp: String = getTimestamp()): Boolean = timestamp.substring(5, 7) == "12"
+
 /** Formats epoch milliseconds as a localized date and time string. */
 expect fun formatDateTime(millis: Long): String

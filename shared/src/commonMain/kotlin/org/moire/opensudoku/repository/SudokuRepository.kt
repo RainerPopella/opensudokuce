@@ -32,6 +32,12 @@ interface SudokuRepository {
 
     fun getPuzzle(puzzleId: Long, isEditMode: Boolean = false): SudokuGame?
     fun findPuzzle(originalValues: String, isEditMode: Boolean = false): SudokuGame?
+
+    /** The name of a folder that already holds a puzzle with these clues, other than the puzzle [exceptPuzzleId]. */
+    fun findFolderNameOfPuzzle(originalValues: String, exceptPuzzleId: Long? = null): String?
+
+    /** The ID of the December challenge puzzle. Adds the puzzle, in the folder [folderName], if it is not there yet. */
+    fun findOrAddDecemberChallenge(folderName: String, userNote: String): Long
     fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean = false,

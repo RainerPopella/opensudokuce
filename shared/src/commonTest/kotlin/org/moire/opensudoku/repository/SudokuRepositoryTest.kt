@@ -944,4 +944,30 @@ class SudokuRepositoryTest {
         session.puzzles.map { it.id } shouldBe ids.reversed().take(100)
         (session.listState === position) shouldBe false
     }
+
+    @Test
+    fun findsTheFolderOfAnotherPuzzleWithTheSameClues() {
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        repository.findFolderNameOfPuzzle(clues).shouldBeNull()
+
+        val easy = repository.insertFolder("Easy", 1L)
+        val id = repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = easy.id })
+        repository.findFolderNameOfPuzzle(clues) shouldBe "Easy"
+        repository.findFolderNameOfPuzzle(clues, exceptPuzzleId = id).shouldBeNull()
+
+        repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = easy.id })
+        repository.findFolderNameOfPuzzle(clues, exceptPuzzleId = id) shouldBe "Easy"
+    }
+
+    @Test
+    fun theDecemberChallengeIsAddedOnce() {
+        val id = repository.findOrAddDecemberChallenge("Challenge", "Xmas")
+        repository.findOrAddDecemberChallenge("Wyzwanie", "Xmas") shouldBe id
+
+        repository.getFolderList().map { it.name } shouldBe listOf("Challenge")
+        val puzzle = repository.getPuzzle(id).shouldNotBeNull()
+        puzzle.userNote shouldBe "Xmas"
+        puzzle.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        puzzle.board.solutionCount shouldBe 1
+    }
 }

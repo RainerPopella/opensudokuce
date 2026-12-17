@@ -16,6 +16,8 @@ package org.moire.opensudoku.ui.game
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -117,6 +119,7 @@ import org.moire.opensudoku.ui.dialog.SudokuPopupDial
 import org.moire.opensudoku.ui.common.LocalizedUiMessage
 import org.moire.opensudoku.ui.common.localizedUiMessageText
 import org.moire.opensudoku.ui.common.rememberLocalizedSolverStringResolver
+import org.moire.opensudoku.ui.common.replaceDigitsInBraces
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.well_done
@@ -178,6 +181,8 @@ import opensudoku.shared.generated.resources.undo_to_before_mistake_2
 import opensudoku.shared.generated.resources.undo_to_checkpoint_2
 import opensudoku.shared.generated.resources.undo_to_checkpoint_confirm
 import opensudoku.shared.generated.resources.check_your_work
+import opensudoku.shared.generated.resources.help
+import opensudoku.shared.generated.resources.help_text
 import opensudoku.shared.generated.resources.hint_guidance
 import opensudoku.shared.generated.resources.no_logical_next_step
 import opensudoku.shared.generated.resources.hint_detail_level_strategy_nudge
@@ -240,6 +245,9 @@ fun OpenSudokuPlayScreen(
     highlightTouchedCell: Boolean = true,
     /** Stops the clock without the pause screen, e.g. while a question covers the board. */
     isClockStopped: Boolean = false,
+    /** Shown for a moment when the puzzle opens. */
+    openingMessage: LocalizedUiMessage? = null,
+    onOpeningMessageShown: () -> Unit = {},
     keypadHighlightingEnabled: Boolean = true,
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
@@ -415,6 +423,7 @@ fun OpenSudokuPlayScreen(
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearPencilMarksDialog by remember { mutableStateOf(false) }
     var showSolvePuzzleDialog by remember { mutableStateOf(false) }
+    var showHelpDialog by remember { mutableStateOf(false) }
     var showUndoToCheckpointDialog by remember { mutableStateOf(false) }
     var showUndoToBeforeMistakeDialog by remember { mutableStateOf(false) }
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
@@ -423,8 +432,14 @@ fun OpenSudokuPlayScreen(
 
     LaunchedEffect(bannerMessage) {
         if (bannerMessage != null) {
-            delay(2000L)
+            delay(bannerMessage?.durationMillis ?: 0L)
             bannerMessage = null
+        }
+    }
+    LaunchedEffect(openingMessage) {
+        if (openingMessage != null) {
+            bannerMessage = openingMessage
+            onOpeningMessageShown()
         }
     }
 
@@ -686,9 +701,17 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
 
-                                if (onSettingsClicked != null) {
-                                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
+                                DropdownMenuItem(
+                                    text = { Text("❓  " + stringResource(Res.string.help)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        showHelpDialog = true
+                                    }
+                                )
+
+                                if (onSettingsClicked != null) {
                                     DropdownMenuItem(
                                         text = { Text("⚙️  " + stringResource(Res.string.settings)) },
                                         onClick = {
@@ -1018,7 +1041,7 @@ fun OpenSudokuPlayScreen(
             }
 
             val explanation = when {
-                hint.nextStepText.isNotBlank() -> hint.nextStepText
+                hint.nextStepText.isNotBlank() -> replaceDigitsInBraces(hint.nextStepText, selectedFont)
                 isStepFound -> stringResource(
                     Res.string.logical_deduction_available,
                     hint.nextStepStrategyName
@@ -1242,6 +1265,28 @@ fun OpenSudokuPlayScreen(
                 dismissButton = {
                     TextButton(onClick = { showSolvePuzzleDialog = false }) {
                         Text(stringResource(Res.string.cancel))
+                    }
+                }
+            )
+        }
+
+        if (showHelpDialog) {
+            AlertDialog(
+                onDismissRequest = { showHelpDialog = false },
+                title = { Text(stringResource(Res.string.help)) },
+                text = {
+                    Column(
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        stringResource(Res.string.help_text).lines().filter { it.isNotBlank() }.forEach { paragraph ->
+                            Text(styledTutorialText(paragraph), fontSize = 14.sp)
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showHelpDialog = false }) {
+                        Text(stringResource(Res.string.ok))
                     }
                 }
             )
