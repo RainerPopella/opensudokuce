@@ -16,7 +16,7 @@ Interested in help to translate Open Sudoku? You can contribute in our
 ## Contributing Code
 
 By default, merge requests should be opened against the **develop** branch
-from your own branch, MR against the **master** branch should only be used
+from your own branch, MR against the **main** branch should only be used
 for critical bug fixes.
 
 ### Here are a few guidelines you should follow before submitting:
