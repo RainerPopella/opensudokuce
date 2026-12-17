@@ -433,6 +433,10 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
             return puzzleQueries.selectByOriginalValues(orig).executeAsOneOrNull() != null
         }
 
+        fun existsInFolder(folderId: Long, orig: String): Boolean {
+            return puzzleQueries.selectByFolderAndOriginalValues(folderId, orig).executeAsOneOrNull() != null
+        }
+
         fun getExistingSummaryInFolder(fId: Long, orig: String): ExistingPuzzleSummary? {
             val row = puzzleQueries.selectByFolderAndOriginalValues(fId, orig).executeAsOneOrNull() ?: return null
             return ExistingPuzzleSummary(row._id, row.folder_id ?: 0L, row.state.toInt(), row.last_played, row.created)
@@ -556,10 +560,21 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                 }
                             }
 
+                            /** Import strategy CLEAN
+                             * rating will be updated from import only if newer
+                             * reset historical and statistical data (== reset game)
+                             * CREATE
+                             * - create the puzzle only if the original values
+                             *   are not present in the destination folder
+                             * UPDATE
+                             * - update only the puzzle with the correct pseudo key
+                             * - update the puzzle only in the destination folder
+                             * - update only not started puzzles
+                             */
                             ImportStrategy.CLEAN -> {
                                 val existingFId = findExistingFolderId(puzzle)
-                                val existingSummary = if (existingFId != null) getExistingSummaryInFolder(existingFId, orig) else null
-                                if (existingSummary == null) {
+                                val existing = existingFId != null && existsInFolder(existingFId, orig)
+                                if (!existing) {
                                     val destFolderId = resolveFolderIdOnDemand(puzzle)
                                     affectedFolders.add(destFolderId)
                                     puzzleQueries.insertPuzzle(
@@ -584,10 +599,31 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                     )
                                     imported++
                                 } else {
-                                    if (existingSummary.state == SudokuGame.GAME_STATE_NOT_STARTED) {
+                                    var shouldUpdate = false
+                                    // read puzzle with pseudo key
+                                    val puzzleSummaries =
+                                        puzzleQueries.selectPuzzleDetailsForImportByFolderIdOriginalValueCreated(
+                                            existingFId,
+                                            orig,
+                                            puzzle.created
+                                        ).executeAsList()
+                                    // only one found?
+                                    if (puzzleSummaries.size == 1) {
+                                        shouldUpdate = true
+                                    }
+                                    // if update allowed?
+                                    if (shouldUpdate) {
+                                        if (puzzleSummaries.first().state != SudokuGame.GAME_STATE_NOT_STARTED.toLong()) {
+                                            shouldUpdate = false
+                                        }
+                                    }
+                                    // update
+                                    if (shouldUpdate) {
+                                        val updateRating =
+                                            puzzleSummaries.first().rating_version < puzzle.ratingVersion.toLong()
                                         puzzleQueries.updatePuzzle(
-                                            folder_id = existingFId!!,
-                                            created = existingSummary.mergedCreated(puzzle.created),
+                                            folder_id = puzzleSummaries.first().folder_id,
+                                            created = puzzle.created,
                                             state = SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
                                             time = 0L,
                                             mistake_counter = null,
@@ -597,14 +633,14 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
                                             cells_data = null,
                                             command_stack = null,
                                             user_note = puzzle.userNote,
-                                            rating_level = puzzle.ratingLevel.toLong(),
-                                            rating_value = puzzle.ratingValue.toLong(),
+                                            rating_level = if (updateRating) puzzle.ratingLevel.toLong() else puzzleSummaries.first().rating_level,
+                                            rating_value = if (updateRating) puzzle.ratingValue.toLong() else puzzleSummaries.first().rating_value,
                                             suid = puzzle.suid,
                                             solution = puzzle.solution,
-                                            rating_strategies = puzzle.ratingStrategies,
-                                            rating_version = puzzle.ratingVersion.toLong(),
+                                            rating_strategies = if (updateRating) puzzle.ratingStrategies else puzzleSummaries.first().rating_strategies,
+                                            rating_version = if (updateRating) puzzle.ratingVersion.toLong() else puzzleSummaries.first().rating_version,
                                             is_solver_used = 0L,
-                                            id = existingSummary.id
+                                            id = puzzleSummaries.first()._id
                                         )
                                         affectedFolders.add(existingFId)
                                         updated++

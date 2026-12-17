@@ -571,6 +571,175 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun testBatchImport_StrategyClean_Logic_Duplicates() {
+        val folderA = repository.insertFolder("Folder A", 150L)
+        val folderB = repository.insertFolder("Folder B", 200L)
+        val puzzle1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+
+        val initialImportA = org.moire.opensudoku.game.io.ParsedPuzzle(
+            originalValues = puzzle1,
+            state = SudokuGame.GAME_STATE_PLAYING,
+            time = 120000L,
+            lastPlayed = 10000L,
+            created = 100L,
+            userNote = "Initial played puzzle in folder A"
+        )
+
+        // 1. Import of played puzzle in folder A
+        val result1 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(initialImportA),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result1.importedCount shouldBe 1
+        result1.duplicatesCount shouldBe 0
+        result1.updatedCount shouldBe 0
+
+        // 2. Import of played puzzle in folder B
+        val initialImportB = initialImportA.copy(userNote = "Initial played puzzle in folder B")
+        val result2 = repository.batchInsertPuzzles(
+            targetFolderId = folderB.id,
+            puzzles = listOf(initialImportB),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result2.importedCount shouldBe 1
+        result2.duplicatesCount shouldBe 0
+        result2.updatedCount shouldBe 0
+
+        // 3. Re-import with identical data -> should be updated
+        val result3 = repository.batchInsertPuzzles(
+            targetFolderId = folderB.id,
+            puzzles = listOf(initialImportB),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result3.importedCount shouldBe 0
+        result3.duplicatesCount shouldBe 0
+        result3.updatedCount shouldBe 1
+
+        // 4. Re-import with different CREATED -> should be duplicate
+        val newerImport = initialImportB.copy(userNote = "Different CREATED", created = 200L)
+        val result4 = repository.batchInsertPuzzles(
+            targetFolderId = folderB.id,
+            puzzles = listOf(newerImport),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result4.importedCount shouldBe 0
+        result4.duplicatesCount shouldBe 1
+        result4.updatedCount shouldBe 0
+    }
+
+    @Test
+    fun testBatchImport_StrategyClean_Logic_State() {
+        val folderA = repository.insertFolder("Folder A", 150L)
+        val puzzle1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
+        val puzzle2 = "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
+
+        val puzzle1import0 = org.moire.opensudoku.game.io.ParsedPuzzle(
+            originalValues = puzzle1,
+            state = SudokuGame.GAME_STATE_PLAYING,
+            time = 120000L,
+            lastPlayed = 10000L,
+            created = 100L,
+            userNote = "puzzle 1 with state PLAYING"
+        )
+
+        // 1. CLEAN-Import of puzzle 1 in folder A - state will be changed to NOT-STARTED
+        val result1 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle1import0),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result1.importedCount shouldBe 1
+        result1.duplicatesCount shouldBe 0
+        result1.updatedCount shouldBe 0
+
+        // 2. Re-import with identical data -> should be updated
+        val result2 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle1import0),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result2.importedCount shouldBe 0
+        result2.duplicatesCount shouldBe 0
+        result2.updatedCount shouldBe 1
+
+        // 3. Re-import with state NOT-STARTED -> should be updated
+        val puzzle1import3 = puzzle1import0.copy(userNote = "with state NOT-STARTED", state = SudokuGame.GAME_STATE_NOT_STARTED)
+        val result3 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle1import3),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result3.importedCount shouldBe 0
+        result3.duplicatesCount shouldBe 0
+        result3.updatedCount shouldBe 1
+
+        // 4. Re-import with state COMPLETED -> should be updated
+        val puzzle1import4 = puzzle1import0.copy(userNote = "with state COMPLETED", state = SudokuGame.GAME_STATE_COMPLETED)
+        val result4 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle1import4),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result4.importedCount shouldBe 0
+        result4.duplicatesCount shouldBe 0
+        result4.updatedCount shouldBe 1
+
+        // puzzle 2
+
+        // 5. Create initial puzzle 2 with state PLAYING
+        val (board, _) = SudokuBoard.deserialize(puzzle2, false)
+        repository.insertPuzzle(SudokuGame(board).apply {
+            folderId = folderA.id
+            state = SudokuGame.GAME_STATE_PLAYING
+            created = 100L
+            userNote = "puzzle 2 with state PLAYING"
+        })
+
+        // prepare import data for puzzle 2
+        val puzzle2import0 = org.moire.opensudoku.game.io.ParsedPuzzle(
+            originalValues = puzzle2,
+            state = SudokuGame.GAME_STATE_NOT_STARTED,
+            created = 100L,
+            userNote = "puzzle 2 with state NOT-STARTED"
+        )
+
+        // 6. Re-import puzzle 2 with state NOT_STARTED -> should be duplicated
+        val result6 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle2import0),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result6.importedCount shouldBe 0
+        result6.duplicatesCount shouldBe 1
+        result6.updatedCount shouldBe 0
+
+        // 7. Re-import puzzle 2 with state PLAYING -> should be duplicated
+        val puzzle2import7 = puzzle2import0.copy(userNote = "state = PLAYING", state = SudokuGame.GAME_STATE_PLAYING)
+        val result7 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle2import7),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result7.importedCount shouldBe 0
+        result7.duplicatesCount shouldBe 1
+        result7.updatedCount shouldBe 0
+
+        // 8. Re-import puzzle 2 with state COMPLETED -> should be duplicated
+        val puzzle2import8 = puzzle2import0.copy(userNote = "state = COMPLETED", state = SudokuGame.GAME_STATE_COMPLETED)
+        val result8 = repository.batchInsertPuzzles(
+            targetFolderId = folderA.id,
+            puzzles = listOf(puzzle2import8),
+            importStrategy = ImportStrategy.CLEAN
+        )
+        result8.importedCount shouldBe 0
+        result8.duplicatesCount shouldBe 1
+        result8.updatedCount shouldBe 0
+
+    }
+
+
+    @Test
     fun testBatchImportSynchronizeStrategyUpdatesExistingInFolder() {
         val folder = repository.insertFolder("Sync Folder", 500L)
         val puzzleStr = "345678912678912345912345678123456789456789123789123456234567891567891234891234567"
