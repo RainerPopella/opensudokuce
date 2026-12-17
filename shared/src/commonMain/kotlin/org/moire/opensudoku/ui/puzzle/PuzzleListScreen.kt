@@ -338,6 +338,13 @@ fun PuzzleListScreen(
                             onDismissRequest = { showTopOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
+                                text = { Text("👁  " + stringResource(Res.string.customize_list)) },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    showCustomizeListDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
                                 text = { Text("📋  " + stringResource(Res.string.paste_puzzle)) },
                                 onClick = {
                                     showTopOptionsMenu = false
@@ -363,13 +370,6 @@ fun PuzzleListScreen(
                                     }
                                 }
                             )
-                            DropdownMenuItem(
-                                text = { Text("📥  " + stringResource(Res.string.import_puzzles)) },
-                                onClick = {
-                                    showTopOptionsMenu = false
-                                    onImportPuzzles()
-                                }
-                            )
                             if (onScanPuzzle != null) {
                                 DropdownMenuItem(
                                     text = { Text("📷  " + stringResource(Res.string.scan_puzzle_2)) },
@@ -380,17 +380,17 @@ fun PuzzleListScreen(
                                 )
                             }
                             DropdownMenuItem(
+                                text = { Text("📥  " + stringResource(Res.string.import_puzzles)) },
+                                onClick = {
+                                    showTopOptionsMenu = false
+                                    onImportPuzzles()
+                                }
+                            )
+                            DropdownMenuItem(
                                 text = { Text("📤  " + stringResource(Res.string.export_folder_puzzles)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onExportFolder()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("👁  " + stringResource(Res.string.customize_list)) },
-                                onClick = {
-                                    showTopOptionsMenu = false
-                                    showCustomizeListDialog = true
                                 }
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))

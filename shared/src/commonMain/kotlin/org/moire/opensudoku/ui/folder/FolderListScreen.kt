@@ -230,28 +230,21 @@ fun FolderListScreen(
                             onDismissRequest = { showOptionsMenu = false },
                             modifier = Modifier.heightIn(max = 280.dp)
                         ) {
-                            DropdownMenuItem(
-                                text = { Text("⚙️  " + stringResource(Res.string.settings)) },
-                                onClick = {
-                                    showOptionsMenu = false
-                                    onSettingsClicked()
-                                }
-                            )
-                            if (onWhatsNewClicked != null) {
-                                DropdownMenuItem(
-                                    text = { Text("📰  " + stringResource(Res.string.whats_new)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        onWhatsNewClicked()
-                                    }
-                                )
-                            }
                             if (onAboutClicked != null) {
                                 DropdownMenuItem(
                                     text = { Text("ℹ️  " + stringResource(Res.string.about)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onAboutClicked()
+                                    }
+                                )
+                            }
+                            if (onWhatsNewClicked != null) {
+                                DropdownMenuItem(
+                                    text = { Text("📰  " + stringResource(Res.string.whats_new)) },
+                                    onClick = {
+                                        showOptionsMenu = false
+                                        onWhatsNewClicked()
                                     }
                                 )
                             }
@@ -264,6 +257,13 @@ fun FolderListScreen(
                                     }
                                 )
                             }
+                            DropdownMenuItem(
+                                text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                onClick = {
+                                    showOptionsMenu = false
+                                    onSettingsClicked()
+                                }
+                            )
                         }
                     }
                 }
