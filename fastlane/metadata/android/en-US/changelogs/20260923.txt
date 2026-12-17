@@ -1,0 +1,2 @@
+- Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]
+- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]
