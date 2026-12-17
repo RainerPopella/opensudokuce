@@ -1,3 +1,25 @@
+**5.0.7**
+- Much faster opening, sorting, filtering and scrolling of very large folders; the puzzle list keeps its position when you come back \[Bart Uliasz\]
+- A message is shown when updating a large puzzle database takes longer \[Bart Uliasz\]
+- Board colors match version 4 again and every custom theme color is used as chosen; the app tells about text colors that are hard to read and offers to fix them \[Bart Uliasz\]
+- New "Customize List" option to choose the details shown for each puzzle \[Bart Uliasz\]
+- Simpler sort menus with separate ascending and descending options; folders can be sorted in the order they were added \[Bart Uliasz\]
+- Filters show which one is active when a folder opens; "With Mistakes" and "With Hints" are now checkboxes \[Bart Uliasz\]
+- Keypad can show how many of each digit are placed or still missing \[Bart Uliasz\]
+- Larger keypad on tall screens, with the Hint button above it \[Bart Uliasz\]
+- Explanation of the cell coloring button shown on first use \[Bart Uliasz\]
+- The first start after upgrading from version 4 keeps the input method, the pencil marks mode and a single chosen status filter \[Bart Uliasz\]
+- Pasting a puzzle that already exists asks whether to add a copy \[Bart Uliasz\]
+- A solved puzzle opens as a finished board; solving commands tell when a puzzle has no or several solutions \[Bart Uliasz\]
+- A puzzle opens with the cell selected last; a message names the folder of a random puzzle \[Bart Uliasz\]
+- The editor asks before saving a puzzle that already exists, and two folders can no longer have the same name \[Bart Uliasz\]
+- "Help" is back in the game menu, and the challenge puzzle in December \[Bart Uliasz\]
+- Fixed keyboard input on opening a puzzle and clearing pencil marks with the keyboard; undoing to the checkpoint asks first \[Bart Uliasz\]
+- Hints use the chosen board symbols; the import summary can open the folder \[Bart Uliasz\]
+- Scanning a puzzle with the camera is an experimental feature again, turned on in Settings \[Bart Uliasz\]
+- Updated the library used for puzzle scanning \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz\]
+
 **5.0.6**
 - Fixed puzzle scanning support for x86_64 devices with 16 KB memory pages \[Bart Uliasz\]
 

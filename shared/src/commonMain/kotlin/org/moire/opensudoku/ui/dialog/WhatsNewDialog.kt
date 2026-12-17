@@ -47,7 +47,7 @@ import opensudoku.shared.generated.resources.changes_in_v4_11_1
 import opensudoku.shared.generated.resources.changes_in_v4_11_2
 import opensudoku.shared.generated.resources.changes_in_v4_11_3
 import opensudoku.shared.generated.resources.changes_in_v4_9_0
-import opensudoku.shared.generated.resources.changes_in_v5_0_6
+import opensudoku.shared.generated.resources.changes_in_v5_0_7
 import opensudoku.shared.generated.resources.full_change_log
 import opensudoku.shared.generated.resources.new_badge
 import opensudoku.shared.generated.resources.ok
@@ -108,9 +108,9 @@ fun WhatsNewDialog(
                     .verticalScrollWithIndicator()
             ) {
                 ReleaseNotesSection(
-                    version = "5.0.0-5.0.6",
+                    version = "5.0.0-5.0.7",
                     isLatest = true,
-                    changes = stringResource(Res.string.changes_in_v5_0_6)
+                    changes = stringResource(Res.string.changes_in_v5_0_7)
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))

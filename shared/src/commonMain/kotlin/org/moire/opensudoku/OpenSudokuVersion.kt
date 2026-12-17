@@ -17,6 +17,6 @@ package org.moire.opensudoku
  * Global application version definition synchronized across Android and iOS.
  */
 object OpenSudokuVersion {
-    const val VERSION_NAME = "5.0.6"
-    const val VERSION_CODE = 20261215L
+    const val VERSION_NAME = "5.0.7"
+    const val VERSION_CODE = 20261216L
 }
