@@ -13,6 +13,11 @@ More puzzles can be downloaded from the web, and it also allows you to enter you
 The Community Edition has not been released yet. Links to the app stores will appear on the
 [website](https://opensudokuce.github.io/#download) when it is available.
 
+## Translations
+
+Open Sudoku is translated by volunteers on [Hosted Weblate](https://hosted.weblate.org/projects/opensudokuce/).
+You can improve the existing translations there or add a new language.
+
 ## Authors and Contributors
 
 Open Sudoku since version 4 is authored by [Bart Uliasz](https://github.com/buliasz).

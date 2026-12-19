@@ -11,7 +11,7 @@ issue](https://github.com/opensudokuce/opensudoku/issues/new/choose).
 ## Contributing Translations
 
 Interested in help to translate Open Sudoku? You can contribute in our
-[Weblate team](https://hosted.weblate.org/projects/opensudoku/).
+[Weblate team](https://hosted.weblate.org/projects/opensudokuce/).
 
 ## Contributing Code
 
