@@ -53,5 +53,7 @@ dependencyResolutionManagement {
 rootProject.name = "opensudoku"
 
 include(":app")
+include(":core")
+include(":data")
 include(":shared")
 

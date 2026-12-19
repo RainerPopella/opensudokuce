@@ -21,4 +21,3 @@
 #-renamesourcefileattribute SourceFile
 
 -keep public class * extends androidx.fragment.app.Fragment
--keep public class org.moire.opensudoku.gui.fragments.CustomThemeFragment

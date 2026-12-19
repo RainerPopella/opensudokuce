@@ -18,12 +18,11 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.sqldelight)
 }
 
 kotlin {
     androidLibrary {
-        namespace = "org.moire.opensudoku.shared"
+        namespace = "io.github.opensudokuce.shared"
         compileSdk {
             version = release(37) { minorApiLevel = 2 }
         }
@@ -44,13 +43,18 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
-            binaryOption("bundleId", "org.moire.opensudoku.ComposeApp")
+            binaryOption("bundleId", "io.github.opensudokuce.ComposeApp")
+        }
+        // The database driver in :data needs the system SQLite, in the app framework and in the test binary.
+        iosTarget.binaries.all {
             linkerOpts("-lsqlite3")
         }
     }
 
     sourceSets {
         commonMain.dependencies {
+            api(project(":data"))
+
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
@@ -58,16 +62,11 @@ kotlin {
             implementation(compose.components.resources)
 
             implementation(libs.multiplatform.settings)
-            implementation(libs.sqldelight.coroutines.extensions)
         }
         androidMain.dependencies {
-            implementation(libs.sqldelight.android.driver)
             implementation(libs.preference)
             implementation("androidx.activity:activity-compose:1.13.1")
             implementation("androidx.core:core:1.20.0")
-        }
-        iosMain.dependencies {
-            implementation(libs.sqldelight.native.driver)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -75,6 +74,7 @@ kotlin {
             implementation(libs.multiplatform.settings.test)
         }
         iosTest.dependencies {
+            implementation(libs.sqldelight.native.driver)
             @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
             implementation(compose.uiTest)
         }
@@ -86,16 +86,6 @@ kotlin {
     }
 }
 
-sqldelight {
-    databases {
-        create("OpenSudokuDatabase") {
-            packageName.set("org.moire.opensudoku.db")
-        }
-    }
-}
-
 compose.resources {
     packageOfResClass = "opensudoku.shared.generated.resources"
 }
-
-

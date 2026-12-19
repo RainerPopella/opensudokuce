@@ -128,7 +128,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.moire.opensudoku</string>
+				<string>io.github.opensudokuce.puzzles</string>
 				<string>public.xml</string>
 				<string>public.plain-text</string>
 			</array>
@@ -142,7 +142,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.moire.opensudoku.sdm</string>
+				<string>io.github.opensudokuce.sdm</string>
 				<string>public.plain-text</string>
 			</array>
 		</dict>
@@ -151,7 +151,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>org.moire.opensudoku</string>
+			<string>io.github.opensudokuce.puzzles</string>
 			<key>UTTypeDescription</key>
 			<string>OpenSudoku Puzzle</string>
 			<key>UTTypeConformsTo</key>
@@ -174,7 +174,7 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>org.moire.opensudoku.sdm</string>
+			<string>io.github.opensudokuce.sdm</string>
 			<key>UTTypeDescription</key>
 			<string>Sudoku SDM File</string>
 			<key>UTTypeConformsTo</key>

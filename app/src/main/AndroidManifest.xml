@@ -36,7 +36,7 @@
 		/>
 
 	<application
-		android:name="org.moire.opensudoku.OpenSudoku"
+		android:name="io.github.opensudokuce.OpenSudoku"
 		android:icon="@mipmap/ic_launcher"
 		android:label="@string/app_name"
 		android:requestLegacyExternalStorage="true"

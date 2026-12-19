@@ -20,13 +20,13 @@ plugins {
 }
 
 android {
-    namespace = "org.moire.opensudoku"
+    namespace = "io.github.opensudokuce"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "org.moire.opensudoku"
+        applicationId = "io.github.opensudokuce"
         minSdk = 26
         targetSdk = 37
         versionCode = 20261216

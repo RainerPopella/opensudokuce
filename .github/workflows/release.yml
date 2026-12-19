@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build
-        run: ./gradlew testDebug :shared:testAndroidHostTest assembleRelease
+        run: ./gradlew testDebug testAndroidHostTest assembleRelease
       - name: Sign
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

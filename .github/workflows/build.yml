@@ -26,7 +26,7 @@ jobs:
           java-version: 21
           cache: gradle
       - name: Build and test
-        run: ./gradlew assembleDebug assembleRelease testDebug :shared:testAndroidHostTest
+        run: ./gradlew assembleDebug assembleRelease testDebug testAndroidHostTest
       - uses: actions/upload-artifact@v7
         with:
           name: opensudoku-debug-${{ github.sha }}
@@ -37,9 +37,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: android-test-reports
-          path: |
-            app/build/reports/tests/
-            shared/build/reports/tests/
+          path: '*/build/reports/tests/'
 
   ios:
     name: iOS
@@ -53,7 +51,7 @@ jobs:
           java-version: 21
           cache: gradle
       - name: Run shared tests on the simulator
-        run: ./gradlew :shared:iosSimulatorArm64Test
+        run: ./gradlew iosSimulatorArm64Test
       - name: Build the app for the simulator
         run: >
           xcodebuild -project iosApp/iosApp.xcodeproj -target iosApp
@@ -63,4 +61,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ios-test-reports
-          path: shared/build/reports/tests/
+          path: '*/build/reports/tests/'

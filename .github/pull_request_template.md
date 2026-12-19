@@ -4,7 +4,7 @@
 
 - [ ] I have opened an issue where I discuss the change I wish to make.
 - [ ] I have run the unit tests locally (`./gradlew testDebug
-  :shared:testAndroidHostTest`) and they all pass.
+  testAndroidHostTest`) and they all pass.
 - [ ] I'm using my own branch in my fork, not `develop`. For example, I want to
   merge `myuser/opensudoku:my-new-contribution` into `develop`.
 - [ ] All commits [are
