@@ -23,7 +23,6 @@ CREATE TABLE puzzles (
 CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
 CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
 -- Holds every column the puzzle list filters and sorts by, so a folder is sorted and counted without reading its rows.
--- Older databases get it from addPuzzleListIndexIfMissing: keep both definitions equal.
 CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage);
 
 selectAll:

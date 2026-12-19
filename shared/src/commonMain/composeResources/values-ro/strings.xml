@@ -806,7 +806,6 @@
     <string name="digit_count_placed">Plasate</string>
     <string name="digit_count_remaining">Rămase</string>
     <string name="theme_beige_paper">Hârtie bej</string>
-    <string name="updating_puzzle_database">Se actualizează baza de date cu puzzle-uri. Acest lucru se întâmplă o singură dată după o actualizare și poate dura puțin.</string>
     <string name="clear_filters">Șterge filtrele</string>
     <string name="sort_folders_order_added">Ordinea adăugării</string>
     <string name="customize_list">Personalizează lista</string>

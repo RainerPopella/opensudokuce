@@ -82,31 +82,6 @@ val LightSudokuColors = SudokuColorScheme(
     isDark = false
 )
 
-val DarkSudokuColors = SudokuColorScheme(
-    background = Color(0xFF121212),
-    surface = Color(0xFF1E1E1E),
-    cellBackground = Color(0xFF1E1E1E),
-    cellEvenBoxBackground = Color(0xFF252525),
-    cellGivenBackground = Color(0xFF181818),
-    cellTouchedBackground = Color(0x731B2E3D),
-    cellHighlightedBackground = Color(0xFF38321B),
-    cellInvalidBackground = Color(0xFF3E1818),
-    cellSelectedBorder = Color(0xFF42A5F5),
-    gridLine = Color(0xFF383838),
-    sectorLine = Color(0xFFE0E0E0),
-    textValue = Color(0xFF64B5F6),
-    textGivenValue = Color(0xFFF5F5F5),
-    textTouched = Color(0xFF90CAF9),
-    textHighlighted = Color(0xFFFFD54F),
-    textInvalid = Color(0xFFEF5350),
-    textMark = Color(0xFF90A4AE),
-    textMarkHighlighted = Color(0xFFFFFFFF),
-    keypadButtonBackground = Color(0xFF2A2A2A),
-    keypadButtonContent = Color(0xFFEEEEEE),
-    activeModeBackground = Color(0xFF1565C0),
-    isDark = true
-)
-
 val AmoledSudokuColors = SudokuColorScheme(
     background = Color(0xFF000000),
     surface = Color(0xFF0A0A0A),

@@ -807,7 +807,6 @@
     <string name="digit_count_placed">Placés</string>
     <string name="digit_count_remaining">Restants</string>
     <string name="theme_beige_paper">Papier beige</string>
-    <string name="updating_puzzle_database">Mise à jour de la base de données des grilles. Cela n'arrive qu'une fois après une mise à jour et peut prendre un moment.</string>
     <string name="clear_filters">Effacer les filtres</string>
     <string name="sort_folders_order_added">Ordre d'ajout</string>
     <string name="customize_list">Personnaliser la liste</string>

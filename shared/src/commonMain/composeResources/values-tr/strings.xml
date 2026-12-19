@@ -798,7 +798,6 @@
     <string name="digit_count_placed">Yerleştirilen</string>
     <string name="digit_count_remaining">Kalan</string>
     <string name="theme_beige_paper">Bej Kâğıt</string>
-    <string name="updating_puzzle_database">Bulmaca veritabanı güncelleniyor. Bu, güncellemeden sonra yalnızca bir kez olur ve biraz sürebilir.</string>
     <string name="clear_filters">Filtreleri Temizle</string>
     <string name="sort_folders_order_added">Eklenme sırası</string>
     <string name="customize_list">Listeyi Özelleştir</string>

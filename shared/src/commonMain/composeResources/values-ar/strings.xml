@@ -838,7 +838,6 @@
     <string name="digit_count_placed">الموضوعة</string>
     <string name="digit_count_remaining">المتبقية</string>
     <string name="theme_beige_paper">ورقي بيج</string>
-    <string name="updating_puzzle_database">جارٍ تحديث قاعدة بيانات الألغاز. يحدث هذا مرة واحدة فقط بعد التحديث وقد يستغرق بعض الوقت.</string>
     <string name="clear_filters">مسح عوامل التصفية</string>
     <string name="sort_folders_order_added">ترتيب الإضافة</string>
     <string name="customize_list">تخصيص القائمة</string>

@@ -797,7 +797,6 @@
     <string name="digit_count_placed">Gesetzt</string>
     <string name="digit_count_remaining">Verbleibend</string>
     <string name="theme_beige_paper">Beiges Papier</string>
-    <string name="updating_puzzle_database">Die Rätsel-Datenbank wird aktualisiert. Das geschieht nur einmal nach einem Update und kann einen Moment dauern.</string>
     <string name="clear_filters">Filter zurücksetzen</string>
     <string name="sort_folders_order_added">Reihenfolge des Hinzufügens</string>
     <string name="customize_list">Liste anpassen</string>

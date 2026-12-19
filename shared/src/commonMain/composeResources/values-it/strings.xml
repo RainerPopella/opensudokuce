@@ -811,7 +811,6 @@
     <string name="pencil_marks_title">Segni a matita</string>
     <string name="secondary_pencil_marks_summary">Segni a matita aggiuntivi lungo i bordi della cella</string>
     <string name="theme_beige_paper">Carta beige</string>
-    <string name="updating_puzzle_database">Aggiornamento del database dei puzzle in corso. Avviene una sola volta dopo un aggiornamento e potrebbe richiedere un momento.</string>
     <string name="customize_list">Personalizza elenco</string>
     <string name="show_on_the_list">Mostra nell'elenco</string>
     <string name="board_thumbnail">Miniatura della griglia</string>

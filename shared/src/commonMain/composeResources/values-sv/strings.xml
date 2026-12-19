@@ -798,7 +798,6 @@
     <string name="digit_count_placed">Placerade</string>
     <string name="digit_count_remaining">Återstående</string>
     <string name="theme_beige_paper">Beige papper</string>
-    <string name="updating_puzzle_database">Pusseldatabasen uppdateras. Det sker bara en gång efter en uppdatering och kan ta en stund.</string>
     <string name="clear_filters">Rensa filter</string>
     <string name="sort_folders_order_added">Ordning efter tillägg</string>
     <string name="customize_list">Anpassa listan</string>

@@ -807,7 +807,6 @@
     <string name="digit_count_placed">Colocados</string>
     <string name="digit_count_remaining">Restantes</string>
     <string name="theme_beige_paper">Papel beige</string>
-    <string name="updating_puzzle_database">Actualizando la base de datos de puzles. Esto solo ocurre una vez después de una actualización y puede tardar un momento.</string>
     <string name="clear_filters">Quitar filtros</string>
     <string name="sort_folders_order_added">Orden de adición</string>
     <string name="customize_list">Personalizar lista</string>

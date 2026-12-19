@@ -806,7 +806,6 @@
     <string name="digit_count_placed">Colocados</string>
     <string name="digit_count_remaining">Restantes</string>
     <string name="theme_beige_paper">Papel bege</string>
-    <string name="updating_puzzle_database">Atualizando o banco de dados de quebra-cabeças. Isso acontece apenas uma vez após uma atualização e pode demorar um pouco.</string>
     <string name="clear_filters">Limpar filtros</string>
     <string name="sort_folders_order_added">Ordem de adição</string>
     <string name="customize_list">Personalizar lista</string>

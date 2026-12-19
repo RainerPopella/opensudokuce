@@ -795,7 +795,6 @@
     <string name="digit_count_placed">Col·locades</string>
     <string name="digit_count_remaining">Restants</string>
     <string name="theme_beige_paper">Paper beix</string>
-    <string name="updating_puzzle_database">S'està actualitzant la base de dades de trencaclosques. Això només passa una vegada després d'una actualització i pot trigar una mica.</string>
     <string name="clear_filters">Esborra els filtres</string>
     <string name="sort_folders_order_added">Ordre d'addició</string>
     <string name="customize_list">Personalitza la llista</string>

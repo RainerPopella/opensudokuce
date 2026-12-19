@@ -55,7 +55,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
     val settingsRepository = remember { GameSettingsRepository(IosSettingsFactory().createSettings()) }
     val startup = remember {
         val startup = processDatabaseStartup ?: DatabaseStartup(
-            createDriverFactory = { IosDatabaseDriverFactory() },
+            driverFactory = IosDatabaseDriverFactory(),
             onNewInstallation = { settingsRepository.sortFoldersByOrderAddedUnlessChosen() }
         ).also { processDatabaseStartup = it }
         startup.apply { waitBriefly() }

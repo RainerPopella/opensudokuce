@@ -99,7 +99,7 @@ class MainActivity : ComponentActivity() {
 
     private fun databaseStartup(settingsRepository: GameSettingsRepository): DatabaseStartup =
         processDatabaseStartup ?: DatabaseStartup(
-            createDriverFactory = { onUpdate -> AndroidDatabaseDriverFactory(applicationContext, onUpdate = onUpdate) },
+            driverFactory = AndroidDatabaseDriverFactory(applicationContext),
             onNewInstallation = { settingsRepository.sortFoldersByOrderAddedUnlessChosen() }
         ).also { processDatabaseStartup = it }
 

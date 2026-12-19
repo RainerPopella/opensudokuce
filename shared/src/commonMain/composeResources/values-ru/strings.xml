@@ -815,7 +815,6 @@
     <string name="theme_beige_paper">Бежевая бумага</string>
     <string name="digit_count_placed">Размещённые</string>
     <string name="digit_count_remaining">Оставшиеся</string>
-    <string name="updating_puzzle_database">Обновление базы головоломок. Это происходит только один раз после обновления и может занять некоторое время.</string>
     <string name="clear_filters">Сбросить фильтры</string>
     <string name="sort_folders_order_added">Порядок добавления</string>
     <string name="customize_list">Настроить список</string>

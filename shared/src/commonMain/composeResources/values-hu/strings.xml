@@ -797,7 +797,6 @@
     <string name="digit_count_placed">Elhelyezett</string>
     <string name="digit_count_remaining">Hátralévő</string>
     <string name="theme_beige_paper">Bézs papírlap</string>
-    <string name="updating_puzzle_database">A rejtvény-adatbázis frissítése folyamatban. Ez egy frissítés után csak egyszer történik meg, és eltarthat egy ideig.</string>
     <string name="clear_filters">Szűrők törlése</string>
     <string name="sort_folders_order_added">Hozzáadás sorrendje</string>
     <string name="customize_list">Lista testreszabása</string>

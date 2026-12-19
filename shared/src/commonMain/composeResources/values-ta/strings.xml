@@ -798,7 +798,6 @@
     <string name="digit_count_placed">வைக்கப்பட்டவை</string>
     <string name="digit_count_remaining">மீதமுள்ளவை</string>
     <string name="tutorial_color_button">எண்களை உள்ளிடுவதற்குப் பதிலாக அறைகளுக்கு வண்ணமிட இந்தப் பொத்தானைத் தட்டவும், எடுத்துக்காட்டாக வேட்பாளர்களின் சங்கிலியைப் பின்தொடர. அறை வண்ணமிடலை அமைப்புகளில் முடக்கலாம்.</string>
-    <string name="updating_puzzle_database">புதிர் தரவுத்தளம் புதுப்பிக்கப்படுகிறது. இது ஒரு புதுப்பிப்புக்குப் பிறகு ஒரு முறை மட்டுமே நடக்கும், சிறிது நேரம் ஆகலாம்.</string>
     <string name="clear_filters">வடிப்பான்களை அழி</string>
     <string name="sort_folders_order_added">சேர்த்த வரிசை</string>
     <string name="customize_list">பட்டியலைத் தனிப்பயனாக்கு</string>

@@ -788,7 +788,6 @@
     <string name="digit_count_placed">已放置</string>
     <string name="digit_count_remaining">剩余</string>
     <string name="theme_beige_paper">浅褐色纸张</string>
-    <string name="updating_puzzle_database">正在更新谜题数据库。更新后只发生一次，但可能需要一会儿才能完成。</string>
     <string name="clear_filters">清除筛选器</string>
     <string name="sort_folders_order_added">添加了顺序</string>
     <string name="customize_list">自定义列表</string>

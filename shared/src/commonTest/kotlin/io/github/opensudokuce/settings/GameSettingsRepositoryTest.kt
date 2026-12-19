@@ -109,10 +109,7 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
-    fun numberTotalsSwitchedOnEarlierMeansPlacedDigits() {
-        mapSettings.putBoolean(SHOW_NUMBER_TOTALS, true)
-        repository.digitCountMode shouldBe DigitCountMode.PLACED
-
+    fun testDigitCountModePersistence() {
         DigitCountMode.entries.forEach {
             repository.digitCountMode = it
             repository.digitCountMode shouldBe it
@@ -142,15 +139,14 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
-    fun coloringTutorialStepDoesNotStartTheIntroForEarlierInstalls() {
+    fun tutorialStepsAreRememberedSeparately() {
         repository.hasSeenLongTapTutorial = true
-        repository.isTutorialStepSeen("welcome") shouldBe true
-        repository.isTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP) shouldBe false
+        repository.isTutorialStepSeen("welcome") shouldBe false
 
         repository.markTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP)
 
-        repository.isTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP) shouldBe true
-        repository.isTutorialStepSeen("welcome") shouldBe true
+        GameSettingsRepository(mapSettings).isTutorialStepSeen(TUTORIAL_COLOR_BUTTON_STEP) shouldBe true
+        repository.isTutorialStepSeen("welcome") shouldBe false
     }
 
     @Test
@@ -216,87 +212,6 @@ class GameSettingsRepositoryTest {
 
         repository.isHighlightSimilar = true
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS
-    }
-
-    @Test
-    fun testLegacyMarksModeOffMeansValuesOnly() {
-        mapSettings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, "off")
-        repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS
-    }
-
-    @Test
-    fun testMigrateLegacySettings() {
-        val uiModeSettings = MapSettings()
-        uiModeSettings.putString("ui_mode", "dark")
-        val repoUiMode = GameSettingsRepository(uiModeSettings)
-        repoUiMode.uiMode shouldBe "dark"
-        repoUiMode.uiMode = "light"
-        uiModeSettings.getString("ui_mode", "") shouldBe "light"
-
-        val legacySettings = MapSettings()
-        legacySettings.putString("theme", "amoled")
-        val repo = GameSettingsRepository(legacySettings)
-        repo.darkTheme shouldBe "amoled"
-        repo.uiMode shouldBe "dark"
-
-        val paperSettings = MapSettings()
-        paperSettings.putString("theme", "paper")
-        val repoPaper = GameSettingsRepository(paperSettings)
-        repoPaper.theme shouldBe "paper"
-        repoPaper.uiMode shouldBe "light"
-
-        val customLightSettings = MapSettings()
-        customLightSettings.putString("theme", "custom_light")
-        val repoCustomLight = GameSettingsRepository(customLightSettings)
-        repoCustomLight.theme shouldBe "custom_light"
-        repoCustomLight.uiMode shouldBe "light"
-
-        val customDarkSettings = MapSettings()
-        customDarkSettings.putString("theme", "custom_dark")
-        val repoCustomDark = GameSettingsRepository(customDarkSettings)
-        repoCustomDark.darkTheme shouldBe "custom_dark"
-        repoCustomDark.uiMode shouldBe "dark"
-    }
-
-    @Test
-    fun testMigrateLegacySortSettings() {
-        val legacySettings = MapSettings()
-        legacySettings.putInt(SORT_TYPE, 1)
-        legacySettings.putBoolean(SORT_ORDER, true)
-
-        val repo = GameSettingsRepository(legacySettings)
-
-        repo.folderSortOption shouldBe FolderSortOption.DATE_CREATED_ASC
-        repo.puzzleSortOption shouldBe PuzzleSortOption.TIME_ASC
-        legacySettings.hasKey(SORT_TYPE) shouldBe false
-        legacySettings.hasKey(SORT_ORDER) shouldBe false
-    }
-
-    @Test
-    fun testMigrateLegacySortSettingsPreservesSortAndDirection() {
-        val legacySettings = MapSettings()
-        legacySettings.putInt(SORT_TYPE, 2)
-        legacySettings.putBoolean(SORT_ORDER, true)
-
-        val repo = GameSettingsRepository(legacySettings)
-
-        repo.folderSortOption shouldBe FolderSortOption.ID_ASC
-        repo.puzzleSortOption shouldBe PuzzleSortOption.LAST_PLAYED_ASC
-    }
-
-    @Test
-    fun testLegacySortMigrationPreservesExistingV5Options() {
-        val settings = MapSettings()
-        settings.putInt(SORT_TYPE, 1)
-        settings.putBoolean(SORT_ORDER, true)
-        settings.putString(FOLDER_SORT_OPTION, FolderSortOption.NAME_DESC.name)
-
-        val repo = GameSettingsRepository(settings)
-
-        repo.folderSortOption shouldBe FolderSortOption.NAME_DESC
-        repo.puzzleSortOption shouldBe PuzzleSortOption.TIME_ASC
-        settings.hasKey(SORT_TYPE) shouldBe false
-        settings.hasKey(SORT_ORDER) shouldBe false
     }
 
     @Test

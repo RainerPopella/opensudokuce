@@ -786,7 +786,6 @@
     <string name="digit_count_placed">Τοποθετημένα</string>
     <string name="digit_count_remaining">Απομένουν</string>
     <string name="theme_beige_paper">Μπεζ χαρτί</string>
-    <string name="updating_puzzle_database">Ενημέρωση της βάσης δεδομένων των παζλ. Αυτό γίνεται μόνο μία φορά μετά από ενημέρωση και ίσως διαρκέσει λίγο.</string>
     <string name="clear_filters">Εκκαθάριση φίλτρων</string>
     <string name="sort_folders_order_added">Σειρά προσθήκης</string>
     <string name="customize_list">Προσαρμογή λίστας</string>

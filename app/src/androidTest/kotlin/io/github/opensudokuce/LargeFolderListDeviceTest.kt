@@ -26,13 +26,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import io.github.opensudokuce.db.AndroidDatabaseDriverFactory
 import io.github.opensudokuce.db.OpenSudokuDatabase
-import io.github.opensudokuce.db.addPuzzleListIndexIfMissing
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
 import kotlin.system.measureTimeMillis
 
 /**
- * Lists a folder of 120,000 puzzles in a database created by version 4 and logs the timings (tag LargeFolderList).
+ * Lists a folder of 120,000 puzzles and logs the timings (tag LargeFolderList).
  * Skipped unless the instrumentation argument `stress` is `true`. Uses its own database name.
  */
 @RunWith(AndroidJUnit4::class)
@@ -44,7 +43,7 @@ class LargeFolderListDeviceTest {
     fun setUp() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("stress") == "true")
         context.deleteDatabase(dbName)
-        createVersion4Database()
+        createLargeDatabase()
     }
 
     @After
@@ -53,14 +52,13 @@ class LargeFolderListDeviceTest {
     }
 
     @Test
-    fun listsLargeFolderOfAnOlderDatabase() {
+    fun listsLargeFolder() {
         repeat(2) { start ->
             val factory = AndroidDatabaseDriverFactory(context, dbName)
             val driver = factory.createDriver()
             try {
                 val repository = SqlDelightSudokuRepository(OpenSudokuDatabase(driver))
                 timed("start $start: open the database") { repository.getFolderList() }
-                timed("start $start: add the list index") { addPuzzleListIndexIfMissing(driver) }
                 timed("start $start: first folder list with counts") {
                     assertEquals(PUZZLE_COUNT, repository.getFolderList(withCounts = true).single().puzzleCount)
                 }
@@ -81,25 +79,21 @@ class LargeFolderListDeviceTest {
         Log.i("LargeFolderList", "$label: ${measureTimeMillis(block)} ms")
     }
 
-    private fun createVersion4Database() {
-        val db = SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(dbName).apply { parentFile?.mkdirs() }, null)
-        db.use {
-            it.execSQL("CREATE TABLE folder (_id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER, name TEXT NOT NULL UNIQUE);")
-            it.execSQL(
-                "CREATE TABLE puzzles (_id INTEGER PRIMARY KEY AUTOINCREMENT, folder_id INTEGER, created INTEGER, state INTEGER, " +
-                    "time INTEGER, mistake_counter INTEGER, hint_usage INTEGER, last_played INTEGER, original_values TEXT NOT NULL, " +
-                    "cells_data TEXT, command_stack TEXT, user_note TEXT);"
-            )
-            it.execSQL("INSERT INTO folder (_id, created, name) VALUES (1, 1, 'Large');")
+    private fun createLargeDatabase() {
+        val driver = AndroidDatabaseDriverFactory(context, dbName).createDriver()
+        SqlDelightSudokuRepository(OpenSudokuDatabase(driver)).getFolderList()
+        driver.close()
+        SQLiteDatabase.openDatabase(context.getDatabasePath(dbName).path, null, SQLiteDatabase.OPEN_READWRITE).use {
+            it.execSQL("INSERT INTO folders (_id, created, name) VALUES (1, 1, 'Large');")
             // Every 60th puzzle is played and has a 50 KB history.
             it.execSQL(
                 "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < $PUZZLE_COUNT) " +
-                    "INSERT INTO puzzles SELECT i, 1, 1700000000000 + i / 500, CASE WHEN i % 120 = 0 THEN 2 WHEN i % 60 = 0 THEN 0 ELSE 1 END, " +
+                    "INSERT INTO puzzles (_id, folder_id, created, state, time, mistake_counter, hint_usage, last_played, " +
+                    "original_values, cells_data, command_stack, user_note) SELECT i, 1, 1700000000000 + i / 500, CASE WHEN i % 120 = 0 THEN 2 WHEN i % 60 = 0 THEN 0 ELSE 1 END, " +
                     "CASE WHEN i % 60 = 0 THEN i ELSE 0 END, i % 3, i % 2, CASE WHEN i % 60 = 0 THEN 1700000000000 + i * 7919 % 1000003 ELSE 0 END, " +
                     "substr(hex(randomblob(41)), 1, 81), hex(randomblob(CASE WHEN i % 60 = 0 THEN 700 ELSE 60 END)), " +
                     "CASE WHEN i % 60 = 0 THEN hex(randomblob(25000)) ELSE '' END, '' FROM n;"
             )
-            it.version = 19
         }
     }
 

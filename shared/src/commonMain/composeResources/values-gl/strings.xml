@@ -786,7 +786,6 @@
     <string name="digit_count_placed">Colocados</string>
     <string name="digit_count_remaining">Restantes</string>
     <string name="theme_beige_paper">Papel beixe</string>
-    <string name="updating_puzzle_database">Actualizando a base de datos de crebacabezas. Isto só ocorre unha vez despois dunha actualización e pode tardar un momento.</string>
     <string name="clear_filters">Borrar filtros</string>
     <string name="sort_folders_order_added">Orde de adición</string>
     <string name="customize_list">Personalizar a lista</string>

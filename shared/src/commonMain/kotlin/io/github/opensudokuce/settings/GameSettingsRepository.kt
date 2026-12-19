@@ -54,20 +54,16 @@ const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
 const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
 const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
 const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
-const val SHOW_NUMBER_TOTALS = "show_number_totals"
 const val DIGIT_COUNT_MODE = "digit_count_mode"
 const val FILTER_STATE_WITH_MISTAKES = "filter_with_mistakes"
 const val FILTER_STATE_WITH_HINTS = "filter_with_hints"
 const val RANDOM_ONLY_UNSOLVED = "random_only_unsolved"
 const val RANDOM_ONLY_WITH_MISTAKES = "random_only_with_mistakes"
 const val RANDOM_ONLY_WITH_HINTS = "random_only_with_hints"
-const val SORT_TYPE = "sort_type"
-const val SORT_ORDER = "sort_order"
 const val SHOW_TIME = "show_time"
 const val SHOW_MISTAKE_COUNTER = "show_mistake_counter"
 const val SHOW_PUZZLE_LISTS_ON_STARTUP = "show_puzzle_lists_on_startup"
 const val KEEP_SCREEN_ON = "keep_screen_on"
-const val SCHEMA_VERSION = "schema_version"
 const val SCREEN_BORDER_SIZE = "screen_border_size"
 const val HIGHLIGHT_SIMILAR_CELLS = "highlight_similar_cells"
 const val EDITOR_MOVE_RIGHT_ON_INSERT = "im_move_right_on_insert_move_right"
@@ -79,7 +75,6 @@ const val TAP_SAFETY_ZONE_MODE = "tap_safety_zone_mode"
 const val IM_POPUP_ENABLED = "im_popup"
 const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
 const val IM_SELECT_ON_TAP_ENABLED = "select_on_tap"
-const val HIGHLIGHT_SIMILAR = "highlight_similar"
 const val BACKGROUND_COLOR_ENABLED = "background_color_enabled"
 const val SHOW_HINTS = "show_hints"
 const val SCAN_PUZZLE_ENABLED = "scan_puzzle_enabled"
@@ -88,23 +83,11 @@ const val DARK_THEME_KEY = "dark_theme"
 const val CUSTOM_LIGHT_BASE_THEME_KEY = "custom_light_base_theme"
 const val CUSTOM_DARK_BASE_THEME_KEY = "custom_dark_base_theme"
 const val THEME_OPENSUDOKU = "opensudoku"
-const val THEME_PAPER = "paper"
-const val THEME_HIGH_CONTRAST = "high_contrast"
-
 const val THEME_AMOLED = "amoled"
-const val THEME_ESPRESSO = "espresso"
-const val THEME_HONEY_BEE = "honey_bee"
-const val THEME_MIDNIGHT_BLUE = "midnight_blue"
-const val THEME_FOREST = "forest"
-const val THEME_RUBY = "ruby"
-const val THEME_PAPER_DARK = "paper_dark"
-const val THEME_GRAPH_PAPER_DARK = "graph_paper_dark"
-const val THEME_HIGH_CONTRAST_DARK = "high_contrast_dark"
 const val THEME_CUSTOM_LIGHT = "custom_light"
 const val THEME_CUSTOM_DARK = "custom_dark"
 const val COLOR_PREFERENCE_PREFIX_LIGHT = "custom_light_theme_color"
 const val COLOR_PREFERENCE_PREFIX_DARK = "custom_dark_theme_color"
-const val LEGACY_THEME_KEY = "theme"
 const val HIGHLIGHT_SIMILAR_MARKS_MODE = "highlight_similar_marks_mode"
 const val UI_MODE_KEY = "ui_mode"
 const val UI_MODE_SYSTEM = "system"
@@ -115,7 +98,6 @@ const val HAS_SEEN_LONG_TAP_TUTORIAL = "has_seen_long_tap_tutorial"
 const val SHOW_TUTORIAL = "show_tutorial"
 const val LOW_CONTRAST_NOTICE_SEEN_LIGHT = "low_contrast_notice_seen_light"
 const val LOW_CONTRAST_NOTICE_SEEN_DARK = "low_contrast_notice_seen_dark"
-const val TUTORIAL_STARTED = "tutorial_started"
 const val TUTORIAL_STEP_PREFIX = "tutorial_seen_"
 const val TUTORIAL_COLOR_BUTTON_STEP = "color_button"
 const val KEYPAD_HIGHLIGHTING_ENABLED = "keypad_highlighting_enabled"
@@ -127,88 +109,6 @@ const val FONT_SELECTOR = "display_font_selector"
 const val HAPTIC_FEEDBACK_ENABLED = "haptic_feedback_enabled"
 
 class GameSettingsRepository(val settings: Settings) {
-
-    init {
-        migrateLegacySettingsIfNeeded()
-    }
-
-    fun migrateLegacySettingsIfNeeded() {
-        migrateLegacySortSettingsIfNeeded()
-        if (settings.hasKey(LEGACY_THEME_KEY)) {
-            val legacyTheme = settings.getString(LEGACY_THEME_KEY, "")
-            if (legacyTheme.isNotEmpty()) {
-                when (legacyTheme) {
-                    THEME_CUSTOM_LIGHT -> {
-                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_CUSTOM_LIGHT
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
-                    }
-                    THEME_CUSTOM_DARK -> {
-                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_CUSTOM_DARK
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
-                    }
-                    THEME_AMOLED -> {
-                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_AMOLED
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
-                    }
-                    "dark" -> {
-                        if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = THEME_OPENSUDOKU
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
-                    }
-                    "light", "default" -> {
-                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_OPENSUDOKU
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
-                    }
-                    THEME_PAPER -> {
-                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_PAPER
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
-                    }
-                    THEME_HIGH_CONTRAST -> {
-                        if (!settings.hasKey(LIGHT_THEME_KEY)) theme = THEME_HIGH_CONTRAST
-                        if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
-                    }
-                    else -> {
-                        val darkThemes = setOf(THEME_AMOLED, THEME_ESPRESSO, THEME_HONEY_BEE, THEME_MIDNIGHT_BLUE, THEME_FOREST, THEME_RUBY, THEME_PAPER_DARK, THEME_GRAPH_PAPER_DARK, THEME_HIGH_CONTRAST_DARK)
-                        if (darkThemes.contains(legacyTheme)) {
-                            if (!settings.hasKey(DARK_THEME_KEY)) darkTheme = legacyTheme
-                            if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_DARK
-                        } else {
-                            if (!settings.hasKey(LIGHT_THEME_KEY)) theme = legacyTheme
-                            if (!settings.hasKey(UI_MODE_KEY)) uiMode = UI_MODE_LIGHT
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private fun migrateLegacySortSettingsIfNeeded() {
-        if (!settings.hasKey(SORT_TYPE)) return
-
-        val legacySortType = settings.getInt(SORT_TYPE, 0)
-        val isAscending = settings.getBoolean(SORT_ORDER, false)
-
-        if (!settings.hasKey(FOLDER_SORT_OPTION)) {
-            folderSortOption = when (legacySortType) {
-                0 -> if (isAscending) FolderSortOption.NAME_ASC else FolderSortOption.NAME_DESC
-                1 -> if (isAscending) FolderSortOption.DATE_CREATED_ASC else FolderSortOption.DATE_CREATED_DESC
-                2 -> if (isAscending) FolderSortOption.ID_ASC else FolderSortOption.ID_DESC
-                else -> if (isAscending) FolderSortOption.NAME_ASC else FolderSortOption.NAME_DESC
-            }
-        }
-
-        if (!settings.hasKey(PUZZLE_SORT_OPTION)) {
-            puzzleSortOption = when (legacySortType) {
-                0 -> if (isAscending) PuzzleSortOption.CREATED_ASC else PuzzleSortOption.CREATED_DESC
-                1 -> if (isAscending) PuzzleSortOption.TIME_ASC else PuzzleSortOption.TIME_DESC
-                2 -> if (isAscending) PuzzleSortOption.LAST_PLAYED_ASC else PuzzleSortOption.LAST_PLAYED_DESC
-                3 -> if (isAscending) PuzzleSortOption.RATING_ASC else PuzzleSortOption.RATING_DESC
-                else -> if (isAscending) PuzzleSortOption.CREATED_ASC else PuzzleSortOption.CREATED_DESC
-            }
-        }
-
-        settings.remove(SORT_TYPE)
-        settings.remove(SORT_ORDER)
-    }
 
     var screenBorderSize: Int
         get() = settings.getInt(SCREEN_BORDER_SIZE, 0)
@@ -247,7 +147,7 @@ class GameSettingsRepository(val settings: Settings) {
             }
         }
 
-    // Same key as the v4 "Move right on value insert" setting, now used only by the puzzle editor.
+    /** Used only by the puzzle editor. */
     var isEditorMoveRightOnInsert: Boolean
         get() = settings.getBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, false)
         set(value) = settings.putBoolean(EDITOR_MOVE_RIGHT_ON_INSERT, value)
@@ -300,20 +200,9 @@ class GameSettingsRepository(val settings: Settings) {
         get() = settings.getBoolean(SHOW_TUTORIAL, true)
         set(value) = settings.putBoolean(SHOW_TUTORIAL, value)
 
-    /**
-     * Installs that already used the app before the introductory tutorial existed (long-press tutorial seen,
-     * tutorial never started) are treated as having finished it. The coloring button step stands on its own: they
-     * still get it, and seeing it does not start the rest of the tutorial.
-     */
-    fun isTutorialStepSeen(step: String): Boolean {
-        val default = step != TUTORIAL_COLOR_BUTTON_STEP && !settings.getBoolean(TUTORIAL_STARTED, false) && hasSeenLongTapTutorial
-        return settings.getBoolean(TUTORIAL_STEP_PREFIX + step, default)
-    }
+    fun isTutorialStepSeen(step: String): Boolean = settings.getBoolean(TUTORIAL_STEP_PREFIX + step, false)
 
-    fun markTutorialStepSeen(step: String) {
-        if (step != TUTORIAL_COLOR_BUTTON_STEP) settings.putBoolean(TUTORIAL_STARTED, true)
-        settings.putBoolean(TUTORIAL_STEP_PREFIX + step, true)
-    }
+    fun markTutorialStepSeen(step: String) = settings.putBoolean(TUTORIAL_STEP_PREFIX + step, true)
 
     var isKeypadHighlightingEnabled: Boolean
         get() = settings.getBoolean(KEYPAD_HIGHLIGHTING_ENABLED, true)
@@ -344,15 +233,12 @@ class GameSettingsRepository(val settings: Settings) {
 
     /** "Board Value Selected Highlighting": selecting a value on the board highlights matching values. */
     var isHighlightSimilar: Boolean
-        get() = settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true) && settings.getBoolean(HIGHLIGHT_SIMILAR, true)
-        set(value) {
-            settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, value)
-            settings.putBoolean(HIGHLIGHT_SIMILAR, value)
-        }
+        get() = settings.getBoolean(HIGHLIGHT_SIMILAR_CELLS, true)
+        set(value) = settings.putBoolean(HIGHLIGHT_SIMILAR_CELLS, value)
 
     /**
      * How highlighted values are shown, independent of what triggers highlighting. Never [SameValueHighlightMode.NONE].
-     * Stored in the v4 key, where "off" means pencil marks are not highlighted (values only).
+     * Stored as "off" when pencil marks are not highlighted (values only).
      */
     var sameValueHighlightStyle: SameValueHighlightMode
         get() = when (settings.getString(HIGHLIGHT_SIMILAR_MARKS_MODE, "values")) {
@@ -369,10 +255,8 @@ class GameSettingsRepository(val settings: Settings) {
             settings.putString(HIGHLIGHT_SIMILAR_MARKS_MODE, marksMode)
         }
 
-    /** Until the user picks a mode, the on/off value of [SHOW_NUMBER_TOTALS] decides: on means placed digits. */
     var digitCountMode: DigitCountMode
-        get() = DigitCountMode.fromString(settings.getString(DIGIT_COUNT_MODE, ""))
-            ?: if (settings.getBoolean(SHOW_NUMBER_TOTALS, false)) DigitCountMode.PLACED else DigitCountMode.OFF
+        get() = DigitCountMode.fromString(settings.getString(DIGIT_COUNT_MODE, "")) ?: DigitCountMode.OFF
         set(value) = settings.putString(DIGIT_COUNT_MODE, value.toPreferenceValue())
 
     var doubleMarksMode: DoubleMarksMode

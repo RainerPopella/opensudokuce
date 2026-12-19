@@ -14,31 +14,20 @@
 package io.github.opensudokuce.ui.startup
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.repository.SudokuRepository
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.ui.isAppInDarkTheme
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.github.opensudokuce.ui.themeVariantFor
-import opensudoku.shared.generated.resources.Res
-import opensudoku.shared.generated.resources.updating_puzzle_database
-import org.jetbrains.compose.resources.stringResource
 
-/** Shows [content] once the database is ready, and until then a progress screen. */
+/** Shows [content] once the database is ready, and until then a spinner. */
 @Composable
 fun DatabaseStartupGate(
     startup: DatabaseStartup,
@@ -56,32 +45,15 @@ fun DatabaseStartupGate(
             themeVariant = themeVariantFor(isDark, settingsRepository),
             settingsRepository = settingsRepository
         ) {
-            DatabaseProgressScreen(isUpdating = startup.isUpdating)
+            DatabaseProgressScreen()
         }
     }
 }
 
 @Composable
-internal fun DatabaseProgressScreen(isUpdating: Boolean) {
+private fun DatabaseProgressScreen() {
     val colors = LocalSudokuColors.current
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-            .safeDrawingPadding()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)
-    ) {
+    Box(modifier = Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(color = colors.activeModeBackground)
-        if (isUpdating) {
-            Text(
-                text = stringResource(Res.string.updating_puzzle_database),
-                modifier = Modifier.widthIn(max = 360.dp),
-                color = colors.uiText,
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center
-            )
-        }
     }
 }

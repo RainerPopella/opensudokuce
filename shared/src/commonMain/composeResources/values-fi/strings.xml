@@ -797,7 +797,6 @@
     <string name="digit_count_placed">Asetetut</string>
     <string name="digit_count_remaining">Jäljellä</string>
     <string name="theme_beige_paper">Beige paperi</string>
-    <string name="updating_puzzle_database">Päivitetään ristikkotietokantaa. Tämä tehdään vain kerran päivityksen jälkeen ja voi kestää hetken.</string>
     <string name="clear_filters">Tyhjennä suodattimet</string>
     <string name="sort_folders_order_added">Lisäysjärjestys</string>
     <string name="customize_list">Mukauta luetteloa</string>

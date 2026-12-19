@@ -37,7 +37,7 @@ fun resolveSudokuColors(
     settingsRepository: GameSettingsRepository? = null
 ): SudokuColorScheme {
     val normalized = themeVariant.trim().lowercase()
-    if (normalized == THEME_CUSTOM_LIGHT || normalized == THEME_CUSTOM_DARK || normalized == "custom") {
+    if (normalized == THEME_CUSTOM_LIGHT || normalized == THEME_CUSTOM_DARK) {
         if (settingsRepository != null) {
             return settingsRepository.getCustomColorScheme(darkTheme)
         }
@@ -47,28 +47,27 @@ fun resolveSudokuColors(
         when (normalized) {
             "amoled" -> AmoledSudokuColors
             "espresso" -> EspressoSudokuColors
-            "honey_bee", "honeybee" -> HoneyBeeSudokuColors
-            "midnight_blue", "midnightblue" -> MidnightBlueSudokuColors
+            "honey_bee" -> HoneyBeeSudokuColors
+            "midnight_blue" -> MidnightBlueSudokuColors
             "forest" -> ForestSudokuColors
             "ruby" -> RubySudokuColors
-            "paper_dark", "paper" -> PaperDarkSudokuColors
-            "graph_paper_dark", "graph_paper", "graphpaper" -> GraphPaperDarkSudokuColors
-            "high_contrast_dark", "high_contrast", "highcontrast" -> HighContrastDarkSudokuColors
-            "dark", "dark_gray" -> DarkSudokuColors
+            "paper_dark" -> PaperDarkSudokuColors
+            "graph_paper_dark" -> GraphPaperDarkSudokuColors
+            "high_contrast_dark" -> HighContrastDarkSudokuColors
             else -> AmoledSudokuColors
         }
     } else {
         when (normalized) {
-            "opensudoku", "classic", "default", "light" -> LightSudokuColors
+            "opensudoku" -> LightSudokuColors
             "latte" -> LatteSudokuColors
             "sunrise" -> SunriseSudokuColors
             "crystal" -> CrystalSudokuColors
             "emerald" -> EmeraldSudokuColors
             "amethyst" -> AmethystSudokuColors
-            "paper_light", "paper" -> PaperSudokuColors
+            "paper_light" -> PaperSudokuColors
             "beige_paper" -> BeigePaperSudokuColors
-            "graph_paper_light", "graph_paper", "graphpaper" -> GraphPaperLightSudokuColors
-            "high_contrast_light", "high_contrast", "highcontrast" -> HighContrastSudokuColors
+            "graph_paper_light" -> GraphPaperLightSudokuColors
+            "high_contrast_light" -> HighContrastSudokuColors
             else -> LightSudokuColors
         }
     }

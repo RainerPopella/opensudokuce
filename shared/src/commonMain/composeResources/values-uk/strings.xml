@@ -804,7 +804,6 @@
     <string name="digit_count_placed">Розміщені</string>
     <string name="digit_count_remaining">Залишилися</string>
     <string name="theme_beige_paper">Бежевий папір</string>
-    <string name="updating_puzzle_database">Оновлення бази головоломок. Це відбувається лише один раз після оновлення й може тривати деякий час.</string>
     <string name="clear_filters">Скинути фільтри</string>
     <string name="sort_folders_order_added">Порядок додавання</string>
     <string name="customize_list">Налаштувати список</string>

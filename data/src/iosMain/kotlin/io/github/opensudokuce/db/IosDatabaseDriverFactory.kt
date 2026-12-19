@@ -19,16 +19,5 @@ import app.cash.sqldelight.driver.native.NativeSqliteDriver
 class IosDatabaseDriverFactory(
     private val databaseName: String = "opensudoku.db"
 ) : DatabaseDriverFactory {
-    override fun createDriver(): SqlDriver {
-        val driver = NativeSqliteDriver(
-            schema = OpenSudokuDatabase.Schema,
-            name = databaseName
-        )
-        try {
-            driver.execute(null, "ALTER TABLE puzzles ADD COLUMN is_solver_used INTEGER NOT NULL DEFAULT 0;", 0)
-        } catch (_: Exception) {
-            // Column already exists
-        }
-        return driver
-    }
+    override fun createDriver(): SqlDriver = NativeSqliteDriver(OpenSudokuDatabase.Schema, databaseName)
 }

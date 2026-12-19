@@ -816,7 +816,6 @@
     <string name="digit_count_placed">Zadané</string>
     <string name="digit_count_remaining">Zbývající</string>
     <string name="theme_beige_paper">Béžový papír</string>
-    <string name="updating_puzzle_database">Probíhá aktualizace databáze hádanek. Stane se to jen jednou po aktualizaci a může to chvíli trvat.</string>
     <string name="clear_filters">Zrušit filtry</string>
     <string name="sort_folders_order_added">Pořadí přidání</string>
     <string name="customize_list">Přizpůsobit seznam</string>

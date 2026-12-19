@@ -13,7 +13,6 @@
 
 package io.github.opensudokuce.ui.startup
 
-import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlDriver
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.delay
@@ -32,40 +31,20 @@ class DatabaseStartupTest {
     fun tearDown() = driver.close()
 
     private fun start(factory: DatabaseDriverFactory = DatabaseDriverFactory { driver }): DatabaseStartup =
-        DatabaseStartup({ factory }, { newInstallations++ })
+        DatabaseStartup(factory, { newInstallations++ })
 
     private fun DatabaseStartup.awaitEnd() = runBlocking {
         withTimeout(10_000) { while (repository == null && failure == null) delay(5) }
     }
 
-    private fun listIndexSql(): String? = driver.executeQuery(
-        null, "SELECT sql FROM sqlite_master WHERE name = 'puzzles_list_idx'",
-        { cursor -> QueryResult.Value(if (cursor.next().value) cursor.getString(0) else null) }, 0
-    ).value?.filterNot { it.isWhitespace() }
-
     @Test
-    fun newInstallationIsFilledAndIsNotAnUpdate() {
+    fun newInstallationIsFilledOnce() {
         val startup = start()
         startup.awaitEnd()
         (startup.repository!!.getFolderList().isNotEmpty()) shouldBe true
         newInstallations shouldBe 1
-        startup.isUpdating shouldBe false
-    }
 
-    @Test
-    fun olderDatabaseGetsTheListIndexOnce() {
         start().awaitEnd()
-        val sqlOfNewDatabase = listIndexSql()
-        driver.execute(null, "DROP INDEX puzzles_list_idx", 0)
-
-        val update = start()
-        update.awaitEnd()
-        update.isUpdating shouldBe true
-        listIndexSql() shouldBe sqlOfNewDatabase
-
-        val nextStart = start()
-        nextStart.awaitEnd()
-        nextStart.isUpdating shouldBe false
         newInstallations shouldBe 1
     }
 

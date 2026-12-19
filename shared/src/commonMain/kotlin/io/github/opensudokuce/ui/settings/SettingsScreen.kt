@@ -61,9 +61,7 @@ import io.github.opensudokuce.gui.settings.TapSafetyZoneMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.settings.THEME_AMOLED
-import io.github.opensudokuce.settings.THEME_HIGH_CONTRAST
 import io.github.opensudokuce.settings.THEME_OPENSUDOKU
-import io.github.opensudokuce.settings.THEME_PAPER
 import io.github.opensudokuce.settings.UI_MODE_DARK
 import io.github.opensudokuce.settings.UI_MODE_LIGHT
 import io.github.opensudokuce.settings.UI_MODE_SYSTEM
@@ -215,20 +213,9 @@ fun SettingsScreen(
     var showLightThemePicker by remember { mutableStateOf(false) }
     var showDarkThemePicker by remember { mutableStateOf(false) }
 
-    val currentLightThemeDef = getAvailableThemes(false, settingsRepository).firstOrNull {
-        it.code.equals(lightTheme, ignoreCase = true) ||
-            (it.code == "paper_light" && lightTheme.equals("paper", ignoreCase = true)) ||
-            (it.code == "high_contrast_light" && lightTheme.equals("high_contrast", ignoreCase = true)) ||
-            (it.code == "opensudoku" && lightTheme.equals("classic", ignoreCase = true)) ||
-            (it.code == "custom_light" && lightTheme.equals("custom", ignoreCase = true))
-    } ?: BuiltInLightThemes.first()
+    val currentLightThemeDef = getAvailableThemes(false, settingsRepository).firstOrNull { it.code == lightTheme } ?: BuiltInLightThemes.first()
 
-    val currentDarkThemeDef = getAvailableThemes(true, settingsRepository).firstOrNull {
-        it.code.equals(darkTheme, ignoreCase = true) ||
-            (it.code == "paper_dark" && darkTheme.equals("paper", ignoreCase = true)) ||
-            (it.code == "high_contrast_dark" && darkTheme.equals("high_contrast", ignoreCase = true)) ||
-            (it.code == "custom_dark" && darkTheme.equals("custom", ignoreCase = true))
-    } ?: BuiltInDarkThemes.first()
+    val currentDarkThemeDef = getAvailableThemes(true, settingsRepository).firstOrNull { it.code == darkTheme } ?: BuiltInDarkThemes.first()
 
     var activeInputMethod by remember {
         mutableStateOf(settingsRepository?.activeInputMethod ?: InputMethodMode.CONTROL_PANEL)

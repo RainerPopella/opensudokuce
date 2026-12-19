@@ -18,7 +18,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.opensudokuce.db.DatabaseDriverFactory
 import io.github.opensudokuce.db.OpenSudokuDatabase
-import io.github.opensudokuce.db.addPuzzleListIndexIfMissing
 import io.github.opensudokuce.repository.DatabaseSeeder
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
 import io.github.opensudokuce.repository.SudokuRepository
@@ -29,22 +28,16 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Opens the puzzle database in the background, with everything an update of the app has to do to it, which can take
- * many seconds for a large collection. Create one per process: a second opening would collide with a running update.
+ * Opens the puzzle database in the background and fills a new one with the first puzzles. Create one per process.
  *
- * @param createDriverFactory gets a callback to call before a one-time update of an existing database
  * @param onNewInstallation called before [repository] is set, when the first puzzles were added to an empty database
  */
 class DatabaseStartup(
-    createDriverFactory: (onUpdate: () -> Unit) -> DatabaseDriverFactory,
+    driverFactory: DatabaseDriverFactory,
     onNewInstallation: () -> Unit
 ) {
     /** Null until the database is ready. */
     var repository by mutableStateOf<SudokuRepository?>(null)
-        private set
-
-    /** True while a one-time update runs, as opposed to an ordinary slow start. */
-    var isUpdating by mutableStateOf(false)
         private set
 
     /** Why the database could not be opened. */
@@ -53,10 +46,8 @@ class DatabaseStartup(
 
     private val job = CoroutineScope(Dispatchers.Default).launch {
         try {
-            val driver = createDriverFactory { isUpdating = true }.createDriver()
-            val database = OpenSudokuDatabase(driver)
+            val database = OpenSudokuDatabase(driverFactory.createDriver())
             if (DatabaseSeeder.seedIfEmpty(database)) onNewInstallation()
-            addPuzzleListIndexIfMissing(driver, onAdding = { isUpdating = true })
             repository = SqlDelightSudokuRepository(database)
         } catch (e: Throwable) {
             failure = e

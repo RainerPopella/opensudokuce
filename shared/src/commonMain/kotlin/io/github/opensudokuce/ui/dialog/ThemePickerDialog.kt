@@ -170,18 +170,7 @@ fun ThemePickerDialog(
             ) {
                 items(themes, key = { it.code }) { theme ->
                     val isCustom = theme.code == "custom_light" || theme.code == "custom_dark"
-                    val isCustomSelected = isCustom && (
-                        currentThemeCode.equals("custom_light", ignoreCase = true) ||
-                        currentThemeCode.equals("custom_dark", ignoreCase = true) ||
-                        currentThemeCode.equals("custom", ignoreCase = true)
-                    )
-                    val isSelected = isCustomSelected ||
-                        currentThemeCode.equals(theme.code, ignoreCase = true) ||
-                        (theme.code == "paper_light" && currentThemeCode.equals("paper", ignoreCase = true)) ||
-                        (theme.code == "paper_dark" && currentThemeCode.equals("paper", ignoreCase = true)) ||
-                        (theme.code == "high_contrast_light" && currentThemeCode.equals("high_contrast", ignoreCase = true)) ||
-                        (theme.code == "high_contrast_dark" && currentThemeCode.equals("high_contrast", ignoreCase = true)) ||
-                        (theme.code == "opensudoku" && currentThemeCode.equals("classic", ignoreCase = true))
+                    val isSelected = theme.code == currentThemeCode
 
                     Row(
                         modifier = Modifier

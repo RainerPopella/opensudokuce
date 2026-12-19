@@ -65,10 +65,8 @@ class ThemeResolutionTest {
         resolveSudokuColors(darkTheme = false, themeVariant = "emerald") shouldBe EmeraldSudokuColors
         resolveSudokuColors(darkTheme = false, themeVariant = "amethyst") shouldBe AmethystSudokuColors
         resolveSudokuColors(darkTheme = false, themeVariant = "paper_light") shouldBe PaperSudokuColors
-        resolveSudokuColors(darkTheme = false, themeVariant = "paper") shouldBe PaperSudokuColors
         resolveSudokuColors(darkTheme = false, themeVariant = "graph_paper_light") shouldBe GraphPaperLightSudokuColors
         resolveSudokuColors(darkTheme = false, themeVariant = "high_contrast_light") shouldBe HighContrastSudokuColors
-        resolveSudokuColors(darkTheme = false, themeVariant = "high_contrast") shouldBe HighContrastSudokuColors
     }
 
     @Test
@@ -80,10 +78,8 @@ class ThemeResolutionTest {
         resolveSudokuColors(darkTheme = true, themeVariant = "forest") shouldBe ForestSudokuColors
         resolveSudokuColors(darkTheme = true, themeVariant = "ruby") shouldBe RubySudokuColors
         resolveSudokuColors(darkTheme = true, themeVariant = "paper_dark") shouldBe PaperDarkSudokuColors
-        resolveSudokuColors(darkTheme = true, themeVariant = "paper") shouldBe PaperDarkSudokuColors
         resolveSudokuColors(darkTheme = true, themeVariant = "graph_paper_dark") shouldBe GraphPaperDarkSudokuColors
         resolveSudokuColors(darkTheme = true, themeVariant = "high_contrast_dark") shouldBe HighContrastDarkSudokuColors
-        resolveSudokuColors(darkTheme = true, themeVariant = "high_contrast") shouldBe HighContrastDarkSudokuColors
     }
 
     @Test

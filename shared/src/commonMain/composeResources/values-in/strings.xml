@@ -793,7 +793,6 @@
     <string name="keep_my_colors">Pertahankan Warna Saya</string>
     <string name="digit_count_placed">Ditempatkan</string>
     <string name="digit_count_remaining">Tersisa</string>
-    <string name="updating_puzzle_database">Memperbarui basis data teka-teki. Ini hanya terjadi sekali setelah pembaruan dan mungkin memerlukan beberapa saat.</string>
     <string name="clear_filters">Hapus Filter</string>
     <string name="tutorial_color_button">Ketuk tombol ini untuk mewarnai sel alih-alih memasukkan angka, misalnya untuk mengikuti rantai kandidat. Anda dapat menonaktifkan pewarnaan sel di Pengaturan.</string>
     <string name="open_folder">Buka folder</string>

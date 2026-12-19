@@ -27,9 +27,8 @@ enum class WrongValueHighlightMode {
     companion object {
         fun fromString(string: String?): WrongValueHighlightMode {
             return when (string?.lowercase()) {
-                "off", "false" -> OFF
+                "off" -> OFF
                 "direct" -> DIRECT
-                "indirect", "true" -> INDIRECT
                 else -> INDIRECT
             }
         }
@@ -41,18 +40,7 @@ enum class SameValueHighlightMode {
     NUMBERS,
     NUMBERS_AND_MARK_VALUES,
     NUMBERS_AND_MARK_CELLS,
-    HINTS_ONLY;
-
-    companion object {
-        fun fromString(string: String?): SameValueHighlightMode {
-            return when (string?.lowercase()) {
-                "values" -> NUMBERS_AND_MARK_VALUES
-                "cells" -> NUMBERS_AND_MARK_CELLS
-                "off", "none", "false" -> NONE
-                else -> NUMBERS
-            }
-        }
-    }
+    HINTS_ONLY
 }
 
 enum class DoubleMarksMode {
@@ -69,8 +57,8 @@ enum class DoubleMarksMode {
     companion object {
         fun fromString(string: String?): DoubleMarksMode {
             return when (string) {
-                "corner", "WITH_CORNER" -> WITH_CORNER
-                "positional", "WITH_POSITIONAL" -> WITH_POSITIONAL
+                "corner" -> WITH_CORNER
+                "positional" -> WITH_POSITIONAL
                 else -> SINGLE
             }
         }

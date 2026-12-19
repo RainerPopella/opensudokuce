@@ -795,7 +795,6 @@
     <string name="digit_count_placed">הוצבו</string>
     <string name="digit_count_remaining">נותרו</string>
     <string name="theme_beige_paper">נייר בז'</string>
-    <string name="updating_puzzle_database">מסד הנתונים של החידות מתעדכן. זה קורה פעם אחת בלבד לאחר עדכון ועשוי להימשך מעט זמן.</string>
     <string name="clear_filters">ניקוי מסננים</string>
     <string name="sort_folders_order_added">סדר ההוספה</string>
     <string name="customize_list">התאמת הרשימה</string>
