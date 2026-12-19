@@ -118,6 +118,9 @@ class SqlDelightSudokuRepository(private val database: OpenSudokuDatabase) : Sud
         return insertPuzzle(challenge)
     }
 
+    override fun isDecemberChallengeSolved(): Boolean =
+        puzzleQueries.isSolvedByOriginalValues(DECEMBER_CHALLENGE, SudokuGame.GAME_STATE_COMPLETED.toLong()).executeAsOne()
+
     override fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean,

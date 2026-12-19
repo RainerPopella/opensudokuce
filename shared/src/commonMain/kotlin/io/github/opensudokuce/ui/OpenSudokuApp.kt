@@ -396,6 +396,9 @@ fun OpenSudokuApp(
 
                 val challengeText = stringResource(Res.string.xmas_challenge)
                 val challengeFolderName = stringResource(Res.string.challenge)
+                val isChallengeShown = remember(repository, refreshTrigger) {
+                    repository != null && isDecember() && !repository.isDecemberChallengeSolved()
+                }
 
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
@@ -445,7 +448,7 @@ fun OpenSudokuApp(
                     onHintStrategiesClicked = {
                         showHintStrategiesDialog = true
                     },
-                    onChallengeClicked = if (repository == null || !isDecember()) null else {
+                    onChallengeClicked = if (repository == null || !isChallengeShown) null else {
                         { navController.navigateTo(Screen.Play(repository.findOrAddDecemberChallenge(challengeFolderName, challengeText))) }
                     },
                     modifier = screenModifier

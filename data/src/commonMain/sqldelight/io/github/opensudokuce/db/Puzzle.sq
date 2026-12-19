@@ -34,6 +34,9 @@ SELECT * FROM puzzles WHERE _id = :id;
 selectByOriginalValues:
 SELECT * FROM puzzles WHERE original_values = :originalValues LIMIT 1;
 
+isSolvedByOriginalValues:
+SELECT EXISTS (SELECT 1 FROM puzzles WHERE original_values = :originalValues AND state = :completedState);
+
 selectFolderNameByOriginalValues:
 SELECT folders.name FROM puzzles JOIN folders ON folders._id = puzzles.folder_id
 WHERE puzzles.original_values = :originalValues AND puzzles._id != :exceptPuzzleId

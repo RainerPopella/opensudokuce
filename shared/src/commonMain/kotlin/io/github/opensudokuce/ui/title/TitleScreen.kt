@@ -82,7 +82,7 @@ fun TitleScreen(
     onWhatsNewClicked: () -> Unit = {},
     onSaveLogsClicked: () -> Unit = {},
     onHintStrategiesClicked: () -> Unit = {},
-    /** Opens the December challenge. Null outside December, when its button is hidden. */
+    /** Opens the December challenge. Null outside December and once it is solved, when its button is hidden. */
     onChallengeClicked: (() -> Unit)? = null,
     hasResumePuzzle: Boolean = false,
     resumePuzzleTitle: String? = null,

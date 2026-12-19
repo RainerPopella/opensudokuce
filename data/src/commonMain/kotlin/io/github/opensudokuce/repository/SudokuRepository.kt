@@ -38,6 +38,10 @@ interface SudokuRepository {
 
     /** The ID of the December challenge puzzle. Adds the puzzle, in the folder [folderName], if it is not there yet. */
     fun findOrAddDecemberChallenge(folderName: String, userNote: String): Long
+
+    /** True when any copy of the December challenge puzzle is solved. */
+    fun isDecemberChallengeSolved(): Boolean
+
     fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean = false,

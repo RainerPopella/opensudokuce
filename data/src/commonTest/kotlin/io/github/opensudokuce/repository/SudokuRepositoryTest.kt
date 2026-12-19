@@ -1110,4 +1110,16 @@ class SudokuRepositoryTest {
         puzzle.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
         puzzle.board.solutionCount shouldBe 1
     }
+
+    @Test
+    fun theDecemberChallengeIsSolvedWhenAnyCopyIsSolved() {
+        repository.isDecemberChallengeSolved() shouldBe false
+        val id = repository.findOrAddDecemberChallenge("Challenge", "Xmas")
+        repository.isDecemberChallengeSolved() shouldBe false
+
+        val copy = repository.getPuzzle(id).shouldNotBeNull().apply { state = SudokuGame.GAME_STATE_COMPLETED }
+        val copyId = repository.insertPuzzle(copy)
+        (copyId != id) shouldBe true
+        repository.isDecemberChallengeSolved() shouldBe true
+    }
 }
