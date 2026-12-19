@@ -4,9 +4,9 @@ Open Sudoku development is a community project, and contributions are
 welcomed.
 
 First, see if your issue haven’t been yet reported
-[here](https://github.com/buliasz/opensudoku/issues), then, please, first
+[here](https://github.com/opensudokuce/opensudoku/issues), then, please, first
 discuss the change you wish to make via [a new
-issue](https://github.com/buliasz/opensudoku/issues/new/choose).
+issue](https://github.com/opensudokuce/opensudoku/issues/new/choose).
 
 ## Contributing Translations
 
@@ -57,7 +57,7 @@ To keep your fork of the repository up to date
 1. Add the official repository as a remote (e.g., called `upstream`)
 
 ```shell
-git remote add upstream git@github.com:buliasz/opensudoku.git
+git remote add upstream git@github.com:opensudokuce/opensudoku.git
 ```
 
 1. Periodically pull that in to your forked copy of the `develop` branch.
