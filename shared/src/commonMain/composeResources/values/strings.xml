@@ -361,6 +361,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_0_1">- The app is called OpenSudokuCE on the home screen, so that it is easy to tell apart from the original Open Sudoku\n- The camera scanner's messages are translated into all languages</string>
     <string name="changes_in_v1_0_0">- First version of Open Sudoku: Community Edition, which continues Open Sudoku 5\n- For Android, iPhone and iPad\n- To bring your puzzles and progress from the earlier app, use "Export all folders" there and import the file here\n- No ads, no accounts and no tracking</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://github.com/opensudokuce/opensudoku/blob/main/CHANGELOG.md</string>

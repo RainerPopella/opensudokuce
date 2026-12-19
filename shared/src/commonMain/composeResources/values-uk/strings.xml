@@ -328,6 +328,7 @@
     <string name="challenge">Виклик</string>
     <string name="home_page_label">Домашня сторінка</string>
     <string name="short_app_description">Open Sudoku – це гра судоку з відкритим кодом.</string>
+    <string name="changes_in_v1_0_1">- На головному екрані застосунок називається OpenSudokuCE, щоб його було легко відрізнити від оригінального Open Sudoku\n- Повідомлення сканера камери перекладено всіма мовами</string>
     <string name="changes_in_v1_0_0">- Перша версія Open Sudoku: Community Edition, продовження Open Sudoku 5\n- Для Android, iPhone та iPad\n- Щоб перенести головоломки й прогрес із попереднього застосунку, виберіть у ньому «Експортувати всі папки» та імпортуйте файл тут\n- Без реклами, облікових записів і стеження</string>
     <string name="full_change_log">Повний журнал змін попередніх версій доступний онлайн у файлі CHANGELOG.md:</string>
     <string name="play_random_puzzle">Грати випадковий пазл</string>

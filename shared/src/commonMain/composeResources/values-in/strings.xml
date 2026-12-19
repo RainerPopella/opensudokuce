@@ -375,6 +375,7 @@
     <string name="challenge">Tantangan</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
+    <string name="changes_in_v1_0_1">- Aplikasi ini bernama OpenSudokuCE di layar utama agar mudah dibedakan dari Open Sudoku yang asli\n- Pesan pemindai kamera telah diterjemahkan ke semua bahasa</string>
     <string name="changes_in_v1_0_0">- Versi pertama Open Sudoku: Community Edition, kelanjutan dari Open Sudoku 5\n- Untuk Android, iPhone, dan iPad\n- Untuk membawa teka-teki dan progres dari aplikasi sebelumnya, gunakan "Ekspor semua folder" di sana lalu impor berkasnya di sini\n- Tanpa iklan, tanpa akun, dan tanpa pelacakan</string>
     <string name="full_change_log">Versi lengkap catatan perubahan untuk versi sebelumnya tersedia secara daring di fail CHANGELOG.md:</string>
     <string name="cell_coloring">Pewarnaan Sel</string>

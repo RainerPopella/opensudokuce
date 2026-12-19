@@ -365,6 +365,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Moviment forçat ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Moviments forçats ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cel·la impossible ➠ %1$s no té cap candidat vàlid</string>
+    <string name="changes_in_v1_0_1">- L'aplicació es diu OpenSudokuCE a la pantalla d'inici, perquè sigui fàcil distingir-la de l'Open Sudoku original\n- Els missatges de l'escàner de la càmera estan traduïts a totes les llengües</string>
     <string name="changes_in_v1_0_0">- Primera versió d'Open Sudoku: Community Edition, que continua Open Sudoku 5\n- Per a Android, iPhone i iPad\n- Per portar els trencaclosques i el progrés de l'aplicació anterior, feu-hi servir "Exporta totes les carpetes" i importeu el fitxer aquí\n- Sense anuncis, sense comptes i sense seguiment</string>
     <string name="full_change_log">La versió completa del registre de canvis de les versions anteriors està disponible en línia al fitxer CHANGELOG.md:</string>
     <string name="play_random_puzzle">Juga un puzle aleatori</string>

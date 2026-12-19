@@ -314,6 +314,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
+    <string name="changes_in_v1_0_1">- Appen heter OpenSudokuCE på hemskärmen, så att den är lätt att skilja från ursprungliga Open Sudoku\n- Kameraskannerns meddelanden är översatta till alla språk</string>
     <string name="changes_in_v1_0_0">- Första versionen av Open Sudoku: Community Edition, som fortsätter Open Sudoku 5\n- För Android, iPhone och iPad\n- Använd ”Exportera alla mappar” i den tidigare appen och importera filen här för att ta med dina pussel och framsteg\n- Inga annonser, inga konton och ingen spårning</string>
     <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
     <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>

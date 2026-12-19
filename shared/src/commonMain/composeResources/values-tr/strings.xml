@@ -132,6 +132,7 @@
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="sort_folders_by_name">İsim</string>
     <string name="sort_folders_by_folder_date">Tarih</string>
+    <string name="changes_in_v1_0_1">- Uygulama, özgün Open Sudoku'dan kolayca ayırt edilsin diye ana ekranda OpenSudokuCE adını taşır\n- Kamera tarayıcısının iletileri tüm dillere çevrildi</string>
     <string name="changes_in_v1_0_0">- Open Sudoku 5'in devamı olan Open Sudoku: Community Edition'ın ilk sürümü\n- Android, iPhone ve iPad için\n- Bulmacalarınızı ve ilerlemenizi önceki uygulamadan taşımak için orada "Tüm klasörleri dışa aktar" seçeneğini kullanın ve dosyayı burada içe aktarın\n- Reklam, hesap ve izleme yok</string>
     <string name="puzzle_value_suid">SUID (Sudoku Benzersiz Kimliği)</string>
     <string name="rating_stop_after_n_steps">Değerlendirme işlemi %1$s adımdan sonra durduruldu!</string>

@@ -364,6 +364,7 @@
     <string name="challenge">Erronka</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
+    <string name="changes_in_v1_0_1">- Aplikazioak OpenSudokuCE izena du hasierako pantailan, jatorrizko Open Sudokutik erraz bereizteko\n- Kameraren eskanerraren mezuak hizkuntza guztietara itzuli dira</string>
     <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition-en lehen bertsioa, Open Sudoku 5en jarraipena\n- Android, iPhone eta iPad-erako\n- Aurreko aplikazioko puzzleak eta aurrerapena ekartzeko, erabili han "Esportatu karpeta guztiak" eta inportatu fitxategia hemen\n- Iragarkirik, konturik eta jarraipenik gabe</string>
     <string name="full_change_log">Aurreko bertsioen aldaketa-erregistro osoa linean dagoen CHANGELOG.md fitxategian dago eskuragarri:</string>
     <string name="play_random_puzzle">Jolastu ausazko sudokua</string>

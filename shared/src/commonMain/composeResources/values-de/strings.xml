@@ -344,6 +344,7 @@
     <string name="long_tap_tutorial_message">Neue Funktion: Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="long_tap_tutorial_intro">Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="got_it">Alles klar</string>
+    <string name="changes_in_v1_0_1">- Die App heißt auf dem Startbildschirm OpenSudokuCE, damit sie leicht vom ursprünglichen Open Sudoku zu unterscheiden ist\n- Die Meldungen des Kamerascanners sind in alle Sprachen übersetzt</string>
     <string name="changes_in_v1_0_0">- Erste Version von Open Sudoku: Community Edition, der Fortsetzung von Open Sudoku 5\n- Für Android, iPhone und iPad\n- Um Rätsel und Fortschritt aus der früheren App zu übernehmen, dort „Exportiere alle Ordner“ verwenden und die Datei hier importieren\n- Keine Werbung, keine Konten und kein Tracking</string>
     <string name="play_random_puzzle_subtitle">Spiele ein Rätsel, welches zu deinen Filtern passt</string>
     <string name="reset_puzzle_confirm_detailed">Möchten Sie dieses Rätsel wirklich zurücksetzen? Alle eingegebenen Werte, Kandidaten und die Spielinformationen werden gelöscht.</string>

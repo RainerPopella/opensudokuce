@@ -380,6 +380,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Вынужденный ход ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Вынужденные ходы ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Невозможная ячейка ➠ у %1$s нет допустимых кандидатов</string>
+    <string name="changes_in_v1_0_1">- На главном экране приложение называется OpenSudokuCE, чтобы его было легко отличить от оригинального Open Sudoku\n- Сообщения сканера камеры переведены на все языки</string>
     <string name="changes_in_v1_0_0">- Первая версия Open Sudoku: Community Edition, продолжения Open Sudoku 5\n- Для Android, iPhone и iPad\n- Чтобы перенести головоломки и прогресс из прежнего приложения, выберите в нём «Экспортировать все папки» и импортируйте файл здесь\n- Без рекламы, учётных записей и слежки</string>
     <string name="cell_coloring">Раскраска ячеек</string>
     <string name="reset">Сбросить</string>

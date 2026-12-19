@@ -381,6 +381,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Coup forcé ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Coups forcés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cellule impossible ➠ %1$s n'a aucun candidat valide</string>
+    <string name="changes_in_v1_0_1">- L'application s'appelle OpenSudokuCE sur l'écran d'accueil, pour la distinguer facilement de l'Open Sudoku d'origine\n- Les messages du scanner de la caméra sont traduits dans toutes les langues</string>
     <string name="changes_in_v1_0_0">- Première version d'Open Sudoku: Community Edition, qui prend la suite d'Open Sudoku 5\n- Pour Android, iPhone et iPad\n- Pour récupérer vos grilles et votre progression depuis l'ancienne application, utilisez-y « Exporter tous les dossiers », puis importez le fichier ici\n- Sans publicité, sans compte et sans pistage</string>
     <string name="cell_coloring">Coloriage des cellules</string>
     <string name="reset">Réinitialiser</string>

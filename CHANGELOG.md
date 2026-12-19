@@ -1,3 +1,8 @@
+**1.0.1**
+- The app is called OpenSudokuCE on the home screen, so that it is easy to tell apart from the original Open Sudoku \[Bart Uliasz\]
+- The main menu shows "Community Edition" below the name \[Bart Uliasz\]
+- The camera scanner's messages are translated into all languages \[Bart Uliasz\]
+
 **1.0.0**
 - First version of Open Sudoku: Community Edition, which continues Open Sudoku 5 as a separate app for Android, iPhone and iPad \[Bart Uliasz\]
 - Puzzles and progress from the earlier app can be brought over with "Export all folders" there and an import here \[Bart Uliasz\]

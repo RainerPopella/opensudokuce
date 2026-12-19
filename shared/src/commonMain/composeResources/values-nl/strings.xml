@@ -377,6 +377,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Gedwongen zet ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Gedwongen zetten ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Onmogelijk vakje ➠ %1$s heeft geen geldige kandidaten</string>
+    <string name="changes_in_v1_0_1">- De app heet OpenSudokuCE op het startscherm, zodat die makkelijk te onderscheiden is van de oorspronkelijke Open Sudoku\n- De meldingen van de camerascanner zijn in alle talen vertaald</string>
     <string name="changes_in_v1_0_0">- Eerste versie van Open Sudoku: Community Edition, het vervolg op Open Sudoku 5\n- Voor Android, iPhone en iPad\n- Gebruik "Exporteer alle mappen" in de vorige app en importeer het bestand hier om je puzzels en voortgang over te nemen\n- Geen advertenties, geen accounts en geen tracking</string>
     <string name="cell_coloring">Vakjes kleuren</string>
     <string name="reset">Resetten</string>

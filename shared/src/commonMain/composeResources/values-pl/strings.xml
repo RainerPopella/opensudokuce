@@ -312,6 +312,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
+    <string name="changes_in_v1_0_1">- Aplikacja nazywa się na ekranie głównym OpenSudokuCE, aby łatwo było ją odróżnić od oryginalnego Open Sudoku\n- Komunikaty skanera aparatu są przetłumaczone na wszystkie języki</string>
     <string name="changes_in_v1_0_0">- Pierwsza wersja Open Sudoku: Community Edition, która kontynuuje Open Sudoku 5\n- Na Androida, iPhone'a i iPada\n- Aby przenieść łamigłówki i postępy z poprzedniej aplikacji, użyj w niej opcji „Eksportuj wszystkie katalogi” i zaimportuj plik tutaj\n- Bez reklam, bez kont i bez śledzenia</string>
     <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
     <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>

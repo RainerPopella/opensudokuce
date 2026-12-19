@@ -336,6 +336,7 @@
     <string name="challenge">Desafío</string>
     <string name="home_page_label">Páxina web</string>
     <string name="short_app_description">Open Sudoku é un xogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_0_1">- A aplicación chámase OpenSudokuCE na pantalla de inicio, para distinguila facilmente do Open Sudoku orixinal\n- As mensaxes do escáner da cámara están traducidas a todos os idiomas</string>
     <string name="changes_in_v1_0_0">- Primeira versión de Open Sudoku: Community Edition, que continúa Open Sudoku 5\n- Para Android, iPhone e iPad\n- Para traer os teus crebacabezas e o teu progreso da aplicación anterior, usa alí «Exportar todos os cartafoles» e importa o ficheiro aquí\n- Sen anuncios, sen contas e sen rastrexo</string>
     <string name="full_change_log">O rexistro completo de cambios das versións anteriores está dispoñible en liña no ficheiro CHANGELOG.md:</string>
     <string name="play_random_puzzle">Xogar unha partida ao chou</string>

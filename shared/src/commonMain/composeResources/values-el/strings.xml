@@ -368,6 +368,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Αναγκαστική κίνηση ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Αναγκαστικές κινήσεις ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Αδύνατο κελί ➠ το %1$s δεν έχει έγκυρους υποψηφίους</string>
+    <string name="changes_in_v1_0_1">- Η εφαρμογή ονομάζεται OpenSudokuCE στην αρχική οθόνη, ώστε να ξεχωρίζει εύκολα από το αρχικό Open Sudoku\n- Τα μηνύματα του σαρωτή κάμερας μεταφράστηκαν σε όλες τις γλώσσες</string>
     <string name="changes_in_v1_0_0">- Πρώτη έκδοση του Open Sudoku: Community Edition, που συνεχίζει το Open Sudoku 5\n- Για Android, iPhone και iPad\n- Για να μεταφέρετε τους γρίφους και την πρόοδό σας από την προηγούμενη εφαρμογή, χρησιμοποιήστε εκεί «Εξαγωγή όλων των φακέλων» και εισαγάγετε το αρχείο εδώ\n- Χωρίς διαφημίσεις, λογαριασμούς ή παρακολούθηση</string>
     <string name="cell_coloring">Χρωματισμός κελιών</string>
     <string name="reset">Επαναφορά</string>
