@@ -11,4 +11,4 @@ Funktioner:
 • Sekundära anteckningsmarkeringar (”blyertsmarkeringar”)
 …och mycket mer.
 
-Mer information (inklusive hur du kan lämna förslag eller rapportera problem) finns på projektets webbplats: http://opensudoku.moire.org.
+Mer information (inklusive hur du kan lämna förslag eller rapportera problem) finns på projektets webbplats: https://opensudokuce.github.io.

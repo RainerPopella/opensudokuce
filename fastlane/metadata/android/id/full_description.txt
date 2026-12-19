@@ -11,4 +11,4 @@ Fitur:
 	• Tanda pensil sekunder
 …dan masih banyak yang lain.
 
-Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: http://opensudoku.moire.org.
+Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: https://opensudokuce.github.io.

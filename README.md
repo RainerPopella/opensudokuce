@@ -1,6 +1,6 @@
 # Open Sudoku
 
-[Open Sudoku](https://opensudoku.moire.org/) is an open-source Sudoku game. It is continuously improved
+[Open Sudoku](https://opensudokuce.github.io/) is an open-source Sudoku game. It is continuously improved
 by the community to be up to date with modern mobile coding standards and supplied with new
 functionalities and improvements for the already existing ones.
 
@@ -10,24 +10,8 @@ More puzzles can be downloaded from the web, and it also allows you to enter you
 
 ## Download
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-alt="Get it on F-Droid"
-height="80">](https://f-droid.org/packages/org.moire.opensudoku/)
-[<img src="https://opensudoku.moire.org/img/get-it-on-gitlab.png"
-alt="Get it on GitLab"
-height="80">](https://gitlab.com/opensudoku/opensudoku/-/releases)
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=org.moire.opensudoku)
-[<img src="assets/get-it-on-appstore.png"
-alt="Download on the App Store"
-height="80">](https://apps.apple.com/app/id6822969441)
-
-## Testing Pre-Release Versions
-
-You can test incoming versions of Open Sudoku before they get released:
-* **Android (Google Play Beta)**: [Join Play Store Testers](https://play.google.com/apps/testing/org.moire.opensudoku)
-* **iOS (Apple TestFlight Beta)**: [Join iOS TestFlight Beta](https://testflight.apple.com/join/HnXE13uQ)
+The Community Edition has not been released yet. Links to the app stores will appear on the
+[website](https://opensudokuce.github.io/#download) when it is available.
 
 ## Authors and Contributors
 

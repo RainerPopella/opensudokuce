@@ -13,7 +13,7 @@
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="edit">Edit</string>
-    <string name="homepage" translatable="false">https://opensudoku.moire.org/</string>
+    <string name="homepage" translatable="false">https://opensudokuce.github.io/</string>
     <string name="homepage_introduction">More information (including how to report ideas and issues) can be found on the project's home page:</string>
     <string name="current_developers_label">Open Sudoku Author (since v.4)</string>
     <string name="old_developers_label">Previous Authors</string>
@@ -347,7 +347,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Impossible cell ➠ %1$s has no valid candidates</string>
     <!-- End of resources for hint / next step -->
     <string name="privacy_policy">Privacy Policy</string>
-    <string name="privacy_policy_url" translatable="false">https://opensudoku.moire.org/privacy/</string>
+    <string name="privacy_policy_url" translatable="false">https://opensudokuce.github.io/privacy/</string>
     <string name="import_strategy_no_duplicates">No duplicates: if the puzzle already exists in any folder it won't be imported</string>
     <string name="import_strategy_no_duplicates_name">No duplicates</string>
     <string name="import_strategy_clean">Clean: import puzzle without progress state and history</string>
@@ -367,7 +367,7 @@
     <string name="changes_in_v4_11_0">- New "Hint" strategies: SDC (Sue de Coq) Type 1 and Type 2 [Rainer Popella]\n- New 'Sort puzzles by rating' feature [Rainer Popella]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="changes_in_v4_10_0">- New 'Validate pencil marks' feature to highlight clearly invalid marks [Bart Uliasz]\n- Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Fix App Not Responding issues during batch undo operations [Bart Uliasz]\n- Performance optimizations [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
-    <string name="readme_md_url" translatable="false">https://gitlab.com/opensudoku/opensudoku/-/blob/master/CHANGELOG.md</string>
+    <string name="readme_md_url" translatable="false">https://github.com/opensudokuce/opensudoku/blob/main/CHANGELOG.md</string>
     <string name="play_random_puzzle">Play random puzzle</string>
     <string name="save_logs">Save Logs</string>
     <string name="cell_coloring">Cell Coloring</string>

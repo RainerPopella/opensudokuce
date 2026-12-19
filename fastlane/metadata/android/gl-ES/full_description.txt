@@ -11,4 +11,4 @@ Características:
 	• Marcas con dous lápices
 …e moito máis.
 
-Máis información na páxina web do proxecto, onde podes informar de fallos e facer suxestións: http://opensudoku.moire.org.
+Máis información na páxina web do proxecto, onde podes informar de fallos e facer suxestións: https://opensudokuce.github.io.

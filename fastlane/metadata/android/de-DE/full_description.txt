@@ -11,4 +11,4 @@ Features:
 	• Zwei Listen von 'Pencil Marks'
 …und vieles mehr.
 
-Weitere Informationen zum Spiel oder wie Ideen oder Fehler gemeldet werden können, finden sie auf der Projekt-Homepage: http://opensudoku.moire.org.
+Weitere Informationen zum Spiel oder wie Ideen oder Fehler gemeldet werden können, finden sie auf der Projekt-Homepage: https://opensudokuce.github.io.

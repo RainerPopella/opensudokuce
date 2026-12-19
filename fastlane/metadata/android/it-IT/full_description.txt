@@ -11,4 +11,4 @@ Caratteristiche:
 • Doppi segni a matita
 …e molto altro.
 
-Ulteriori informazioni (incluse le modalità per segnalare idee e problemi) sono disponibili sulla homepage del progetto: http://opensudoku.moire.org.
+Ulteriori informazioni (incluse le modalità per segnalare idee e problemi) sono disponibili sulla homepage del progetto: https://opensudokuce.github.io.

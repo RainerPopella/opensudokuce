@@ -11,4 +11,4 @@ Cechy:
 	• Możliwość używania podwójnych adnotacji
 …i wiele innych.
 
-Więcej informacji (włączając jak zgłosić nowe pomysły lub uwagi) można znaleźć na stronie domowej projektu: http://opensudoku.moire.org.
+Więcej informacji (włączając jak zgłosić nowe pomysły lub uwagi) można znaleźć na stronie domowej projektu: https://opensudokuce.github.io.

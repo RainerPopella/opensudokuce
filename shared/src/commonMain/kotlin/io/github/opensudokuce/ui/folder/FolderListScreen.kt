@@ -54,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.homepage
 import opensudoku.shared.generated.resources.about
 import opensudoku.shared.generated.resources.add_folder
 import opensudoku.shared.generated.resources.browse_puzzles
@@ -354,6 +355,7 @@ fun FolderListScreen(
 
                 item {
                     val uriHandler = LocalUriHandler.current
+                    val homepage = stringResource(Res.string.homepage)
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         CommunitySourceCard(
                             icon = "🌐",
@@ -361,7 +363,7 @@ fun FolderListScreen(
                             subtitle = stringResource(Res.string.download_puzzles_or_generate_custom_boards),
                             onClick = {
                                 try {
-                                    uriHandler.openUri("https://opensudoku.moire.org/")
+                                    uriHandler.openUri(homepage)
                                 } catch (_: Exception) {}
                             }
                         )

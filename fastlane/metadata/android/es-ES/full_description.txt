@@ -11,4 +11,4 @@ Características:
 	• Anotaciones dobles
 ...y mucho más.
 
-Encontrarás más información (incluido cómo dar ideas e informar de problemas) en la página de inicio del proyecto: http://opensudoku.moire.org.
+Encontrarás más información (incluido cómo dar ideas e informar de problemas) en la página de inicio del proyecto: https://opensudokuce.github.io.

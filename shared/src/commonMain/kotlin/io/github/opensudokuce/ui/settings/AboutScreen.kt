@@ -199,18 +199,20 @@ fun AboutContent(
                 lineHeight = 16.sp
             )
             Spacer(modifier = Modifier.height(8.dp))
+            val homepage = stringResource(Res.string.homepage)
             ClickableLinkButton(
-                title = "🌐  " + stringResource(Res.string.homepage),
-                onClick = { uriHandler.openUri("https://opensudoku.moire.org/") }
+                title = "🌐  $homepage",
+                onClick = { uriHandler.openUri(homepage) }
             )
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         AboutSectionCard(title = stringResource(Res.string.privacy_policy)) {
+            val privacyPolicyUrl = stringResource(Res.string.privacy_policy_url)
             ClickableLinkButton(
-                title = "🔒  " + stringResource(Res.string.privacy_policy_url),
-                onClick = { uriHandler.openUri("https://opensudoku.moire.org/privacy/") }
+                title = "🔒  $privacyPolicyUrl",
+                onClick = { uriHandler.openUri(privacyPolicyUrl) }
             )
         }
 

@@ -11,4 +11,4 @@ Ominaisuudet:
 	• Apumerkinnät
 ... ja paljon muuta.
 
-Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löydät projektin kotisivuilta (englanniksi): https://opensudoku.moire.org
+Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löydät projektin kotisivuilta (englanniksi): https://opensudokuce.github.io

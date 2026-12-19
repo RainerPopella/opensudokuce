@@ -11,4 +11,4 @@ Features:
 	• Secondary pencil marks
 …and much more.
 
-More information (including how to report ideas and issues) can be found on the project's home page: http://opensudoku.moire.org.
+More information (including how to report ideas and issues) can be found on the project's home page: https://opensudokuce.github.io.
