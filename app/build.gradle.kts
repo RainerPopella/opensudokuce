@@ -29,7 +29,7 @@ android {
         applicationId = "io.github.opensudokuce"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20261219
+        versionCode = 20261220
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

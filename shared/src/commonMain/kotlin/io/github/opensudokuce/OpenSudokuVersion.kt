@@ -18,7 +18,7 @@ package io.github.opensudokuce
  */
 object OpenSudokuVersion {
     const val VERSION_NAME = "1.0.0"
-    const val VERSION_CODE = 20261219L
+    const val VERSION_CODE = 20261220L
 
     /** Beta releases have ordinary version numbers, because Apple accepts only digits; this only adds a label to them. */
     const val IS_BETA = true
