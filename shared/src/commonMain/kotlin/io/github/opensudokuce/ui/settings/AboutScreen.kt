@@ -137,7 +137,7 @@ fun AboutContent(
         )
 
         Text(
-            text = "v.${OpenSudokuVersion.VERSION_NAME}",
+            text = "v.${OpenSudokuVersion.displayName}",
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.activeModeBackground

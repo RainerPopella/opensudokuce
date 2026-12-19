@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="current_developers_label">Současný vývojář (od v.4)</string>
+    <string name="current_developers_label">Současný vývojář</string>
     <string name="old_developers_label">Původní vývojáři</string>
     <string name="localization_contributors_label">Překladatelé</string>
     <string name="close">Zavřít</string>
@@ -367,12 +367,7 @@
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
-    <string name="changes_in_v4_9_0">- Vylepšení experimentální funkce skenování sudoku (podpora skenování na výšku, nové tlačítko 'Upravit', OCR převedeno na TensorFlow Lite kompatibilní s FOSS) [Bart Uliasz]\n- Nové možnosti filtru 's chybami' a 's tipy' [Bart Uliasz]\n- Vylepšený výběr hlavní barvy u vlastních motivů [Bart Uliasz]\n- Plná podpora zobrazení od okraje k okraji na všech hlavních obrazovkách [Bart Uliasz]\n- targetSdk aktualizováno na 37 [Bart Uliasz]\n- Aktualizace překladů [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Oprava pádu na zařízeních s velikostí stránky 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Vylepšení hodnocení obtížnosti sudoku a ukládání strategií [Rainer Popella]\n- Aktualizace překladů [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Úpravy zobrazení od okraje k okraji kvůli požadavkům Play Console [Bart Uliasz]\n- Aktualizace překladů [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Nové strategie tipů: SDC (Sue de Coq) typ 1 a typ 2 [Rainer Popella]\n- Nová funkce 'Řadit sudoku podle hodnocení' [Rainer Popella]\n- Aktualizace překladů [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Nová funkce 'Kontrolovat značky', která zvýrazní zjevně chybné značky [Bart Uliasz]\n- Opraveno několik problémů s viditelností na šířku (deska a klávesnice) [Bart Uliasz]\n- Lepší podpora zobrazení od okraje k okraji a opravy překrývání rozhraní [Bart Uliasz]\n- Vylepšené rozhraní výběru motivu a náhled hlavní barvy u vlastních motivů [Bart Uliasz]\n- Opraveno zamrzání aplikace při hromadném vracení akcí [Bart Uliasz]\n- Optimalizace výkonu [Bart Uliasz]\n- Aktualizace překladů [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- První verze Open Sudoku: Community Edition, která navazuje na Open Sudoku 5\n- Pro Android, iPhone a iPad\n- Chcete-li přenést hádanky a postup z předchozí aplikace, použijte v ní „Exportovat všechny složky“ a soubor importujte zde\n- Bez reklam, bez účtů a bez sledování</string>
     <string name="full_change_log">Úplný seznam změn předchozích verzí je k dispozici online v souboru CHANGELOG.md:</string>
     <string name="play_random_puzzle">Hrát náhodné sudoku</string>
     <string name="save_logs">Uložit logy</string>
@@ -504,7 +499,7 @@
     <string name="community_puzzle_sources">Komunitní zdroje sudoku</string>
     <string name="enter_a_name_for_this_puzzle_collection">Zadejte název této složky se sudoku:</string>
     <string name="e_g_expert">např. Expertní</string>
-    <string name="opensudoku_official_website">Oficiální web OpenSudoku</string>
+    <string name="opensudoku_official_website">Oficiální web OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Stáhněte si sudoku nebo vygenerujte vlastní</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tisíce ohodnocených sudoku (od snadných po ďábelsky těžká)</string>
@@ -797,13 +792,12 @@
     <string name="about_feature_more">…a mnohem víc.</string>
     <string name="select_light_theme">Vyberte světlý motiv</string>
     <string name="select_dark_theme">Vyberte tmavý motiv</string>
-    <string name="theme_classic_opensudoku">Klasický (OpenSudoku)</string>
+    <string name="theme_classic">Klasický</string>
     <string name="theme_amoled_pure_black">AMOLED (čistě černý)</string>
     <string name="theme_paper_dark">Papír tmavý</string>
     <string name="theme_graph_paper_dark">Milimetrový papír tmavý</string>
     <string name="theme_high_contrast_dark">Vysoký kontrast tmavý</string>
     <string name="highlight_wrong_values_conflicts">Konflikty</string>
-    <string name="changes_in_v5_0_7">- Plná nativní podpora platformy iOS pomocí Compose Multiplatform [Bart Uliasz]\n- Architektonický přechod Androidu a iOS na sdílené jádro Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Jednotný databázový engine SQLite využívající SQLDelight s automatickou migrací schématu [Bart Uliasz]\n- Nová záložní strategie tipů &quot;Dynamický vynucovací řetězec&quot; se zobrazením vazeb [Bart Uliasz]\n- Vylepšený import &amp; export sudoku s volbou strategie pro každý import a s hodnocením obtížnosti [Bart Uliasz, Rainer Popella]\n- Vylepšení rozhraní: čtvercová klávesnice, úvodní obrazovka na šířku a zachování rozehrané hry při navigaci zpět [Bart Uliasz]\n- Volitelná bezpečná zóna pro klepnutí na buňky [Bart Uliasz]\n- Menší uložené hry; rychlejší seznamy, import a export [Bart Uliasz]\n- Přizpůsobitelný seznam hádanek, přehlednější řazení a filtry a počty zbývajících číslic na klávesnici [Bart Uliasz]\n- Interakce s klávesnicí, průběžný export velkých složek, optimalizace paměti a opravy stability [Bart Uliasz]\n- Množství oprav chyb [Bart Uliasz]\n- Aktualizace překladů [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Pouze hodnoty, které opakují číslici ve stejném řádku, sloupci nebo bloku</string>
     <string name="tutorial_explore_features">Čeká vás mnoho dalších funkcí a velkou část hry si můžete přizpůsobit v Nastavení. Příjemné objevování!</string>
     <string name="tutorial_hint_button">Nevíte si rady? Klepněte na tlačítko Tip a získáte radu, kterou techniku řešení lze použít pro další krok.</string>

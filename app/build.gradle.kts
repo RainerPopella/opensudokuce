@@ -29,8 +29,8 @@ android {
         applicationId = "io.github.opensudokuce"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20261216
-        versionName = "5.0.7"
+        versionCode = 20261219
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

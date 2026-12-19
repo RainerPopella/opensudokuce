@@ -372,12 +372,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Kényszerlépés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Kényszerlépések ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Lehetetlen cella ➠ %1$s cellának nincs érvényes jelöltje</string>
-    <string name="changes_in_v4_9_0">- A kísérleti feladvány-beolvasás fejlesztései (álló tájolású beolvasás, új „Szerkesztés” gomb, az OCR motor átállt a FOSS-kompatibilis TensorFlow Lite-ra) [Bart Uliasz]\n- Új „hibákkal” és „segítséggel” szűrési lehetőségek [Bart Uliasz]\n- Jobb elsődlegesszín-választás az egyéni témákhoz [Bart Uliasz]\n- Teljes széltől szélig megjelenítés minden fő képernyőn [Bart Uliasz]\n- A targetSdk frissítve 37-re [Bart Uliasz]\n- Fordítások frissítése [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Összeomlás javítva a 16 KB-os lapmérettel kompatibilis eszközökön [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- A nehézségi értékelés és a stratégiák tárolásának fejlesztései [Rainer Popella]\n- Fordítások frissítése [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Széltől szélig elrendezés frissítései a Play Console követelményei szerint [Bart Uliasz]\n- Fordítások frissítése [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Új „Segítség” stratégiák: SDC (Sue de Coq) 1. és 2. típus [Rainer Popella]\n- Új funkció: feladványok rendezése nehézségi értékelés szerint [Rainer Popella]\n- Fordítások frissítése [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Új „Ceruzajelek ellenőrzése” funkció az egyértelműen hibás jelek kiemelésére [Bart Uliasz]\n- Több fekvő tájolású megjelenítési hiba javítva (tábla és billentyűzet) [Bart Uliasz]\n- Jobb széltől szélig megfelelés és a felületi átfedések javítása [Bart Uliasz]\n- Jobb témaválasztó felület és elsődlegesszín-előnézet az egyéni témákban [Bart Uliasz]\n- Javítva az alkalmazás lefagyása (ANR) a csoportos visszavonási műveletek során [Bart Uliasz]\n- Teljesítményoptimalizálás [Bart Uliasz]\n- Fordítások frissítése [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Az Open Sudoku: Community Edition első változata, az Open Sudoku 5 folytatása\n- Androidra, iPhone-ra és iPadre\n- A rejtvények és a haladás áthozásához használja a korábbi alkalmazásban a „Minden mappa exportálása” lehetőséget, majd importálja itt a fájlt\n- Nincsenek hirdetések, fiókok és nyomkövetés</string>
     <string name="cell_coloring">Cellaszínezés</string>
     <string name="reset">Visszaállítás</string>
     <string name="browse_puzzles">Feladványok böngészése</string>
@@ -498,7 +493,7 @@
     <string name="community_puzzle_sources">Közösségi feladványforrások</string>
     <string name="enter_a_name_for_this_puzzle_collection">Add meg a feladványgyűjtemény nevét:</string>
     <string name="e_g_expert">pl. Szakértő</string>
-    <string name="opensudoku_official_website">Az OpenSudoku hivatalos weboldala</string>
+    <string name="opensudoku_official_website">Az OpenSudokuCE hivatalos weboldala</string>
     <string name="download_puzzles_or_generate_custom_boards">Feladványok letöltése vagy egyéni táblák generálása</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Több ezer értékelt feladvány (a könnyűtől az ördögien nehézig)</string>
@@ -776,13 +771,12 @@
     <string name="about_feature_more">…és még sok más.</string>
     <string name="select_light_theme">Világos téma kiválasztása</string>
     <string name="select_dark_theme">Sötét téma kiválasztása</string>
-    <string name="theme_classic_opensudoku">Klasszikus (OpenSudoku)</string>
+    <string name="theme_classic">Klasszikus</string>
     <string name="theme_amoled_pure_black">AMOLED (tiszta fekete)</string>
     <string name="theme_paper_dark">Sötét papírlap</string>
     <string name="theme_graph_paper_dark">Sötét milliméterpapír</string>
     <string name="theme_high_contrast_dark">Sötét kontrasztos</string>
     <string name="highlight_wrong_values_conflicts">Ütközések</string>
-    <string name="changes_in_v5_0_7">- Teljes natív iOS-támogatás Compose Multiplatformmal [Bart Uliasz]\n- Az Android és iOS alkalmazás átállt egy közös Kotlin Multiplatform (KMP) magra [Bart Uliasz]\n- Egységes SQLite adatbázismotor SQLDelighttal, automatikus sémamigrációval [Bart Uliasz]\n- Új „Dinamikus kényszerlánc” tartalék segítségstratégia a láncszemek megjelenítésével [Bart Uliasz]\n- Továbbfejlesztett feladvány-importálás és -exportálás, importálásonként választható stratégiával és nehézségi értékeléssel [Bart Uliasz, Rainer Popella]\n- Felhasználói felület finomításai: négyzetes billentyűzet, fekvő kezdőképernyő és a játékállapot megőrzése navigáláskor [Bart Uliasz]\n- Választható biztonsági zóna a cellák koppintásához [Bart Uliasz]\n- Kisebb mentett játékok; gyorsabb listák, importálás és exportálás [Bart Uliasz]\n- Testreszabható rejtvénylista, áttekinthetőbb rendezés és szűrők, valamint a hátralévő számjegyek száma a billentyűzeten [Bart Uliasz]\n- Billentyűzet-interakciók, nagy mappák folyamatos exportálása, memóriaoptimalizálás és stabilitási javítások [Bart Uliasz]\n- Számos hibajavítás [Bart Uliasz]\n- Fordítások frissítése [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Csak azok az értékek, amelyek megismételnek egy számot ugyanabban a sorban, oszlopban vagy szektorban</string>
     <string name="tutorial_explore_features">Még rengeteg felfedezésre váró funkció van, és a játék nagy része a Beállításokban a saját ízlésed szerint módosítható. Jó felfedezést!</string>
     <string name="tutorial_hint_button">Elakadtál? Koppints a Segítség gombra, és tanácsot kapsz, melyik megoldási technikával teheted meg a következő lépést.</string>

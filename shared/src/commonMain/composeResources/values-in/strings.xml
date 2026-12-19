@@ -93,7 +93,7 @@
     <string name="clear">Hapus</string>
     <string name="long_tap_tutorial_message">Fitur baru: Tekan dan tahan angka di keypad untuk menyorot nilai yang sama di papan. Ketukan biasa tetap berfungsi seperti biasa dalam mode masukan ini.</string>
     <string name="long_tap_tutorial_intro">Tekan dan tahan angka di keypad untuk menyorot nilai yang sama di papan. Ketukan biasa tetap berfungsi seperti biasa dalam mode masukan ini.</string>
-    <string name="current_developers_label">Pengembang Open Sudoku (sejak v.4)</string>
+    <string name="current_developers_label">Pengembang Open Sudoku</string>
     <string name="old_developers_label">Pengembang Sebelumnya</string>
     <string name="clear_secondary_pencil_marks_confirm">Hapus semua tanda pensil sekunder di papan?</string>
     <string name="clear_cell_colors_title">Hapus Warna Sel</string>
@@ -118,7 +118,7 @@
     <string name="about_feature_file_import_export">Impor dan ekspor dari fail</string>
     <string name="select_light_theme">Pilih Tema Terang</string>
     <string name="select_dark_theme">Pilih Tema Gelap</string>
-    <string name="theme_classic_opensudoku">Klasik (OpenSudoku)</string>
+    <string name="theme_classic">Klasik</string>
     <string name="theme_amoled_pure_black">AMOLED</string>
     <string name="theme_paper_dark">Kertas Gelap</string>
     <string name="screen_border_inset">Jarak Tepi Layar</string>
@@ -375,12 +375,7 @@
     <string name="challenge">Tantangan</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
-    <string name="changes_in_v4_9_0">- Peningkatan fitur eksperimental Pemindaian Puzzle (dukungan pemindaian potret, tombol 'Sunting' baru, mesin OCR dipindahkan ke TensorFlow Lite yang kompatibel dengan FOSS) [Bart Uliasz]\n- Opsi filter baru 'dengan kesalahan' dan 'dengan petunjuk' [Bart Uliasz]\n- Peningkatan pemilihan warna primer untuk tema kustom [Bart Uliasz]\n- Dukungan penuh edge-to-edge untuk semua layar utama [Bart Uliasz]\n- targetSdk diperbarui ke 37 [Bart Uliasz]\n- Pembaruan terjemahan [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Memperbaiki crash pada perangkat yang kompatibel dengan ukuran halaman 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Peningkatan penilaian puzzle dan penyimpanan strategi [Rainer Popella]\n- Pembaruan terjemahan [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Pembaruan tata letak edge-to-edge untuk persyaratan Play Console [Bart Uliasz]\n- Pembaruan terjemahan [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Strategi "Petunjuk" baru: SDC (Sue de Coq) Tipe 1 dan Tipe 2 [Rainer Popella]\n- Fitur baru 'Urutkan puzzle berdasarkan penilaian' [Rainer Popella]\n- Pembaruan terjemahan [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Fitur baru 'Validasi tanda pensil' untuk menyorot tanda yang jelas invalid [Bart Uliasz]\n- Memperbaiki beberapa masalah tampilan lanskap (papan dan keypad) [Bart Uliasz]\n- Meningkatkan kepatuhan edge-to-edge dan memperbaiki tumpang-tindih UI [Bart Uliasz]\n- Meningkatkan UI pemilihan tema dan pratinjau warna primer di tema kustom [Bart Uliasz]\n- Memperbaiki masalah Aplikasi Tidak Merespons saat operasi urungkan massal [Bart Uliasz]\n- Optimasi kinerja [Bart Uliasz]\n- Pembaruan terjemahan [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Versi pertama Open Sudoku: Community Edition, kelanjutan dari Open Sudoku 5\n- Untuk Android, iPhone, dan iPad\n- Untuk membawa teka-teki dan progres dari aplikasi sebelumnya, gunakan "Ekspor semua folder" di sana lalu impor berkasnya di sini\n- Tanpa iklan, tanpa akun, dan tanpa pelacakan</string>
     <string name="full_change_log">Versi lengkap catatan perubahan untuk versi sebelumnya tersedia secara daring di fail CHANGELOG.md:</string>
     <string name="cell_coloring">Pewarnaan Sel</string>
     <string name="play_random_puzzle_subtitle">Mainkan puzzle yang sesuai dengan filter Anda</string>
@@ -486,7 +481,7 @@
     <string name="community_puzzle_sources">Sumber Puzzle Komunitas</string>
     <string name="enter_a_name_for_this_puzzle_collection">Masukkan nama untuk koleksi puzzle ini:</string>
     <string name="e_g_expert">mis. Pakar</string>
-    <string name="opensudoku_official_website">Situs Web Resmi OpenSudoku</string>
+    <string name="opensudoku_official_website">Situs Web Resmi OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Unduh puzzle atau buat papan kustom</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Ribuan puzzle yang telah dinilai (dari Mudah hingga Super Sulit)</string>
@@ -768,7 +763,6 @@
     <string name="about_feature_more">…dan masih banyak lagi.</string>
     <string name="theme_graph_paper_dark">Kertas Grafik Gelap</string>
     <string name="highlight_wrong_values_conflicts">Konflik</string>
-    <string name="changes_in_v5_0_7">- Dukungan penuh platform iOS secara native dengan Compose Multiplatform [Bart Uliasz]\n- Migrasi arsitektur Android dan iOS ke inti Kotlin Multiplatform (KMP) bersama [Bart Uliasz]\n- Mesin basis data SQLite terpadu menggunakan SQLDelight dengan migrasi skema otomatis [Bart Uliasz]\n- Strategi petunjuk cadangan baru &quot;Rantai Pemaksa Dinamis&quot; dengan visualisasi tautan [Bart Uliasz]\n- Impor &amp; ekspor puzzle yang ditingkatkan dengan pemilihan strategi per impor dan penilaian kesulitan [Bart Uliasz, Rainer Popella]\n- Penyempurnaan UI/UX: tata letak keypad persegi, tata letak judul lanskap, dan permainan tetap tersimpan saat navigasi [Bart Uliasz]\n- Zona aman opsional saat mengetuk sel [Bart Uliasz]\n- Permainan tersimpan lebih kecil; daftar, impor, dan ekspor lebih cepat [Bart Uliasz]\n- Daftar teka-teki yang dapat disesuaikan, pengurutan dan filter yang lebih jelas, serta jumlah sisa angka pada keypad [Bart Uliasz]\n- Interaksi keypad, ekspor folder besar secara streaming, optimasi memori, dan perbaikan stabilitas [Bart Uliasz]\n- Banyak perbaikan bug [Bart Uliasz]\n- Pembaruan terjemahan [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Hanya nilai yang mengulang angka di baris, kolom, atau kotak yang sama</string>
     <string name="tutorial_explore_features">Masih banyak fitur lain untuk ditemukan, dan sebagian besar permainan dapat disesuaikan sesuai keinginan Anda di Pengaturan. Selamat menjelajah!</string>
     <string name="tutorial_hint_button">Buntu? Ketuk tombol Petunjuk untuk mendapatkan saran tentang teknik penyelesaian yang dapat digunakan untuk langkah berikutnya.</string>

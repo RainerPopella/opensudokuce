@@ -15,7 +15,7 @@
     <string name="first_run_hint">Sunt câteva moduri de inserare care pot fi folosite pentru a insera numere in puzzle. Ca să va puteți familiariza cu aceste moduri, vor fi câteva sugestii afișate. Puteți anula aceste sugestii în setările jocului.</string>
     <string name="app_name">Open Sudoku</string>
     <string name="localization_contributors_label">Contributori Traduceri</string>
-    <string name="current_developers_label">Autor Open Sudoku (since v.4)</string>
+    <string name="current_developers_label">Autor Open Sudoku</string>
     <string name="close">Inchide</string>
     <string name="save">Salveaza</string>
     <string name="clear">Sterge</string>
@@ -352,12 +352,7 @@
     <string name="challenge">Provocare</string>
     <string name="home_page_label">Pagina principală</string>
     <string name="short_app_description">Open Sudoku este un joc Sudoku open source.</string>
-    <string name="changes_in_v4_9_0">- Îmbunătățiri ale funcției experimentale de scanare a puzzle-urilor (scanare în modul portret, buton nou „Editează”, motor OCR migrat la TensorFlow Lite compatibil FOSS) [Bart Uliasz]\n- Noi opțiuni de filtrare „cu greșeli” și „cu indicii” [Bart Uliasz]\n- Alegerea culorii principale îmbunătățită pentru temele personalizate [Bart Uliasz]\n- Suport complet edge-to-edge pentru toate ecranele principale [Bart Uliasz]\n- targetSdk actualizat la 37 [Bart Uliasz]\n- Actualizări ale traducerilor [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Remediată închiderea neașteptată pe dispozitivele compatibile cu pagini de memorie de 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Îmbunătățiri ale evaluării puzzle-urilor și ale stocării strategiilor [Rainer Popella]\n- Actualizări ale traducerilor [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Actualizări ale aspectului edge-to-edge pentru cerințele Play Console [Bart Uliasz]\n- Actualizări ale traducerilor [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Noi strategii de „Indiciu”: SDC (Sue de Coq) tip 1 și tip 2 [Rainer Popella]\n- Funcție nouă „Sortează puzzle-urile după evaluare” [Rainer Popella]\n- Actualizări ale traducerilor [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Funcție nouă „Validează notițele”, care evidențiază notițele evident invalide [Bart Uliasz]\n- Remediate mai multe probleme de vizibilitate în modul peisaj (tabla și tastatura) [Bart Uliasz]\n- Conformitate edge-to-edge îmbunătățită și remedierea suprapunerilor din interfață [Bart Uliasz]\n- Interfață de alegere a temei îmbunătățită și previzualizarea culorii principale în temele personalizate [Bart Uliasz]\n- Remediate blocările aplicației (App Not Responding) la anularea mai multor acțiuni [Bart Uliasz]\n- Optimizări de performanță [Bart Uliasz]\n- Actualizări ale traducerilor [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Prima versiune Open Sudoku: Community Edition, care continuă Open Sudoku 5\n- Pentru Android, iPhone și iPad\n- Pentru a aduce puzzle-urile și progresul din aplicația anterioară, folosiți acolo „Exportă toate folderele” și importați fișierul aici\n- Fără reclame, fără conturi și fără urmărire</string>
     <string name="full_change_log">Lista completă a modificărilor din versiunile anterioare este disponibilă online, în fișierul CHANGELOG.md:</string>
     <string name="play_random_puzzle">Joacă un puzzle aleatoriu</string>
     <string name="save_logs">Salvează jurnalele</string>
@@ -488,7 +483,7 @@
     <string name="community_puzzle_sources">Surse de puzzle-uri ale comunității</string>
     <string name="enter_a_name_for_this_puzzle_collection">Introdu un nume pentru această colecție de puzzle-uri:</string>
     <string name="e_g_expert">ex. Expert</string>
-    <string name="opensudoku_official_website">Site-ul oficial OpenSudoku</string>
+    <string name="opensudoku_official_website">Site-ul oficial OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Descarcă puzzle-uri sau generează table personalizate</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Mii de puzzle-uri evaluate (de la ușoare la diabolice)</string>
@@ -787,13 +782,12 @@
     <string name="about_feature_more">…și multe altele.</string>
     <string name="select_light_theme">Alege tema luminoasă</string>
     <string name="select_dark_theme">Alege tema întunecată</string>
-    <string name="theme_classic_opensudoku">Clasic (OpenSudoku)</string>
+    <string name="theme_classic">Clasic</string>
     <string name="theme_amoled_pure_black">AMOLED (negru pur)</string>
     <string name="theme_paper_dark">Hârtie întunecată</string>
     <string name="theme_graph_paper_dark">Hârtie milimetrică întunecată</string>
     <string name="theme_high_contrast_dark">Contrast ridicat întunecat</string>
     <string name="highlight_wrong_values_conflicts">Conflicte</string>
-    <string name="changes_in_v5_0_7">- Suport nativ complet pentru platforma iOS cu Compose Multiplatform [Bart Uliasz]\n- Migrarea arhitecturii Android și iOS la un nucleu comun Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor unificat de bază de date SQLite cu SQLDelight și migrare automată a schemei [Bart Uliasz]\n- Nouă strategie de indiciu de rezervă „Lanț de forțare dinamic”, cu vizualizarea legăturilor [Bart Uliasz]\n- Importare și exportare îmbunătățite, cu alegerea strategiei la fiecare importare și evaluarea dificultății [Bart Uliasz, Rainer Popella]\n- Rafinări ale interfeței: tastatură cu butoane pătrate, ecran de titlu în modul peisaj și păstrarea jocului la navigare înapoi [Bart Uliasz]\n- Zonă de siguranță opțională la atingerea celulelor [Bart Uliasz]\n- Jocuri salvate mai mici; liste, import și export mai rapide [Bart Uliasz]\n- Listă de puzzle-uri personalizabilă, sortare și filtre mai clare și numărul de cifre rămase pe tastatură [Bart Uliasz]\n- Interacțiuni cu tastatura, export în flux al dosarelor mari, optimizări de memorie și remedieri de stabilitate [Bart Uliasz]\n- Numeroase remedieri de erori [Bart Uliasz]\n- Actualizări ale traducerilor [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Doar valorile care repetă o cifră în același rând, coloană sau careu</string>
     <string name="tutorial_explore_features">Mai sunt multe funcții de descoperit, iar o mare parte din joc poate fi ajustată după gustul tău în Setari. Distracție plăcută!</string>
     <string name="tutorial_hint_button">Te-ai blocat? Atinge butonul de indiciu pentru a primi un sfat despre ce tehnică de rezolvare poate fi folosită pentru pasul următor.</string>

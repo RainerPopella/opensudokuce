@@ -98,7 +98,7 @@
     <string name="hint_strategy_wrong_value_cell">⊞ Κελί ➠ %1$s</string>
     <string name="app_name">Open Sudoku</string>
     <string name="homepage_introduction">Περισσότερες πληροφορίες (συμπεριλαμβανομένου του πώς να αναφέρετε ιδέες και θέματα) μπορούν να βρεθούν στην αρχική σελίδα του έργου:</string>
-    <string name="current_developers_label">Kύριος προγραμματιστής Open Sudoku (από την έκδοση 4)</string>
+    <string name="current_developers_label">Kύριος προγραμματιστής Open Sudoku</string>
     <string name="old_developers_label">Προηγούμενοι προγραμματιστές</string>
     <string name="localization_contributors_label">Μεταφραστές</string>
     <string name="close">Κλείσιμο</string>
@@ -368,12 +368,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Αναγκαστική κίνηση ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Αναγκαστικές κινήσεις ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Αδύνατο κελί ➠ το %1$s δεν έχει έγκυρους υποψηφίους</string>
-    <string name="changes_in_v4_9_0">- Βελτιώσεις στην πειραματική λειτουργία σάρωσης παζλ (υποστήριξη σάρωσης σε κατακόρυφο προσανατολισμό, νέο κουμπί «Επεξεργασία», η μηχανή OCR μεταφέρθηκε στο συμβατό με FOSS TensorFlow Lite) [Bart Uliasz]\n- Νέες επιλογές φίλτρου «με λάθη» και «με υποδείξεις» [Bart Uliasz]\n- Βελτιωμένη επιλογή κύριου χρώματος για προσαρμοσμένα θέματα [Bart Uliasz]\n- Πλήρης υποστήριξη edge-to-edge σε όλες τις κύριες οθόνες [Bart Uliasz]\n- Ενημέρωση του targetSdk σε 37 [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Διόρθωση κατάρρευσης σε συσκευές με μέγεθος σελίδας 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Βελτιώσεις στην αξιολόγηση παζλ και στην αποθήκευση στρατηγικών [Rainer Popella]\n- Ενημερώσεις μεταφράσεων [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Ενημερώσεις διάταξης edge-to-edge για τις απαιτήσεις του Play Console [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Νέες στρατηγικές «Υπόδειξης»: SDC (Sue de Coq) τύπου 1 και τύπου 2 [Rainer Popella]\n- Νέα λειτουργία «Ταξινόμηση παζλ κατά αξιολόγηση» [Rainer Popella]\n- Ενημερώσεις μεταφράσεων [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Νέα λειτουργία «Επικύρωση σημαδιών μολυβιού» για την επισήμανση προφανώς λανθασμένων σημαδιών [Bart Uliasz]\n- Διόρθωση πολλών προβλημάτων ορατότητας σε οριζόντιο προσανατολισμό (πίνακας και πληκτρολόγιο) [Bart Uliasz]\n- Βελτιωμένη συμβατότητα edge-to-edge και διόρθωση επικαλύψεων στη διεπαφή [Bart Uliasz]\n- Βελτιωμένη διεπαφή επιλογής θέματος και προεπισκόπηση κύριου χρώματος στα προσαρμοσμένα θέματα [Bart Uliasz]\n- Διόρθωση προβλημάτων μη απόκρισης της εφαρμογής κατά τις μαζικές αναιρέσεις [Bart Uliasz]\n- Βελτιστοποιήσεις απόδοσης [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Πρώτη έκδοση του Open Sudoku: Community Edition, που συνεχίζει το Open Sudoku 5\n- Για Android, iPhone και iPad\n- Για να μεταφέρετε τους γρίφους και την πρόοδό σας από την προηγούμενη εφαρμογή, χρησιμοποιήστε εκεί «Εξαγωγή όλων των φακέλων» και εισαγάγετε το αρχείο εδώ\n- Χωρίς διαφημίσεις, λογαριασμούς ή παρακολούθηση</string>
     <string name="cell_coloring">Χρωματισμός κελιών</string>
     <string name="reset">Επαναφορά</string>
     <string name="browse_puzzles">Περιήγηση στα παζλ</string>
@@ -494,7 +489,7 @@
     <string name="community_puzzle_sources">Πηγές παζλ από την κοινότητα</string>
     <string name="enter_a_name_for_this_puzzle_collection">Εισαγάγετε ένα όνομα για αυτή τη συλλογή παζλ:</string>
     <string name="e_g_expert">π.χ. Για έμπειρους</string>
-    <string name="opensudoku_official_website">Επίσημος ιστότοπος OpenSudoku</string>
+    <string name="opensudoku_official_website">Επίσημος ιστότοπος OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Λήψη παζλ ή δημιουργία προσαρμοσμένων πινάκων</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Χιλιάδες αξιολογημένα παζλ (από εύκολα έως εξαιρετικά δύσκολα)</string>
@@ -767,13 +762,12 @@
     <string name="about_feature_more">…και πολλά ακόμα.</string>
     <string name="select_light_theme">Επιλογή ανοιχτόχρωμου θέματος</string>
     <string name="select_dark_theme">Επιλογή σκούρου θέματος</string>
-    <string name="theme_classic_opensudoku">Κλασικό (OpenSudoku)</string>
+    <string name="theme_classic">Κλασικό</string>
     <string name="theme_amoled_pure_black">AMOLED (καθαρό μαύρο)</string>
     <string name="theme_paper_dark">Σκούρο χαρτί</string>
     <string name="theme_graph_paper_dark">Σκούρο χαρτί γραφημάτων</string>
     <string name="theme_high_contrast_dark">Σκούρο υψηλής αντίθεσης</string>
     <string name="highlight_wrong_values_conflicts">Συγκρούσεις</string>
-    <string name="changes_in_v5_0_7">- Πλήρης εγγενής υποστήριξη της πλατφόρμας iOS με Compose Multiplatform [Bart Uliasz]\n- Αρχιτεκτονική μετάβαση του Android και του iOS σε κοινό πυρήνα Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ενιαία μηχανή βάσης δεδομένων SQLite με SQLDelight και αυτόματη μετάβαση σχήματος [Bart Uliasz]\n- Νέα εφεδρική στρατηγική υπόδειξης «Δυναμική αλυσίδα εξαναγκασμού» με οπτικοποίηση των συνδέσεων [Bart Uliasz]\n- Βελτιωμένη εισαγωγή και εξαγωγή παζλ με επιλογή στρατηγικής ανά εισαγωγή και αξιολογήσεις δυσκολίας [Bart Uliasz, Rainer Popella]\n- Βελτιώσεις UI/UX: τετράγωνη διάταξη πληκτρολογίου, οριζόντια διάταξη αρχικής οθόνης και διατήρηση του παιχνιδιού κατά την πλοήγηση [Bart Uliasz]\n- Προαιρετική ζώνη ασφαλείας για το πάτημα κελιών [Bart Uliasz]\n- Μικρότερα αποθηκευμένα παιχνίδια· ταχύτερες λίστες, εισαγωγή και εξαγωγή [Bart Uliasz]\n- Προσαρμόσιμη λίστα παζλ, πιο σαφής ταξινόμηση και φίλτρα, και πλήθος ψηφίων που απομένουν στο πληκτρολόγιο [Bart Uliasz]\n- Αλληλεπιδράσεις πληκτρολογίου, εξαγωγή μεγάλων φακέλων με ροή δεδομένων, βελτιστοποιήσεις μνήμης και διορθώσεις σταθερότητας [Bart Uliasz]\n- Πολυάριθμες διορθώσεις σφαλμάτων [Bart Uliasz]\n- Ενημερώσεις μεταφράσεων [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Μόνο τιμές που επαναλαμβάνουν ένα ψηφίο στην ίδια σειρά, στήλη ή κουτί</string>
     <string name="tutorial_explore_features">Υπάρχουν πολλές ακόμη λειτουργίες να ανακαλύψετε, και μεγάλο μέρος του παιχνιδιού μπορεί να προσαρμοστεί όπως θέλετε στις Ρυθμίσεις. Καλή εξερεύνηση!</string>
     <string name="tutorial_hint_button">Κολλήσατε; Πατήστε το κουμπί Υπόδειξη για να λάβετε συμβουλή σχετικά με την τεχνική επίλυσης που μπορεί να χρησιμοποιηθεί για το επόμενο βήμα.</string>

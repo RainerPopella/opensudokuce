@@ -364,12 +364,7 @@
     <string name="challenge">Erronka</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
-    <string name="changes_in_v4_9_0">- Sudokuak eskaneatzeko funtzio esperimentalaren hobekuntzak (bertikalean eskaneatzeko euskarria, 'Editatu' botoi berria, OCR motorra FOSSarekin bateragarria den TensorFlow Litera migratu da) [Bart Uliasz]\n- 'Akatsekin' eta 'Pistekin' iragazki-aukera berriak [Bart Uliasz]\n- Itxura pertsonalizatuetan kolore nagusiaren hautaketa hobetu da [Bart Uliasz]\n- Ertzetik ertzerako euskarri osoa pantaila nagusi guztietan [Bart Uliasz]\n- targetSdk 37ra eguneratu da [Bart Uliasz]\n- Itzulpenen eguneraketak [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- 16 KB-ko orri-tamainarekin bateragarriak diren gailuetako itxiera ustekabekoa konpondu da [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Sudokuen balorazioaren eta estrategien biltegiratzearen hobekuntzak [Rainer Popella]\n- Itzulpenen eguneraketak [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Ertzetik ertzerako diseinuaren eguneraketak Play Console-ren eskakizunetarako [Bart Uliasz]\n- Itzulpenen eguneraketak [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- "Pista" estrategia berriak: SDC (Sue de Coq) 1. eta 2. motak [Rainer Popella]\n- 'Ordenatu sudokuak balorazioaren arabera' funtzio berria [Rainer Popella]\n- Itzulpenen eguneraketak [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- 'Egiaztatu arkatz-markak' funtzio berria, argi eta garbi okerrak diren markak nabarmentzeko [Bart Uliasz]\n- Modu horizontaleko ikusgaitasun-arazo batzuk konpondu dira (taula eta zenbaki-teklatua) [Bart Uliasz]\n- Ertzetik ertzerako betetzea hobetu eta interfazeko gainjartzeak konpondu dira [Bart Uliasz]\n- Itxura hautatzeko interfazea eta itxura pertsonalizatuetako kolore nagusiaren aurrebista hobetu dira [Bart Uliasz]\n- Desegite masiboetan aplikazioak erantzuten ez zuen arazoa konpondu da [Bart Uliasz]\n- Errendimendu-optimizazioak [Bart Uliasz]\n- Itzulpenen eguneraketak [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition-en lehen bertsioa, Open Sudoku 5en jarraipena\n- Android, iPhone eta iPad-erako\n- Aurreko aplikazioko puzzleak eta aurrerapena ekartzeko, erabili han "Esportatu karpeta guztiak" eta inportatu fitxategia hemen\n- Iragarkirik, konturik eta jarraipenik gabe</string>
     <string name="full_change_log">Aurreko bertsioen aldaketa-erregistro osoa linean dagoen CHANGELOG.md fitxategian dago eskuragarri:</string>
     <string name="play_random_puzzle">Jolastu ausazko sudokua</string>
     <string name="save_logs">Gorde erregistroak</string>
@@ -495,7 +490,7 @@
     <string name="community_puzzle_sources">Komunitatearen sudoku-iturriak</string>
     <string name="enter_a_name_for_this_puzzle_collection">Idatzi sudoku-bilduma honen izena:</string>
     <string name="e_g_expert">adib. Aditua</string>
-    <string name="opensudoku_official_website">OpenSudoku webgune ofiziala</string>
+    <string name="opensudoku_official_website">OpenSudokuCE webgune ofiziala</string>
     <string name="download_puzzles_or_generate_custom_boards">Deskargatu sudokuak edo sortu taula pertsonalizatuak</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Baloratutako milaka sudoku (errazetik izugarri zailera)</string>
@@ -778,13 +773,12 @@
     <string name="about_feature_more">…eta askoz gehiago.</string>
     <string name="select_light_theme">Hautatu itxura argia</string>
     <string name="select_dark_theme">Hautatu itxura iluna</string>
-    <string name="theme_classic_opensudoku">Klasikoa (OpenSudoku)</string>
+    <string name="theme_classic">Klasikoa</string>
     <string name="theme_amoled_pure_black">AMOLED (beltz hutsa)</string>
     <string name="theme_paper_dark">Paper iluna</string>
     <string name="theme_graph_paper_dark">Paper grafiko iluna</string>
     <string name="theme_high_contrast_dark">Kontraste handi iluna</string>
     <string name="highlight_wrong_values_conflicts">Gatazkak</string>
-    <string name="changes_in_v5_0_7">- iOS plataformarako euskarri natibo osoa Compose Multiplatform-ekin [Bart Uliasz]\n- Android eta iOS partekatutako Kotlin Multiplatform (KMP) nukleo batera migratu dira [Bart Uliasz]\n- SQLite datu-base motor bateratua SQLDelight erabiliz, eskemaren migrazio automatikoarekin [Bart Uliasz]\n- "Behartze-kate dinamikoa" pista-estrategia berria, loturen bistaratzearekin [Bart Uliasz]\n- Sudokuen inportazio eta esportazio hobetua, inportazio bakoitzeko estrategia hautatzeko aukerarekin eta zailtasun-balorazioekin [Bart Uliasz, Rainer Popella]\n- Interfazearen fintzeak: zenbaki-teklatu karratua, hasierako pantaila horizontalean eta partidaren egoera mantentzea nabigatzean [Bart Uliasz]\n- Gelaxkak ukitzeko aukerako segurtasun-eremua [Bart Uliasz]\n- Gordetako joko txikiagoak; zerrenda, inportazio eta esportazio azkarragoak [Bart Uliasz]\n- Puzzleen zerrenda pertsonalizagarria, ordenatze eta iragazki argiagoak, eta falta diren digituen kopurua teklatuan [Bart Uliasz]\n- Teklatuaren interakzioak, karpeta handien esportazio jarraitua, memoria-optimizazioak eta egonkortasun-zuzenketak [Bart Uliasz]\n- Akats-zuzenketa ugari [Bart Uliasz]\n- Itzulpenen eguneraketak [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Errenkada, zutabe edo bloke berean zifra bat errepikatzen duten balioak soilik</string>
     <string name="tutorial_explore_features">Ezaugarri asko daude oraindik aurkitzeko, eta jokoaren zati handi bat zure gustura doi dezakezu Ezarpenetan. Ondo pasa arakatzen!</string>
     <string name="tutorial_hint_button">Trabatuta? Ukitu Pista botoia hurrengo urratsa egiteko zein ebazpen-teknika erabil daitekeen jakiteko.</string>

@@ -46,6 +46,7 @@ const val PUZZLE_SORT_OPTION = "puzzle_sort_option"
 const val PUZZLE_STATUS_FILTER = "puzzle_status_filter"
 const val IMPORT_STRATEGY = "import_strategy"
 const val DEFAULT_HINT_LEVEL = "default_hint_level"
+const val LAST_STARTED_VERSION = "last_started_version"
 const val MOST_RECENTLY_PLAYED_PUZZLE_ID = "most_recently_played_puzzle_id"
 const val HISTORY_COMPACTION_AFTER_ID = "maintenance_history_compaction_after_id"
 const val DOUBLE_MARKS_MODE_KEY = "double_marks_mode"
@@ -389,12 +390,11 @@ class GameSettingsRepository(val settings: Settings) {
         get() = ImportStrategy.fromKey(settings.getString(IMPORT_STRATEGY, "nodup"))
         set(value) = settings.putString(IMPORT_STRATEGY, value.key)
 
-    fun shouldShowChangelog(versionKey: String): Boolean {
-        return !settings.getBoolean("changelog_$versionKey", false)
-    }
-
-    fun markChangelogSeen(versionKey: String) {
-        settings.putBoolean("changelog_$versionKey", true)
+    /** Remembers the version that is running; true on its first start after an update, false for a new installation. */
+    fun recordVersion(version: String): Boolean {
+        val lastVersion = settings.getString(LAST_STARTED_VERSION, "")
+        settings.putString(LAST_STARTED_VERSION, version)
+        return lastVersion.isNotEmpty() && lastVersion != version
     }
 
     fun hasKey(key: String): Boolean = settings.hasKey(key)

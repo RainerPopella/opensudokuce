@@ -62,7 +62,7 @@
     <string name="export_all_folders">Esporta tutte le cartelle</string>
     <string name="unknown_export_error">Errore sconosciuto durante l'esportazione dei rompicapi</string>
     <!-- localization of default folder names -->
-    <string name="current_developers_label">Sviluppatore di Open Sudoku (fin dalla versione 4)</string>
+    <string name="current_developers_label">Sviluppatore di Open Sudoku</string>
     <string name="import_title">Importa</string>
     <string name="localization_contributors_label">Contributori localizzazione</string>
     <string name="old_developers_label">Sviluppatori precedenti</string>
@@ -384,12 +384,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Mossa forzata ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Mosse forzate ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cella impossibile ➠ %1$s non ha candidati validi</string>
-    <string name="changes_in_v4_9_0">- Miglioramenti della funzione sperimentale di scansione dei puzzle (scansione in verticale, nuovo pulsante 'Modifica', motore OCR migrato a TensorFlow Lite compatibile con FOSS) [Bart Uliasz]\n- Nuove opzioni di filtro 'con errori' e 'con suggerimenti' [Bart Uliasz]\n- Migliorata la scelta del colore primario per i temi personalizzati [Bart Uliasz]\n- Supporto completo edge-to-edge per tutte le schermate principali [Bart Uliasz]\n- targetSdk aggiornato a 37 [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Risolto un arresto anomalo sui dispositivi con pagine di memoria da 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Miglioramenti alla valutazione dei puzzle e al salvataggio delle strategie [Rainer Popella]\n- Aggiornamenti delle traduzioni [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Aggiornamenti del layout edge-to-edge per i requisiti di Play Console [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Nuove strategie "Suggerimento": SDC (Sue de Coq) tipo 1 e tipo 2 [Rainer Popella]\n- Nuova funzione 'Ordina i puzzle per valutazione' [Rainer Popella]\n- Aggiornamenti delle traduzioni [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Nuova funzione 'Convalida segni a matita' per evidenziare i segni chiaramente non validi [Bart Uliasz]\n- Risolti vari problemi di visibilità in orizzontale (griglia e tastierino) [Bart Uliasz]\n- Migliorata la conformità edge-to-edge e risolte sovrapposizioni nell'interfaccia [Bart Uliasz]\n- Migliorate l'interfaccia di scelta del tema e l'anteprima del colore primario nei temi personalizzati [Bart Uliasz]\n- Risolti blocchi dell'app (ANR) durante l'annullamento di molte azioni [Bart Uliasz]\n- Ottimizzazioni delle prestazioni [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Prima versione di Open Sudoku: Community Edition, che prosegue Open Sudoku 5\n- Per Android, iPhone e iPad\n- Per portare i puzzle e i progressi dall'app precedente, usa lì "Esporta tutte le cartelle" e importa qui il file\n- Nessuna pubblicità, nessun account e nessun tracciamento</string>
     <string name="cell_coloring">Colorazione celle</string>
     <string name="reset">Reimposta</string>
     <string name="browse_puzzles">Sfoglia puzzle</string>
@@ -513,7 +508,7 @@
     <string name="community_puzzle_sources">Fonti di puzzle della community</string>
     <string name="enter_a_name_for_this_puzzle_collection">Inserisci un nome per questa raccolta di puzzle:</string>
     <string name="e_g_expert">es. Esperto</string>
-    <string name="opensudoku_official_website">Sito ufficiale di OpenSudoku</string>
+    <string name="opensudoku_official_website">Sito ufficiale di OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Scarica puzzle o genera griglie personalizzate</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Migliaia di puzzle valutati (da facili a diabolici)</string>
@@ -794,13 +789,12 @@
     <string name="about_feature_more">…e molto altro.</string>
     <string name="select_light_theme">Seleziona tema chiaro</string>
     <string name="select_dark_theme">Seleziona tema scuro</string>
-    <string name="theme_classic_opensudoku">Classico (OpenSudoku)</string>
+    <string name="theme_classic">Classico</string>
     <string name="theme_amoled_pure_black">AMOLED (nero puro)</string>
     <string name="theme_paper_dark">Carta scura</string>
     <string name="theme_graph_paper_dark">Carta millimetrata scura</string>
     <string name="theme_high_contrast_dark">Alto contrasto scuro</string>
     <string name="highlight_wrong_values_conflicts">Conflitti</string>
-    <string name="changes_in_v5_0_7">- Supporto nativo completo per iOS con Compose Multiplatform [Bart Uliasz]\n- Migrazione architetturale di Android e iOS a un nucleo condiviso Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motore di database SQLite unificato con SQLDelight e migrazione automatica dello schema [Bart Uliasz]\n- Nuova strategia di suggerimento di riserva "Catena forzante dinamica" con visualizzazione dei collegamenti [Bart Uliasz]\n- Importazione ed esportazione dei puzzle migliorate, con scelta della strategia per ogni importazione e valutazioni di difficoltà [Bart Uliasz, Rainer Popella]\n- Rifiniture dell'interfaccia: tastierino quadrato, schermata iniziale in orizzontale e mantenimento della partita nella cronologia di navigazione [Bart Uliasz]\n- Zona di sicurezza opzionale per il tocco delle celle [Bart Uliasz]\n- Partite salvate più piccole; elenchi, importazione ed esportazione più veloci [Bart Uliasz]\n- Elenco dei puzzle personalizzabile, ordinamento e filtri più chiari e conteggio delle cifre mancanti sul tastierino [Bart Uliasz]\n- Interazioni con il tastierino, esportazione in streaming di cartelle grandi, ottimizzazioni della memoria e correzioni di stabilità [Bart Uliasz]\n- Numerose correzioni di bug [Bart Uliasz]\n- Aggiornamenti delle traduzioni [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Solo i valori che ripetono una cifra nella stessa riga, colonna o riquadro</string>
     <string name="tutorial_explore_features">Ci sono molte altre funzioni da scoprire e gran parte del gioco può essere regolata a tuo piacimento nelle Impostazioni. Buon divertimento!</string>
     <string name="tutorial_hint_button">Bloccato? Tocca il pulsante Suggerimento per sapere quale tecnica risolutiva puoi usare per il passo successivo.</string>

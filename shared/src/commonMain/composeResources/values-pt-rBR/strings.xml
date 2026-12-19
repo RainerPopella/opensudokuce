@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="current_developers_label">Autor do Open Sudoku (desde a versão 4)</string>
+    <string name="current_developers_label">Autor do Open Sudoku</string>
     <string name="old_developers_label">Autores anteriores</string>
     <string name="localization_contributors_label">Colaboradores das Traduções</string>
     <string name="close">Fechar</string>
@@ -371,12 +371,7 @@
     <string name="challenge">Desafio</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">Open Sudoku é um jogo de Sudoku de código aberto.</string>
-    <string name="changes_in_v4_9_0">- Melhorias no recurso experimental de escaneamento de quebra-cabeças (suporte a escaneamento na vertical, novo botão 'Editar', motor de OCR migrado para o TensorFlow Lite, compatível com FOSS) [Bart Uliasz]\n- Novas opções de filtro 'com erros' e 'com dicas' [Bart Uliasz]\n- Melhoria na seleção da cor principal em temas personalizados [Bart Uliasz]\n- Suporte completo a exibição de ponta a ponta em todas as telas principais [Bart Uliasz]\n- targetSdk atualizado para 37 [Bart Uliasz]\n- Atualizações de traduções [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Corrigido travamento em dispositivos compatíveis com páginas de memória de 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Melhorias na avaliação de quebra-cabeças e no armazenamento das estratégias [Rainer Popella]\n- Atualizações de traduções [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Atualizações do layout de ponta a ponta para os requisitos do Play Console [Bart Uliasz]\n- Atualizações de traduções [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Novas estratégias de "Dica": SDC (Sue de Coq) tipo 1 e tipo 2 [Rainer Popella]\n- Novo recurso 'Ordenar quebra-cabeças por avaliação' [Rainer Popella]\n- Atualizações de traduções [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Novo recurso 'Validar marcas de lápis' para destacar marcas claramente inválidas [Bart Uliasz]\n- Corrigidos vários problemas de visibilidade no modo paisagem (tabuleiro e teclado numérico) [Bart Uliasz]\n- Melhor conformidade com a exibição de ponta a ponta e correção de sobreposições na interface [Bart Uliasz]\n- Melhorias na seleção de temas e na pré-visualização da cor principal em temas personalizados [Bart Uliasz]\n- Corrigidos travamentos (App Not Responding) ao desfazer várias ações de uma vez [Bart Uliasz]\n- Otimizações de desempenho [Bart Uliasz]\n- Atualizações de traduções [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Primeira versão do Open Sudoku: Community Edition, que dá continuidade ao Open Sudoku 5\n- Para Android, iPhone e iPad\n- Para trazer seus jogos e seu progresso do aplicativo anterior, use "Exportar todas as pastas" nele e importe o arquivo aqui\n- Sem anúncios, sem contas e sem rastreamento</string>
     <string name="full_change_log">O histórico completo de alterações das versões anteriores está disponível online no arquivo CHANGELOG.md:</string>
     <string name="play_random_puzzle">Jogar quebra-cabeça aleatório</string>
     <string name="save_logs">Salvar logs</string>
@@ -504,7 +499,7 @@
     <string name="community_puzzle_sources">Fontes de quebra-cabeças da comunidade</string>
     <string name="enter_a_name_for_this_puzzle_collection">Digite um nome para esta coleção de quebra-cabeças:</string>
     <string name="e_g_expert">ex.: Especialista</string>
-    <string name="opensudoku_official_website">Site oficial do OpenSudoku</string>
+    <string name="opensudoku_official_website">Site oficial do OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Baixe quebra-cabeças ou gere tabuleiros personalizados</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milhares de quebra-cabeças avaliados (de Fácil a Diabólico)</string>
@@ -785,13 +780,12 @@
     <string name="about_feature_more">…e muito mais.</string>
     <string name="select_light_theme">Selecionar tema claro</string>
     <string name="select_dark_theme">Selecionar tema escuro</string>
-    <string name="theme_classic_opensudoku">Clássico (OpenSudoku)</string>
+    <string name="theme_classic">Clássico</string>
     <string name="theme_amoled_pure_black">AMOLED (preto puro)</string>
     <string name="theme_paper_dark">Papel escuro</string>
     <string name="theme_graph_paper_dark">Papel quadriculado escuro</string>
     <string name="theme_high_contrast_dark">Alto contraste escuro</string>
     <string name="highlight_wrong_values_conflicts">Conflitos</string>
-    <string name="changes_in_v5_0_7">- Suporte nativo completo à plataforma iOS com Compose Multiplatform [Bart Uliasz]\n- Migração da arquitetura do Android e do iOS para um núcleo compartilhado Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de banco de dados SQLite unificado com SQLDelight e migração automática de esquema [Bart Uliasz]\n- Nova estratégia de dica alternativa "Cadeia de forçamento dinâmica" com visualização dos elos [Bart Uliasz]\n- Importação e exportação de quebra-cabeças aprimoradas, com escolha da estratégia em cada importação e avaliações de dificuldade [Bart Uliasz, Rainer Popella]\n- Refinamentos de UI/UX: teclado numérico quadrado, tela inicial em paisagem e preservação do jogo na navegação [Bart Uliasz]\n- Zona de segurança opcional ao tocar nas células [Bart Uliasz]\n- Jogos salvos menores; listas, importação e exportação mais rápidas [Bart Uliasz]\n- Lista de quebra-cabeças personalizável, ordenação e filtros mais claros e contagem de dígitos restantes no teclado [Bart Uliasz]\n- Interações do teclado, exportação em streaming de pastas grandes, otimizações de memória e correções de estabilidade [Bart Uliasz]\n- Diversas correções de bugs [Bart Uliasz]\n- Atualizações de traduções [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Apenas valores que repetem um dígito na mesma linha, coluna ou caixa</string>
     <string name="tutorial_explore_features">Há muitos outros recursos para descobrir, e boa parte do jogo pode ser ajustada ao seu gosto nas Configurações. Divirta-se explorando!</string>
     <string name="tutorial_hint_button">Travou? Toque no botão de dica para receber uma sugestão de qual técnica de resolução pode ser usada para dar o próximo passo.</string>

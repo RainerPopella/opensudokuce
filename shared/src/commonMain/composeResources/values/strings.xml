@@ -15,7 +15,7 @@
     <string name="edit">Edit</string>
     <string name="homepage" translatable="false">https://opensudokuce.github.io/</string>
     <string name="homepage_introduction">More information (including how to report ideas and issues) can be found on the project's home page:</string>
-    <string name="current_developers_label">Open Sudoku Author (since v.4)</string>
+    <string name="current_developers_label">Open Sudoku Author</string>
     <string name="old_developers_label">Previous Authors</string>
     <string name="localization_contributors_label">Localization Contributors</string>
     <string name="close">Close</string>
@@ -359,13 +359,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
-    <string name="changes_in_v4_9_0">- Experimental Puzzle Scanning feature improvements (portrait scanning support, new 'Edit' button, OCR engine migrated to FOSS-compatible TensorFlow Lite) [Bart Uliasz]\n- New 'with mistakes' and 'with hints' filter options [Bart Uliasz]\n- Improved primary color selection for custom themes [Bart Uliasz]\n- Full edge-to-edge support for all major screens [Bart Uliasz]\n- Updated targetSdk to 37 [Bart Uliasz]\n- Translations updates [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v5_0_7">- Full native iOS platform support with Compose Multiplatform [Bart Uliasz]\n- Architectural migration of Android and iOS to a shared Kotlin Multiplatform (KMP) core [Bart Uliasz]\n- Unified SQLite database engine using SQLDelight with automatic schema migration [Bart Uliasz]\n- New "Dynamic Forcing Chain" fallback hint strategy with link visualization [Bart Uliasz]\n- Enhanced puzzle import &amp; export with per-import strategy selection and difficulty ratings [Bart Uliasz, Rainer Popella]\n- UI/UX refinements: square keypad layout, landscape title layout, and back-stack gameplay retention [Bart Uliasz]\n- Optional tap safety zone for "Insert on tap" [Bart Uliasz]\n- Smaller saved games; faster puzzle lists, import and export [Bart Uliasz]\n- Customizable puzzle list, clearer sorting and filters, and remaining digit counts on the keypad [Bart Uliasz]\n- Keypad interactions, streamed large folder exports, memory optimizations, and stability fixes [Bart Uliasz]\n- Numerous bug fixes [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
-    <string name="changes_in_v4_11_3">- Fix crash on 16 KB page size compatible devices [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Improvements to puzzle rating and strategy storage [Rainer Popella]\n- Translations updates [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- New "Hint" strategies: SDC (Sue de Coq) Type 1 and Type 2 [Rainer Popella]\n- New 'Sort puzzles by rating' feature [Rainer Popella]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- New 'Validate pencil marks' feature to highlight clearly invalid marks [Bart Uliasz]\n- Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Fix App Not Responding issues during batch undo operations [Bart Uliasz]\n- Performance optimizations [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- First version of Open Sudoku: Community Edition, which continues Open Sudoku 5\n- For Android, iPhone and iPad\n- To bring your puzzles and progress from the earlier app, use "Export all folders" there and import the file here\n- No ads, no accounts and no tracking</string>
     <string name="full_change_log">Full version of change log for previous versions is available in the CHANGELOG.md file online:</string>
     <string name="readme_md_url" translatable="false">https://github.com/opensudokuce/opensudoku/blob/main/CHANGELOG.md</string>
     <string name="play_random_puzzle">Play random puzzle</string>
@@ -496,7 +490,7 @@
     <string name="community_puzzle_sources">Community Puzzle Sources</string>
     <string name="enter_a_name_for_this_puzzle_collection">Enter a name for this puzzle collection:</string>
     <string name="e_g_expert">e.g. Expert</string>
-    <string name="opensudoku_official_website">OpenSudoku Official Website</string>
+    <string name="opensudoku_official_website">OpenSudokuCE Official Website</string>
     <string name="download_puzzles_or_generate_custom_boards">Download puzzles or generate custom boards</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Thousands of rated puzzles (Easy to Evil)</string>
@@ -887,7 +881,7 @@ zatrit
     <string name="about_feature_more">…and much more.</string>
     <string name="select_light_theme">Select Light Theme</string>
     <string name="select_dark_theme">Select Dark Theme</string>
-    <string name="theme_classic_opensudoku">Classic (OpenSudoku)</string>
+    <string name="theme_classic">Classic</string>
     <string name="theme_amoled_pure_black">AMOLED (Pure Black)</string>
     <string name="theme_paper_dark">Paper Dark</string>
     <string name="theme_graph_paper_dark">Graph Paper Dark</string>

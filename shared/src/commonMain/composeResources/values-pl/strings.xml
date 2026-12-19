@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="current_developers_label">Autor Open Sudoku (od wersji 4)</string>
+    <string name="current_developers_label">Autor Open Sudoku</string>
     <string name="old_developers_label">Poprzedni autorzy</string>
     <string name="localization_contributors_label">Autorzy tłumaczeń</string>
     <string name="close">Zamknij</string>
@@ -312,8 +312,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
-    <string name="changes_in_v4_9_0">- Usprawnienia eksperymentalnej funkcji skanowania puzzli (skanowanie w pionowym ustawieniu telefonu, nowy przycisk "Edytuj", rozpoznawanie cyfr przy użyciu kompatybilnej z FOSS biblioteki TensorFlow) [Bart Uliasz]\n- Nowe opcje filtrowania 'z błędami' i 'z podpowiedziami' [Bart Uliasz]\n- Usprawnienia wyboru koloru głównego w kolorach użytkownika [Bart Uliasz]\n- Wsparcie dla obsługi edge-to-edge [Bart Uliasz]\n- Docelowe SDK podniesione do wersji 37 [Bart Uliasz]\n- Aktualizacje tłumaczeń [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_10_0">- Dodanot funkcjonalność 'Wyróżnij błędne adnotacje' [Bart Uliasz]\n- Naprawiono błędy graficzne w trybie poziomym (dot. planszy i klawiatury ekranowej) [Bart Uliasz]\n- Poprawki ustawień kolorów i optymalizacje [Bart Uliasz]\n- Poprawki wydajności gry i wyświetlania [Bart Uliasz]\n- Naprawa problemów z blokowaniem się aplikacji przy operacji wycofywania ostatnich ruchów [Bart Uliasz]\n- Aktualizacje tłumaczeń [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Pierwsza wersja Open Sudoku: Community Edition, która kontynuuje Open Sudoku 5\n- Na Androida, iPhone'a i iPada\n- Aby przenieść łamigłówki i postępy z poprzedniej aplikacji, użyj w niej opcji „Eksportuj wszystkie katalogi” i zaimportuj plik tutaj\n- Bez reklam, bez kont i bez śledzenia</string>
     <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
     <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>
     <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Typ 2 (N5)</string>
@@ -321,8 +320,6 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ Komórka w bloku ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Komórki podzbioru ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Ekstra kandydat ➠ %1$s</string>
-    <string name="changes_in_v4_11_1">- Poprawki układu edge-to-edge na potrzeby konsoli Google Play [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Nowe strategie "Podpowiedzi": SDC (Sue de Coq) Typ 1 i 2 [Rainer Popella]\n- Nowa funkcja 'Sortuj wg klasyfikacji' [Rainer Popella]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="resume_puzzle">Wznów grę</string>
     <string name="solver_used">Użyto solvera</string>
     <string name="hint_strategy_dynamic_forcing_chain">Dynamiczny Łańcuch Wymuszający</string>
@@ -330,8 +327,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move">⊞ Wymuszony ruch ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves">⊞ Wymuszone ruchy ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell">⊞ Niemożliwa komórka ➠ %1$s nie ma poprawnych kandydatów</string>
-    <string name="changes_in_v4_11_3">- Naprawiono błąd na urządzeniach obsługujących rozmiar strony 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Ulepszenia w ocenie łamigłówek i przechowywaniu strategii [Rainer Popella]\n- Aktualizacje tłumaczeń [RainSlide]</string>
     <string name="browse_puzzles">Przeglądaj Łamigłówki</string>
     <string name="browse_puzzles_subtitle">Przeglądaj i zarządzaj twoimi katalogami łamigłówek</string>
     <string name="resume_puzzle_subtitle">Uruchom ponownie ostatnią łamigłówkę</string>
@@ -512,7 +507,7 @@
     <string name="community_puzzle_sources">Źródła łamigłówek od społeczności</string>
     <string name="enter_a_name_for_this_puzzle_collection">Wpisz nazwę tego zbioru łamigłówek:</string>
     <string name="e_g_expert">np. Ekspert</string>
-    <string name="opensudoku_official_website">Oficjalna strona OpenSudoku</string>
+    <string name="opensudoku_official_website">Oficjalna strona OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Pobierz łamigłówki lub wygeneruj własne plansze</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tysiące ocenionych łamigłówek (od łatwych do diabelnie trudnych)</string>
@@ -793,12 +788,11 @@
     <string name="about_feature_more">…i wiele więcej.</string>
     <string name="select_light_theme">Wybierz motyw jasny</string>
     <string name="select_dark_theme">Wybierz motyw ciemny</string>
-    <string name="theme_classic_opensudoku">Klasyczny (OpenSudoku)</string>
+    <string name="theme_classic">Klasyczny</string>
     <string name="theme_amoled_pure_black">AMOLED (czysta czerń)</string>
     <string name="theme_paper_dark">Ciemny papier</string>
     <string name="theme_graph_paper_dark">Ciemny papier milimetrowy</string>
     <string name="theme_high_contrast_dark">Ciemny wysoki kontrast</string>
-    <string name="changes_in_v5_0_7">- Pełna natywna obsługa iOS dzięki Compose Multiplatform [Bart Uliasz]\n- Migracja architektury Androida i iOS do wspólnego rdzenia Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Ujednolicony silnik bazy danych SQLite oparty na SQLDelight z automatyczną migracją schematu [Bart Uliasz]\n- Nowa awaryjna strategia podpowiedzi Dynamic Forcing Chain z wizualizacją powiązań [Bart Uliasz]\n- Ulepszony import i eksport łamigłówek z wyborem strategii dla każdego importu i oceną trudności [Bart Uliasz, Rainer Popella]\n- Dopracowanie interfejsu: kwadratowy układ klawiatury, poziomy układ ekranu tytułowego i zachowanie rozgrywki przy cofaniu [Bart Uliasz]\n- Opcjonalna strefa bezpieczeństwa przy dotykaniu komórek [Bart Uliasz]\n- Mniejsze zapisane gry; szybsze listy, import i eksport [Bart Uliasz]\n- Konfigurowalna lista łamigłówek, czytelniejsze sortowanie i filtry oraz liczba pozostałych cyfr na klawiaturze [Bart Uliasz]\n- Obsługa klawiatury, strumieniowy eksport dużych folderów, optymalizacje pamięci i poprawki stabilności [Bart Uliasz]\n- Liczne poprawki błędów [Bart Uliasz]\n- Aktualizacje tłumaczeń [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts">Konflikty</string>
     <string name="highlight_wrong_values_conflicts_summary">Tylko wartości powtarzające cyfrę w tym samym wierszu, kolumnie lub bloku</string>
     <string name="tutorial_explore_features">Jest jeszcze wiele funkcji do odkrycia, a dużą część gry możesz dostosować do swoich upodobań w Ustawieniach. Miłego odkrywania!</string>

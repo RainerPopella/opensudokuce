@@ -551,7 +551,7 @@ data class ThemeDefinition(
 )
 
 val BuiltInLightThemes: List<ThemeDefinition> = listOf(
-    ThemeDefinition("opensudoku", "Classic (OpenSudoku)", false, LightSudokuColors),
+    ThemeDefinition("opensudoku", "Classic", false, LightSudokuColors),
     ThemeDefinition("latte", "Caramel Latte", false, LatteSudokuColors),
     ThemeDefinition("sunrise", "Sunrise", false, SunriseSudokuColors),
     ThemeDefinition("crystal", "Crystal", false, CrystalSudokuColors),

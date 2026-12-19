@@ -194,10 +194,10 @@ private fun generateDebugLogs(
 ): String {
     return buildString {
         appendLine("==========================================")
-        appendLine("OpenSudoku Debug & Diagnostics Log")
+        appendLine("OpenSudokuCE Debug & Diagnostics Log")
         appendLine("==========================================")
         appendLine("Timestamp (ms): ${currentTimeMillis()}")
-        appendLine("App Version: ${OpenSudokuVersion.VERSION_NAME} (Build ${OpenSudokuVersion.VERSION_CODE})")
+        appendLine("App Version: ${OpenSudokuVersion.displayName} (Build ${OpenSudokuVersion.VERSION_CODE})")
         appendLine("Rating Engine Version: ${StrategyIds.RATING_VERSION}")
         appendLine("Implemented Strategies: ${StrategyIds.entries.count { it.isStrategy() }}")
         appendLine()

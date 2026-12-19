@@ -21,7 +21,7 @@
     <string name="clear">Очистить</string>
     <string name="discard">Отмена</string>
     <string name="delete_folder">Удалить папку</string>
-    <string name="current_developers_label">Откройте Sudoku Author (начиная с версии 4)</string>
+    <string name="current_developers_label">Автор Open Sudoku</string>
     <string name="old_developers_label">Предыдущие авторы</string>
     <string name="solved">Решено</string>
     <string name="settings">Настройки</string>
@@ -380,12 +380,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Вынужденный ход ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Вынужденные ходы ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Невозможная ячейка ➠ у %1$s нет допустимых кандидатов</string>
-    <string name="changes_in_v4_9_0">- Улучшения экспериментального сканирования пазлов (поддержка портретной ориентации, новая кнопка «Редактировать», движок распознавания переведён на совместимый со свободным ПО TensorFlow Lite) [Bart Uliasz]\n- Новые фильтры «с ошибками» и «с подсказками» [Bart Uliasz]\n- Улучшен выбор основного цвета для пользовательских тем [Bart Uliasz]\n- Полная поддержка отображения от края до края на всех основных экранах [Bart Uliasz]\n- targetSdk обновлён до 37 [Bart Uliasz]\n- Обновления переводов [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Исправлен сбой на устройствах с размером страницы памяти 16 КБ [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Улучшения оценки пазлов и хранения стратегий [Rainer Popella]\n- Обновления переводов [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Обновления отображения от края до края согласно требованиям Play Console [Bart Uliasz]\n- Обновления переводов [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Новые стратегии «Подсказки»: SDC (Sue de Coq) Тип 1 и Тип 2 [Rainer Popella]\n- Новая функция «Сортировать пазлы по рейтингу» [Rainer Popella]\n- Обновления переводов [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Новая функция «Проверка пометок» для подсветки явно неверных пометок [Bart Uliasz]\n- Исправлены проблемы отображения в горизонтальной ориентации (поле и клавиатура) [Bart Uliasz]\n- Улучшено отображение от края до края и исправлены наложения элементов интерфейса [Bart Uliasz]\n- Улучшены выбор темы и предпросмотр основного цвета в пользовательских темах [Bart Uliasz]\n- Исправлены зависания приложения при массовой отмене действий [Bart Uliasz]\n- Оптимизация производительности [Bart Uliasz]\n- Обновления переводов [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Первая версия Open Sudoku: Community Edition, продолжения Open Sudoku 5\n- Для Android, iPhone и iPad\n- Чтобы перенести головоломки и прогресс из прежнего приложения, выберите в нём «Экспортировать все папки» и импортируйте файл здесь\n- Без рекламы, учётных записей и слежки</string>
     <string name="cell_coloring">Раскраска ячеек</string>
     <string name="reset">Сбросить</string>
     <string name="browse_puzzles">Обзор пазлов</string>
@@ -511,7 +506,7 @@
     <string name="community_puzzle_sources">Источники пазлов от сообщества</string>
     <string name="enter_a_name_for_this_puzzle_collection">Введите название для этой папки:</string>
     <string name="e_g_expert">например, Эксперт</string>
-    <string name="opensudoku_official_website">Официальный сайт OpenSudoku</string>
+    <string name="opensudoku_official_website">Официальный сайт OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Скачивайте пазлы или создавайте собственные</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Тысячи оценённых пазлов (от лёгких до дьявольски сложных)</string>
@@ -796,13 +791,12 @@
     <string name="about_feature_more">…и многое другое.</string>
     <string name="select_light_theme">Выберите светлую тему</string>
     <string name="select_dark_theme">Выберите тёмную тему</string>
-    <string name="theme_classic_opensudoku">Классическая (OpenSudoku)</string>
+    <string name="theme_classic">Классическая</string>
     <string name="theme_amoled_pure_black">AMOLED (чисто чёрная)</string>
     <string name="theme_paper_dark">Тёмная бумага</string>
     <string name="theme_graph_paper_dark">Тёмная миллиметровая бумага</string>
     <string name="theme_high_contrast_dark">Высокий контраст (тёмная)</string>
     <string name="highlight_wrong_values_conflicts">Конфликты</string>
-    <string name="changes_in_v5_0_7">- Полная нативная поддержка iOS с Compose Multiplatform [Bart Uliasz]\n- Перенос архитектуры Android и iOS на общее ядро Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Единый движок базы данных SQLite на SQLDelight с автоматической миграцией схемы [Bart Uliasz]\n- Новая резервная стратегия подсказок «Динамическая цепь принуждения» с визуализацией связей [Bart Uliasz]\n- Улучшенные импорт и экспорт пазлов с выбором стратегии для каждого импорта и оценкой сложности [Bart Uliasz, Rainer Popella]\n- Доработки интерфейса: квадратная клавиатура, горизонтальная раскладка главного экрана и сохранение игры при навигации назад [Bart Uliasz]\n- Необязательная зона безопасности при касании клеток [Bart Uliasz]\n- Меньший размер сохранённых игр; более быстрые списки, импорт и экспорт [Bart Uliasz]\n- Настраиваемый список головоломок, более понятные сортировка и фильтры, количество оставшихся цифр на клавиатуре [Bart Uliasz]\n- Работа с клавиатурой, потоковый экспорт больших папок, оптимизация памяти и исправления стабильности [Bart Uliasz]\n- Многочисленные исправления ошибок [Bart Uliasz]\n- Обновления переводов [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Только значения, повторяющие цифру в той же строке, столбце или блоке</string>
     <string name="tutorial_explore_features">Вас ждёт ещё много функций, а большую часть игры можно настроить по своему вкусу в Настройках. Приятного изучения!</string>
     <string name="tutorial_hint_button">Застряли? Нажмите кнопку подсказки, чтобы узнать, какой метод решения можно применить для следующего шага.</string>

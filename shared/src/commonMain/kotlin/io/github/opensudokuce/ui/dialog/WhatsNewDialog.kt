@@ -41,13 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.OpenSudokuVersion
 import opensudoku.shared.generated.resources.Res
-import opensudoku.shared.generated.resources.changes_in_v4_10_0
-import opensudoku.shared.generated.resources.changes_in_v4_11_0
-import opensudoku.shared.generated.resources.changes_in_v4_11_1
-import opensudoku.shared.generated.resources.changes_in_v4_11_2
-import opensudoku.shared.generated.resources.changes_in_v4_11_3
-import opensudoku.shared.generated.resources.changes_in_v4_9_0
-import opensudoku.shared.generated.resources.changes_in_v5_0_7
+import opensudoku.shared.generated.resources.changes_in_v1_0_0
 import opensudoku.shared.generated.resources.full_change_log
 import opensudoku.shared.generated.resources.new_badge
 import opensudoku.shared.generated.resources.ok
@@ -92,7 +86,7 @@ fun WhatsNewDialog(
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = "v${OpenSudokuVersion.VERSION_NAME}",
+                        text = "v${OpenSudokuVersion.displayName}",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = colors.activeModeBackground
@@ -108,57 +102,9 @@ fun WhatsNewDialog(
                     .verticalScrollWithIndicator()
             ) {
                 ReleaseNotesSection(
-                    version = "5.0.0-5.0.7",
+                    version = "1.0.0",
                     isLatest = true,
-                    changes = stringResource(Res.string.changes_in_v5_0_7)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.11.3",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_11_3)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.11.2",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_11_2)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.11.1",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_11_1)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.11.0",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_11_0)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.10.0",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_10_0)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                ReleaseNotesSection(
-                    version = "4.9.0",
-                    isLatest = false,
-                    changes = stringResource(Res.string.changes_in_v4_9_0)
+                    changes = stringResource(Res.string.changes_in_v1_0_0)
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))

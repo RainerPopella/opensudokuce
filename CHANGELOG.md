@@ -1,3 +1,15 @@
+**1.0.0**
+- First version of Open Sudoku: Community Edition, which continues Open Sudoku 5 as a separate app for Android, iPhone and iPad \[Bart Uliasz\]
+- Puzzles and progress from the earlier app can be brought over with "Export all folders" there and an import here \[Bart Uliasz\]
+- The import strategy "Clean" updates the right puzzle when a folder holds several copies of it \[Rainer Popella\]
+- "What's New" opens by itself only after an update \[Bart Uliasz\]
+- New website and privacy policy \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz\]
+
+# Before the Community Edition
+
+Versions of the original Open Sudoku.
+
 **5.0.7**
 - Much faster opening, sorting, filtering and scrolling of very large folders; the puzzle list keeps its position when you come back \[Bart Uliasz\]
 - A message is shown when updating a large puzzle database takes longer \[Bart Uliasz\]

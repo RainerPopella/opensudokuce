@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="current_developers_label">Open Sudoku Yazarı (v.4'ten beri)</string>
+    <string name="current_developers_label">Open Sudoku Yazarı</string>
     <string name="old_developers_label">Önceki Yazarlar</string>
     <string name="localization_contributors_label">Yerelleştirmeye Katkıda Bulunanlar</string>
     <string name="close">Kapat</string>
@@ -132,8 +132,7 @@
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="sort_folders_by_name">İsim</string>
     <string name="sort_folders_by_folder_date">Tarih</string>
-    <string name="changes_in_v4_11_1">- Play Console gereksinimleri için uçtan uca düzen güncellemeleri [Bart Uliasz]\n- Çeviri güncellemeleri [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_10_0">- Geçersiz işaretleri net bir şekilde vurgulamak için yeni 'Kalem işaretlerini doğrula' özelliği eklendi [Bart Uliasz]\n- Çoklu yatay görünürlük sorunları düzeltildi (klavye ve tuş takımı) [Bart Uliasz]\n- Kenardan kenara uyumluluk iyileştirildi ve kullanıcı arayüzü çakışmaları giderildi [Bart Uliasz]\n- Özel temalarda tema seçimi arayüzü ve birincil renk önizlemesi iyileştirildi [Bart Uliasz]\n- Toplu geri alma işlemleri sırasında Uygulama Yanıt Vermiyor sorunları düzeltildi [Bart Uliasz]\n- Performans optimizasyonları [Bart Uliasz]\n- Çeviri güncellemeleri [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku 5'in devamı olan Open Sudoku: Community Edition'ın ilk sürümü\n- Android, iPhone ve iPad için\n- Bulmacalarınızı ve ilerlemenizi önceki uygulamadan taşımak için orada "Tüm klasörleri dışa aktar" seçeneğini kullanın ve dosyayı burada içe aktarın\n- Reklam, hesap ve izleme yok</string>
     <string name="puzzle_value_suid">SUID (Sudoku Benzersiz Kimliği)</string>
     <string name="rating_stop_after_n_steps">Değerlendirme işlemi %1$s adımdan sonra durduruldu!</string>
     <string name="rating_puzzle_level">Seviye ➠ %1$s</string>
@@ -384,10 +383,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Zorunlu hamle ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Zorunlu hamleler ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ İmkânsız hücre ➠ %1$s hücresinde geçerli aday yok</string>
-    <string name="changes_in_v4_9_0">- Deneysel Bulmaca Tarama özelliğinde iyileştirmeler (dikey tarama desteği, yeni 'Düzenle' düğmesi, OCR motoru FOSS uyumlu TensorFlow Lite'a taşındı) [Bart Uliasz]\n- Yeni 'hatalarla' ve 'ipuçlarıyla' filtre seçenekleri [Bart Uliasz]\n- Özel temalar için birincil renk seçimi iyileştirildi [Bart Uliasz]\n- Tüm ana ekranlarda tam kenardan kenara destek [Bart Uliasz]\n- targetSdk 37'ye güncellendi [Bart Uliasz]\n- Çeviri güncellemeleri [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- 16 KB sayfa boyutunu destekleyen cihazlardaki çökme düzeltildi [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Bulmaca değerlendirmesi ve strateji kaydında iyileştirmeler [Rainer Popella]\n- Çeviri güncellemeleri [RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Yeni "İpucu" stratejileri: SDC (Sue de Coq) Tip 1 ve Tip 2 [Rainer Popella]\n- Yeni 'Bulmacaları değerlendirmeye göre sırala' özelliği [Rainer Popella]\n- Çeviri güncellemeleri [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="browse_puzzles">Bulmacalara Göz At</string>
     <string name="browse_puzzles_subtitle">Bulmaca klasörlerinize göz atın ve yönetin</string>
     <string name="resume_puzzle_subtitle">Son bulmacanıza devam edin</string>
@@ -506,7 +501,7 @@
     <string name="community_puzzle_sources">Topluluk Bulmaca Kaynakları</string>
     <string name="enter_a_name_for_this_puzzle_collection">Bu bulmaca koleksiyonu için bir ad girin:</string>
     <string name="e_g_expert">ör. Uzman</string>
-    <string name="opensudoku_official_website">OpenSudoku Resmî Web Sitesi</string>
+    <string name="opensudoku_official_website">OpenSudokuCE Resmî Web Sitesi</string>
     <string name="download_puzzles_or_generate_custom_boards">Bulmaca indirin veya özel tahtalar oluşturun</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Binlerce değerlendirilmiş bulmaca (kolaydan şeytani zora)</string>
@@ -779,13 +774,12 @@
     <string name="about_feature_more">…ve çok daha fazlası.</string>
     <string name="select_light_theme">Aydınlık Temayı Seçin</string>
     <string name="select_dark_theme">Koyu Temayı Seçin</string>
-    <string name="theme_classic_opensudoku">Klasik (OpenSudoku)</string>
+    <string name="theme_classic">Klasik</string>
     <string name="theme_amoled_pure_black">AMOLED (Saf Siyah)</string>
     <string name="theme_paper_dark">Koyu Kâğıt</string>
     <string name="theme_graph_paper_dark">Koyu Grafik Kâğıdı</string>
     <string name="theme_high_contrast_dark">Koyu Yüksek Kontrast</string>
     <string name="highlight_wrong_values_conflicts">Çakışmalar</string>
-    <string name="changes_in_v5_0_7">- Compose Multiplatform ile tam yerel iOS platform desteği [Bart Uliasz]\n- Android ve iOS'un ortak bir Kotlin Multiplatform (KMP) çekirdeğine mimari geçişi [Bart Uliasz]\n- Otomatik şema geçişli SQLDelight tabanlı birleşik SQLite veritabanı motoru [Bart Uliasz]\n- Bağlantı görselleştirmeli yeni "Dinamik Zorlama Zinciri" yedek ipucu stratejisi [Bart Uliasz]\n- İçe aktarma başına strateji seçimi ve zorluk değerlendirmeleriyle geliştirilmiş bulmaca içe ve dışa aktarma [Bart Uliasz, Rainer Popella]\n- Arayüz/kullanıcı deneyimi iyileştirmeleri: kare tuş takımı düzeni, yatay başlık ekranı düzeni ve geri gezinmede oyun durumunun korunması [Bart Uliasz]\n- Hücrelere dokunurken isteğe bağlı güvenlik bölgesi [Bart Uliasz]\n- Daha küçük kayıtlı oyunlar; daha hızlı listeler, içe ve dışa aktarma [Bart Uliasz]\n- Özelleştirilebilir bulmaca listesi, daha anlaşılır sıralama ve filtreler ve tuş takımında kalan rakam sayıları [Bart Uliasz]\n- Tuş takımı etkileşimleri, büyük klasörlerin akışlı dışa aktarımı, bellek iyileştirmeleri ve kararlılık düzeltmeleri [Bart Uliasz]\n- Çok sayıda hata düzeltmesi [Bart Uliasz]\n- Çeviri güncellemeleri [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Yalnızca aynı satır, sütun veya kutuda bir rakamı tekrarlayan değerler</string>
     <string name="tutorial_explore_features">Keşfedilecek daha pek çok özellik var ve oyunun büyük bölümünü Seçenekler'den zevkinize göre ayarlayabilirsiniz. İyi keşifler!</string>
     <string name="tutorial_hint_button">Takıldınız mı? Bir sonraki adımda hangi çözüm tekniğinin kullanılabileceğine dair öneri almak için İpucu düğmesine dokunun.</string>

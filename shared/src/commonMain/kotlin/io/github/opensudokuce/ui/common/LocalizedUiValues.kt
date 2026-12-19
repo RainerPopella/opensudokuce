@@ -26,7 +26,7 @@ import opensudoku.shared.generated.resources.import_strategy_sync_name
 import opensudoku.shared.generated.resources.input_mode_control_panel_short
 import opensudoku.shared.generated.resources.input_mode_insert_on_tap_short
 import opensudoku.shared.generated.resources.input_mode_popup_dial_short
-import opensudoku.shared.generated.resources.theme_classic_opensudoku
+import opensudoku.shared.generated.resources.theme_classic
 import opensudoku.shared.generated.resources.theme_latte
 import opensudoku.shared.generated.resources.theme_sunrise
 import opensudoku.shared.generated.resources.theme_crystal
@@ -84,7 +84,7 @@ fun localizedInputMethodShortName(mode: InputMethodMode): String = when (mode) {
 
 @Composable
 fun localizedThemeName(code: String, fallback: String): String = when (code) {
-    "opensudoku" -> stringResource(Res.string.theme_classic_opensudoku)
+    "opensudoku" -> stringResource(Res.string.theme_classic)
     "latte" -> stringResource(Res.string.theme_latte)
     "sunrise" -> stringResource(Res.string.theme_sunrise)
     "crystal" -> stringResource(Res.string.theme_crystal)

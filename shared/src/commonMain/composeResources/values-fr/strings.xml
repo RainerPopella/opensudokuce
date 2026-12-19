@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="current_developers_label">Développeurs actuels de Open Sudoku (depuis la v.4)</string>
+    <string name="current_developers_label">Développeurs actuels de Open Sudoku</string>
     <string name="old_developers_label">Anciens développeurs</string>
     <string name="localization_contributors_label">Contributeurs localisation</string>
     <string name="close">Fermer</string>
@@ -381,12 +381,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Coup forcé ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Coups forcés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cellule impossible ➠ %1$s n'a aucun candidat valide</string>
-    <string name="changes_in_v4_9_0">- Améliorations de la fonctionnalité expérimentale de scan de grille (scan en mode portrait, nouveau bouton « Éditer », moteur OCR migré vers TensorFlow Lite compatible FOSS) [Bart Uliasz]\n- Nouvelles options de filtre « avec erreurs » et « avec indices » [Bart Uliasz]\n- Amélioration du choix de la couleur principale des thèmes personnalisés [Bart Uliasz]\n- Prise en charge complète de l'affichage bord à bord sur tous les écrans principaux [Bart Uliasz]\n- targetSdk mis à jour vers 37 [Bart Uliasz]\n- Mises à jour des traductions [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Correction d'un plantage sur les appareils compatibles avec les pages mémoire de 16 Ko [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Améliorations de l'évaluation des grilles et de l'enregistrement des stratégies [Rainer Popella]\n- Mises à jour des traductions [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Mise à jour de l'affichage bord à bord pour les exigences de la Play Console [Bart Uliasz]\n- Mises à jour des traductions [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Nouvelles stratégies d'« Indice » : SDC (Sue de Coq) Type 1 et Type 2 [Rainer Popella]\n- Nouvelle fonction « Trier les grilles par évaluation » [Rainer Popella]\n- Mises à jour des traductions [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Nouvelle fonction « Valider les notes » pour surligner les notes manifestement invalides [Bart Uliasz]\n- Correction de plusieurs problèmes d'affichage en mode paysage (grille et clavier) [Bart Uliasz]\n- Meilleure conformité à l'affichage bord à bord et correction des chevauchements de l'interface [Bart Uliasz]\n- Amélioration de l'interface de choix du thème et de l'aperçu de la couleur principale des thèmes personnalisés [Bart Uliasz]\n- Correction des blocages de l'application lors des annulations en série [Bart Uliasz]\n- Optimisations des performances [Bart Uliasz]\n- Mises à jour des traductions [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Première version d'Open Sudoku: Community Edition, qui prend la suite d'Open Sudoku 5\n- Pour Android, iPhone et iPad\n- Pour récupérer vos grilles et votre progression depuis l'ancienne application, utilisez-y « Exporter tous les dossiers », puis importez le fichier ici\n- Sans publicité, sans compte et sans pistage</string>
     <string name="cell_coloring">Coloriage des cellules</string>
     <string name="reset">Réinitialiser</string>
     <string name="browse_puzzles">Parcourir les grilles</string>
@@ -510,7 +505,7 @@
     <string name="community_puzzle_sources">Sources de grilles de la communauté</string>
     <string name="enter_a_name_for_this_puzzle_collection">Saisissez un nom pour cette collection de grilles :</string>
     <string name="e_g_expert">ex. Expert</string>
-    <string name="opensudoku_official_website">Site officiel d'OpenSudoku</string>
+    <string name="opensudoku_official_website">Site officiel d'OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Télécharger des grilles ou générer des grilles personnalisées</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Des milliers de grilles évaluées (de Facile à Diabolique)</string>
@@ -788,13 +783,12 @@
     <string name="about_feature_more">…et bien plus encore.</string>
     <string name="select_light_theme">Choisir le thème clair</string>
     <string name="select_dark_theme">Choisir le thème sombre</string>
-    <string name="theme_classic_opensudoku">Classique (OpenSudoku)</string>
+    <string name="theme_classic">Classique</string>
     <string name="theme_amoled_pure_black">AMOLED (noir pur)</string>
     <string name="theme_paper_dark">Papier sombre</string>
     <string name="theme_graph_paper_dark">Papier quadrillé sombre</string>
     <string name="theme_high_contrast_dark">Contraste élevé sombre</string>
     <string name="highlight_wrong_values_conflicts">Conflits</string>
-    <string name="changes_in_v5_0_7">- Prise en charge native complète de la plateforme iOS avec Compose Multiplatform [Bart Uliasz]\n- Migration de l'architecture Android et iOS vers un noyau Kotlin Multiplatform (KMP) partagé [Bart Uliasz]\n- Moteur de base de données SQLite unifié avec SQLDelight et migration automatique du schéma [Bart Uliasz]\n- Nouvelle stratégie d'indice de secours « Chaîne de forçage dynamique » avec visualisation des liens [Bart Uliasz]\n- Import &amp; export de grilles améliorés, avec choix de la stratégie à chaque import et évaluation de la difficulté [Bart Uliasz, Rainer Popella]\n- Améliorations de l'interface : clavier à touches carrées, écran d'accueil en mode paysage et conservation de la partie lors de la navigation [Bart Uliasz]\n- Zone de sécurité facultative pour toucher les cases [Bart Uliasz]\n- Parties enregistrées plus légères ; listes, import et export plus rapides [Bart Uliasz]\n- Liste de grilles personnalisable, tri et filtres plus clairs, et nombre de chiffres restants sur le clavier [Bart Uliasz]\n- Interactions avec le clavier, export en flux des grands dossiers, optimisations de la mémoire et corrections de stabilité [Bart Uliasz]\n- Nombreuses corrections de bogues [Bart Uliasz]\n- Mises à jour des traductions [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Uniquement les valeurs qui répètent un chiffre dans la même ligne, colonne ou bloc</string>
     <string name="tutorial_explore_features">Il reste encore de nombreuses fonctionnalités à découvrir, et une grande partie du jeu peut être ajustée à votre goût dans les Paramètres. Bonne exploration !</string>
     <string name="tutorial_hint_button">Bloqué ? Appuyez sur le bouton Indice pour savoir quelle technique de résolution permet de faire l'étape suivante.</string>

@@ -363,12 +363,7 @@
     <string name="challenge">挑戰</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
-    <string name="changes_in_v4_9_0">- 改善實驗性的謎題掃描功能（支援直向掃描、新的「編輯」按鈕、OCR 引擎改用相容自由開源軟體的 TensorFlow Lite）[Bart Uliasz]\n- 新的「包含錯誤」與「包含提示」過濾選項 [Bart Uliasz]\n- 改善自訂佈景主題的主色選擇 [Bart Uliasz]\n- 所有主要畫面完整支援全螢幕（edge-to-edge）顯示 [Bart Uliasz]\n- targetSdk 更新為 37 [Bart Uliasz]\n- 翻譯更新 [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- 修正在支援 16 KB 分頁大小的裝置上當機的問題 [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- 改善謎題評級與策略儲存 [Rainer Popella]\n- 翻譯更新 [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- 為符合 Play Console 要求更新全螢幕（edge-to-edge）版面 [Bart Uliasz]\n- 翻譯更新 [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- 新的「提示」策略：SDC（Sue de Coq）類型 1 和類型 2 [Rainer Popella]\n- 新的「依評級排序謎題」功能 [Rainer Popella]\n- 翻譯更新 [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- 新的「驗證鉛筆標記」功能，可突顯明顯無效的標記 [Bart Uliasz]\n- 修正多個橫向顯示問題（盤面與數字鍵盤）[Bart Uliasz]\n- 改善全螢幕（edge-to-edge）相容性並修正介面重疊 [Bart Uliasz]\n- 改善佈景主題選擇介面及自訂佈景主題的主色預覽 [Bart Uliasz]\n- 修正批次復原時應用程式沒有回應的問題 [Bart Uliasz]\n- 效能最佳化 [Bart Uliasz]\n- 翻譯更新 [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition 的首個版本，延續自 Open Sudoku 5\n- 支援 Android、iPhone 和 iPad\n- 若要從舊應用程式帶來謎題和進度，請在舊應用程式中使用「匯出所有資料夾」，然後在此匯入檔案\n- 無廣告、無帳號、無追蹤</string>
     <string name="full_change_log">先前版本的完整變更記錄可在線上的 CHANGELOG.md 檔案中查看：</string>
     <string name="play_random_puzzle">遊玩隨機謎題</string>
     <string name="save_logs">儲存記錄</string>
@@ -490,7 +485,7 @@
     <string name="community_puzzle_sources">社群謎題來源</string>
     <string name="enter_a_name_for_this_puzzle_collection">輸入此謎題資料夾的名稱：</string>
     <string name="e_g_expert">例如：專家</string>
-    <string name="opensudoku_official_website">OpenSudoku 官方網站</string>
+    <string name="opensudoku_official_website">OpenSudokuCE 官方網站</string>
     <string name="download_puzzles_or_generate_custom_boards">下載謎題或產生自訂盤面</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">數千個已評級的謎題（從簡單到極難）</string>
@@ -763,13 +758,12 @@
     <string name="about_feature_more">…還有更多。</string>
     <string name="select_light_theme">選擇淺色佈景主題</string>
     <string name="select_dark_theme">選擇深色佈景主題</string>
-    <string name="theme_classic_opensudoku">經典 (OpenSudoku)</string>
+    <string name="theme_classic">經典</string>
     <string name="theme_amoled_pure_black">AMOLED（純黑）</string>
     <string name="theme_paper_dark">深色紙</string>
     <string name="theme_graph_paper_dark">深色方格紙</string>
     <string name="theme_high_contrast_dark">深色高對比</string>
     <string name="highlight_wrong_values_conflicts">衝突</string>
-    <string name="changes_in_v5_0_7">- 透過 Compose Multiplatform 完整原生支援 iOS 平台 [Bart Uliasz]\n- Android 與 iOS 架構遷移至共用的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用 SQLDelight 統一 SQLite 資料庫引擎，並自動遷移資料結構 [Bart Uliasz]\n- 新的「動態強制鏈」備用提示策略，附連結視覺化 [Bart Uliasz]\n- 強化謎題匯入與匯出，可為每次匯入選擇策略並支援難度評級 [Bart Uliasz, Rainer Popella]\n- 使用者介面/體驗改進：正方形數字鍵盤版面、橫向標題畫面版面，以及在返回堆疊中保留遊戲進度 [Bart Uliasz]\n- 可選的儲存格點按安全區 [Bart Uliasz]\n- 已儲存的遊戲更小；清單、匯入與匯出更快 [Bart Uliasz]\n- 可自訂的謎題清單、更清楚的排序與篩選，以及數字鍵盤上的剩餘數字計數 [Bart Uliasz]\n- 鍵盤互動、大型資料夾串流匯出、記憶體最佳化與穩定性修正 [Bart Uliasz]\n- 大量錯誤修正 [Bart Uliasz]\n- 翻譯更新 [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">僅限在同一列、行或九宮格中重複數字的值</string>
     <string name="tutorial_explore_features">還有更多功能等你探索，遊戲的許多部分都能在設定中依你的喜好調整。祝你玩得開心！</string>
     <string name="tutorial_hint_button">卡關了嗎？點按提示按鈕，取得下一步可使用哪種解題技巧的建議。</string>

@@ -134,7 +134,7 @@
     <string name="challenge">அறைகூவல்</string>
     <string name="home_page_label">முகப்பு பக்கம்</string>
     <string name="homepage_introduction">மேலும் தகவல்களை (சிந்தனைகள் மற்றும் சிக்கல்களை எவ்வாறு புகாரளிப்பது என்பது உட்பட) திட்டத்தின் முகப்பு பக்கத்தில் காணலாம்:</string>
-    <string name="current_developers_label">திறந்த சுடோகு ஆசிரியர் (ப.4 முதல்)</string>
+    <string name="current_developers_label">திறந்த சுடோகு ஆசிரியர்</string>
     <string name="solved">தீர்க்கப்பட்டது</string>
     <string name="app_name">திறந்த சுடோகு</string>
     <string name="close">மூடு</string>
@@ -336,7 +336,7 @@
     <string name="with_hints_2">குறிப்புகளுடன்</string>
     <string name="with_mistakes_2">தவறுகளுடன்</string>
     <string name="highlight_wrong_values_conflicts">முரண்பாடுகள்</string>
-    <string name="changes_in_v5_0_7">- Compose Multiplatform உடன் முழு நேட்டிவ் iOS இயங்குதள ஆதரவு [Bart Uliasz]\n- Android மற்றும் iOS-ஐ பகிரப்பட்ட Kotlin Multiplatform (KMP) மையத்திற்கு மாற்றும் கட்டமைப்பு இடமாற்றம் [Bart Uliasz]\n- தானியங்கி திட்ட இடமாற்றத்துடன் SQLDelight பயன்படுத்தும் ஒருங்கிணைந்த SQLite தரவுத்தள இயந்திரம் [Bart Uliasz]\n- இணைப்புக் காட்சிப்படுத்தலுடன் புதிய "Dynamic Forcing Chain" மாற்றுக் குறிப்பு உத்தி [Bart Uliasz]\n- ஒவ்வொரு இறக்குமதிக்கும் உத்தித் தேர்வு மற்றும் கடினத்தன்மை மதிப்பீடுகளுடன் மேம்படுத்தப்பட்ட புதிர் இறக்குமதி &amp; ஏற்றுமதி [Bart Uliasz, Rainer Popella]\n- UI/UX மேம்பாடுகள்: சதுர விசைப்பலகை அமைப்பு, கிடைமட்ட தலைப்புத் திரை அமைப்பு, பின்செல்லும்போது விளையாட்டு நிலை தக்கவைப்பு [Bart Uliasz]\n- கட்டங்களைத் தட்டும்போது விருப்பப் பாதுகாப்பு மண்டலம் [Bart Uliasz]\n- சிறிய சேமித்த விளையாட்டுகள்; வேகமான பட்டியல்கள், இறக்குமதி, ஏற்றுமதி [Bart Uliasz]\n- தனிப்பயனாக்கக்கூடிய புதிர் பட்டியல், தெளிவான வரிசைப்படுத்தல் மற்றும் வடிப்பான்கள், விசைப்பலகையில் மீதமுள்ள இலக்கங்களின் எண்ணிக்கை [Bart Uliasz]\n- விசைப்பலகை இடைவினைகள், பெரிய கோப்புறைகளின் தொடர் ஏற்றுமதி, நினைவக மேம்படுத்தல்கள் மற்றும் நிலைத்தன்மைத் திருத்தங்கள் [Bart Uliasz]\n- பல பிழைத் திருத்தங்கள் [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku 5-இன் தொடர்ச்சியான Open Sudoku: Community Edition-இன் முதல் பதிப்பு\n- Android, iPhone, iPad ஆகியவற்றுக்கு\n- முந்தைய செயலியிலிருந்து புதிர்களையும் முன்னேற்றத்தையும் கொண்டுவர, அதில் "அனைத்து கோப்புறைகளையும் ஏற்றுமதி செய்" என்பதைப் பயன்படுத்தி, கோப்பை இங்கே இறக்குமதி செய்யவும்\n- விளம்பரங்கள், கணக்குகள், கண்காணிப்பு எதுவும் இல்லை</string>
     <string name="highlight_wrong_values_conflicts_summary">ஒரே வரிசை, நெடுவரிசை அல்லது பெட்டியில் ஓர் இலக்கத்தை மீண்டும் கொண்ட மதிப்புகள் மட்டும்</string>
     <string name="tutorial_explore_features">கண்டறிய இன்னும் பல அம்சங்கள் உள்ளன, மேலும் விளையாட்டின் பெரும்பகுதியை அமைப்புகளில் உங்கள் விருப்பப்படி மாற்றலாம். மகிழ்ச்சியாக ஆராயுங்கள்!</string>
     <string name="tutorial_hint_button">சிக்கிக்கொண்டீர்களா? அடுத்த படிக்கு எந்தத் தீர்வு நுட்பத்தைப் பயன்படுத்தலாம் என்ற ஆலோசனையைப் பெற குறிப்பு பொத்தானைத் தட்டவும்.</string>
@@ -390,12 +390,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ கட்டாய நகர்வு ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ கட்டாய நகர்வுகள் ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ சாத்தியமற்ற அறை ➠ %1$s இல் செல்லுபடியாகும் வேட்பாளர்கள் இல்லை</string>
-    <string name="changes_in_v4_9_0">- சோதனை புதிர் வருடல் அம்ச மேம்பாடுகள் (நீள்வாக்கு வருடல் ஆதரவு, புதிய 'திருத்து' பொத்தான், OCR இயந்திரம் FOSS-இணக்கமான TensorFlow Lite-க்கு மாற்றப்பட்டது) [Bart Uliasz]\n- புதிய 'தவறுகளுடன்' மற்றும் 'குறிப்புகளுடன்' வடிகட்டி விருப்பங்கள் [Bart Uliasz]\n- தனிப்பயன் கருப்பொருள்களுக்கான மேம்படுத்தப்பட்ட முதன்மை வண்ணத் தேர்வு [Bart Uliasz]\n- அனைத்து முக்கியத் திரைகளுக்கும் முழு விளிம்பு-முதல்-விளிம்பு ஆதரவு [Bart Uliasz]\n- targetSdk 37-க்குப் புதுப்பிக்கப்பட்டது [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- 16 KB பக்க அளவு இணக்கமான சாதனங்களில் ஏற்பட்ட செயலிழப்பு சரிசெய்யப்பட்டது [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- புதிர் மதிப்பீடு மற்றும் உத்தி சேமிப்பில் மேம்பாடுகள் [Rainer Popella]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Play Console தேவைகளுக்கான விளிம்பு-முதல்-விளிம்பு தளவமைப்புப் புதுப்பிப்புகள் [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- புதிய "குறிப்பு" உத்திகள்: SDC (Sue de Coq) வகை 1 மற்றும் வகை 2 [Rainer Popella]\n- புதிய 'மதிப்பீட்டின்படி புதிர்களை வரிசைப்படுத்து' அம்சம் [Rainer Popella]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- தெளிவாகத் தவறான குறிப்புகளை முன்னிலைப்படுத்தும் புதிய 'எழுதுகோல் குறிப்புகளைச் சரிபார்' அம்சம் [Bart Uliasz]\n- கிடைமட்ட நிலையில் பல தெரிவுநிலைச் சிக்கல்கள் சரிசெய்யப்பட்டன (பலகை மற்றும் விசைப்பலகை) [Bart Uliasz]\n- விளிம்பு-முதல்-விளிம்பு இணக்கம் மேம்படுத்தப்பட்டு UI மேற்பொருந்தல்கள் சரிசெய்யப்பட்டன [Bart Uliasz]\n- தனிப்பயன் கருப்பொருள்களில் கருப்பொருள் தேர்வு UI மற்றும் முதன்மை வண்ண முன்னோட்டம் மேம்படுத்தப்பட்டன [Bart Uliasz]\n- தொகுப்பு செயல்தவிர்ப்புகளின்போது ஏற்பட்ட "பயன்பாடு பதிலளிக்கவில்லை" சிக்கல்கள் சரிசெய்யப்பட்டன [Bart Uliasz]\n- செயல்திறன் மேம்படுத்தல்கள் [Bart Uliasz]\n- மொழிபெயர்ப்பு புதுப்பிப்புகள் [Bart Uliasz, Michalis, hamburger2048]</string>
     <string name="cell_coloring">அறை வண்ணமிடல்</string>
     <string name="reset">மீட்டமை</string>
     <string name="browse_puzzles">புதிர்களை உலாவு</string>
@@ -516,7 +510,7 @@
     <string name="community_puzzle_sources">சமூகப் புதிர் மூலங்கள்</string>
     <string name="enter_a_name_for_this_puzzle_collection">இந்தப் புதிர்த் தொகுப்புக்கு ஒரு பெயரை உள்ளிடவும்:</string>
     <string name="e_g_expert">எ.கா. நிபுணர்</string>
-    <string name="opensudoku_official_website">OpenSudoku அதிகாரப்பூர்வ இணையதளம்</string>
+    <string name="opensudoku_official_website">OpenSudokuCE அதிகாரப்பூர்வ இணையதளம்</string>
     <string name="download_puzzles_or_generate_custom_boards">புதிர்களைப் பதிவிறக்கவும் அல்லது தனிப்பயன் பலகைகளை உருவாக்கவும்</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange புதிர் வங்கி</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">மதிப்பிடப்பட்ட ஆயிரக்கணக்கான புதிர்கள் (எளிதானது முதல் மிகக் கடினமானது வரை)</string>
@@ -789,7 +783,7 @@
     <string name="about_feature_more">…மேலும் பல.</string>
     <string name="select_light_theme">ஒளிக் கருப்பொருளைத் தேர்ந்தெடு</string>
     <string name="select_dark_theme">இருள் கருப்பொருளைத் தேர்ந்தெடு</string>
-    <string name="theme_classic_opensudoku">பாரம்பரியம் (OpenSudoku)</string>
+    <string name="theme_classic">பாரம்பரியம்</string>
     <string name="theme_amoled_pure_black">AMOLED (முழுக் கருப்பு)</string>
     <string name="theme_paper_dark">காகித இருள்</string>
     <string name="theme_graph_paper_dark">வரைபட காகித இருள்</string>

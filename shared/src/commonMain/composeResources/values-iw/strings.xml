@@ -3,7 +3,7 @@
     <string name="app_name">Open Sudoku</string>
     <string name="edit">עריכה</string>
     <string name="homepage_introduction">מידע נוסף (כולל איך לדווח על רעיונות ותקלות) זמין בדף הבית של הפרויקט:</string>
-    <string name="current_developers_label">מחבר Open Sudoku (מגרסה 4)</string>
+    <string name="current_developers_label">מחבר Open Sudoku</string>
     <string name="old_developers_label">מחברים קודמים</string>
     <string name="localization_contributors_label">תורמי תרגום</string>
     <string name="close">סגירה</string>
@@ -326,12 +326,7 @@
     <string name="challenge">אתגר</string>
     <string name="home_page_label">דף הבית</string>
     <string name="short_app_description">Open Sudoku הוא משחק סודוקו בקוד פתוח.</string>
-    <string name="changes_in_v4_9_0">- שיפורים בתכונה הניסיונית של סריקת חידות (תמיכה בסריקה לאורך, כפתור 'עריכה' חדש, מנוע ה־OCR הועבר ל־TensorFlow Lite התואם לתוכנה חופשית) [Bart Uliasz]\n- אפשרויות סינון חדשות 'עם טעויות' ו'עם רמזים' [Bart Uliasz]\n- שיפור בבחירת הצבע הראשי בערכות נושא מותאמות אישית [Bart Uliasz]\n- תמיכה מלאה בתצוגה מקצה לקצה בכל המסכים העיקריים [Bart Uliasz]\n- עדכון targetSdk ל־37 [Bart Uliasz]\n- עדכוני תרגומים [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- תוקנה קריסה במכשירים התומכים בגודל דף של 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- שיפורים בדירוג החידות ובשמירת האסטרטגיות [Rainer Popella]\n- עדכוני תרגומים [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- עדכוני פריסה מקצה לקצה בהתאם לדרישות Play Console [Bart Uliasz]\n- עדכוני תרגומים [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- אסטרטגיות "רמז" חדשות: SDC (Sue de Coq) סוג 1 וסוג 2 [Rainer Popella]\n- תכונה חדשה 'מיון חידות לפי דירוג' [Rainer Popella]\n- עדכוני תרגומים [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- תכונה חדשה 'אימות סימוני עיפרון' להדגשת סימונים שגויים בבירור [Bart Uliasz]\n- תוקנו כמה בעיות תצוגה במצב לרוחב (לוח ולוח מקשים) [Bart Uliasz]\n- שיפור התאימות לתצוגה מקצה לקצה ותיקון חפיפות בממשק [Bart Uliasz]\n- שיפור ממשק בחירת ערכת הנושא ותצוגה מקדימה של הצבע הראשי בערכות מותאמות אישית [Bart Uliasz]\n- תוקנו בעיות של אפליקציה שאינה מגיבה בזמן ביטול פעולות רבות [Bart Uliasz]\n- שיפורי ביצועים [Bart Uliasz]\n- עדכוני תרגומים [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- הגרסה הראשונה של Open Sudoku: Community Edition, ההמשך של Open Sudoku 5\n- ל-Android, ל-iPhone ול-iPad\n- כדי להעביר את החידות וההתקדמות מהיישום הקודם, השתמשו שם ב"ייצוא כל התיקיות" וייבאו את הקובץ כאן\n- ללא פרסומות, ללא חשבונות וללא מעקב</string>
     <string name="full_change_log">יומן השינויים המלא של הגרסאות הקודמות זמין ברשת בקובץ CHANGELOG.md:</string>
     <string name="play_random_puzzle">משחק בחידה אקראית</string>
     <string name="save_logs">שמירת יומנים</string>
@@ -462,7 +457,7 @@
     <string name="community_puzzle_sources">מקורות חידות מהקהילה</string>
     <string name="enter_a_name_for_this_puzzle_collection">שם לאוסף החידות הזה:</string>
     <string name="e_g_expert">לדוגמה: מומחה</string>
-    <string name="opensudoku_official_website">האתר הרשמי של OpenSudoku</string>
+    <string name="opensudoku_official_website">האתר הרשמי של OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">הורדת חידות או יצירת לוחות מותאמים אישית</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">אלפי חידות מדורגות (מקל ועד קשה במיוחד)</string>
@@ -774,13 +769,12 @@
     <string name="about_feature_more">…ועוד הרבה.</string>
     <string name="select_light_theme">בחירת ערכת נושא בהירה</string>
     <string name="select_dark_theme">בחירת ערכת נושא כהה</string>
-    <string name="theme_classic_opensudoku">קלאסית (OpenSudoku)</string>
+    <string name="theme_classic">קלאסית</string>
     <string name="theme_amoled_pure_black">AMOLED (שחור מוחלט)</string>
     <string name="theme_paper_dark">נייר כהה</string>
     <string name="theme_graph_paper_dark">נייר משבצות כהה</string>
     <string name="theme_high_contrast_dark">ניגודיות גבוהה כהה</string>
     <string name="highlight_wrong_values_conflicts">התנגשויות</string>
-    <string name="changes_in_v5_0_7">- תמיכה מלאה ומקורית בפלטפורמת iOS בעזרת Compose Multiplatform [Bart Uliasz]\n- מעבר ארכיטקטוני של Android ו־iOS לליבה משותפת של Kotlin Multiplatform (KMP) [Bart Uliasz]\n- מנוע מסד נתונים SQLite אחיד בעזרת SQLDelight עם הסבת סכמה אוטומטית [Bart Uliasz]\n- אסטרטגיית רמז גיבוי חדשה &quot;שרשרת כפייה דינמית&quot; עם הצגת הקישורים [Bart Uliasz]\n- ייבוא וייצוא חידות משופרים, עם בחירת אסטרטגיה לכל ייבוא ודירוגי קושי [Bart Uliasz, Rainer Popella]\n- שיפורי ממשק וחוויית משתמש: לוח מקשים בפריסה ריבועית, פריסת מסך פתיחה לרוחב, ושמירת המשחק במחסנית הניווט [Bart Uliasz]\n- אזור בטוח אופציונלי להקשה על תאים [Bart Uliasz]\n- משחקים שמורים קטנים יותר; רשימות, ייבוא וייצוא מהירים יותר [Bart Uliasz]\n- רשימת חידות הניתנת להתאמה, מיון ומסננים ברורים יותר ומספר הספרות שנותרו על לוח המקשים [Bart Uliasz]\n- אינטראקציות בלוח המקשים, ייצוא זורם של תיקיות גדולות, אופטימיזציות זיכרון ותיקוני יציבות [Bart Uliasz]\n- תיקוני באגים רבים [Bart Uliasz]\n- עדכוני תרגומים [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">רק ערכים שחוזרים על ספרה באותה שורה, עמודה או ריבוע</string>
     <string name="tutorial_explore_features">יש עוד תכונות רבות לגלות, ואת רוב המשחק אפשר להתאים לטעמך בהגדרות. גילוי מהנה!</string>
     <string name="tutorial_hint_button">נתקעתם? הקישו על כפתור הרמז כדי לקבל עצה באיזו טכניקת פתרון אפשר להשתמש לצעד הבא.</string>

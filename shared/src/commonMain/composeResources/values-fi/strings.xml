@@ -17,7 +17,7 @@
     <string name="unknown_export_error">Tuntematon virhe pulmia vietäessä</string>
     <string name="unknown_import_error">Tuntematon virhe pulmia tuodessa. Tuonti keskeytettiin.</string>
     <string name="undo_to_checkpoint_confirm">Haluatko varmasti kumota kaikki viimeisimmän paluupisteen jälkeiset toimet?</string>
-    <string name="current_developers_label">Avoimen Sudokun tekijä (alkaen v.4)</string>
+    <string name="current_developers_label">Avoimen Sudokun tekijä</string>
     <string name="old_developers_label">Aiemmat tekijät</string>
     <string name="close">Sulje</string>
     <string name="clear">Tyhjennä</string>
@@ -377,12 +377,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Pakotettu siirto ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Pakotetut siirrot ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Mahdoton solu ➠ solulla %1$s ei ole kelvollisia kandidaatteja</string>
-    <string name="changes_in_v4_9_0">- Kokeellisen pulman skannauksen parannuksia (pystysuuntaisen skannauksen tuki, uusi 'Muokkaa'-painike, OCR-moottori siirretty FOSS-yhteensopivaan TensorFlow Liteen) [Bart Uliasz]\n- Uudet suodatinvalinnat 'virheiden kanssa' ja 'vinkkien kanssa' [Bart Uliasz]\n- Parannettu ensisijaisen värin valinta mukautetuissa teemoissa [Bart Uliasz]\n- Täysi reunasta reunaan -tuki kaikissa päänäytöissä [Bart Uliasz]\n- targetSdk päivitetty versioon 37 [Bart Uliasz]\n- Käännösten päivityksiä [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Korjattu kaatuminen laitteilla, jotka käyttävät 16 kt:n sivukokoa [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Parannuksia pulmien vaikeusarvioon ja strategioiden tallennukseen [Rainer Popella]\n- Käännösten päivityksiä [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Reunasta reunaan -asettelun päivityksiä Play Consolen vaatimusten mukaisesti [Bart Uliasz]\n- Käännösten päivityksiä [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Uusia "Vinkki"-strategioita: SDC (Sue de Coq) tyypit 1 ja 2 [Rainer Popella]\n- Uusi 'Lajittele pulmat arvion mukaan' -toiminto [Rainer Popella]\n- Käännösten päivityksiä [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Uusi 'Tarkista apumerkinnät' -toiminto, joka korostaa selvästi virheelliset apumerkinnät [Bart Uliasz]\n- Korjattu useita näkyvyysongelmia vaakasuunnassa (lauta ja näppäimistö) [Bart Uliasz]\n- Parannettu reunasta reunaan -yhteensopivuutta ja korjattu käyttöliittymän päällekkäisyyksiä [Bart Uliasz]\n- Parannettu teeman valintaa ja ensisijaisen värin esikatselua mukautetuissa teemoissa [Bart Uliasz]\n- Korjattu sovelluksen jumittuminen useiden toimintojen kumoamisen aikana [Bart Uliasz]\n- Suorituskyvyn optimointeja [Bart Uliasz]\n- Käännösten päivityksiä [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku: Community Editionin ensimmäinen versio, joka jatkaa Open Sudoku 5:tä\n- Androidille, iPhonelle ja iPadille\n- Siirrä ristikot ja edistyminen aiemmasta sovelluksesta valitsemalla siellä ”Vie kaikki kansiot” ja tuomalla tiedosto tänne\n- Ei mainoksia, tilejä eikä seurantaa</string>
     <string name="cell_coloring">Solujen väritys</string>
     <string name="reset">Palauta</string>
     <string name="browse_puzzles">Selaa pulmia</string>
@@ -503,7 +498,7 @@
     <string name="community_puzzle_sources">Yhteisön pulmalähteet</string>
     <string name="enter_a_name_for_this_puzzle_collection">Anna nimi tälle pulmakokoelmalle:</string>
     <string name="e_g_expert">esim. Asiantuntija</string>
-    <string name="opensudoku_official_website">OpenSudokun virallinen verkkosivusto</string>
+    <string name="opensudoku_official_website">OpenSudokuCE:n virallinen verkkosivusto</string>
     <string name="download_puzzles_or_generate_custom_boards">Lataa pulmia tai luo omia lautoja</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tuhansia arvioituja pulmia (helpoista pirullisen vaikeisiin)</string>
@@ -778,13 +773,12 @@
     <string name="about_feature_more">…ja paljon muuta.</string>
     <string name="select_light_theme">Valitse vaalea teema</string>
     <string name="select_dark_theme">Valitse tumma teema</string>
-    <string name="theme_classic_opensudoku">Klassinen (OpenSudoku)</string>
+    <string name="theme_classic">Klassinen</string>
     <string name="theme_amoled_pure_black">AMOLED (puhdas musta)</string>
     <string name="theme_paper_dark">Tumma paperi</string>
     <string name="theme_graph_paper_dark">Tumma kaavapaperi</string>
     <string name="theme_high_contrast_dark">Tumma suuri kontrasti</string>
     <string name="highlight_wrong_values_conflicts">Ristiriidat</string>
-    <string name="changes_in_v5_0_7">- Täysi natiivi iOS-tuki Compose Multiplatformilla [Bart Uliasz]\n- Androidin ja iOS:n arkkitehtuuri siirretty yhteiseen Kotlin Multiplatform (KMP) -ytimeen [Bart Uliasz]\n- Yhtenäinen SQLite-tietokantamoottori SQLDelightilla ja automaattisella skeeman siirrolla [Bart Uliasz]\n- Uusi "Dynaaminen pakkoketju" -varavinkkistrategia linkkien visualisoinnilla [Bart Uliasz]\n- Parannettu pulmien tuonti ja vienti: tuontistrategian valinta jokaiselle tuonnille ja vaikeusarviot [Bart Uliasz, Rainer Popella]\n- Käyttöliittymän hienosäätöjä: neliön muotoinen näppäimistö, vaakasuuntainen aloitusnäyttö ja pelitilan säilyminen siirryttäessä takaisin [Bart Uliasz]\n- Valinnainen turva-alue ruutujen napautukseen [Bart Uliasz]\n- Pienemmät tallennetut pelit; nopeammat luettelot, tuonti ja vienti [Bart Uliasz]\n- Mukautettava ristikkoluettelo, selkeämpi järjestely ja suodattimet sekä jäljellä olevien numeroiden määrät näppäimistössä [Bart Uliasz]\n- Näppäimistön toiminnot, suurten kansioiden virtautettu vienti, muistioptimoinnit ja vakauskorjaukset [Bart Uliasz]\n- Lukuisia virhekorjauksia [Bart Uliasz]\n- Käännösten päivityksiä [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Vain arvot, jotka toistavat numeron samalla rivillä, pylväässä tai laatikossa</string>
     <string name="tutorial_explore_features">Löydettävää on vielä paljon, ja suurta osaa pelistä voi säätää mieleiseksi Asetuksissa. Hauskoja löytöretkiä!</string>
     <string name="tutorial_hint_button">Jumissa? Napauta Vinkki-painiketta saadaksesi neuvon siitä, millä ratkaisutekniikalla seuraavan siirron voi tehdä.</string>

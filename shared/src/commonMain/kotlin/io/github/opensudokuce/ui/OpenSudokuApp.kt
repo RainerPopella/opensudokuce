@@ -260,11 +260,9 @@ fun OpenSudokuApp(
         onExternalFileImported?.invoke()
     }
 
-    // Automatically show What's New on first run of a new app version
+    // Show What's New on the first start after an update
     LaunchedEffect(Unit) {
-        val currentVersion = OpenSudokuVersion.VERSION_NAME
-        if (settingsRepository?.shouldShowChangelog(currentVersion) == true) {
-            settingsRepository.markChangelogSeen(currentVersion)
+        if (settingsRepository?.recordVersion(OpenSudokuVersion.VERSION_NAME) == true) {
             showWhatsNewDialog = true
         }
     }

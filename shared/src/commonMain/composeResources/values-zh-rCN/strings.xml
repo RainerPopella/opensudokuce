@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">开源数独</string>
-    <string name="current_developers_label">Open Sudoku 作者 （自 v.4 起）</string>
+    <string name="current_developers_label">Open Sudoku 作者</string>
     <string name="old_developers_label">先前作者</string>
     <string name="localization_contributors_label">本地化贡献者</string>
     <string name="close">关闭</string>
@@ -309,8 +309,7 @@
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
-    <string name="changes_in_v4_9_0">- 改进实验性谜题扫描功能 (竖屏扫描支持， 新“编辑” 按钮，迁移 OCR 引擎到兼容 FOSS 的TensorFlow Lite) [Bart Uliasz]\n- 新的 '有错误' 和 '有提示' 筛选器选项 [Bart Uliasz]\n- 改进自定义主题的主颜色选择[Bart Uliasz]\n- 所有主要屏幕完整支持无边框设计[Bart Uliasz]\n- 更新 targetSdk 到 37 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_10_0">- 新增“验证铅笔记号”功能突出显示明显错误的记号 [Bart Uliasz]\n- 修复多处横屏可见性问题 （游戏板和数字键盘）[Bart Uliasz]\n- 改进无边框设计遵从和修复 UI 重叠 [Bart Uliasz]\n- 完善主题选择 UI 和自定义主题中的主色预览 [Bart Uliasz]\n- 修复批量撤销操作期间的应用未响应问题 [Bart Uliasz]\n- 性能优化 [Bart Uliasz]\n- 翻译更新 [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition 的首个版本，延续自 Open Sudoku 5\n- 支持 Android、iPhone 和 iPad\n- 要从旧应用带来谜题和进度，请在旧应用中使用“导出所有分类”，然后在此处导入文件\n- 无广告、无账户、无跟踪</string>
     <string name="hint_strategy_sue_de_coq">融合待定数组</string>
     <string name="hint_strategy_sue_de_coq_type_1">融合待定数组 - 类型1 (N4)</string>
     <string name="hint_strategy_sue_de_coq_type_2">融合待定数组 - 类型2 (N5)</string>
@@ -318,8 +317,6 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ 块单元格 ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ 子集单元格 ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ 额外候选 ➠ %1$s</string>
-    <string name="changes_in_v4_11_1">- 针对 Google Play 控制台要求的全面屏/边到边布局更新 [Bart Uliasz]\n- 翻译更新 [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- 新“提示”策略：融合待定数组类型1和类型2[Rainer Popella]\n- 新功能：按评分排列谜题顺序 [Rainer Popella]\n- 翻译更新 [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="resume_puzzle">继续游戏</string>
     <string name="solver_used">使用了求解器</string>
     <string name="hint_strategy_dynamic_forcing_chain">动态强制链</string>
@@ -355,8 +352,6 @@
     <plurals name="import_puzzles_count">
         <item quantity="other">正在导入 %1$d 个谜题</item>
     </plurals>
-    <string name="changes_in_v4_11_2">- 改进谜题等级和策略存储 [Rainer Popella]\n- 翻译更新 [RainSlide]</string>
-    <string name="changes_in_v4_11_3">- 修复兼容 16 KB 页面大小设备上的崩溃 [Bart Uliasz]</string>
     <string name="new_badge">新</string>
     <string name="view_full_changelog_online">在线查看完整更新日志</string>
     <string name="ok">好</string>
@@ -499,7 +494,7 @@
     <string name="community_puzzle_sources">社区谜题来源</string>
     <string name="enter_a_name_for_this_puzzle_collection">输入此谜题合集的名称：</string>
     <string name="e_g_expert">例如：专家</string>
-    <string name="opensudoku_official_website">OpenSudoku 官方网站</string>
+    <string name="opensudoku_official_website">OpenSudokuCE 官方网站</string>
     <string name="download_puzzles_or_generate_custom_boards">下载谜题或生成自定义盘面</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange 谜题库</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">数千道已评级的谜题（从简单到极难）</string>
@@ -765,12 +760,11 @@
     <string name="about_feature_more">…以及更多。</string>
     <string name="select_light_theme">选择浅色主题</string>
     <string name="select_dark_theme">选择深色主题</string>
-    <string name="theme_classic_opensudoku">经典（OpenSudoku）</string>
+    <string name="theme_classic">经典</string>
     <string name="theme_amoled_pure_black">AMOLED（纯黑）</string>
     <string name="theme_paper_dark">深色墙纸</string>
     <string name="theme_graph_paper_dark">深色图纸</string>
     <string name="theme_high_contrast_dark">深色高对比度</string>
-    <string name="changes_in_v5_0_7">- 通过 Compose Multiplatform 提供完整的原生 iOS 平台支持 [Bart Uliasz]\n- 迁移 Android 和 iOS 架构到共享的 Kotlin Multiplatform (KMP) 核心 [Bart Uliasz]\n- 使用含自动 schema 迁移的 SQLDelight 统一了 SQLite 数据库 [Bart Uliasz]\n- 带链接可视化的新的动态强制链回退提示策略 [Bart Uliasz]\n- 增强谜题导入和导出功能，每次导入可进行策略选择和难度评级[Bart Uliasz, Rainer Popella]\n- UI/UX 改进 : 方形键盘布局、横向标题布局和返回堆栈游戏玩法保留 [Bart Uliasz]\n- 可选的单元格点击安全区 [Bart Uliasz]\n- 已保存的游戏更小；列表、导入和导出更快 [Bart Uliasz]\n- 可自定义的谜题列表、更清晰的排序和筛选，以及键盘上的剩余数字计数 [Bart Uliasz]\n- 键盘互动，简化大文件夹导出，内存优化，稳定性修复 [Bart Uliasz]\n- 大量 bug 修复 [Bart Uliasz]\n- 翻译更新 [[Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts">冲突</string>
     <string name="highlight_wrong_values_conflicts_summary">仅限在同一行、列或宫中重复数字的数值</string>
     <string name="tutorial_explore_features">还有更多功能等你发现，游戏的许多方面都可以在设置中按你的喜好调整。祝你探索愉快！</string>

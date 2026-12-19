@@ -60,7 +60,7 @@
     <string name="export_all_folders">Exportiere alle Ordner</string>
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
     <!-- localization of default folder names -->
-    <string name="current_developers_label">Open Sudoku Autoren (seit v.4)</string>
+    <string name="current_developers_label">Open Sudoku Autoren</string>
     <string name="import_title">Import</string>
     <string name="localization_contributors_label">Mitwirkende Lokalisierung</string>
     <string name="old_developers_label">Ehemalige Autoren</string>
@@ -344,9 +344,7 @@
     <string name="long_tap_tutorial_message">Neue Funktion: Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="long_tap_tutorial_intro">Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="got_it">Alles klar</string>
-    <string name="changes_in_v4_11_1">- Edge-to-edge layout updates for Play Console requirements [Bart Uliasz]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- New Hint strategies: SDC (Sue de Coq) Type 1 and Type 2 [Rainer Popella]\n- New 'Sort puzzles by rating' feature [Rainer Popella]\n- Translations updates [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- New 'Validate pencil marks' feature to highlight clearly invalid marks [Bart Uliasz]\n- Fix multiple landscape visibility issues (board and keypad) [Bart Uliasz]\n- Improve edge-to-edge compliance and fix UI overlaps [Bart Uliasz]\n- Improve theme selection UI and primary color preview in custom themes [Bart Uliasz]\n- Fix App Not Responding issues during batch undo operations [Bart Uliasz]\n- Performance optimizations [Bart Uliasz]\n- Translations updates [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Erste Version von Open Sudoku: Community Edition, der Fortsetzung von Open Sudoku 5\n- Für Android, iPhone und iPad\n- Um Rätsel und Fortschritt aus der früheren App zu übernehmen, dort „Exportiere alle Ordner“ verwenden und die Datei hier importieren\n- Keine Werbung, keine Konten und kein Tracking</string>
     <string name="play_random_puzzle_subtitle">Spiele ein Rätsel, welches zu deinen Filtern passt</string>
     <string name="reset_puzzle_confirm_detailed">Möchten Sie dieses Rätsel wirklich zurücksetzen? Alle eingegebenen Werte, Kandidaten und die Spielinformationen werden gelöscht.</string>
     <string name="secondary_pencil_marks">Zusatz-Kandidaten</string>
@@ -405,9 +403,6 @@
     <string name="clear_cell_colors_confirm">Alle Zellfarben auf dem Spielfeld löschen?</string>
     <string name="long_tap_tutorial_settings_hint">Sie können dies unter Einstellungen → Hervorhebung gleicher Werte ausschalten.</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Unmögliche Zelle ➠ %1$s hat keine gültigen Kandidaten</string>
-    <string name="changes_in_v4_9_0">- Verbesserungen der experimentellen Funktion zum Scannen von Rätseln (Scannen im Hochformat, neue Schaltfläche "Bearbeiten", OCR-Engine auf FOSS-kompatibles TensorFlow Lite umgestellt) [Bart Uliasz]\n- Neue Filteroptionen "Mit Fehlern" und "Mit Hinweisen" [Bart Uliasz]\n- Verbesserte Auswahl der Grundfarbe für eigene Designs [Bart Uliasz]\n- Vollständige Edge-to-Edge-Unterstützung für alle wichtigen Bildschirme [Bart Uliasz]\n- targetSdk auf 37 aktualisiert [Bart Uliasz]\n- Aktualisierte Übersetzungen [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Absturz auf Geräten mit 16-KB-Seitengröße behoben [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Verbesserungen bei der Rätselbewertung und der Speicherung der Strategien [Rainer Popella]\n- Aktualisierte Übersetzungen [RainSlide]</string>
     <string name="secondary_marks_positional_summary">Zusatz-Kandidaten an festen Positionen entlang der Zellränder platzieren</string>
     <string name="secondary_marks_corners_first_summary">Zuerst die Ecken füllen, dann zur Mitte hin</string>
     <string name="gameplay_highlighting">Spiel &amp; Hervorhebung</string>
@@ -507,7 +502,7 @@
     <string name="community_puzzle_sources">Rätselquellen der Community</string>
     <string name="enter_a_name_for_this_puzzle_collection">Geben Sie einen Namen für diese Rätselsammlung ein:</string>
     <string name="e_g_expert">z. B. Experte</string>
-    <string name="opensudoku_official_website">Offizielle OpenSudoku-Website</string>
+    <string name="opensudoku_official_website">Offizielle OpenSudokuCE-Website</string>
     <string name="download_puzzles_or_generate_custom_boards">Rätsel herunterladen oder eigene Spielfelder erzeugen</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tausende bewertete Rätsel (von leicht bis teuflisch schwer)</string>
@@ -778,13 +773,12 @@
     <string name="about_feature_more">… und vieles mehr.</string>
     <string name="select_light_theme">Helles Design auswählen</string>
     <string name="select_dark_theme">Dunkles Design auswählen</string>
-    <string name="theme_classic_opensudoku">Klassisch (OpenSudoku)</string>
+    <string name="theme_classic">Klassisch</string>
     <string name="theme_amoled_pure_black">AMOLED (reines Schwarz)</string>
     <string name="theme_paper_dark">Papier Dunkel</string>
     <string name="theme_graph_paper_dark">Karopapier Dunkel</string>
     <string name="theme_high_contrast_dark">Hoher Kontrast Dunkel</string>
     <string name="highlight_wrong_values_conflicts">Konflikte</string>
-    <string name="changes_in_v5_0_7">- Vollständige native Unterstützung der iOS-Plattform mit Compose Multiplatform [Bart Uliasz]\n- Architekturumstellung von Android und iOS auf einen gemeinsamen Kern mit Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Einheitliche SQLite-Datenbank mit SQLDelight und automatischer Schemamigration [Bart Uliasz]\n- Neue Ausweich-Hinweisstrategie "Dynamic Forcing Chain" mit Darstellung der Verknüpfungen [Bart Uliasz]\n- Verbesserter Import &amp; Export von Rätseln mit Wahl der Strategie für jeden Import und Schwierigkeitsbewertungen [Bart Uliasz, Rainer Popella]\n- Verbesserungen der Benutzeroberfläche: quadratisches Tastenfeld, Titelbildschirm im Querformat und Erhalt des Spielstands beim Zurücknavigieren [Bart Uliasz]\n- Optionale Sicherheitszone beim Antippen von Zellen [Bart Uliasz]\n- Kleinere Spielstände; schnellere Listen, Importe und Exporte [Bart Uliasz]\n- Anpassbare Rätselliste, übersichtlichere Sortierung und Filter sowie Anzahl der verbleibenden Ziffern auf dem Tastenfeld [Bart Uliasz]\n- Interaktionen mit dem Tastenfeld, gestreamter Export großer Ordner, Speicheroptimierungen und Stabilitätskorrekturen [Bart Uliasz]\n- Zahlreiche Fehlerbehebungen [Bart Uliasz]\n- Aktualisierte Übersetzungen [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Nur Werte, die eine Ziffer in derselben Zeile, Spalte oder demselben Block wiederholen</string>
     <string name="tutorial_explore_features">Es gibt noch viele weitere Funktionen zu entdecken, und vieles am Spiel lässt sich in den Einstellungen nach Ihren Wünschen anpassen. Viel Spaß beim Erkunden!</string>
     <string name="tutorial_hint_button">Nicht weiter? Tippen Sie auf die Hinweis-Schaltfläche, um einen Tipp zu erhalten, mit welcher Lösungstechnik sich der nächste Schritt machen lässt.</string>

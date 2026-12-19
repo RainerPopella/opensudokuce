@@ -61,7 +61,7 @@
     <string name="export_all_folders">Exportera alla mappar</string>
     <string name="unknown_export_error">Ett okänt fel inträffade när du exporterade pussel</string>
     <!-- localization of default folder names -->
-    <string name="current_developers_label">Open Sudoku utvecklare (sedan v.4)</string>
+    <string name="current_developers_label">Open Sudoku utvecklare</string>
     <string name="import_title">Importera</string>
     <string name="localization_contributors_label">Översättning</string>
     <string name="old_developers_label">Tidigare utvecklare</string>
@@ -314,8 +314,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
-    <string name="changes_in_v4_9_0">- Förbättringar av experimentella pusselskanningsfunktioner (stöd för porträttskanning, ny "Redigera"-knapp, OCR-motor migrerad till FOSS-kompatibel TensorFlow Lite) [Bart Uliasz]\n- Nya filteralternativ för "med misstag" och "med ledtrådar" [Bart Uliasz]\n- Förbättrat primärfärgsval för anpassade teman [Bart Uliasz]\n- Fullständigt stöd från kant till kant för alla större skärmar [Bart Uliasz]\n- Uppdaterad targetSdk till 37 [Bart Uliasz]\n- Översättningsuppdateringar [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_10_0">- Ny funktion för att "Validera blyertsmärken" för att markera tydligt ogiltiga markeringar [Bart Uliasz]\n- Åtgärda flera problem med landskapsvisning (bräda och tangentsats) [Bart Uliasz]\n- Förbättra kant-till-kant-efterlevnad och åtgärda överlappningar i användargränssnittet [Bart Uliasz]\n- Förbättra användargränssnittet för temaval och förhandsgranskning av primärfärg i anpassade teman [Bart Uliasz]\n- Åtgärda problem med att appen inte svarar under ångringsåtgärder i grupp [Bart Uliasz]\n- Prestandaoptimeringar [Bart Uliasz]\n- Översättningsuppdateringar [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Första versionen av Open Sudoku: Community Edition, som fortsätter Open Sudoku 5\n- För Android, iPhone och iPad\n- Använd ”Exportera alla mappar” i den tidigare appen och importera filen här för att ta med dina pussel och framsteg\n- Inga annonser, inga konton och ingen spårning</string>
     <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
     <string name="hint_strategy_sue_de_coq_type_1">SDC - Sue de Coq - Typ 1 (N4)</string>
     <string name="hint_strategy_sue_de_coq_type_2">SDC - Sue de Coq - Typ 2 (N5)</string>
@@ -323,8 +322,6 @@
     <string name="hint_strategy_sue_de_coq_block">⊞ Blockcell ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_subset">⊞ Delmängdsceller ➠ %1$s</string>
     <string name="hint_strategy_sue_de_coq_extra_candidate">⊞ Extra kandidat ➠ %1$s</string>
-    <string name="changes_in_v4_11_1">- Kant-till-kant-layoutuppdateringar för Play Console [Bart Uliasz]\n- Uppdaterade översättningar [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Nya strategier för tips: SDC (Sue de Coq) typ 1 och typ 2 [Rainer Popella]\n- Ny funktion för att sortera pussel efter svårighetsgrad [Rainer Popella]\n- Uppdaterade översättningar [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
     <string name="resume_puzzle">Återuppta</string>
     <string name="board_symbols_2">Brädsymboler</string>
     <string name="cell_border_2">Cellkant</string>
@@ -388,8 +385,6 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Tvingat drag ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Tvingade drag ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Omöjlig cell ➠ %1$s har inga giltiga kandidater</string>
-    <string name="changes_in_v4_11_3">- Åtgärdade krasch på enheter med stöd för 16 KB-sidstorlek [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Förbättringar av pusselgradering och lagring av strategier [Rainer Popella]\n- Översättningsuppdateringar [RainSlide]</string>
     <string name="browse_puzzles">Bläddra bland pussel</string>
     <string name="browse_puzzles_subtitle">Bläddra bland och hantera dina pusselmappar</string>
     <string name="resume_puzzle_subtitle">Fortsätt ditt senaste pussel</string>
@@ -508,7 +503,7 @@
     <string name="community_puzzle_sources">Pusselkällor från gemenskapen</string>
     <string name="enter_a_name_for_this_puzzle_collection">Ange ett namn för den här pusselsamlingen:</string>
     <string name="e_g_expert">t.ex. Expert</string>
-    <string name="opensudoku_official_website">OpenSudokus officiella webbplats</string>
+    <string name="opensudoku_official_website">OpenSudokuCE:s officiella webbplats</string>
     <string name="download_puzzles_or_generate_custom_boards">Ladda ner pussel eller generera egna brädor</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tusentals graderade pussel (från enkla till djävulskt svåra)</string>
@@ -779,13 +774,12 @@
     <string name="about_feature_more">…och mycket mer.</string>
     <string name="select_light_theme">Välj ljust tema</string>
     <string name="select_dark_theme">Välj mörkt tema</string>
-    <string name="theme_classic_opensudoku">Klassiskt (OpenSudoku)</string>
+    <string name="theme_classic">Klassiskt</string>
     <string name="theme_amoled_pure_black">AMOLED (helsvart)</string>
     <string name="theme_paper_dark">Papper mörk</string>
     <string name="theme_graph_paper_dark">Rutat papper mörk</string>
     <string name="theme_high_contrast_dark">Hög kontrast mörk</string>
     <string name="highlight_wrong_values_conflicts">Konflikter</string>
-    <string name="changes_in_v5_0_7">- Fullt inbyggt stöd för iOS-plattformen med Compose Multiplatform [Bart Uliasz]\n- Arkitekturmigrering av Android och iOS till en gemensam Kotlin Multiplatform-kärna (KMP) [Bart Uliasz]\n- Enhetlig SQLite-databasmotor med SQLDelight och automatisk schemamigrering [Bart Uliasz]\n- Ny reservstrategi för tips, "Dynamisk tvingande kedja", med visualisering av länkar [Bart Uliasz]\n- Förbättrad import &amp; export av pussel med val av strategi för varje import och svårighetsgradering [Bart Uliasz, Rainer Popella]\n- Förbättringar av användargränssnittet: kvadratisk knappsats, liggande layout för titelskärmen och bevarat spelläge i navigeringen [Bart Uliasz]\n- Valfri säkerhetszon vid tryck på celler [Bart Uliasz]\n- Mindre sparade spel; snabbare listor, import och export [Bart Uliasz]\n- Anpassningsbar pussellista, tydligare sortering och filter samt antal återstående siffror på knappsatsen [Bart Uliasz]\n- Knappsatsinteraktioner, strömmad export av stora mappar, minnesoptimeringar och stabilitetsfixar [Bart Uliasz]\n- Många buggfixar [Bart Uliasz]\n- Översättningsuppdateringar [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Endast värden som upprepar en siffra i samma rad, kolumn eller ruta</string>
     <string name="tutorial_explore_features">Det finns många fler funktioner att upptäcka, och mycket av spelet kan anpassas efter dina önskemål i Inställningar. Ha kul när du utforskar!</string>
     <string name="tutorial_hint_button">Fastnat? Tryck på tipsknappen för att få råd om vilken lösningsteknik som kan användas för nästa steg.</string>

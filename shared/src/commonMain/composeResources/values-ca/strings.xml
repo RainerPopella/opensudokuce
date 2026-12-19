@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Open Sudoku</string>
     <string name="homepage_introduction">Trobareu més informació (incloent-hi com reportar idees i problemes) en la pàgina del projecte:</string>
-    <string name="current_developers_label">Autoria de l'Open Sudoku (des de la versió 4)</string>
+    <string name="current_developers_label">Autoria de l'Open Sudoku</string>
     <string name="old_developers_label">Autors anteriors</string>
     <string name="localization_contributors_label">Col·laboradors de localització</string>
     <string name="close">Tanca</string>
@@ -365,12 +365,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Moviment forçat ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Moviments forçats ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cel·la impossible ➠ %1$s no té cap candidat vàlid</string>
-    <string name="changes_in_v4_9_0">- Millores de la funció experimental d'escaneig de puzles (escaneig en vertical, nou botó «Edita», motor d'OCR migrat a TensorFlow Lite, compatible amb programari lliure) [Bart Uliasz]\n- Noves opcions de filtre «amb errors» i «amb pistes» [Bart Uliasz]\n- Millorada la selecció del color principal als temes personalitzats [Bart Uliasz]\n- Compatibilitat completa de vora a vora a totes les pantalles principals [Bart Uliasz]\n- targetSdk actualitzat a 37 [Bart Uliasz]\n- Actualitzacions de traduccions [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- Corregit un tancament inesperat en dispositius compatibles amb pàgines de memòria de 16 KB [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- Millores en la valoració dels puzles i en l'emmagatzematge de les estratègies [Rainer Popella]\n- Actualitzacions de traduccions [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- Actualitzacions de la disposició de vora a vora per als requisits de Play Console [Bart Uliasz]\n- Actualitzacions de traduccions [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- Noves estratègies de «Pista»: SDC (Sue de Coq) tipus 1 i tipus 2 [Rainer Popella]\n- Nova funció per a ordenar els puzles per valoració [Rainer Popella]\n- Actualitzacions de traduccions [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- Nova funció «Valida les anotacions» per a ressaltar les anotacions clarament no vàlides [Bart Uliasz]\n- Corregits diversos problemes de visibilitat en horitzontal (tauler i teclat) [Bart Uliasz]\n- Millorada la compatibilitat de vora a vora i corregides superposicions a la interfície [Bart Uliasz]\n- Millorades la interfície de selecció de temes i la previsualització del color principal als temes personalitzats [Bart Uliasz]\n- Corregits els problemes de l'aplicació que no respon durant les operacions de desfer en bloc [Bart Uliasz]\n- Optimitzacions de rendiment [Bart Uliasz]\n- Actualitzacions de traduccions [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- Primera versió d'Open Sudoku: Community Edition, que continua Open Sudoku 5\n- Per a Android, iPhone i iPad\n- Per portar els trencaclosques i el progrés de l'aplicació anterior, feu-hi servir "Exporta totes les carpetes" i importeu el fitxer aquí\n- Sense anuncis, sense comptes i sense seguiment</string>
     <string name="full_change_log">La versió completa del registre de canvis de les versions anteriors està disponible en línia al fitxer CHANGELOG.md:</string>
     <string name="play_random_puzzle">Juga un puzle aleatori</string>
     <string name="cell_coloring">Acoloriment de cel·les</string>
@@ -497,7 +492,7 @@
     <string name="community_puzzle_sources">Fonts de puzles de la comunitat</string>
     <string name="enter_a_name_for_this_puzzle_collection">Introduïu un nom per a aquesta col·lecció de puzles:</string>
     <string name="e_g_expert">p. ex. Expert</string>
-    <string name="opensudoku_official_website">Lloc web oficial d'OpenSudoku</string>
+    <string name="opensudoku_official_website">Lloc web oficial d'OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">Baixeu puzles o genereu taulers personalitzats</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milers de puzles valorats (de Fàcil a Diabòlic)</string>
@@ -776,13 +771,12 @@
     <string name="about_feature_more">…i molt més.</string>
     <string name="select_light_theme">Trieu el tema clar</string>
     <string name="select_dark_theme">Trieu el tema fosc</string>
-    <string name="theme_classic_opensudoku">Clàssic (OpenSudoku)</string>
+    <string name="theme_classic">Clàssic</string>
     <string name="theme_amoled_pure_black">AMOLED (negre pur)</string>
     <string name="theme_paper_dark">Paper fosc</string>
     <string name="theme_graph_paper_dark">Paper mil·limetrat fosc</string>
     <string name="theme_high_contrast_dark">Alt contrast fosc</string>
     <string name="highlight_wrong_values_conflicts">Conflictes</string>
-    <string name="changes_in_v5_0_7">- Compatibilitat nativa completa amb la plataforma iOS gràcies a Compose Multiplatform [Bart Uliasz]\n- Migració arquitectònica d'Android i iOS a un nucli compartit de Kotlin Multiplatform (KMP) [Bart Uliasz]\n- Motor de base de dades SQLite unificat amb SQLDelight i migració automàtica de l'esquema [Bart Uliasz]\n- Nova estratègia de pista de reserva «Cadena de forçament dinàmica» amb visualització dels enllaços [Bart Uliasz]\n- Importació i exportació de puzles millorades, amb selecció de l'estratègia per a cada importació i valoracions de dificultat [Bart Uliasz, Rainer Popella]\n- Refinaments de la interfície i l'experiència d'usuari: teclat amb botons quadrats, pantalla de títol en horitzontal i conservació de la partida en navegar enrere [Bart Uliasz]\n- Zona de seguretat opcional en tocar cel·les [Bart Uliasz]\n- Partides desades més petites; llistes, importació i exportació més ràpides [Bart Uliasz]\n- Llista de trencaclosques personalitzable, ordenació i filtres més clars, i recompte de xifres restants al teclat [Bart Uliasz]\n- Interaccions del teclat, exportació en flux de carpetes grans, optimitzacions de memòria i correccions d'estabilitat [Bart Uliasz]\n- Nombroses correccions d'errors [Bart Uliasz]\n- Actualitzacions de traduccions [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">Només els valors que repeteixen una xifra a la mateixa fila, columna o requadre</string>
     <string name="tutorial_explore_features">Hi ha moltes més funcions per descobrir, i gran part del joc es pot ajustar al vostre gust a la Configuració. Gaudiu explorant-lo!</string>
     <string name="tutorial_hint_button">Us heu encallat? Toqueu el botó de pista per a obtenir consell sobre quina tècnica de resolució podeu usar per a fer el pas següent.</string>

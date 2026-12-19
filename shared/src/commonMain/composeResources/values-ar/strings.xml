@@ -13,7 +13,7 @@
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">سودوكو مفتوح</string>
     <string name="homepage_introduction">يمكن العثور على مزيد من المعلومات (بما في ذلك كيفية الإبلاغ عن الأفكار والمشكلات) على الصفحة الرئيسية للمشروع:</string>
-    <string name="current_developers_label">مطور سودوكو المفتوح (منذ الإصدار 4)</string>
+    <string name="current_developers_label">مطور سودوكو المفتوح</string>
     <string name="old_developers_label">المطورون السابقون</string>
     <string name="localization_contributors_label">مساهمو الترجمة</string>
     <string name="close">إغلاق</string>
@@ -386,12 +386,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ نقلة إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ نقلات إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ خلية مستحيلة ➠ %1$s ليس لها مرشحون صالحون</string>
-    <string name="changes_in_v4_9_0">- تحسينات على الميزة التجريبية لمسح الألغاز (دعم المسح في الوضع العمودي، زر 'تحرير' جديد، نقل محرك التعرف الضوئي على الحروف إلى TensorFlow Lite المتوافق مع البرمجيات الحرة) [Bart Uliasz]\n- خيارات تصفية جديدة 'بأخطاء' و'بمساعدات' [Bart Uliasz]\n- تحسين اختيار اللون الأساسي للمظاهر المخصصة [Bart Uliasz]\n- دعم كامل للعرض من الحافة إلى الحافة في جميع الشاشات الرئيسية [Bart Uliasz]\n- تحديث targetSdk إلى 37 [Bart Uliasz]\n- تحديثات الترجمة [Bart Uliasz, Andreas Pettersson, hamburger2048]</string>
-    <string name="changes_in_v4_11_3">- إصلاح تعطل التطبيق على الأجهزة المتوافقة مع حجم صفحة 16 كيلوبايت [Bart Uliasz]</string>
-    <string name="changes_in_v4_11_2">- تحسينات في تقييم الألغاز وتخزين الإستراتيجيات [Rainer Popella]\n- تحديثات الترجمة [RainSlide]</string>
-    <string name="changes_in_v4_11_1">- تحديثات تخطيط العرض من الحافة إلى الحافة لتلبية متطلبات Play Console [Bart Uliasz]\n- تحديثات الترجمة [Andreas Pettersson, Bart Uliasz, bittin, Muha Aliss, RainSlide]</string>
-    <string name="changes_in_v4_11_0">- إستراتيجيات "تلميح" جديدة: SDC (Sue de Coq) النوع 1 والنوع 2 [Rainer Popella]\n- ميزة جديدة 'فرز الألغاز حسب التقييم' [Rainer Popella]\n- تحديثات الترجمة [Andreas Pettersson, Bart Uliasz, bittin, hamburger2048, Laur, Rainer Popella]</string>
-    <string name="changes_in_v4_10_0">- ميزة جديدة 'التحقق من علامات القلم الرصاص' لتمييز العلامات غير الصالحة بوضوح [Bart Uliasz]\n- إصلاح عدة مشكلات في الظهور في الوضع الأفقي (اللوحة ولوحة المفاتيح) [Bart Uliasz]\n- تحسين التوافق مع العرض من الحافة إلى الحافة وإصلاح تداخلات الواجهة [Bart Uliasz]\n- تحسين واجهة اختيار المظهر ومعاينة اللون الأساسي في المظاهر المخصصة [Bart Uliasz]\n- إصلاح مشكلات عدم استجابة التطبيق أثناء عمليات التراجع الجماعية [Bart Uliasz]\n- تحسينات في الأداء [Bart Uliasz]\n- تحديثات الترجمة [Bart Uliasz, Michalis, hamburger2048]</string>
+    <string name="changes_in_v1_0_0">- الإصدار الأول من Open Sudoku: Community Edition، وهو استمرار لـ Open Sudoku 5\n- لأجهزة Android وiPhone وiPad\n- لنقل ألغازك وتقدمك من التطبيق السابق، استخدم "تصدير جميع المجلدات" هناك ثم استورد الملف هنا\n- بلا إعلانات ولا حسابات ولا تتبع</string>
     <string name="cell_coloring">تلوين الخلايا</string>
     <string name="reset">إعادة تعيين</string>
     <string name="browse_puzzles">تصفح الألغاز</string>
@@ -524,7 +519,7 @@
     <string name="community_puzzle_sources">مصادر ألغاز المجتمع</string>
     <string name="enter_a_name_for_this_puzzle_collection">أدخل اسمًا لمجموعة الألغاز هذه:</string>
     <string name="e_g_expert">مثلاً: خبير</string>
-    <string name="opensudoku_official_website">الموقع الرسمي لـ OpenSudoku</string>
+    <string name="opensudoku_official_website">الموقع الرسمي لـ OpenSudokuCE</string>
     <string name="download_puzzles_or_generate_custom_boards">نزّل الألغاز أو أنشئ لوحات مخصصة</string>
     <string name="sudoku_exchange_puzzle_bank_2">Sudoku Exchange Puzzle Bank</string>
     <string name="thousands_of_rated_puzzles_easy_to_evil">آلاف الألغاز المقيّمة (من سهل إلى صعب للغاية)</string>
@@ -819,13 +814,12 @@
     <string name="about_feature_more">…والمزيد.</string>
     <string name="select_light_theme">اختر المظهر الفاتح</string>
     <string name="select_dark_theme">اختر المظهر الداكن</string>
-    <string name="theme_classic_opensudoku">كلاسيكي (OpenSudoku)</string>
+    <string name="theme_classic">كلاسيكي</string>
     <string name="theme_amoled_pure_black">AMOLED (أسود خالص)</string>
     <string name="theme_paper_dark">ورقي داكن</string>
     <string name="theme_graph_paper_dark">ورق رسم داكن</string>
     <string name="theme_high_contrast_dark">تباين عالٍ داكن</string>
     <string name="highlight_wrong_values_conflicts">تعارضات</string>
-    <string name="changes_in_v5_0_7">- دعم أصلي كامل لمنصة iOS باستخدام Compose Multiplatform [Bart Uliasz]\n- ترحيل بنية Android وiOS إلى نواة Kotlin Multiplatform (KMP) مشتركة [Bart Uliasz]\n- محرك قاعدة بيانات SQLite موحد باستخدام SQLDelight مع ترحيل تلقائي للمخطط [Bart Uliasz]\n- إستراتيجية تلميح احتياطية جديدة &quot;سلسلة إجبار ديناميكية&quot; مع عرض مرئي للروابط [Bart Uliasz]\n- تحسين استيراد الألغاز وتصديرها مع اختيار إستراتيجية لكل عملية استيراد وتقييمات الصعوبة [Bart Uliasz, Rainer Popella]\n- تحسينات في الواجهة وتجربة الاستخدام: تخطيط مربع للوحة المفاتيح، تخطيط أفقي لشاشة العنوان، والاحتفاظ بحالة اللعب عند التنقل [Bart Uliasz]\n- منطقة أمان اختيارية للنقر على الخلايا [Bart Uliasz]\n- ألعاب محفوظة أصغر، وقوائم ألغاز واستيراد وتصدير أسرع [Bart Uliasz]\n- قائمة ألغاز قابلة للتخصيص، وفرز وتصفية أوضح، وعدد الأرقام المتبقية على لوحة المفاتيح [Bart Uliasz]\n- تفاعلات لوحة المفاتيح، وتصدير المجلدات الكبيرة بالتدفق، وتحسينات الذاكرة، وإصلاحات الاستقرار [Bart Uliasz]\n- إصلاحات عديدة للأخطاء [Bart Uliasz]\n- تحديثات الترجمة [Andreas Pettersson, Andrei Stepanov, Bart Uliasz, bittin, hamburger2048, kahntrazt, Óscar García Amor, Rainer Popella, Riezchy Amien, Roman Serov]</string>
     <string name="highlight_wrong_values_conflicts_summary">فقط القيم التي تكرر رقمًا في نفس الصف أو العمود أو المربع</string>
     <string name="tutorial_explore_features">هناك العديد من الميزات الأخرى لاكتشافها، ويمكن ضبط الكثير من اللعبة حسب رغبتك في الإعدادات. استمتع بالاستكشاف!</string>
     <string name="tutorial_hint_button">هل أنت عالق؟ اضغط على زر التلميح للحصول على نصيحة حول تقنية الحل التي يمكن استخدامها للقيام بالخطوة التالية.</string>

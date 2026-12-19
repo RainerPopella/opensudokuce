@@ -109,6 +109,14 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun whatsNewIsShownOnceAfterAnUpdateAndNotAfterInstalling() {
+        repository.recordVersion("1.0.0") shouldBe false
+        repository.recordVersion("1.0.0") shouldBe false
+        repository.recordVersion("1.0.1") shouldBe true
+        repository.recordVersion("1.0.1") shouldBe false
+    }
+
+    @Test
     fun testDigitCountModePersistence() {
         DigitCountMode.entries.forEach {
             repository.digitCountMode = it
