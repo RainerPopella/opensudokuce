@@ -56,9 +56,12 @@ import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.about
+import opensudoku.shared.generated.resources.app_name
+import opensudoku.shared.generated.resources.app_name_short
 import opensudoku.shared.generated.resources.browse_puzzles
 import opensudoku.shared.generated.resources.browse_puzzles_subtitle
 import opensudoku.shared.generated.resources.clean_open_source_sudoku
+import opensudoku.shared.generated.resources.community_edition
 import opensudoku.shared.generated.resources.hint_strategies_menue_item
 import opensudoku.shared.generated.resources.main_banner
 import opensudoku.shared.generated.resources.play_random_puzzle
@@ -96,7 +99,7 @@ fun TitleScreen(
         containerColor = colors.background,
         topBar = {
             OpenSudokuTopBar(
-                title = "OpenSudoku",
+                title = stringResource(Res.string.app_name_short),
                 actions = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -289,16 +292,23 @@ private fun TitleBrandSection(
         // Brand Logo / Hero Image
         Image(
             painter = painterResource(Res.drawable.main_banner),
-            contentDescription = "OpenSudoku",
+            contentDescription = null,
             modifier = Modifier.size(if (isCompact) 115.dp else 165.dp)
         )
 
         Spacer(modifier = Modifier.height(if (isCompact) 8.dp else 16.dp))
 
         Text(
-            text = "OpenSudoku",
+            text = stringResource(Res.string.app_name),
             fontSize = if (isCompact) 24.sp else 30.sp,
             fontWeight = FontWeight.Bold,
+            color = colors.uiText
+        )
+
+        Text(
+            text = stringResource(Res.string.community_edition),
+            fontSize = if (isCompact) 14.sp else 18.sp,
+            fontWeight = FontWeight.SemiBold,
             color = colors.uiText
         )
 

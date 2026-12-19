@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">开源数独</string>
     <string name="scan_puzzle">扫描谜题</string>
     <string name="camera_initialization_failed">相机初始化失败！</string>
     <string name="edit">编辑</string>

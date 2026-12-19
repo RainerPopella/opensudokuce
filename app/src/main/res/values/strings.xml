@@ -10,7 +10,7 @@
   ~ FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
   -->
 <resources>
-	<string name="app_name">Open Sudoku</string>
+	<string name="app_name" translatable="false">OpenSudokuCE</string>
 	<string name="scan_puzzle">Scan puzzle</string>
 	<string name="camera_initialization_failed">Camera initialization failed!</string>
 	<string name="edit">Edit</string>
