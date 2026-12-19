@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui.settings
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,9 +45,11 @@ import io.github.opensudokuce.OpenSudokuVersion
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.about
 import opensudoku.shared.generated.resources.andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t
+import opensudoku.shared.generated.resources.app_icon
 import opensudoku.shared.generated.resources.app_name
 import opensudoku.shared.generated.resources.bart_uliasz
 import opensudoku.shared.generated.resources.community_edition
@@ -113,20 +116,13 @@ fun AboutContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // App Header
-        Box(
+        Image(
+            painter = painterResource(Res.drawable.app_icon),
+            contentDescription = null,
             modifier = Modifier
                 .size(64.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(colors.keypadButtonBackground),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "9",
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.activeModeBackground
-            )
-        }
+        )
 
         Spacer(modifier = Modifier.height(10.dp))
 
