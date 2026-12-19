@@ -47,7 +47,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build
-        run: ./gradlew testDebug testAndroidHostTest assembleRelease
+        run: ./gradlew testDebug testAndroidHostTest assembleRelease bundleRelease
       - name: Sign
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -68,6 +68,17 @@ jobs:
           "$apksigner" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD "$apk"
           "$apksigner" verify --verbose "$apk"
+          aab="opensudoku-$VERSION.aab"
+          cp app/build/outputs/bundle/release/app-release.aab "$aab"
+          jarsigner -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD -keypass:env KEY_PASSWORD \
+            -sigalg SHA256withRSA -digestalg SHA-256 "$aab" "$KEY_ALIAS"
+          jarsigner -verify "$aab" | grep "jar verified"
+      - name: Keep the app bundle for Google Play
+        uses: actions/upload-artifact@v7
+        with:
+          name: google-play-bundle
+          path: opensudoku-*.aab
+          if-no-files-found: error
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
