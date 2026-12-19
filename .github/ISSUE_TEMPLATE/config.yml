@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Translations
+    url: https://hosted.weblate.org/projects/opensudoku/
+    about: Help translate Open Sudoku on Weblate.

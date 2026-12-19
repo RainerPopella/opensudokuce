@@ -1,0 +1,23 @@
+name: Enhancement
+description: Improve something Open Sudoku already does
+labels: [improvement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What happens now, and what would you like to improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How should it work?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: If relevant, include the app version, operating system version and device.

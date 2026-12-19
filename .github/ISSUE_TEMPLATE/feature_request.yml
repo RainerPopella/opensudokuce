@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a feature that Open Sudoku does not have yet
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the new feature. To improve an existing one, use the Enhancement form.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: If relevant, include the app version, operating system version and device.

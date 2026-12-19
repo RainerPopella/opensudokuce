@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem description
+      description: What did you want to happen, and what happens instead? Please put stack traces and logs in triple backquotes.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can somebody else see the same behavior? Don't share any logins or passwords.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Open Sudoku version
+      placeholder: 5.0.7
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: iOS or Android version on the device
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Manufacturer and model
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
