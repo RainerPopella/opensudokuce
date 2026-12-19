@@ -1,4 +1,5 @@
 Open Sudoku jest otwartoźródłową grą Sudoku.
+Community Edition to kontynuacja gry, którą stworzył Roman Mašek, a przez wiele lat rozwijał Óscar García Amor.
 
 Cechy:
 	• Bez reklam
@@ -8,7 +9,7 @@ Cechy:
 	• Import i eksport z/do pliku
 	• Tematy wizualne z możliwością stworzenia własnego
 	• Różne tryby wprowadzania (klawiatura ekranowa w trzech różnych trybach, klawiatura fizyczna)
-	• Możliwość używania podwójnych adnotacji
+	• Adnotacje główne i dodatkowe
 …i wiele innych.
 
 Więcej informacji (włączając jak zgłosić nowe pomysły lub uwagi) można znaleźć na stronie domowej projektu: https://opensudokuce.github.io.

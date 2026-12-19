@@ -1,8 +1,11 @@
-# Open Sudoku
+# Open Sudoku: Community Edition
 
 [Open Sudoku](https://opensudokuce.github.io/) is an open-source Sudoku game. It is continuously improved
 by the community to be up to date with modern mobile coding standards and supplied with new
 functionalities and improvements for the already existing ones.
+
+The Community Edition is an independent continuation of the original Open Sudoku project, based on its
+source code and published under the same license, the [GNU GPLv3](LICENSE).
 
 It's designed to be controlled both by finger and keyboard.
 It's preloaded with 90 puzzles in 3 difficulty levels.

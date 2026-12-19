@@ -1,4 +1,5 @@
 Open Sudoku é un xogo Sudoku de Código Aberto.
+A Community Edition continúa o xogo creado por Roman Mašek e mantido durante moitos anos por Óscar García Amor.
 
 Características:
 	• Sen publicidade
@@ -8,7 +9,7 @@ Características:
 	• Importación e exportación a un ficheiro
 	• Varios decorados, incluíndo un editor dos mesmos
 	• Varios modo de escritura (amplo teclado numérico, xanela emerxente, teclado etc.)
-	• Marcas con dous lápices
+	• Marcas do lapis primarias e secundarias
 …e moito máis.
 
 Máis información na páxina web do proxecto, onde podes informar de fallos e facer suxestións: https://opensudokuce.github.io.

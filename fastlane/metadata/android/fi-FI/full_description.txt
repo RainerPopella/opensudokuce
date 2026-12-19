@@ -1,4 +1,5 @@
 Avoin Sudoku on avoimen lähdekoodin Sudokupeli.
+Community Edition jatkaa peliä, jonka loi Roman Mašek ja jota Óscar García Amor ylläpiti monta vuotta.
 
 Ominaisuudet:
 	• Ei mainoksia
@@ -8,7 +9,7 @@ Ominaisuudet:
 	• Vie ja tuo tiedostoista
 	• Ulkoasuteemoja sekä oman teeman muokkausmahdollisuus
 	• Useita syöttötiloja (sormiystävällinen näyttönäppäimistö, ikkuna, fyysinen näppäimistö, yms.)
-	• Apumerkinnät
+	• Ensisijaiset ja toissijaiset apumerkinnät
 ... ja paljon muuta.
 
 Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löydät projektin kotisivuilta (englanniksi): https://opensudokuce.github.io

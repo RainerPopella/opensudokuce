@@ -49,6 +49,7 @@ import opensudoku.shared.generated.resources.about
 import opensudoku.shared.generated.resources.andreas_pettersson_andyrn_t_me_anenasa_bart_uliasz_bebehei_bittin_ceskydj_christian_weiske_cweiske_claudio_strizzolo_cyclingcat_diego_pierotto_dragos_miron_dream_x_e2eeaes256_erik_dorner_ettore_atalan_fabpolli_gallegonovato_gokay_can_kayki_guy_teube_hamburger2048_jens_persson_joan_montane_joaquim_pedroto_costa_joonas_reinholm_jose_m_kaajjo_kevinshq_laur_libor_rejc_luan_m_d_lima_lula_bye_madcrow_maksim_220_manuel_tassi_martin_helff_martin_sobola_michalis_michte_muha_aliss_nico_one_lonelychinaday_oguz_ersen_paulo_schopf_poesty_li_porrumentzio_rainer_popella_rainslide_ssantos_stankendesokies_stunkymonkey_tetify_tubix_vit_hnilica_xavier_forestier_yurt_page_zatrit_oscar_garcia_amor_stefan_zaharia_anishprabu_t
 import opensudoku.shared.generated.resources.app_name
 import opensudoku.shared.generated.resources.bart_uliasz
+import opensudoku.shared.generated.resources.community_edition
 import opensudoku.shared.generated.resources.contributors_2
 import opensudoku.shared.generated.resources.current_developers_label
 import opensudoku.shared.generated.resources.features
@@ -133,6 +134,13 @@ fun AboutContent(
             text = stringResource(Res.string.app_name),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
+            color = colors.uiText
+        )
+
+        Text(
+            text = stringResource(Res.string.community_edition),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
             color = colors.uiText
         )
 

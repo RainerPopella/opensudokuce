@@ -1,4 +1,5 @@
 Open Sudoku är ett Sudoku-spel med öppen källkod.
+Community Edition är en fortsättning på spelet som skapades av Roman Mašek och underhölls i många år av Óscar García Amor.
 
 Funktioner:
 • Inga annonser
@@ -8,7 +9,7 @@ Funktioner:
 • Import och export via fil
 • Visuella teman, inklusive en redigerare för egna teman
 • Flera inmatningslägen (fingervänlig sifferknappsats, popup-meny, tangentbord, etc.)
-• Sekundära anteckningsmarkeringar (”blyertsmarkeringar”)
+• Primära och sekundära blyertsmarkeringar
 …och mycket mer.
 
 Mer information (inklusive hur du kan lämna förslag eller rapportera problem) finns på projektets webbplats: https://opensudokuce.github.io.

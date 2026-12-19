@@ -1,4 +1,5 @@
 Open Sudoku adalah gim Sudoku Sumber Terbuka.
+Community Edition melanjutkan gim yang dibuat oleh Roman Mašek dan dikelola selama bertahun-tahun oleh Óscar García Amor.
 
 Fitur:
 	• Tanpa iklan
@@ -8,7 +9,7 @@ Fitur:
 	• Impor ke dan ekspor dari fail
 	• Tema visual termasuk editor tema kustom
 	• Moda masukan yang beragam (numpad, popup, kibor dll.)
-	• Tanda pensil sekunder
+	• Tanda pensil primer dan sekunder
 …dan masih banyak yang lain.
 
 Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: https://opensudokuce.github.io.
