@@ -3,4 +3,5 @@
     <string name="scan_puzzle">Bulmaca tara</string>
     <string name="edit">Düzenle</string>
     <string name="camera_initialization_failed">Kamera başlatma işlemi başarısız oldu!</string>
+    <string name="no_sudoku_recognized_yet">Henüz bir sudoku tanınmadı</string>
 </resources>

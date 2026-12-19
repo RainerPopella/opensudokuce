@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scan_puzzle">Quebra-cabeça de varredura</string>
+    <string name="camera_initialization_failed">Falha ao inicializar a câmera!</string>
+    <string name="edit">Editar</string>
+    <string name="no_sudoku_recognized_yet">Nenhum sudoku reconhecido ainda</string>
 </resources>

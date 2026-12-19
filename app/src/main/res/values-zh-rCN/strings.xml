@@ -3,4 +3,5 @@
     <string name="scan_puzzle">扫描谜题</string>
     <string name="camera_initialization_failed">相机初始化失败！</string>
     <string name="edit">编辑</string>
+    <string name="no_sudoku_recognized_yet">尚未识别到数独</string>
 </resources>

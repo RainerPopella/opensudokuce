@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scan_puzzle">掃描謎題</string>
+    <string name="camera_initialization_failed">相機初始化失敗！</string>
+    <string name="edit">編輯</string>
+    <string name="no_sudoku_recognized_yet">尚未辨識到數獨</string>
 </resources>

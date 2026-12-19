@@ -2,4 +2,6 @@
 <resources>
     <string name="scan_puzzle">Σάρωση παζλ</string>
     <string name="edit">Επεξεργασία</string>
+    <string name="camera_initialization_failed">Η προετοιμασία της κάμερας απέτυχε!</string>
+    <string name="no_sudoku_recognized_yet">Δεν έχει αναγνωριστεί ακόμη Sudoku</string>
 </resources>

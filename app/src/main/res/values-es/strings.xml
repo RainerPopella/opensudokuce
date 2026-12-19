@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scan_puzzle">Escanear rompecabezas</string>
+    <string name="camera_initialization_failed">¡No se pudo inicializar la cámara!</string>
+    <string name="edit">Editar</string>
+    <string name="no_sudoku_recognized_yet">Aún no se ha reconocido ningún sudoku</string>
 </resources>

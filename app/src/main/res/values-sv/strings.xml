@@ -3,4 +3,5 @@
     <string name="scan_puzzle">Skanna pussel</string>
     <string name="camera_initialization_failed">Kamerainitialiseringen misslyckades!</string>
     <string name="edit">Redigera</string>
+    <string name="no_sudoku_recognized_yet">Inget sudoku har känts igen ännu</string>
 </resources>

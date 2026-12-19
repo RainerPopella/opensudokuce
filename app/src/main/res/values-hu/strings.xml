@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scan_puzzle">Rejtvény beolvasása</string>
+    <string name="camera_initialization_failed">Nem sikerült elindítani a kamerát!</string>
+    <string name="edit">Szerkesztés</string>
+    <string name="no_sudoku_recognized_yet">Még nem ismerhető fel sudoku</string>
 </resources>

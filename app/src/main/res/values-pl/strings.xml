@@ -3,4 +3,5 @@
     <string name="scan_puzzle">Skanuj sudoku</string>
     <string name="camera_initialization_failed">Nie można zainicjalizować kamery!</string>
     <string name="edit">Edytuj</string>
+    <string name="no_sudoku_recognized_yet">Nie rozpoznano jeszcze sudoku</string>
 </resources>

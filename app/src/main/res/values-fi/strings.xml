@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scan_puzzle">Skannaa pulma</string>
+    <string name="camera_initialization_failed">Kameran käynnistys epäonnistui!</string>
+    <string name="edit">Muokkaa</string>
+    <string name="no_sudoku_recognized_yet">Sudokua ei ole vielä tunnistettu</string>
 </resources>
