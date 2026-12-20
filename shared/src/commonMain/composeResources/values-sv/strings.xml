@@ -807,4 +807,7 @@
     <string name="keep_my_colors">Behåll mina färger</string>
     <string name="tutorial_color_button">Tryck på den här knappen för att färglägga celler i stället för att ange siffror, till exempel för att följa en kedja av kandidater. Du kan stänga av cellfärgning i inställningarna.</string>
     <string name="open_folder">Öppna mappen</string>
+    <string name="backup_from_newer_version">Denna säkerhetskopia skapades av en nyare version av Open Sudoku. Uppdatera appen för att kunna importera den.</string>
+    <string name="file_is_not_a_backup">Denna fil är inte en säkerhetskopia från Open Sudoku, eller så är den skadad.</string>
+    <string name="no_puzzles_in_file">Inga pussel hittades i den här filen.</string>
 </resources>
