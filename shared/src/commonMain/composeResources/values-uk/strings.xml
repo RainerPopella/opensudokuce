@@ -70,6 +70,9 @@
     <string name="show_time">Показувати таймер гри</string>
     <string name="import_title">Імпорт</string>
     <string name="unknown_import_error">Під час імпорту пазлів сталася невідома помилка. Імпорт перервано.</string>
+    <string name="backup_from_newer_version">Цю резервну копію створено в новішій версії Open Sudoku. Оновіть застосунок, щоб імпортувати її.</string>
+    <string name="file_is_not_a_backup">Цей файл не є резервною копією Open Sudoku або його пошкоджено.</string>
+    <string name="no_puzzles_in_file">У цьому файлі не знайдено пазлів.</string>
     <string name="export_folder">Експортувати папку</string>
     <string name="export_all_folders">Експортувати всі папки</string>
     <string name="unknown_export_error">Під час експорту пазлів сталася невідома помилка</string>
@@ -392,6 +395,11 @@
     <string name="copy">Копіювати</string>
     <string name="includes_user_entered_numbers">Разом із цифрами, введеними користувачем</string>
     <string name="starting_puzzle_clues_only">Лише початкові цифри пазла</string>
+    <string name="puzzle_json">Пазл (JSON)</string>
+    <string name="puzzle_json_description">Увесь пазл із правилами, назвою та автором</string>
+    <string name="share_as_json">Поділитися як JSON</string>
+    <string name="puzzle_not_playable_yet">У цей пазл поки не можна грати</string>
+    <string name="puzzle_not_playable_yet_description">Він має додаткові правила або іншу сітку, які застосунок поки не підтримує. Його можна зберігати в папках, копіювати й експортувати.</string>
     <string name="unique_identifier_for_valid_sudoku">Унікальний ідентифікатор коректного судоку</string>
     <string name="edit_user_note">Редагувати нотатку</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Додайте власні підказки, нотатки щодо стратегії або зауваження до цього пазла:</string>
@@ -456,7 +464,7 @@
     <string name="clear_board_2">Очистити поле?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Ви впевнені, що хочете видалити всі початкові цифри з цього поля?</string>
     <string name="paste_puzzle_string">Вставити рядок пазла</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Вставте рядок пазла (81 цифра, крапки або SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Вставте пазл (81 цифра або крапка, SUID, JSON чи посилання f-puzzles):</string>
     <string name="total_puzzles">Усього пазлів</string>
     <string name="loading_folders">Завантаження папок…</string>
     <string name="no_puzzle_folders_available">Немає доступних папок із пазлами.</string>
@@ -658,6 +666,9 @@
     <string name="input_mode">Введення: %1$s</string>
     <string name="checkpoint_saved">Контрольну точку збережено</string>
     <string name="restored_to_checkpoint">Відновлено до контрольної точки</string>
+    <string name="title_optional">Назва (необов'язково)</string>
+    <string name="edit_title">Редагувати назву</string>
+    <string name="title_updated">Назву оновлено</string>
     <string name="note_updated">Нотатку оновлено</string>
     <string name="all_puzzles_in_folder_reset">Усі пазли в папці скинуто</string>
     <string name="input_mode_control_panel_short">Спочатку клітинка</string>

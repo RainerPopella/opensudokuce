@@ -44,6 +44,9 @@
     <string name="first_run_hint">Hi ha diversos modes d'entrada que podeu usar per a omplir el trencaclosques. Per tal d'ajudar-vos a familiaritzar-vos amb aquests modes, hi haurà diverses pistes que es mostraran a mesura que hi passeu. Podeu desactivar aquests consells a la configuració del joc.</string>
     <string name="import_title">Importa</string>
     <string name="unknown_import_error">S'ha produït un error desconegut en importar puzles. La importació s'ha interromput.</string>
+    <string name="backup_from_newer_version">Aquesta còpia de seguretat s'ha fet amb una versió més nova d'Open Sudoku. Actualitzeu l'aplicació per importar-la.</string>
+    <string name="file_is_not_a_backup">Aquest fitxer no és una còpia de seguretat d'Open Sudoku o està malmès.</string>
+    <string name="no_puzzles_in_file">No s'ha trobat cap puzle en aquest fitxer.</string>
     <string name="export_folder">Exporta la carpeta</string>
     <string name="export_all_folders">Exporta totes les carpetes</string>
     <string name="show_number_totals">Mostra els nombres totals</string>
@@ -425,6 +428,11 @@
     <string name="copy">Copia</string>
     <string name="includes_user_entered_numbers">Inclou els nombres introduïts per l'usuari</string>
     <string name="starting_puzzle_clues_only">Només els valors inicials del puzle</string>
+    <string name="puzzle_json">Puzle (JSON)</string>
+    <string name="puzzle_json_description">El puzle complet amb les regles, el títol i l'autor</string>
+    <string name="share_as_json">Comparteix com a JSON</string>
+    <string name="puzzle_not_playable_yet">Aquest puzle encara no es pot jugar</string>
+    <string name="puzzle_not_playable_yet_description">Té regles addicionals o una graella diferent, que l'aplicació encara no admet. El podeu conservar a les carpetes, copiar-lo i exportar-lo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador únic per a un sudoku vàlid</string>
     <string name="edit_user_note">Edita la nota</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Afegiu pistes pròpies, notes d'estratègia personals o comentaris per a aquest puzle:</string>
@@ -486,7 +494,7 @@
     <string name="clear_board_2">Voleu netejar el tauler?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Esteu segur que voleu esborrar tots els valors inicials d'aquest tauler?</string>
     <string name="paste_puzzle_string">Enganxa la cadena del puzle</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Enganxeu la cadena del puzle (81 xifres, punts o SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Enganxeu un puzle (81 xifres o punts, SUID, JSON o un enllaç d'f-puzzles):</string>
     <string name="total_puzzles">Total de puzles</string>
     <string name="loading_folders">S'estan carregant les carpetes...</string>
     <string name="no_puzzle_folders_available">No hi ha cap carpeta de puzles disponible.</string>
@@ -664,6 +672,9 @@
     <string name="input_mode">Entrada: %1$s</string>
     <string name="checkpoint_saved">S'ha desat el punt de control</string>
     <string name="restored_to_checkpoint">S'ha restaurat el punt de control</string>
+    <string name="title_optional">Títol (opcional)</string>
+    <string name="edit_title">Edita el títol</string>
+    <string name="title_updated">S'ha actualitzat el títol</string>
     <string name="note_updated">S'ha actualitzat la nota</string>
     <string name="all_puzzles_in_folder_reset">S'han reiniciat tots els puzles de la carpeta</string>
     <string name="input_mode_control_panel_short">Primer la cel·la</string>

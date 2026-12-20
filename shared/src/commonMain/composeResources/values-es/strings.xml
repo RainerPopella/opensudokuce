@@ -60,6 +60,9 @@
     <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
     <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
+    <string name="backup_from_newer_version">Esta copia de seguridad se hizo con una versión más reciente de Open Sudoku. Actualiza la aplicación para importarla.</string>
+    <string name="file_is_not_a_backup">Este archivo no es una copia de seguridad de Open Sudoku o está dañado.</string>
+    <string name="no_puzzles_in_file">No se han encontrado puzles en este archivo.</string>
     <string name="export_folder">Exportar carpeta</string>
     <string name="export_all_folders">Exportar todas las carpetas</string>
     <string name="unknown_export_error">Error desconocido exportando puzles</string>
@@ -439,6 +442,11 @@
     <string name="copy">Copiar</string>
     <string name="includes_user_entered_numbers">Incluye los números introducidos por el usuario</string>
     <string name="starting_puzzle_clues_only">Solo los valores iniciales del puzle</string>
+    <string name="puzzle_json">Puzle (JSON)</string>
+    <string name="puzzle_json_description">El puzle completo con sus reglas, título y autor</string>
+    <string name="share_as_json">Compartir como JSON</string>
+    <string name="puzzle_not_playable_yet">Este puzle todavía no se puede jugar</string>
+    <string name="puzzle_not_playable_yet_description">Tiene reglas adicionales o una cuadrícula diferente, que la aplicación todavía no admite. Puedes guardarlo en tus carpetas, copiarlo y exportarlo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador único de un sudoku válido</string>
     <string name="edit_user_note">Editar nota del usuario</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Añade pistas propias, apuntes de estrategia o comentarios sobre este puzle:</string>
@@ -499,7 +507,7 @@
     <string name="clear_board_2">¿Vaciar tablero?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">¿Seguro que quieres borrar todos los valores iniciales de este tablero?</string>
     <string name="paste_puzzle_string">Pegar cadena del puzle</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Pega la cadena del puzle (81 dígitos, puntos o SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Pega un puzle (81 dígitos o puntos, SUID, JSON o un enlace de f-puzzles):</string>
     <string name="total_puzzles">Total de puzles</string>
     <string name="loading_folders">Cargando carpetas...</string>
     <string name="no_puzzle_folders_available">No hay carpetas de puzles disponibles.</string>
@@ -677,6 +685,9 @@
     <string name="input_mode">Entrada: %1$s</string>
     <string name="checkpoint_saved">Punto de control guardado</string>
     <string name="restored_to_checkpoint">Restaurado al punto de control</string>
+    <string name="title_optional">Título (opcional)</string>
+    <string name="edit_title">Editar título</string>
+    <string name="title_updated">Título actualizado</string>
     <string name="note_updated">Nota actualizada</string>
     <string name="all_puzzles_in_folder_reset">Se han reiniciado todos los puzles de la carpeta</string>
     <string name="input_mode_control_panel_short">Celda primero</string>

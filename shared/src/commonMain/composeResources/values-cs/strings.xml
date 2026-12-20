@@ -60,6 +60,9 @@
     <string name="show_hints_summary">Zobrazuje nápovědu pro rychlé seznámení s ovladáním aplikace.</string>
     <string name="show_time">Zobrazovat čas</string>
     <string name="unknown_import_error">V průběhu importu došlo k neznáme chybě, import byl zrušen.</string>
+    <string name="backup_from_newer_version">Tato záloha byla vytvořena v novější verzi Open Sudoku. Chcete-li ji importovat, aktualizujte aplikaci.</string>
+    <string name="file_is_not_a_backup">Tento soubor není zálohou Open Sudoku nebo je poškozený.</string>
+    <string name="no_puzzles_in_file">V tomto souboru nebyla nalezena žádná sudoku.</string>
     <string name="export_folder">Exportovat složku</string>
     <string name="export_all_folders">Exportovat všechny složky</string>
     <string name="unknown_export_error">Při exportu sudoku došlo k neznámé chybě.</string>
@@ -431,6 +434,11 @@
     <string name="copy">Kopírovat</string>
     <string name="includes_user_entered_numbers">Včetně čísel zadaných uživatelem</string>
     <string name="starting_puzzle_clues_only">Pouze zadaná čísla na začátku</string>
+    <string name="puzzle_json">Sudoku (JSON)</string>
+    <string name="puzzle_json_description">Celé sudoku včetně pravidel, názvu a autora</string>
+    <string name="share_as_json">Sdílet jako JSON</string>
+    <string name="puzzle_not_playable_yet">Toto sudoku zatím nelze hrát</string>
+    <string name="puzzle_not_playable_yet_description">Má další pravidla nebo jinou mřížku, které aplikace zatím nepodporuje. Můžete si ho ponechat ve složkách, kopírovat a exportovat.</string>
     <string name="unique_identifier_for_valid_sudoku">Jedinečný identifikátor platného sudoku</string>
     <string name="edit_user_note">Upravit poznámku</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Přidejte k tomuto sudoku vlastní tipy, poznámky ke strategii nebo komentáře:</string>
@@ -493,7 +501,7 @@
     <string name="clear_board_2">Vymazat desku?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Opravdu chcete z desky vymazat všechna zadaná čísla?</string>
     <string name="paste_puzzle_string">Vložit řetězec sudoku</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Vložte řetězec sudoku (81 číslic, tečky nebo SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Vložte sudoku (81 číslic nebo teček, SUID, JSON nebo odkaz f-puzzles):</string>
     <string name="total_puzzles">Celkem sudoku</string>
     <string name="loading_folders">Načítají se složky...</string>
     <string name="no_puzzle_folders_available">Nejsou k dispozici žádné složky se sudoku.</string>
@@ -679,6 +687,9 @@
     <string name="input_mode">Zadávání: %1$s</string>
     <string name="checkpoint_saved">Záchytný bod uložen</string>
     <string name="restored_to_checkpoint">Obnoveno do záchytného bodu</string>
+    <string name="title_optional">Název (nepovinný)</string>
+    <string name="edit_title">Upravit název</string>
+    <string name="title_updated">Název aktualizován</string>
     <string name="note_updated">Poznámka aktualizována</string>
     <string name="all_puzzles_in_folder_reset">Všechna sudoku ve složce byla resetována</string>
     <string name="input_mode_control_panel_short">Nejdřív buňka</string>

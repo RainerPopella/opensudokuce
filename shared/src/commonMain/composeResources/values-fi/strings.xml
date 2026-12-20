@@ -16,6 +16,9 @@
     <string name="solved">Ratkaistu</string>
     <string name="unknown_export_error">Tuntematon virhe pulmia vietäessä</string>
     <string name="unknown_import_error">Tuntematon virhe pulmia tuodessa. Tuonti keskeytettiin.</string>
+    <string name="backup_from_newer_version">Tämä varmuuskopio on tehty Open Sudokun uudemmalla versiolla. Päivitä sovellus, jotta voit tuoda sen.</string>
+    <string name="file_is_not_a_backup">Tämä tiedosto ei ole Open Sudokun varmuuskopio, tai se on vioittunut.</string>
+    <string name="no_puzzles_in_file">Tästä tiedostosta ei löytynyt pulmia.</string>
     <string name="undo_to_checkpoint_confirm">Haluatko varmasti kumota kaikki viimeisimmän paluupisteen jälkeiset toimet?</string>
     <string name="current_developers_label">Avoimen Sudokun tekijä</string>
     <string name="old_developers_label">Aiemmat tekijät</string>
@@ -432,6 +435,11 @@
     <string name="copy">Kopioi</string>
     <string name="includes_user_entered_numbers">Sisältää käyttäjän syöttämät numerot</string>
     <string name="starting_puzzle_clues_only">Vain pulman lähtönumerot</string>
+    <string name="puzzle_json">Pulma (JSON)</string>
+    <string name="puzzle_json_description">Koko pulma sääntöineen, otsikoineen ja tekijöineen</string>
+    <string name="share_as_json">Jaa JSON-muodossa</string>
+    <string name="puzzle_not_playable_yet">Tätä pulmaa ei voi vielä pelata</string>
+    <string name="puzzle_not_playable_yet_description">Siinä on lisäsääntöjä tai erilainen ruudukko, joita sovellus ei vielä tue. Voit säilyttää sen kansioissasi, kopioida sen ja viedä sen.</string>
     <string name="unique_identifier_for_valid_sudoku">Yksilöllinen tunniste kelvolliselle Sudokulle</string>
     <string name="edit_user_note">Muokkaa muistiinpanoa</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Lisää omia vinkkejä, strategiamuistiinpanoja tai huomioita tähän pulmaan:</string>
@@ -492,7 +500,7 @@
     <string name="clear_board_2">Tyhjennetäänkö lauta?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Haluatko varmasti poistaa kaikki lähtönumerot tältä laudalta?</string>
     <string name="paste_puzzle_string">Liitä pulmamerkkijono</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Liitä pulmamerkkijono (81 numeroa, pisteitä tai SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Liitä pulma (81 numeroa tai pistettä, SUID, JSON tai f-puzzles-linkki):</string>
     <string name="total_puzzles">Pulmia yhteensä</string>
     <string name="loading_folders">Ladataan kansioita...</string>
     <string name="no_puzzle_folders_available">Pulmakansioita ei ole saatavilla.</string>
@@ -671,6 +679,9 @@
     <string name="input_mode">Syöttö: %1$s</string>
     <string name="checkpoint_saved">Paluupiste tallennettu</string>
     <string name="restored_to_checkpoint">Palautettu paluupisteeseen</string>
+    <string name="title_optional">Otsikko (valinnainen)</string>
+    <string name="edit_title">Muokkaa otsikkoa</string>
+    <string name="title_updated">Otsikko päivitetty</string>
     <string name="note_updated">Muistiinpano päivitetty</string>
     <string name="all_puzzles_in_folder_reset">Kaikki kansion pulmat nollattu</string>
     <string name="input_mode_control_panel_short">Solu ensin</string>

@@ -69,6 +69,9 @@
     <string name="show_time">הצגת שעון המשחק</string>
     <string name="import_title">ייבוא</string>
     <string name="unknown_import_error">אירעה שגיאה לא ידועה בזמן ייבוא החידות. הייבוא הופסק.</string>
+    <string name="backup_from_newer_version">הגיבוי הזה נוצר בגרסה חדשה יותר של Open Sudoku. יש לעדכן את היישום כדי לייבא אותו.</string>
+    <string name="file_is_not_a_backup">הקובץ הזה אינו גיבוי של Open Sudoku, או שהוא פגום.</string>
+    <string name="no_puzzles_in_file">לא נמצאו חידות בקובץ הזה.</string>
     <string name="export_folder">ייצוא תיקייה</string>
     <string name="export_all_folders">ייצוא כל התיקיות</string>
     <string name="unknown_export_error">אירעה שגיאה לא ידועה בזמן ייצוא החידות</string>
@@ -387,6 +390,11 @@
     <string name="copy">העתקה</string>
     <string name="includes_user_entered_numbers">כולל מספרים שהמשתמש הזין</string>
     <string name="starting_puzzle_clues_only">רמזי הפתיחה של החידה בלבד</string>
+    <string name="puzzle_json">חידה (JSON)</string>
+    <string name="puzzle_json_description">החידה המלאה עם הכללים, הכותרת והיוצר</string>
+    <string name="share_as_json">שיתוף כ-JSON</string>
+    <string name="puzzle_not_playable_yet">עדיין אי אפשר לשחק בחידה הזאת</string>
+    <string name="puzzle_not_playable_yet_description">יש בה כללים נוספים או לוח שונה, שהיישום עדיין לא תומך בהם. אפשר לשמור אותה בתיקיות, להעתיק אותה ולייצא אותה.</string>
     <string name="unique_identifier_for_valid_sudoku">מזהה ייחודי לסודוקו תקין</string>
     <string name="edit_user_note">עריכת הערת משתמש</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">הוספת רמזים משלך, תזכורות לאסטרטגיה או הערות לחידה זו:</string>
@@ -451,7 +459,7 @@
     <string name="clear_board_2">לנקות את הלוח?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">לנקות את כל רמזי הפתיחה מהלוח?</string>
     <string name="paste_puzzle_string">הדבקת מחרוזת חידה</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">הדבקת מחרוזת חידה (81 ספרות, נקודות או SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">הדבקת חידה (81 ספרות או נקודות, SUID, JSON או קישור f-puzzles):</string>
     <string name="total_puzzles">סך הכול חידות</string>
     <string name="loading_folders">טוען תיקיות...</string>
     <string name="no_puzzle_folders_available">אין תיקיות חידות זמינות.</string>
@@ -654,6 +662,9 @@
     <string name="input_mode">קלט: %1$s</string>
     <string name="checkpoint_saved">נקודת הביקורת נשמרה</string>
     <string name="restored_to_checkpoint">שוחזר לנקודת הביקורת</string>
+    <string name="title_optional">כותרת (לא חובה)</string>
+    <string name="edit_title">עריכת כותרת</string>
+    <string name="title_updated">הכותרת עודכנה</string>
     <string name="note_updated">ההערה עודכנה</string>
     <string name="all_puzzles_in_folder_reset">כל החידות בתיקייה אופסו</string>
     <string name="input_mode_control_panel_short">משבצת תחילה</string>

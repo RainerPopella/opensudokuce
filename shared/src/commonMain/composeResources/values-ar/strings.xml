@@ -67,6 +67,9 @@
     <string name="show_time">إظهار الوقت</string>
     <string name="import_title">استيراد</string>
     <string name="unknown_import_error">حدث خطأ غير معروف أثناء استيراد الألغاز. تم مقاطعة الاستيراد.</string>
+    <string name="backup_from_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Open Sudoku. حدّث التطبيق لاستيرادها.</string>
+    <string name="file_is_not_a_backup">هذا الملف ليس نسخة احتياطية من Open Sudoku، أو أنه تالف.</string>
+    <string name="no_puzzles_in_file">لم يُعثر على أي ألغاز في هذا الملف.</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
     <string name="unknown_export_error">حدث خطأ غير معروف أثناء تصدير الألغاز</string>
@@ -453,6 +456,11 @@
     <string name="copy">نسخ</string>
     <string name="includes_user_entered_numbers">يشمل الأرقام التي أدخلها المستخدم</string>
     <string name="starting_puzzle_clues_only">الأرقام المعطاة في بداية اللغز فقط</string>
+    <string name="puzzle_json">اللغز (JSON)</string>
+    <string name="puzzle_json_description">اللغز كاملًا مع قواعده وعنوانه ومؤلفه</string>
+    <string name="share_as_json">مشاركة بصيغة JSON</string>
+    <string name="puzzle_not_playable_yet">لا يمكن لعب هذا اللغز بعد</string>
+    <string name="puzzle_not_playable_yet_description">يحتوي على قواعد إضافية أو شبكة مختلفة لا يدعمها التطبيق بعد. يمكنك الاحتفاظ به في مجلداتك ونسخه وتصديره.</string>
     <string name="unique_identifier_for_valid_sudoku">معرّف فريد لسودوكو صالح</string>
     <string name="edit_user_note">تحرير ملاحظة المستخدم</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">أضف تلميحات مخصصة أو مذكرات إستراتيجية شخصية أو ملاحظات لهذا اللغز:</string>
@@ -513,7 +521,7 @@
     <string name="clear_board_2">مسح اللوحة؟</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">هل أنت متأكد من أنك تريد مسح جميع الأرقام المعطاة من هذه اللوحة؟</string>
     <string name="paste_puzzle_string">لصق نص اللغز</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">الصق نص اللغز (81 رقمًا أو نقاطًا أو SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">الصق لغزًا (81 رقمًا أو نقطة، أو SUID، أو JSON، أو رابط f-puzzles):</string>
     <string name="total_puzzles">إجمالي الألغاز</string>
     <string name="loading_folders">جارٍ تحميل المجلدات...</string>
     <string name="no_puzzle_folders_available">لا توجد مجلدات ألغاز متاحة.</string>
@@ -692,6 +700,9 @@
     <string name="input_mode">الإدخال: %1$s</string>
     <string name="checkpoint_saved">تم حفظ نقطة الفحص</string>
     <string name="restored_to_checkpoint">تمت الاستعادة إلى نقطة الفحص</string>
+    <string name="title_optional">العنوان (اختياري)</string>
+    <string name="edit_title">تحرير العنوان</string>
+    <string name="title_updated">تم تحديث العنوان</string>
     <string name="note_updated">تم تحديث الملاحظة</string>
     <string name="all_puzzles_in_folder_reset">تمت إعادة تعيين جميع الألغاز في المجلد</string>
     <string name="input_mode_control_panel_short">الخلية أولاً</string>

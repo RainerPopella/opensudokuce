@@ -80,6 +80,9 @@
     <string name="show_time">Mostrar o cronómetro</string>
     <string name="import_title">Importar</string>
     <string name="unknown_import_error">Produciuse un erro descoñecido ao importar as partidas. A importación interrompeuse.</string>
+    <string name="backup_from_newer_version">Esta copia de seguranza fíxose cunha versión máis nova de Open Sudoku. Actualiza a aplicación para importala.</string>
+    <string name="file_is_not_a_backup">Este ficheiro non é unha copia de seguranza de Open Sudoku ou está danado.</string>
+    <string name="no_puzzles_in_file">Non se atoparon partidas neste ficheiro.</string>
     <string name="export_folder">Exportar cartafol</string>
     <string name="export_all_folders">Exportar todos os cartafoles</string>
     <string name="unknown_export_error">Produciuse un erro descoñecido ao exportar as partidas</string>
@@ -394,6 +397,11 @@
     <string name="copy">Copiar</string>
     <string name="includes_user_entered_numbers">Inclúe os números introducidos a man</string>
     <string name="starting_puzzle_clues_only">Só as pistas iniciais da partida</string>
+    <string name="puzzle_json">Partida (JSON)</string>
+    <string name="puzzle_json_description">A partida completa coas súas regras, título e autor</string>
+    <string name="share_as_json">Compartir como JSON</string>
+    <string name="puzzle_not_playable_yet">Esta partida aínda non se pode xogar</string>
+    <string name="puzzle_not_playable_yet_description">Ten regras adicionais ou unha grella diferente, que a aplicación aínda non admite. Podes gardala nos teus cartafoles, copiala e exportala.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador único para un Sudoku válido</string>
     <string name="edit_user_note">Editar nota</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Engade axudas propias, apuntamentos de estratexia ou comentarios sobre esta partida:</string>
@@ -458,7 +466,7 @@
     <string name="clear_board_2">Limpar o taboleiro?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Tes certeza de querer limpar todas as pistas deste taboleiro?</string>
     <string name="paste_puzzle_string">Pegar a cadea da partida</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Pega a cadea da partida (81 díxitos, puntos ou SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Pega unha partida (81 díxitos ou puntos, SUID, JSON ou unha ligazón de f-puzzles):</string>
     <string name="total_puzzles">Total de partidas</string>
     <string name="loading_folders">Cargando os cartafoles...</string>
     <string name="no_puzzle_folders_available">Non hai cartafoles de partidas dispoñibles.</string>
@@ -654,6 +662,9 @@
     <string name="input_mode">Entrada: %1$s</string>
     <string name="checkpoint_saved">Punto de control gardado</string>
     <string name="restored_to_checkpoint">Restablecido ao punto de control</string>
+    <string name="title_optional">Título (opcional)</string>
+    <string name="edit_title">Editar título</string>
+    <string name="title_updated">Título actualizado</string>
     <string name="note_updated">Nota actualizada</string>
     <string name="all_puzzles_in_folder_reset">Restablecéronse todas as partidas do cartafol</string>
     <string name="input_mode_control_panel_short">Cela primeiro</string>

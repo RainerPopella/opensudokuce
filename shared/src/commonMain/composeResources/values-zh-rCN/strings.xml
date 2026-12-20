@@ -57,6 +57,9 @@
     <string name="show_hints_summary">显示引导你使用应用的提示。</string>
     <string name="show_time">显示时间</string>
     <string name="unknown_import_error">导入谜题时发生未知错误，导入已取消。</string>
+    <string name="backup_from_newer_version">此备份由更新版本的 Open Sudoku 创建。请更新应用后再导入。</string>
+    <string name="file_is_not_a_backup">此文件不是 Open Sudoku 备份，或已损坏。</string>
+    <string name="no_puzzles_in_file">在此文件中未找到谜题。</string>
     <string name="export_folder">导出分类</string>
     <string name="export_all_folders">导出所有分类</string>
     <string name="unknown_export_error">导出谜题时发生未知错误</string>
@@ -428,6 +431,11 @@
     <string name="copy">复制</string>
     <string name="includes_user_entered_numbers">包括用户输入的数字</string>
     <string name="starting_puzzle_clues_only">仅包括谜题的已知数</string>
+    <string name="puzzle_json">谜题（JSON）</string>
+    <string name="puzzle_json_description">完整的谜题，包括规则、标题和作者</string>
+    <string name="share_as_json">以 JSON 分享</string>
+    <string name="puzzle_not_playable_yet">此谜题暂时无法游玩</string>
+    <string name="puzzle_not_playable_yet_description">它包含应用尚不支持的附加规则或不同的盘面。您可以将它保留在分类中、复制和导出。</string>
     <string name="unique_identifier_for_valid_sudoku">有效数独的唯一标识符</string>
     <string name="edit_user_note">编辑备注</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">为此谜题添加自定义提示、个人策略心得或备注：</string>
@@ -488,7 +496,7 @@
     <string name="clear_board_2">清空盘面？</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">确定要清除盘面上的所有已知数吗？</string>
     <string name="paste_puzzle_string">粘贴谜题字符串</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">粘贴谜题字符串（81 位数字、点号或 SUID）：</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">粘贴谜题（81 位数字或点号、SUID、JSON 或 f-puzzles 链接）：</string>
     <string name="total_puzzles">谜题总数</string>
     <string name="loading_folders">正在加载文件夹…</string>
     <string name="no_puzzle_folders_available">没有可用的谜题文件夹。</string>
@@ -664,6 +672,9 @@
     <string name="input_mode">输入：%1$s</string>
     <string name="checkpoint_saved">检查点已保存</string>
     <string name="restored_to_checkpoint">已恢复到检查点</string>
+    <string name="title_optional">标题（可选）</string>
+    <string name="edit_title">编辑标题</string>
+    <string name="title_updated">标题已更新</string>
     <string name="note_updated">备注已更新</string>
     <string name="all_puzzles_in_folder_reset">文件夹中的所有谜题已重置</string>
     <string name="input_mode_control_panel_short">先选格</string>

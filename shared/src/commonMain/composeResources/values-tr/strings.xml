@@ -60,6 +60,9 @@
     <string name="show_hints_summary">Öğretici ipuçlarını gösterir.</string>
     <string name="show_time">Süreyi göster</string>
     <string name="unknown_import_error">Bulmaca dosyaları içe aktarılırken bilinmeyen bir hata oluştu. İçe aktarma işlemi kesintiye uğradı.</string>
+    <string name="backup_from_newer_version">Bu yedek, Open Sudoku'nun daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için uygulamayı güncelleyin.</string>
+    <string name="file_is_not_a_backup">Bu dosya bir Open Sudoku yedeği değil veya hasarlı.</string>
+    <string name="no_puzzles_in_file">Bu dosyada bulmaca bulunamadı.</string>
     <string name="export_folder">Klasörü dışarı aktar</string>
     <string name="export_all_folders">Tüm klasörleri dışa aktar</string>
     <string name="unknown_export_error">Bulmacalar dışa aktarılırken bilinmeyen bir hata oluştu</string>
@@ -435,6 +438,11 @@
     <string name="copy">Kopyala</string>
     <string name="includes_user_entered_numbers">Kullanıcının girdiği rakamları içerir</string>
     <string name="starting_puzzle_clues_only">Yalnızca başlangıçta verilen rakamlar</string>
+    <string name="puzzle_json">Bulmaca (JSON)</string>
+    <string name="puzzle_json_description">Kuralları, başlığı ve hazırlayanıyla birlikte bulmacanın tamamı</string>
+    <string name="share_as_json">JSON olarak paylaş</string>
+    <string name="puzzle_not_playable_yet">Bu bulmaca henüz oynanamıyor</string>
+    <string name="puzzle_not_playable_yet_description">Uygulamanın henüz desteklemediği ek kuralları veya farklı bir ızgarası var. Klasörlerinizde tutabilir, kopyalayabilir ve dışa aktarabilirsiniz.</string>
     <string name="unique_identifier_for_valid_sudoku">Geçerli Sudoku için benzersiz kimlik</string>
     <string name="edit_user_note">Kullanıcı Notunu Düzenle</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Bu bulmaca için kendi ipuçlarınızı, kişisel strateji notlarınızı veya açıklamalarınızı ekleyin:</string>
@@ -495,7 +503,7 @@
     <string name="clear_board_2">Tahta Temizlensin mi?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Bu tahtadaki tüm verilen rakamları temizlemek istediğinizden emin misiniz?</string>
     <string name="paste_puzzle_string">Bulmaca Dizesini Yapıştır</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Bulmaca dizesini yapıştırın (81 rakam, nokta veya SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Bir bulmaca yapıştırın (81 rakam veya nokta, SUID, JSON ya da f-puzzles bağlantısı):</string>
     <string name="total_puzzles">Toplam Bulmaca</string>
     <string name="loading_folders">Klasörler yükleniyor...</string>
     <string name="no_puzzle_folders_available">Kullanılabilir bulmaca klasörü yok.</string>
@@ -671,6 +679,9 @@
     <string name="input_mode">Giriş: %1$s</string>
     <string name="checkpoint_saved">Kontrol noktası kaydedildi</string>
     <string name="restored_to_checkpoint">Kontrol noktasına geri dönüldü</string>
+    <string name="title_optional">Başlık (isteğe bağlı)</string>
+    <string name="edit_title">Başlığı Düzenle</string>
+    <string name="title_updated">Başlık güncellendi</string>
     <string name="note_updated">Not güncellendi</string>
     <string name="all_puzzles_in_folder_reset">Klasördeki tüm bulmacalar sıfırlandı</string>
     <string name="input_mode_control_panel_short">Önce Hücre</string>

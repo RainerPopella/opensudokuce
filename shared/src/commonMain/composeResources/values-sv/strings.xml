@@ -437,6 +437,11 @@
     <string name="copy">Kopiera</string>
     <string name="includes_user_entered_numbers">Inklusive siffror som du har matat in</string>
     <string name="starting_puzzle_clues_only">Endast pusslets givna siffror</string>
+    <string name="puzzle_json">Pussel (JSON)</string>
+    <string name="puzzle_json_description">Hela pusslet med regler, titel och upphovsperson</string>
+    <string name="share_as_json">Dela som JSON</string>
+    <string name="puzzle_not_playable_yet">Det här pusslet går inte att spela ännu</string>
+    <string name="puzzle_not_playable_yet_description">Det har extra regler eller ett annat rutnät, vilket appen inte stöder ännu. Du kan ha kvar det i dina mappar, kopiera det och exportera det.</string>
     <string name="unique_identifier_for_valid_sudoku">Unik identifierare för giltig Sudoku</string>
     <string name="edit_user_note">Redigera notering</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Lägg till egna tips, strategianteckningar eller kommentarer för det här pusslet:</string>
@@ -497,7 +502,7 @@
     <string name="clear_board_2">Rensa brädet?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Är du säker på att du vill ta bort alla givna siffror från brädet?</string>
     <string name="paste_puzzle_string">Klistra in pusselsträng</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Klistra in pusselsträng (81 siffror, punkter eller SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Klistra in ett pussel (81 siffror eller punkter, SUID, JSON eller en f-puzzles-länk):</string>
     <string name="total_puzzles">Totalt antal pussel</string>
     <string name="loading_folders">Läser in mappar...</string>
     <string name="no_puzzle_folders_available">Inga pusselmappar finns.</string>
@@ -673,6 +678,9 @@
     <string name="input_mode">Inmatning: %1$s</string>
     <string name="checkpoint_saved">Kontrollpunkt sparad</string>
     <string name="restored_to_checkpoint">Återställd till kontrollpunkt</string>
+    <string name="title_optional">Titel (valfritt)</string>
+    <string name="edit_title">Redigera titel</string>
+    <string name="title_updated">Titeln uppdaterades</string>
     <string name="note_updated">Noteringen uppdaterades</string>
     <string name="all_puzzles_in_folder_reset">Alla pussel i mappen har återställts</string>
     <string name="input_mode_control_panel_short">Cell först</string>

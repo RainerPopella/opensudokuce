@@ -149,6 +149,9 @@
     <string name="delete_folder">கோப்புறையை நீக்கு</string>
     <string name="undo_to_checkpoint_confirm">கடைசி சோதனைச் சாவடியிலிருந்து எல்லா செயல்களையும் செயல்தவிர்க்க விரும்புகிறீர்களா?</string>
     <string name="unknown_import_error">புதிர்களை இறக்குமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது. இறக்குமதி குறுக்கிடப்பட்டது.</string>
+    <string name="backup_from_newer_version">இந்தக் காப்புப்பிரதி Open Sudoku-இன் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
+    <string name="file_is_not_a_backup">இந்தக் கோப்பு Open Sudoku காப்புப்பிரதி அல்ல, அல்லது அது சேதமடைந்துள்ளது.</string>
+    <string name="no_puzzles_in_file">இந்தக் கோப்பில் புதிர்கள் எதுவும் இல்லை.</string>
     <string name="export_folder">ஏற்றுமதி கோப்புறை</string>
     <string name="export_all_folders">அனைத்து கோப்புறைகளையும் ஏற்றுமதி செய்</string>
     <string name="unknown_export_error">புதிர்களை ஏற்றுமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது</string>
@@ -444,6 +447,11 @@
     <string name="copy">நகலெடு</string>
     <string name="includes_user_entered_numbers">பயனர் உள்ளிட்ட எண்களையும் உள்ளடக்கும்</string>
     <string name="starting_puzzle_clues_only">தொடக்கப் புதிர் துப்புகள் மட்டும்</string>
+    <string name="puzzle_json">புதிர் (JSON)</string>
+    <string name="puzzle_json_description">விதிகள், தலைப்பு, ஆசிரியர் ஆகியவற்றுடன் முழுப் புதிர்</string>
+    <string name="share_as_json">JSON ஆகப் பகிர்</string>
+    <string name="puzzle_not_playable_yet">இந்தப் புதிரை இன்னும் விளையாட முடியாது</string>
+    <string name="puzzle_not_playable_yet_description">இதில் கூடுதல் விதிகள் அல்லது வேறு கட்டம் உள்ளது, அதைச் செயலி இன்னும் ஆதரிக்கவில்லை. இதை உங்கள் கோப்புறைகளில் வைத்திருக்கலாம், நகலெடுக்கலாம், ஏற்றுமதி செய்யலாம்.</string>
     <string name="unique_identifier_for_valid_sudoku">செல்லுபடியாகும் சுடோகுவுக்கான தனித்த அடையாளங்காட்டி</string>
     <string name="edit_user_note">பயனர் குறிப்பைத் திருத்து</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">இந்தப் புதிருக்கான தனிப்பயன் குறிப்புகள், தனிப்பட்ட உத்திக் குறிப்புகள் அல்லது கருத்துகளைச் சேர்க்கவும்:</string>
@@ -504,7 +512,7 @@
     <string name="clear_board_2">பலகையை அழிக்கவா?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">இந்தப் பலகையிலிருந்து அனைத்துத் துப்புகளையும் அழிக்க விரும்புகிறீர்களா?</string>
     <string name="paste_puzzle_string">புதிர்ச் சரத்தை ஒட்டு</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">புதிர்ச் சரத்தை ஒட்டவும் (81 இலக்கங்கள், புள்ளிகள் அல்லது SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">புதிரை ஒட்டவும் (81 இலக்கங்கள் அல்லது புள்ளிகள், SUID, JSON அல்லது f-puzzles இணைப்பு):</string>
     <string name="total_puzzles">மொத்தப் புதிர்கள்</string>
     <string name="loading_folders">கோப்புறைகள் ஏற்றப்படுகின்றன...</string>
     <string name="no_puzzle_folders_available">புதிர் கோப்புறைகள் எதுவும் இல்லை.</string>
@@ -682,6 +690,9 @@
     <string name="input_mode">உள்ளீடு: %1$s</string>
     <string name="checkpoint_saved">சோதனைப்புள்ளி சேமிக்கப்பட்டது</string>
     <string name="restored_to_checkpoint">சோதனைப்புள்ளிக்கு மீட்டமைக்கப்பட்டது</string>
+    <string name="title_optional">தலைப்பு (விரும்பினால்)</string>
+    <string name="edit_title">தலைப்பைத் திருத்து</string>
+    <string name="title_updated">தலைப்பு புதுப்பிக்கப்பட்டது</string>
     <string name="note_updated">குறிப்பு புதுப்பிக்கப்பட்டது</string>
     <string name="all_puzzles_in_folder_reset">கோப்புறையில் உள்ள அனைத்துப் புதிர்களும் மீட்டமைக்கப்பட்டன</string>
     <string name="input_mode_control_panel_short">அறை-முதலில்</string>

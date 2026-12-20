@@ -95,6 +95,9 @@
     <string name="im_disable_modes_hint">Nu trebuie să folosești toate modurile de introducere. Le poți dezactiva pe oricare în setările jocului. Poți folosi și tastatura și trackball-ul pentru a controla jocul. Pentru a introduce notițe de la tastatură, apasă cifra împreună cu Alt (principale) sau Shift (secundare, dacă sunt activate).</string>
     <string name="help_text">&lt;b&gt;Controlul de la tastatură&lt;/b&gt; Folosește tastele săgeți pentru a ajunge la o celulă, apoi apasă o cifră pentru a introduce valoarea. Pentru a edita notițele celulei, apasă cifra împreună cu Alt (notițe principale) sau Shift (notițe secundare, dacă sunt activate). Delete, Backspace, Spațiu sau 0 șterge valoarea; împreună cu Alt sau Shift șterge notițele. \n&lt;b&gt;Moduri de introducere&lt;/b&gt; Poți comuta între mai multe moduri de introducere cu butonul din colțul din dreapta jos al ecranului. Modurile pe care nu le folosești pot fi dezactivate din setări. \n&lt;b&gt;Modul Popup&lt;/b&gt; La atingerea celulei apare o fereastră popup. Folosește-o pentru a introduce valoarea, notițele sau culoarea celulei. \n&lt;b&gt;Modul Inserare prin atingere celulă&lt;/b&gt; Selectează o cifră pe tastatură, apoi atinge celulele în care vrei să o introduci. \n&lt;b&gt;Modul Selectare prin atingere celulă&lt;/b&gt; Selectează o celulă, apoi atinge o cifră pe tastatură pentru a o introduce. \n&lt;b&gt;Valori, notițe și culori&lt;/b&gt; Butoanele de lângă cifre stabilesc ce introduci: valori, notițe sau culori de celulă.</string>
     <string name="unknown_import_error">A apărut o eroare necunoscută la importarea puzzle-urilor. Importarea a fost întreruptă.</string>
+    <string name="backup_from_newer_version">Această copie de rezervă a fost creată cu o versiune mai nouă de Open Sudoku. Actualizați aplicația pentru a o importa.</string>
+    <string name="file_is_not_a_backup">Acest fișier nu este o copie de rezervă Open Sudoku sau este deteriorat.</string>
+    <string name="no_puzzles_in_file">Nu s-a găsit niciun puzzle în acest fișier.</string>
     <string name="export_folder">Exportă folderul</string>
     <string name="export_all_folders">Exportă toate folderele</string>
     <string name="unknown_export_error">A apărut o eroare necunoscută la exportarea puzzle-urilor</string>
@@ -413,6 +416,11 @@
     <string name="copy">Copiază</string>
     <string name="includes_user_entered_numbers">Include cifrele introduse de utilizator</string>
     <string name="starting_puzzle_clues_only">Doar cifrele date inițial</string>
+    <string name="puzzle_json">Puzzle (JSON)</string>
+    <string name="puzzle_json_description">Puzzle-ul complet, cu reguli, titlu și autor</string>
+    <string name="share_as_json">Partajează ca JSON</string>
+    <string name="puzzle_not_playable_yet">Acest puzzle nu poate fi jucat încă</string>
+    <string name="puzzle_not_playable_yet_description">Are reguli suplimentare sau o grilă diferită, pe care aplicația nu le acceptă încă. Îl puteți păstra în foldere, copia și exporta.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificator unic pentru un Sudoku valid</string>
     <string name="edit_user_note">Editează nota</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Adaugă indicii proprii, notițe despre strategie sau observații pentru acest puzzle:</string>
@@ -477,7 +485,7 @@
     <string name="clear_board_2">Golești tabla?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Ești sigur că vrei să ștergi toate cifrele date de pe această tablă?</string>
     <string name="paste_puzzle_string">Lipește șirul puzzle-ului</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Lipește șirul puzzle-ului (81 de cifre, puncte sau SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Lipește un puzzle (81 de cifre sau puncte, SUID, JSON sau un link f-puzzles):</string>
     <string name="total_puzzles">Total puzzle-uri</string>
     <string name="loading_folders">Se încarcă folderele...</string>
     <string name="no_puzzle_folders_available">Nu există foldere de puzzle-uri.</string>
@@ -672,6 +680,9 @@
     <string name="input_mode">Introducere: %1$s</string>
     <string name="checkpoint_saved">Punct de control salvat</string>
     <string name="restored_to_checkpoint">Restabilit la punctul de control</string>
+    <string name="title_optional">Titlu (opțional)</string>
+    <string name="edit_title">Editează titlul</string>
+    <string name="title_updated">Titlu actualizat</string>
     <string name="note_updated">Notă actualizată</string>
     <string name="all_puzzles_in_folder_reset">Toate puzzle-urile din folder au fost resetate</string>
     <string name="input_mode_control_panel_short">Celulă întâi</string>

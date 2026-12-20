@@ -58,6 +58,9 @@
     <string name="show_hints_summary">Mostra dicas que ajudarão com os controles da aplicação.</string>
     <string name="show_time">Mostrar horário</string>
     <string name="unknown_import_error">Erro desconhecido ao importar jogos. A importação foi cancelada.</string>
+    <string name="backup_from_newer_version">Este backup foi criado com uma versão mais recente do Open Sudoku. Atualize o aplicativo para importá-lo.</string>
+    <string name="file_is_not_a_backup">Este arquivo não é um backup do Open Sudoku ou está danificado.</string>
+    <string name="no_puzzles_in_file">Nenhum quebra-cabeça foi encontrado neste arquivo.</string>
     <string name="export_folder">Exportar pasta</string>
     <string name="export_all_folders">Exportar todas as pastas</string>
     <string name="unknown_export_error">Erro desconhecido ao exportar jogos.</string>
@@ -432,6 +435,11 @@
     <string name="copy">Copiar</string>
     <string name="includes_user_entered_numbers">Inclui os números inseridos pelo usuário</string>
     <string name="starting_puzzle_clues_only">Apenas as pistas iniciais do quebra-cabeça</string>
+    <string name="puzzle_json">Quebra-cabeça (JSON)</string>
+    <string name="puzzle_json_description">O quebra-cabeça completo com regras, título e autor</string>
+    <string name="share_as_json">Compartilhar como JSON</string>
+    <string name="puzzle_not_playable_yet">Ainda não é possível jogar este quebra-cabeça</string>
+    <string name="puzzle_not_playable_yet_description">Ele tem regras adicionais ou uma grade diferente, que o aplicativo ainda não suporta. Você pode mantê-lo em suas pastas, copiá-lo e exportá-lo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador único de um Sudoku válido</string>
     <string name="edit_user_note">Editar anotação do usuário</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Adicione dicas, lembretes de estratégia ou comentários pessoais para este quebra-cabeça:</string>
@@ -493,7 +501,7 @@
     <string name="clear_board_2">Limpar tabuleiro?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Tem certeza de que deseja apagar todas as pistas deste tabuleiro?</string>
     <string name="paste_puzzle_string">Colar texto do quebra-cabeça</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Cole o texto do quebra-cabeça (81 dígitos, pontos ou SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Cole um quebra-cabeça (81 dígitos ou pontos, SUID, JSON ou um link do f-puzzles):</string>
     <string name="total_puzzles">Total de quebra-cabeças</string>
     <string name="loading_folders">Carregando pastas...</string>
     <string name="no_puzzle_folders_available">Nenhuma pasta de quebra-cabeças disponível.</string>
@@ -672,6 +680,9 @@
     <string name="input_mode">Entrada: %1$s</string>
     <string name="checkpoint_saved">Checkpoint salvo</string>
     <string name="restored_to_checkpoint">Restaurado para o checkpoint</string>
+    <string name="title_optional">Título (opcional)</string>
+    <string name="edit_title">Editar título</string>
+    <string name="title_updated">Título atualizado</string>
     <string name="note_updated">Anotação atualizada</string>
     <string name="all_puzzles_in_folder_reset">Todos os quebra-cabeças da pasta foram redefinidos</string>
     <string name="input_mode_control_panel_short">Célula primeiro</string>

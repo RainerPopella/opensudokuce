@@ -58,6 +58,9 @@
     <string name="show_time">Mostra tempo</string>
     <string name="unknown_import_error">Errore sconosciuto durante importazione rompicapi, importazione annullata.
 	</string>
+    <string name="backup_from_newer_version">Questo backup è stato creato con una versione più recente di Open Sudoku. Aggiorna l'app per importarlo.</string>
+    <string name="file_is_not_a_backup">Questo file non è un backup di Open Sudoku oppure è danneggiato.</string>
+    <string name="no_puzzles_in_file">Nessun puzzle trovato in questo file.</string>
     <string name="export_folder">Esporta cartella</string>
     <string name="export_all_folders">Esporta tutte le cartelle</string>
     <string name="unknown_export_error">Errore sconosciuto durante l'esportazione dei rompicapi</string>
@@ -442,6 +445,11 @@
     <string name="copy">Copia</string>
     <string name="includes_user_entered_numbers">Include i numeri inseriti dall'utente</string>
     <string name="starting_puzzle_clues_only">Solo gli indizi iniziali del puzzle</string>
+    <string name="puzzle_json">Puzzle (JSON)</string>
+    <string name="puzzle_json_description">Il puzzle completo con regole, titolo e autore</string>
+    <string name="share_as_json">Condividi come JSON</string>
+    <string name="puzzle_not_playable_yet">Questo puzzle non è ancora giocabile</string>
+    <string name="puzzle_not_playable_yet_description">Ha regole aggiuntive o una griglia diversa, che l'app non supporta ancora. Puoi tenerlo nelle tue cartelle, copiarlo ed esportarlo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificatore univoco per un Sudoku valido</string>
     <string name="edit_user_note">Modifica nota utente</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Aggiungi suggerimenti, promemoria sulla tua strategia o osservazioni su questo puzzle:</string>
@@ -502,7 +510,7 @@
     <string name="clear_board_2">Svuotare la griglia?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Sei sicuro di voler cancellare tutti gli indizi da questa griglia?</string>
     <string name="paste_puzzle_string">Incolla stringa del puzzle</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Incolla la stringa del puzzle (81 cifre, punti o SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Incolla un puzzle (81 cifre o punti, SUID, JSON o un link f-puzzles):</string>
     <string name="total_puzzles">Puzzle totali</string>
     <string name="loading_folders">Caricamento cartelle...</string>
     <string name="no_puzzle_folders_available">Nessuna cartella di puzzle disponibile.</string>
@@ -682,6 +690,9 @@
     <string name="input_mode">Inserimento: %1$s</string>
     <string name="checkpoint_saved">Punto di controllo salvato</string>
     <string name="restored_to_checkpoint">Ripristinato al punto di controllo</string>
+    <string name="title_optional">Titolo (facoltativo)</string>
+    <string name="edit_title">Modifica titolo</string>
+    <string name="title_updated">Titolo aggiornato</string>
     <string name="note_updated">Nota aggiornata</string>
     <string name="all_puzzles_in_folder_reset">Tutti i puzzle della cartella sono stati reimpostati</string>
     <string name="input_mode_control_panel_short">Prima la cella</string>

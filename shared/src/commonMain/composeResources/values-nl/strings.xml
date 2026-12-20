@@ -61,6 +61,9 @@
     <string name="show_time">Tijd weergeven</string>
     <string name="import_title">Importeren</string>
     <string name="unknown_import_error">Onbekende fout opgetreden tijdens het importeren van puzzels. Het importeren is onderbroken.</string>
+    <string name="backup_from_newer_version">Deze back-up is gemaakt met een nieuwere versie van Open Sudoku. Werk de app bij om hem te importeren.</string>
+    <string name="file_is_not_a_backup">Dit bestand is geen back-up van Open Sudoku of het is beschadigd.</string>
+    <string name="no_puzzles_in_file">Er zijn geen puzzels gevonden in dit bestand.</string>
     <string name="export_folder">Exporteer map</string>
     <string name="export_all_folders">Exporteer alle mappen</string>
     <string name="unknown_export_error">Er is een onbekende fout opgetreden tijdens het exporteren van puzzels</string>
@@ -432,6 +435,11 @@
     <string name="copy">Kopiëren</string>
     <string name="includes_user_entered_numbers">Inclusief door de gebruiker ingevoerde nummers</string>
     <string name="starting_puzzle_clues_only">Alleen beginnummers van de puzzel</string>
+    <string name="puzzle_json">Puzzel (JSON)</string>
+    <string name="puzzle_json_description">De volledige puzzel met regels, titel en maker</string>
+    <string name="share_as_json">Delen als JSON</string>
+    <string name="puzzle_not_playable_yet">Deze puzzel kan nog niet worden gespeeld</string>
+    <string name="puzzle_not_playable_yet_description">De puzzel heeft extra regels of een ander raster, wat de app nog niet ondersteunt. Je kunt hem in je mappen bewaren, kopiëren en exporteren.</string>
     <string name="unique_identifier_for_valid_sudoku">Unieke ID voor een geldige Sudoku</string>
     <string name="edit_user_note">Opmerking bewerken</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Voeg eigen hints, strategiememo's of opmerkingen toe voor deze puzzel:</string>
@@ -492,7 +500,7 @@
     <string name="clear_board_2">Bord wissen?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Weet je zeker dat je alle beginnummers van dit bord wilt wissen?</string>
     <string name="paste_puzzle_string">Puzzeltekst plakken</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Plak de puzzeltekst (81 cijfers, punten of SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Plak een puzzel (81 cijfers of punten, SUID, JSON of een f-puzzles-link):</string>
     <string name="total_puzzles">Totaal aantal puzzels</string>
     <string name="loading_folders">Mappen laden...</string>
     <string name="no_puzzle_folders_available">Geen puzzelmappen beschikbaar.</string>
@@ -671,6 +679,9 @@
     <string name="input_mode">Invoer: %1$s</string>
     <string name="checkpoint_saved">Checkpoint opgeslagen</string>
     <string name="restored_to_checkpoint">Teruggezet naar checkpoint</string>
+    <string name="title_optional">Titel (optioneel)</string>
+    <string name="edit_title">Titel bewerken</string>
+    <string name="title_updated">Titel bijgewerkt</string>
     <string name="note_updated">Opmerking bijgewerkt</string>
     <string name="all_puzzles_in_folder_reset">Alle puzzels in de map gereset</string>
     <string name="input_mode_control_panel_short">Cel eerst</string>

@@ -60,6 +60,9 @@
     <string name="show_hints_summary">Aplikazio-kontrolak irakasten dizkizuten pistak erakusten ditu</string>
     <string name="show_time">Erakutsi denbora</string>
     <string name="unknown_import_error">Errore ezezagun bat gertatu da sudokuak inportatzean; inportazioa bertan behera utzi da</string>
+    <string name="backup_from_newer_version">Babeskopia hau Open Sudokuren bertsio berriago batekin egin da. Eguneratu aplikazioa inportatzeko.</string>
+    <string name="file_is_not_a_backup">Fitxategi hau ez da Open Sudokuren babeskopia bat, edo hondatuta dago.</string>
+    <string name="no_puzzles_in_file">Ez da sudokurik aurkitu fitxategi honetan.</string>
     <string name="export_folder">Esportatu karpeta</string>
     <string name="export_all_folders">Esportatu karpeta guztiak</string>
     <string name="unknown_export_error">Errore ezezagun bat gertatu da sudokuak esportatzean</string>
@@ -422,6 +425,11 @@
     <string name="copy">Kopiatu</string>
     <string name="includes_user_entered_numbers">Erabiltzaileak sartutako zenbakiak barne</string>
     <string name="starting_puzzle_clues_only">Sudokuaren hasierako zenbakiak soilik</string>
+    <string name="puzzle_json">Sudokua (JSON)</string>
+    <string name="puzzle_json_description">Sudoku osoa, bere arau, izenburu eta egilearekin</string>
+    <string name="share_as_json">Partekatu JSON gisa</string>
+    <string name="puzzle_not_playable_yet">Sudoku honetan ezin da oraindik jokatu</string>
+    <string name="puzzle_not_playable_yet_description">Arau gehigarriak edo bestelako sareta bat ditu, eta aplikazioak ez ditu oraindik onartzen. Zure karpetetan gorde, kopiatu eta esporta dezakezu.</string>
     <string name="unique_identifier_for_valid_sudoku">Sudoku baliodunaren identifikatzaile bakarra</string>
     <string name="edit_user_note">Editatu erabiltzailearen oharra</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Gehitu pista pertsonalizatuak, estrategia-oharrak edo iruzkinak sudoku honetarako:</string>
@@ -484,7 +492,7 @@
     <string name="clear_board_2">Taula garbitu?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Ziur taula honetako hasierako zenbaki guztiak garbitu nahi dituzula?</string>
     <string name="paste_puzzle_string">Itsatsi sudokuaren katea</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Itsatsi sudokuaren katea (81 zifra, puntuak edo SUIDa):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Itsatsi sudoku bat (81 zifra edo puntu, SUIDa, JSON edo f-puzzles esteka bat):</string>
     <string name="total_puzzles">Sudokuak guztira</string>
     <string name="loading_folders">Karpetak kargatzen...</string>
     <string name="no_puzzle_folders_available">Ez dago sudoku-karpetarik erabilgarri.</string>
@@ -670,6 +678,9 @@
     <string name="input_mode">Sarrera: %1$s</string>
     <string name="checkpoint_saved">Kontrol-puntua gorde da</string>
     <string name="restored_to_checkpoint">Kontrol-puntura leheneratu da</string>
+    <string name="title_optional">Izenburua (aukerakoa)</string>
+    <string name="edit_title">Editatu izenburua</string>
+    <string name="title_updated">Izenburua eguneratu da</string>
     <string name="note_updated">Oharra eguneratu da</string>
     <string name="all_puzzles_in_folder_reset">Karpetako sudoku guztiak berrezarri dira</string>
     <string name="input_mode_control_panel_short">Gelaxka lehenik</string>

@@ -41,6 +41,9 @@
     <string name="show_time">Εμφάνιση χρόνου</string>
     <string name="import_title">Εισαγωγή</string>
     <string name="unknown_import_error">Παρουσιάστηκε άγνωστο σφάλμα κατά την εισαγωγή των παζλ. Η εισαγωγή διακόπηκε.</string>
+    <string name="backup_from_newer_version">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε από νεότερη έκδοση του Open Sudoku. Ενημερώστε την εφαρμογή για να το εισαγάγετε.</string>
+    <string name="file_is_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Open Sudoku ή είναι κατεστραμμένο.</string>
+    <string name="no_puzzles_in_file">Δεν βρέθηκαν παζλ σε αυτό το αρχείο.</string>
     <string name="export_folder">Φάκελος εξαγωγής</string>
     <string name="export_all_folders">Εξαγωγή όλων των φακέλων</string>
     <string name="unknown_export_error">Ένα άγνωστο λάθος συνέβη κατά την εξαγωγή των παζλ</string>
@@ -423,6 +426,11 @@
     <string name="copy">Αντιγραφή</string>
     <string name="includes_user_entered_numbers">Περιλαμβάνει τους αριθμούς που εισήγαγε ο χρήστης</string>
     <string name="starting_puzzle_clues_only">Μόνο τα δεδομένα ψηφία του παζλ</string>
+    <string name="puzzle_json">Παζλ (JSON)</string>
+    <string name="puzzle_json_description">Ολόκληρο το παζλ με τους κανόνες, τον τίτλο και τον δημιουργό του</string>
+    <string name="share_as_json">Κοινοποίηση ως JSON</string>
+    <string name="puzzle_not_playable_yet">Αυτό το παζλ δεν μπορεί να παιχτεί ακόμη</string>
+    <string name="puzzle_not_playable_yet_description">Έχει πρόσθετους κανόνες ή διαφορετικό πλέγμα, που η εφαρμογή δεν υποστηρίζει ακόμη. Μπορείτε να το κρατήσετε στους φακέλους σας, να το αντιγράψετε και να το εξαγάγετε.</string>
     <string name="unique_identifier_for_valid_sudoku">Μοναδικό αναγνωριστικό για έγκυρο Sudoku</string>
     <string name="edit_user_note">Επεξεργασία σημείωσης χρήστη</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Προσθέστε δικές σας υποδείξεις, σημειώσεις στρατηγικής ή παρατηρήσεις για αυτό το παζλ:</string>
@@ -483,7 +491,7 @@
     <string name="clear_board_2">Καθαρισμός πίνακα;</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Είστε σίγουροι ότι θέλετε να διαγράψετε όλα τα δεδομένα ψηφία από αυτόν τον πίνακα;</string>
     <string name="paste_puzzle_string">Επικόλληση συμβολοσειράς παζλ</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Επικολλήστε τη συμβολοσειρά του παζλ (81 ψηφία, τελείες ή SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Επικολλήστε ένα παζλ (81 ψηφία ή τελείες, SUID, JSON ή σύνδεσμο f-puzzles):</string>
     <string name="total_puzzles">Σύνολο παζλ</string>
     <string name="loading_folders">Φόρτωση φακέλων...</string>
     <string name="no_puzzle_folders_available">Δεν υπάρχουν διαθέσιμοι φάκελοι παζλ.</string>
@@ -661,6 +669,9 @@
     <string name="input_mode">Εισαγωγή: %1$s</string>
     <string name="checkpoint_saved">Το σημείο ελέγχου αποθηκεύτηκε</string>
     <string name="restored_to_checkpoint">Επαναφορά στο σημείο ελέγχου</string>
+    <string name="title_optional">Τίτλος (προαιρετικός)</string>
+    <string name="edit_title">Επεξεργασία τίτλου</string>
+    <string name="title_updated">Ο τίτλος ενημερώθηκε</string>
     <string name="note_updated">Η σημείωση ενημερώθηκε</string>
     <string name="all_puzzles_in_folder_reset">Έγινε επαναφορά όλων των παζλ του φακέλου</string>
     <string name="input_mode_control_panel_short">Πρώτα κελί</string>

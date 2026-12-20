@@ -4,6 +4,9 @@
     <string name="whats_new">Apa yang Baru</string>
     <string name="import_title">Impor</string>
     <string name="unknown_import_error">Terjadi galat yang tidak diketahui saat mengimpor puzzle. Impor terhenti.</string>
+    <string name="backup_from_newer_version">Cadangan ini dibuat dengan versi Open Sudoku yang lebih baru. Perbarui aplikasi untuk mengimpornya.</string>
+    <string name="file_is_not_a_backup">Berkas ini bukan cadangan Open Sudoku, atau berkasnya rusak.</string>
+    <string name="no_puzzles_in_file">Tidak ada puzzle yang ditemukan dalam berkas ini.</string>
     <string name="export_folder">Folder ekspor</string>
     <string name="export_all_folders">Ekspor semua folder</string>
     <string name="unknown_export_error">Terjadi galat yang tidak diketahui saat mengekspor puzzle</string>
@@ -412,6 +415,11 @@
     <string name="copy">Salin</string>
     <string name="includes_user_entered_numbers">Termasuk angka yang dimasukkan pengguna</string>
     <string name="starting_puzzle_clues_only">Hanya angka awal puzzle</string>
+    <string name="puzzle_json">Puzzle (JSON)</string>
+    <string name="puzzle_json_description">Puzzle lengkap dengan aturan, judul, dan pembuatnya</string>
+    <string name="share_as_json">Bagikan sebagai JSON</string>
+    <string name="puzzle_not_playable_yet">Puzzle ini belum bisa dimainkan</string>
+    <string name="puzzle_not_playable_yet_description">Puzzle ini memiliki aturan tambahan atau kisi yang berbeda, yang belum didukung aplikasi. Anda dapat menyimpannya di folder, menyalinnya, dan mengekspornya.</string>
     <string name="unique_identifier_for_valid_sudoku">Pengenal unik untuk Sudoku yang valid</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Tambahkan petunjuk sendiri, catatan strategi pribadi, atau komentar untuk puzzle ini:</string>
     <string name="input_your_note_here">Tulis catatan Anda di sini...</string>
@@ -475,7 +483,7 @@
     <string name="clear_board_2">Kosongkan Papan?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Anda yakin ingin menghapus semua angka awal dari papan ini?</string>
     <string name="paste_puzzle_string">Tempel String Puzzle</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Tempel string puzzle (81 angka, titik, atau SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Tempel puzzle (81 angka atau titik, SUID, JSON, atau tautan f-puzzles):</string>
     <string name="total_puzzles">Total Puzzle</string>
     <string name="loading_folders">Memuat folder...</string>
     <string name="no_puzzle_folders_available">Tidak ada folder puzzle.</string>
@@ -671,6 +679,9 @@
     <string name="no_puzzles_match_filter">Tidak ada puzzle yang sesuai dengan filter saat ini.</string>
     <string name="checkpoint_saved">Titik simpan disimpan</string>
     <string name="restored_to_checkpoint">Dipulihkan ke titik simpan</string>
+    <string name="title_optional">Judul (opsional)</string>
+    <string name="edit_title">Sunting Judul</string>
+    <string name="title_updated">Judul diperbarui</string>
     <string name="note_updated">Catatan diperbarui</string>
     <string name="all_puzzles_in_folder_reset">Semua puzzle di folder telah direset</string>
     <string name="input_mode_control_panel_short">Sel Dulu</string>

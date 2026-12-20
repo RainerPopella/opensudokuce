@@ -56,6 +56,9 @@
     <string name="show_hints_summary">Zeige Hinweise zur Nutzung der Anwendungselemente.</string>
     <string name="show_time">Zeige Spielzeit</string>
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
+    <string name="backup_from_newer_version">Diese Sicherung wurde mit einer neueren Version von Open Sudoku erstellt. Aktualisiere die App, um sie zu importieren.</string>
+    <string name="file_is_not_a_backup">Diese Datei ist keine Open-Sudoku-Sicherung oder sie ist beschädigt.</string>
+    <string name="no_puzzles_in_file">In dieser Datei wurden keine Rätsel gefunden.</string>
     <string name="export_folder">Exportiere Ordner</string>
     <string name="export_all_folders">Exportiere alle Ordner</string>
     <string name="unknown_export_error">Ein unbekannter Fehler ist während des Exports aufgetreten</string>
@@ -436,6 +439,11 @@
     <string name="copy">Kopieren</string>
     <string name="includes_user_entered_numbers">Inklusive eingegebener Zahlen</string>
     <string name="starting_puzzle_clues_only">Nur die Vorgaben des Rätsels</string>
+    <string name="puzzle_json">Rätsel (JSON)</string>
+    <string name="puzzle_json_description">Das vollständige Rätsel mit Regeln, Titel und Autor</string>
+    <string name="share_as_json">Als JSON teilen</string>
+    <string name="puzzle_not_playable_yet">Dieses Rätsel kann noch nicht gespielt werden</string>
+    <string name="puzzle_not_playable_yet_description">Es hat zusätzliche Regeln oder ein anderes Gitter, was die App noch nicht unterstützt. Du kannst es in deinen Ordnern behalten, kopieren und exportieren.</string>
     <string name="unique_identifier_for_valid_sudoku">Eindeutige Kennung für ein gültiges Sudoku</string>
     <string name="edit_user_note">Notiz bearbeiten</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Eigene Hinweise, Strategienotizen oder Anmerkungen zu diesem Rätsel hinzufügen:</string>
@@ -496,7 +504,7 @@
     <string name="clear_board_2">Spielfeld leeren?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Möchten Sie wirklich alle Vorgaben von diesem Spielfeld löschen?</string>
     <string name="paste_puzzle_string">Rätsel-Zeichenkette einfügen</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Rätsel-Zeichenkette einfügen (81 Ziffern, Punkte oder SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Rätsel einfügen (81 Ziffern oder Punkte, SUID, JSON oder ein f-puzzles-Link):</string>
     <string name="total_puzzles">Rätsel insgesamt</string>
     <string name="loading_folders">Ordner werden geladen...</string>
     <string name="no_puzzle_folders_available">Keine Rätselordner vorhanden.</string>
@@ -672,6 +680,9 @@
     <string name="input_mode">Eingabe: %1$s</string>
     <string name="checkpoint_saved">Sicherungspunkt gesetzt</string>
     <string name="restored_to_checkpoint">Sicherungspunkt wiederhergestellt</string>
+    <string name="title_optional">Titel (optional)</string>
+    <string name="edit_title">Titel bearbeiten</string>
+    <string name="title_updated">Titel aktualisiert</string>
     <string name="note_updated">Notiz aktualisiert</string>
     <string name="all_puzzles_in_folder_reset">Alle Rätsel im Ordner zurückgesetzt</string>
     <string name="input_mode_control_panel_short">Zelle zuerst</string>

@@ -58,6 +58,9 @@
     <string name="show_hints_summary">Bemutatja az alkalmazás kezelését.</string>
     <string name="show_time">Játékidő mutatása</string>
     <string name="unknown_import_error">Ismeretlen hiba importálás közben; az importálás megszakadt.</string>
+    <string name="backup_from_newer_version">Ez a biztonsági mentés az Open Sudoku újabb verziójával készült. Az importáláshoz frissítsd az alkalmazást.</string>
+    <string name="file_is_not_a_backup">Ez a fájl nem Open Sudoku biztonsági mentés, vagy sérült.</string>
+    <string name="no_puzzles_in_file">Ebben a fájlban nem található feladvány.</string>
     <string name="export_folder">Mappa exportálása</string>
     <string name="export_all_folders">Minden mappa exportálása</string>
     <string name="unknown_export_error">Ismeretlen hiba exportálás közben</string>
@@ -427,6 +430,11 @@
     <string name="copy">Másolás</string>
     <string name="includes_user_entered_numbers">A beírt számokkal együtt</string>
     <string name="starting_puzzle_clues_only">Csak a megadott kezdő számok</string>
+    <string name="puzzle_json">Feladvány (JSON)</string>
+    <string name="puzzle_json_description">A teljes feladvány a szabályaival, címével és szerzőjével</string>
+    <string name="share_as_json">Megosztás JSON-ként</string>
+    <string name="puzzle_not_playable_yet">Ez a feladvány még nem játszható</string>
+    <string name="puzzle_not_playable_yet_description">További szabályai vagy eltérő rácsa van, amit az alkalmazás még nem támogat. Megtarthatod a mappáidban, másolhatod és exportálhatod.</string>
     <string name="unique_identifier_for_valid_sudoku">Érvényes Sudoku egyedi azonosítója</string>
     <string name="edit_user_note">Megjegyzés szerkesztése</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Saját tippek, stratégiai jegyzetek vagy megjegyzések hozzáadása ehhez a feladványhoz:</string>
@@ -487,7 +495,7 @@
     <string name="clear_board_2">Törlöd a táblát?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Biztosan törölni akarod az összes megadott számot a tábláról?</string>
     <string name="paste_puzzle_string">Feladvány beillesztése szövegként</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Illeszd be a feladványt (81 számjegy, pontok vagy SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Illessz be egy feladványt (81 számjegy vagy pont, SUID, JSON vagy f-puzzles hivatkozás):</string>
     <string name="total_puzzles">Összes feladvány</string>
     <string name="loading_folders">Mappák betöltése...</string>
     <string name="no_puzzle_folders_available">Nincsenek feladványmappák.</string>
@@ -668,6 +676,9 @@
     <string name="input_mode">Bevitel: %1$s</string>
     <string name="checkpoint_saved">Állapot elmentve</string>
     <string name="restored_to_checkpoint">Mentett állapot visszaállítva</string>
+    <string name="title_optional">Cím (nem kötelező)</string>
+    <string name="edit_title">Cím szerkesztése</string>
+    <string name="title_updated">Cím frissítve</string>
     <string name="note_updated">Megjegyzés frissítve</string>
     <string name="all_puzzles_in_folder_reset">A mappa összes feladványa visszaállítva</string>
     <string name="input_mode_control_panel_short">Cella először</string>

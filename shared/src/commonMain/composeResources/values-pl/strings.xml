@@ -58,6 +58,9 @@
     <string name="show_time">Pokaż czas</string>
     <string name="import_title">Importuj</string>
     <string name="unknown_import_error">Przerwano import z powodu nieznanego błędu.</string>
+    <string name="backup_from_newer_version">Ta kopia zapasowa powstała w nowszej wersji Open Sudoku. Zaktualizuj aplikację, aby ją zaimportować.</string>
+    <string name="file_is_not_a_backup">Ten plik nie jest kopią zapasową Open Sudoku albo jest uszkodzony.</string>
+    <string name="no_puzzles_in_file">W tym pliku nie znaleziono łamigłówek.</string>
     <string name="export_folder">Eksportuj katalog</string>
     <string name="export_all_folders">Eksportuj wszystkie katalogi</string>
     <string name="unknown_export_error">Wystąpił nieznany błąd w trakcie eksportu łamigłówek</string>
@@ -441,6 +444,11 @@
     <string name="copy">Kopiuj</string>
     <string name="includes_user_entered_numbers">Zawiera cyfry wprowadzone przez użytkownika</string>
     <string name="starting_puzzle_clues_only">Tylko początkowe wartości łamigłówki</string>
+    <string name="puzzle_json">Łamigłówka (JSON)</string>
+    <string name="puzzle_json_description">Cała łamigłówka wraz z zasadami, tytułem i autorem</string>
+    <string name="share_as_json">Udostępnij jako JSON</string>
+    <string name="puzzle_not_playable_yet">W tę łamigłówkę nie można jeszcze grać</string>
+    <string name="puzzle_not_playable_yet_description">Ma dodatkowe zasady lub inną planszę, których aplikacja jeszcze nie obsługuje. Możesz trzymać ją w swoich katalogach, kopiować i eksportować.</string>
     <string name="unique_identifier_for_valid_sudoku">Unikalny identyfikator poprawnego Sudoku</string>
     <string name="edit_user_note">Edytuj notatkę użytkownika</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Dodaj własne wskazówki, notatki o strategii lub uwagi do tej łamigłówki:</string>
@@ -501,7 +509,7 @@
     <string name="clear_board_2">Wyczyścić planszę?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Czy na pewno chcesz usunąć wszystkie wartości początkowe z tej planszy?</string>
     <string name="paste_puzzle_string">Wklej łamigłówkę jako tekst</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Wklej łamigłówkę jako tekst (81 cyfr, kropki lub SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Wklej łamigłówkę (81 cyfr lub kropek, SUID, JSON albo link f-puzzles):</string>
     <string name="total_puzzles">Wszystkie łamigłówki</string>
     <string name="loading_folders">Wczytywanie katalogów...</string>
     <string name="no_puzzle_folders_available">Brak katalogów z łamigłówkami.</string>
@@ -677,6 +685,9 @@
     <string name="input_mode">Wprowadzanie: %1$s</string>
     <string name="checkpoint_saved">Zapisano punkt kontrolny</string>
     <string name="restored_to_checkpoint">Przywrócono punkt kontrolny</string>
+    <string name="title_optional">Tytuł (opcjonalnie)</string>
+    <string name="edit_title">Edytuj tytuł</string>
+    <string name="title_updated">Zaktualizowano tytuł</string>
     <string name="note_updated">Zaktualizowano notatkę</string>
     <string name="all_puzzles_in_folder_reset">Zresetowano wszystkie łamigłówki w katalogu</string>
     <string name="input_mode_control_panel_short">Najpierw komórka</string>
