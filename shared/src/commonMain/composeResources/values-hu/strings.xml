@@ -375,6 +375,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Kényszerlépés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Kényszerlépések ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Lehetetlen cella ➠ %1$s cellának nincs érvényes jelöltje</string>
+    <string name="changes_in_v1_1_0">- A feladványoknak címe lehet\n- A feladványok JSON-ként megoszthatók és másolhatók, és az f-puzzles.com oldalról is importálhatók\n- További szabályokat (killer, hőmérők, nyilak és mások) használó és más méretű feladványok is importálhatók és megőrizhetők; játszani később lehet velük\n- A biztonsági mentések gyorsabbak és kisebbek, új fájltípusuk az .opensudokuce, amelyet az eredeti Open Sudoku nem tud megnyitni</string>
     <string name="changes_in_v1_0_1">- Az alkalmazás neve a kezdőképernyőn OpenSudokuCE, hogy könnyen megkülönböztethető legyen az eredeti Open Sudokutól\n- A kamerás beolvasó üzenetei minden nyelvre le vannak fordítva</string>
     <string name="changes_in_v1_0_0">- Az Open Sudoku: Community Edition első változata, az Open Sudoku 5 folytatása\n- Androidra, iPhone-ra és iPadre\n- A rejtvények és a haladás áthozásához használja a korábbi alkalmazásban a „Minden mappa exportálása” lehetőséget, majd importálja itt a fájlt\n- Nincsenek hirdetések, fiókok és nyomkövetés</string>
     <string name="cell_coloring">Cellaszínezés</string>

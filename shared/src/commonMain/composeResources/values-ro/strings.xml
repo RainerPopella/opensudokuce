@@ -355,6 +355,7 @@
     <string name="challenge">Provocare</string>
     <string name="home_page_label">Pagina principală</string>
     <string name="short_app_description">Open Sudoku este un joc Sudoku open source.</string>
+    <string name="changes_in_v1_1_0">- Puzzle-urile pot avea titlu\n- Puzzle-urile pot fi partajate și copiate ca JSON și importate de pe f-puzzles.com\n- Puzzle-urile cu reguli suplimentare (killer, termometre, săgeți și altele) și de alte dimensiuni pot fi importate și păstrate; vor putea fi jucate mai târziu\n- Copiile de rezervă sunt mai rapide și mai mici, cu un nou tip de fișier, .opensudokuce, pe care Open Sudoku original nu îl poate deschide</string>
     <string name="changes_in_v1_0_1">- Aplicația se numește OpenSudokuCE pe ecranul principal, ca să fie ușor de deosebit de Open Sudoku original\n- Mesajele scanerului camerei sunt traduse în toate limbile</string>
     <string name="changes_in_v1_0_0">- Prima versiune Open Sudoku: Community Edition, care continuă Open Sudoku 5\n- Pentru Android, iPhone și iPad\n- Pentru a aduce puzzle-urile și progresul din aplicația anterioară, folosiți acolo „Exportă toate folderele” și importați fișierul aici\n- Fără reclame, fără conturi și fără urmărire</string>
     <string name="full_change_log">Lista completă a modificărilor din versiunile anterioare este disponibilă online, în fișierul CHANGELOG.md:</string>

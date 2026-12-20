@@ -366,6 +366,7 @@
     <string name="challenge">挑戰</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
+    <string name="changes_in_v1_1_0">- 謎題可以有標題\n- 謎題可以以 JSON 分享和複製，也可以匯入 f-puzzles.com 的謎題\n- 可以匯入並保留帶有附加規則（殺手、溫度計、箭頭等）和其他尺寸的謎題；日後將可以遊玩\n- 備份更快、更小，並使用新的檔案類型 .opensudokuce，原版 Open Sudoku 無法開啟</string>
     <string name="changes_in_v1_0_1">- 應用程式在主畫面上的名稱為 OpenSudokuCE，方便與原版 Open Sudoku 區分\n- 相機掃描器的訊息已翻譯成所有語言</string>
     <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition 的首個版本，延續自 Open Sudoku 5\n- 支援 Android、iPhone 和 iPad\n- 若要從舊應用程式帶來謎題和進度，請在舊應用程式中使用「匯出所有資料夾」，然後在此匯入檔案\n- 無廣告、無帳號、無追蹤</string>
     <string name="full_change_log">先前版本的完整變更記錄可在線上的 CHANGELOG.md 檔案中查看：</string>

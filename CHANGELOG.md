@@ -1,3 +1,13 @@
+**1.1.0**
+- Puzzles can have a title, shown in the puzzle list and while playing \[Bart Uliasz\]
+- Puzzles can be shared and copied as JSON, and puzzles from f-puzzles.com can be imported \[Bart Uliasz\]
+- Puzzles with additional rules (killer, thermometers, arrows and many more) and other board sizes can be imported and kept; playing them will come later \[Bart Uliasz\]
+- Backups are much faster and smaller, and have their own file type, .opensudokuce \[Bart Uliasz\]
+- The original Open Sudoku cannot open these backups; importing its .opensudoku files works as before \[Bart Uliasz\]
+- Played puzzles take much less space \[Bart Uliasz\]
+- Versions 1.0.0 and 1.0.1 must be uninstalled before installing this one, because puzzles are stored in a new way; export your puzzles there first and import the file here \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz, bittin\]
+
 **1.0.1**
 - The app is called OpenSudokuCE on the home screen, so that it is easy to tell apart from the original Open Sudoku \[Bart Uliasz\]
 - The main menu shows "Community Edition" below the name \[Bart Uliasz\]

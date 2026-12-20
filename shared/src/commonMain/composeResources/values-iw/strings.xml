@@ -329,6 +329,7 @@
     <string name="challenge">אתגר</string>
     <string name="home_page_label">דף הבית</string>
     <string name="short_app_description">Open Sudoku הוא משחק סודוקו בקוד פתוח.</string>
+    <string name="changes_in_v1_1_0">- אפשר לתת לחידות כותרת\n- אפשר לשתף ולהעתיק חידות כ-JSON, ולייבא חידות מ-f-puzzles.com\n- אפשר לייבא ולשמור חידות עם כללים נוספים (killer, מדי חום, חצים ועוד) ובגדלים אחרים; בהמשך יהיה אפשר גם לשחק בהן\n- הגיבויים מהירים וקטנים יותר, עם סוג קובץ חדש, ‎.opensudokuce, ש-Open Sudoku המקורי לא יכול לפתוח</string>
     <string name="changes_in_v1_0_1">- היישום נקרא OpenSudokuCE במסך הבית, כדי שיהיה קל להבדיל בינו לבין Open Sudoku המקורי\n- הודעות סורק המצלמה תורגמו לכל השפות</string>
     <string name="changes_in_v1_0_0">- הגרסה הראשונה של Open Sudoku: Community Edition, ההמשך של Open Sudoku 5\n- ל-Android, ל-iPhone ול-iPad\n- כדי להעביר את החידות וההתקדמות מהיישום הקודם, השתמשו שם ב"ייצוא כל התיקיות" וייבאו את הקובץ כאן\n- ללא פרסומות, ללא חשבונות וללא מעקב</string>
     <string name="full_change_log">יומן השינויים המלא של הגרסאות הקודמות זמין ברשת בקובץ CHANGELOG.md:</string>

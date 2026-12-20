@@ -312,6 +312,7 @@
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
+    <string name="changes_in_v1_1_0">- 谜题可以有标题\n- 谜题可以以 JSON 分享和复制，也可以导入 f-puzzles.com 的谜题\n- 可以导入并保留带有附加规则（杀手、温度计、箭头等）和其他尺寸的谜题；以后将可以游玩\n- 备份更快、更小，并使用新的文件类型 .opensudokuce，原版 Open Sudoku 无法打开</string>
     <string name="changes_in_v1_0_1">- 应用在主屏幕上的名称为 OpenSudokuCE，便于与原版 Open Sudoku 区分\n- 相机扫描器的消息已翻译成所有语言</string>
     <string name="changes_in_v1_0_0">- Open Sudoku: Community Edition 的首个版本，延续自 Open Sudoku 5\n- 支持 Android、iPhone 和 iPad\n- 要从旧应用带来谜题和进度，请在旧应用中使用“导出所有分类”，然后在此处导入文件\n- 无广告、无账户、无跟踪</string>
     <string name="hint_strategy_sue_de_coq">融合待定数组</string>

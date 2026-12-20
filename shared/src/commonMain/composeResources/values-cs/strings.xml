@@ -370,6 +370,7 @@
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
+    <string name="changes_in_v1_1_0">- Sudoku mohou mít název\n- Sudoku lze sdílet a kopírovat jako JSON a importovat z f-puzzles.com\n- Lze importovat a uchovat sudoku s dalšími pravidly (killer, teploměry, šipky a další) a jinými rozměry; hrát je půjde později\n- Zálohy jsou rychlejší a menší a mají nový typ souboru .opensudokuce, který původní Open Sudoku neotevře</string>
     <string name="changes_in_v1_0_1">- Aplikace se na domovské obrazovce jmenuje OpenSudokuCE, aby se snadno odlišila od původního Open Sudoku\n- Zprávy skeneru fotoaparátu jsou přeloženy do všech jazyků</string>
     <string name="changes_in_v1_0_0">- První verze Open Sudoku: Community Edition, která navazuje na Open Sudoku 5\n- Pro Android, iPhone a iPad\n- Chcete-li přenést hádanky a postup z předchozí aplikace, použijte v ní „Exportovat všechny složky“ a soubor importujte zde\n- Bez reklam, bez účtů a bez sledování</string>
     <string name="full_change_log">Úplný seznam změn předchozích verzí je k dispozici online v souboru CHANGELOG.md:</string>

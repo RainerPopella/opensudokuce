@@ -315,6 +315,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
+    <string name="changes_in_v1_1_0">- Łamigłówki mogą mieć tytuł\n- Łamigłówki można udostępniać i kopiować jako JSON oraz importować z f-puzzles.com\n- Można importować i przechowywać łamigłówki z dodatkowymi zasadami (killer, termometry, strzałki i inne) oraz innymi rozmiarami plansz; granie w nie pojawi się później\n- Kopie zapasowe są szybsze i mniejsze oraz mają nowy typ pliku, .opensudokuce, którego oryginalne Open Sudoku nie otworzy</string>
     <string name="changes_in_v1_0_1">- Aplikacja nazywa się na ekranie głównym OpenSudokuCE, aby łatwo było ją odróżnić od oryginalnego Open Sudoku\n- Komunikaty skanera aparatu są przetłumaczone na wszystkie języki</string>
     <string name="changes_in_v1_0_0">- Pierwsza wersja Open Sudoku: Community Edition, która kontynuuje Open Sudoku 5\n- Na Androida, iPhone'a i iPada\n- Aby przenieść łamigłówki i postępy z poprzedniej aplikacji, użyj w niej opcji „Eksportuj wszystkie katalogi” i zaimportuj plik tutaj\n- Bez reklam, bez kont i bez śledzenia</string>
     <string name="hint_strategy_sue_de_coq">SDC - Sue de Coq</string>
