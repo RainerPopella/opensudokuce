@@ -15,9 +15,16 @@ package io.github.opensudokuce.db
 
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import java.io.File
 
 actual fun createTestDriver(): SqlDriver {
     val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
     OpenSudokuDatabase.Schema.create(driver)
     return driver
 }
+
+actual fun openTestBackup(path: String): SqlDriver = JdbcSqliteDriver("jdbc:sqlite:$path")
+
+actual fun temporaryFilePath(name: String): String = File(System.getProperty("java.io.tmpdir"), "${ProcessHandle.current().pid()}-$name").path
+
+actual fun writeTestFile(path: String, bytes: ByteArray) = File(path).writeBytes(bytes)

@@ -34,6 +34,8 @@ class SetCellValueAndRemoveMarksCommand : AbstractMultiMarksCommand {
     val cell: Cell
         get() = cells.getCell(cellRow, cellColumn)
 
+    override val focusCell: Cell get() = cell
+
     override fun serialize(data: StringBuilder) {
         super.serialize(data)
         data.append(cellRow).append("|")

@@ -129,82 +129,36 @@ object DatabaseSeeder {
 
         val now = currentTimeMillis()
         database.transaction {
-            // Folder 1: Easy
-            database.folderQueries.insertFolderWithId(1L, now, easyName)
-            for ((id, originalValues) in EASY_PUZZLES) {
-                database.puzzleQueries.insertPuzzleWithId(
-                    id = id,
-                    folder_id = 1L,
-                    created = 0L,
-                    state = 1L,
-                    time = 0L,
-                    mistake_counter = 0L,
-                    hint_usage = 0L,
-                    last_played = 0L,
-                    original_values = originalValues,
-                    cells_data = null,
-                    command_stack = "",
-                    user_note = "",
-                    rating_level = 0L,
-                    rating_value = 0L,
-                    suid = null,
-                    solution = null,
-                    rating_strategies = "",
-                    rating_version = 0L,
-                    is_solver_used = 0L
-                )
-            }
-
-            // Folder 2: Medium
-            database.folderQueries.insertFolderWithId(2L, now, mediumName)
-            for ((id, originalValues) in MEDIUM_PUZZLES) {
-                database.puzzleQueries.insertPuzzleWithId(
-                    id = id,
-                    folder_id = 2L,
-                    created = 0L,
-                    state = 1L,
-                    time = 0L,
-                    mistake_counter = 0L,
-                    hint_usage = 0L,
-                    last_played = 0L,
-                    original_values = originalValues,
-                    cells_data = null,
-                    command_stack = "",
-                    user_note = "",
-                    rating_level = 0L,
-                    rating_value = 0L,
-                    suid = null,
-                    solution = null,
-                    rating_strategies = "",
-                    rating_version = 0L,
-                    is_solver_used = 0L
-                )
-            }
-
-            // Folder 3: Hard
-            database.folderQueries.insertFolderWithId(3L, now, hardName)
-            for ((id, originalValues) in HARD_PUZZLES) {
-                database.puzzleQueries.insertPuzzleWithId(
-                    id = id,
-                    folder_id = 3L,
-                    created = 0L,
-                    state = 1L,
-                    time = 0L,
-                    mistake_counter = 0L,
-                    hint_usage = 0L,
-                    last_played = 0L,
-                    original_values = originalValues,
-                    cells_data = null,
-                    command_stack = "",
-                    user_note = "",
-                    rating_level = 0L,
-                    rating_value = 0L,
-                    suid = null,
-                    solution = null,
-                    rating_strategies = "",
-                    rating_version = 0L,
-                    is_solver_used = 0L
-                )
+            val folders = listOf(easyName to EASY_PUZZLES, mediumName to MEDIUM_PUZZLES, hardName to HARD_PUZZLES)
+            folders.forEachIndexed { index, (name, puzzles) ->
+                val folderId = index + 1L
+                database.folderQueries.insertFolderWithId(folderId, now, name)
+                for ((id, originalValues) in puzzles) {
+                    database.puzzleQueries.insertPuzzleWithId(
+                        id = id,
+                        folder_id = folderId,
+                        created = 0L,
+                        state = 1L,
+                        time = 0L,
+                        mistake_counter = 0L,
+                        hint_usage = 0L,
+                        last_played = 0L,
+                        title = null,
+                        original_values = originalValues,
+                        definition = null,
+                        definition_hash = null,
+                        board_state = null,
+                        history = null,
+                        user_note = "",
+                        rating_level = 0L,
+                        rating_value = 0L,
+                        suid = null,
+                        solution = null,
+                        rating_strategies = "",
+                        rating_version = 0L,
+                        is_solver_used = 0L
+                    )
+                }
             }
         }
         return true

@@ -83,14 +83,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.ui.dialog.PuzzleDetailsDialog
-import io.github.opensudokuce.game.getTimestamp
-import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.DoubleMarksMode
@@ -105,7 +101,6 @@ import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.platform.BackHandler
 import io.github.opensudokuce.platform.HapticFeedbackType
 import io.github.opensudokuce.platform.getPlatformFeedback
-import io.github.opensudokuce.platform.rememberShareService
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.control.SudokuControls
 import io.github.opensudokuce.ui.control.SudokuVerticalHintButton
@@ -196,8 +191,6 @@ import opensudoku.shared.generated.resources.puzzle_number_title
 import opensudoku.shared.generated.resources.puzzle_generic_title
 import opensudoku.shared.generated.resources.checkpoint_saved
 import opensudoku.shared.generated.resources.copied_to_clipboard
-import opensudoku.shared.generated.resources.exported_puzzle
-import opensudoku.shared.generated.resources.sudoku
 import opensudoku.shared.generated.resources.filled_all_pencil_marks
 import opensudoku.shared.generated.resources.filled_valid_pencil_marks
 import opensudoku.shared.generated.resources.hint_strategy_banner
@@ -266,7 +259,6 @@ fun OpenSudokuPlayScreen(
     gameState.areSecondaryMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE
     val isViewingSolved = gameState.isViewingSolved
     val colors = LocalSudokuColors.current
-    val defaultFolderName = stringResource(Res.string.sudoku)
     val localizedPuzzleTitle = if (gameState.game.id > 0) {
         stringResource(Res.string.puzzle_number_title, gameState.game.id)
     } else {
@@ -283,7 +275,6 @@ fun OpenSudokuPlayScreen(
     )
     val clipboardManager = LocalClipboardManager.current
     val platformFeedback = remember { getPlatformFeedback() }
-    val shareService = rememberShareService()
     val coroutineScope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
@@ -681,26 +672,15 @@ fun OpenSudokuPlayScreen(
                                         showCopyDialog = true
                                     }
                                 )
-                                DropdownMenuItem(
-                                    text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
-                                    onClick = {
-                                        showOptionsMenu = false
-                                        if (onExportPuzzle != null) {
+                                if (onExportPuzzle != null) {
+                                    DropdownMenuItem(
+                                        text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
+                                        onClick = {
+                                            showOptionsMenu = false
                                             onExportPuzzle(gameState.game)
-                                        } else {
-                                            coroutineScope.launch(Dispatchers.Default) {
-                                                val folderName = gameState.folderName.ifEmpty { defaultFolderName }
-                                                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                                                val timestamp = getTimestamp()
-                                                val xml = SudokuImportExport.exportToXml(folderName, gameState.game)
-                                                withContext(Dispatchers.Main) {
-                                                    shareService.shareFile("$cleanFolderName-puzzle-${gameState.game.id}-$timestamp.opensudoku", xml)
-                                                }
-                                            }
                                         }
-                                        bannerMessage = LocalizedUiMessage(Res.string.exported_puzzle, prefix = "✓ ")
-                                    }
-                                )
+                                    )
+                                }
 
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 

@@ -37,6 +37,8 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        // The puzzles and files that the tests of core use.
+        commonTest.configure { kotlin.srcDir("../core/src/commonTest/fixtures") }
         commonMain.dependencies {
             api(project(":core"))
             implementation(libs.sqldelight.coroutines.extensions)

@@ -26,6 +26,9 @@ import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.io.ListPuzzleImportSource
+import io.github.opensudokuce.game.io.ParsedPuzzle
+import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import kotlin.test.AfterTest
@@ -42,13 +45,21 @@ class SudokuRepositoryTest {
     fun setUp() {
         driver = createTestDriver()
         database = OpenSudokuDatabase(driver)
-        repository = SqlDelightSudokuRepository(database)
+        repository = SqlDelightSudokuRepository(driver)
     }
 
     @AfterTest
     fun tearDown() {
         driver.close()
     }
+
+    private fun ParsedPuzzle.copy(
+        userNote: String,
+        state: Int = this.state,
+        time: Long = this.time,
+        lastPlayed: Long = this.lastPlayed,
+        created: Long = this.created
+    ) = ParsedPuzzle(originalValues = originalValues, userNote = userNote, state = state, time = time, lastPlayed = lastPlayed, created = created)
 
     @Test
     fun testFolderCrudAndCounts() {
@@ -366,12 +377,12 @@ class SudokuRepositoryTest {
         val lastPlayedHigher = lastPlayedDefault + 1L
 
         val batchPuzzles = listOf(
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle1, userNote = "(1) Duplicate of puzzle1, lastPlayed =="),
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "(2) New puzzle2"),
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle2, userNote = "(3) Duplicate of puzzle2, lastPlayed equal"),
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(4) New puzzle3", lastPlayed = lastPlayedDefault),
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(5) Duplicate of puzzle3. import lastPlayed lower", lastPlayed = lastPlayedLower),
-            io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzle3, userNote = "(6) Duplicate of puzzle3. import lastPlayed higher", lastPlayed = lastPlayedHigher)
+            ParsedPuzzle(originalValues = puzzle1, userNote = "(1) Duplicate of puzzle1, lastPlayed =="),
+            ParsedPuzzle(originalValues = puzzle2, userNote = "(2) New puzzle2"),
+            ParsedPuzzle(originalValues = puzzle2, userNote = "(3) Duplicate of puzzle2, lastPlayed equal"),
+            ParsedPuzzle(originalValues = puzzle3, userNote = "(4) New puzzle3", lastPlayed = lastPlayedDefault),
+            ParsedPuzzle(originalValues = puzzle3, userNote = "(5) Duplicate of puzzle3. import lastPlayed lower", lastPlayed = lastPlayedLower),
+            ParsedPuzzle(originalValues = puzzle3, userNote = "(6) Duplicate of puzzle3. import lastPlayed higher", lastPlayed = lastPlayedHigher)
         )
 
         var progressCount = 0
@@ -401,8 +412,8 @@ class SudokuRepositoryTest {
         val cancelResult = repository.batchInsertPuzzles(
             targetFolderId = folder.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = "100000000000000000000000000000000000000000000000000000000000000000000000000000000"),
-                io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = "200000000000000000000000000000000000000000000000000000000000000000000000000000000")
+                ParsedPuzzle(originalValues = "100000000000000000000000000000000000000000000000000000000000000000000000000000000"),
+                ParsedPuzzle(originalValues = "200000000000000000000000000000000000000000000000000000000000000000000000000000000")
             ),
             isCancelled = { true }
         )
@@ -420,7 +431,7 @@ class SudokuRepositoryTest {
         val batchRes = repository.batchInsertPuzzles(
             targetFolderId = newFolder.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzStr, userNote = "Diabolical 1")
+                ParsedPuzzle(originalValues = puzStr, userNote = "Diabolical 1")
             )
         )
         batchRes.importedCount shouldBe 1
@@ -453,7 +464,7 @@ class SudokuRepositoryTest {
         val result = repository.batchInsertPuzzles(
             targetFolderId = folder2.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzleStr, userNote = "Should be skipped")
+                ParsedPuzzle(originalValues = puzzleStr, userNote = "Should be skipped")
             ),
             importStrategy = ImportStrategy.NO_DUPLICATES
         )
@@ -472,7 +483,7 @@ class SudokuRepositoryTest {
         val folder = repository.insertFolder("In-Progress Timestamp Folder", 150L)
         val puzzleStr = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
 
-        val initialImport = io.github.opensudokuce.game.io.ParsedPuzzle(
+        val initialImport = ParsedPuzzle(
             originalValues = puzzleStr,
             state = SudokuGame.GAME_STATE_PLAYING,
             time = 120000L,
@@ -544,7 +555,7 @@ class SudokuRepositoryTest {
         val result = repository.batchInsertPuzzles(
             targetFolderId = folder2.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(
+                ParsedPuzzle(
                     originalValues = puzzleStr,
                     userNote = "Clean Import",
                     time = 5000L,
@@ -572,7 +583,7 @@ class SudokuRepositoryTest {
         val folderB = repository.insertFolder("Folder B", 200L)
         val puzzle1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
 
-        val initialImportA = io.github.opensudokuce.game.io.ParsedPuzzle(
+        val initialImportA = ParsedPuzzle(
             originalValues = puzzle1,
             state = SudokuGame.GAME_STATE_PLAYING,
             time = 120000L,
@@ -630,7 +641,7 @@ class SudokuRepositoryTest {
         val puzzle1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
         val puzzle2 = "003020600900305001001806400008102900700000008006708200002609500800203009005010300"
 
-        val puzzle1import0 = io.github.opensudokuce.game.io.ParsedPuzzle(
+        val puzzle1import0 = ParsedPuzzle(
             originalValues = puzzle1,
             state = SudokuGame.GAME_STATE_PLAYING,
             time = 120000L,
@@ -693,7 +704,7 @@ class SudokuRepositoryTest {
         })
 
         // prepare import data for puzzle 2
-        val puzzle2import0 = io.github.opensudokuce.game.io.ParsedPuzzle(
+        val puzzle2import0 = ParsedPuzzle(
             originalValues = puzzle2,
             state = SudokuGame.GAME_STATE_NOT_STARTED,
             created = 100L,
@@ -749,7 +760,7 @@ class SudokuRepositoryTest {
         val result = repository.batchInsertPuzzles(
             targetFolderId = folder.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(
+                ParsedPuzzle(
                     originalValues = puzzleStr,
                     userNote = "Synchronized Note",
                     state = SudokuGame.GAME_STATE_PLAYING,
@@ -784,7 +795,7 @@ class SudokuRepositoryTest {
             targetFolderId = 0L,
             targetFolderName = "Never Created Folder",
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(originalValues = puzzleStr)
+                ParsedPuzzle(originalValues = puzzleStr)
             ),
             importStrategy = ImportStrategy.NO_DUPLICATES
         )
@@ -798,7 +809,7 @@ class SudokuRepositoryTest {
         val resultFileFolder = repository.batchInsertPuzzles(
             targetFolderId = 0L,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(
+                ParsedPuzzle(
                     originalValues = puzzleStr,
                     folderName = "File Level Folder Never Created"
                 )
@@ -822,7 +833,7 @@ class SudokuRepositoryTest {
         val result1 = repository.batchInsertPuzzles(
             targetFolderId = existingFolder.id,
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(
+                ParsedPuzzle(
                     originalValues = puzzleStr1,
                     folderName = "Explicit XML Folder"
                 )
@@ -842,7 +853,7 @@ class SudokuRepositoryTest {
             targetFolderId = 0L,
             targetFolderName = "Target Fallback Folder",
             puzzles = listOf(
-                io.github.opensudokuce.game.io.ParsedPuzzle(
+                ParsedPuzzle(
                     originalValues = puzzleStr2,
                     folderName = null
                 )
@@ -884,7 +895,7 @@ class SudokuRepositoryTest {
     }
 
     @Test
-    fun testPaginationAndStreamingForLargeFolders() {
+    fun testPaginationForLargeFolders() {
         val folder = repository.insertFolder("Large Folder Test", 2000L)
         val basePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         val (board, _) = SudokuBoard.deserialize(basePuzzle, false)
@@ -908,14 +919,12 @@ class SudokuRepositoryTest {
         val page3 = repository.getPuzzlesForFolder(folder.id, limit = 10, offset = 20)
         page3.size shouldBe 5
 
-        val sequencePuzzles = repository.getPuzzlesForFolderSequence(folder.id, chunkSize = 10).toList()
-        sequencePuzzles.size shouldBe 25
-        sequencePuzzles.map { it.id } shouldBe page1.map { it.id } + page2.map { it.id } + page3.map { it.id }
-        repository.getPuzzlesForFolderSequence(folder.id, chunkSize = 5).toList().size shouldBe 25
+        val ids = (page1 + page2 + page3).map { it.id }
+        ids.distinct() shouldHaveSize 25
 
         val randomId = repository.getRandomPuzzleId(folderId = folder.id)
         randomId.shouldNotBeNull()
-        sequencePuzzles.any { it.id == randomId } shouldBe true
+        (randomId in ids) shouldBe true
     }
 
     @Test
@@ -930,8 +939,8 @@ class SudokuRepositoryTest {
                 </folder>
             </opensudoku>
         """.trimIndent()
-        val source = io.github.opensudokuce.game.io.ListPuzzleImportSource(
-            io.github.opensudokuce.game.io.SudokuImportExport.parse(xml)
+        val source = ListPuzzleImportSource(
+            SudokuImportExport.parse(xml)
         )
         repository.importPuzzles(source = source, importStrategy = ImportStrategy.NO_DUPLICATES)
 
@@ -944,8 +953,8 @@ class SudokuRepositoryTest {
     fun syncImportOfProgressKeepsEarliestCreationDate() {
         val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         repository.importPuzzles(
-            source = io.github.opensudokuce.game.io.ListPuzzleImportSource(
-                listOf(io.github.opensudokuce.game.io.ParsedPuzzle(folderName = "Sync", originalValues = puzzle, created = 1000L))
+            source = ListPuzzleImportSource(
+                listOf(ParsedPuzzle(folderName = "Sync", originalValues = puzzle, created = 1000L))
             ),
             importStrategy = ImportStrategy.SYNCHRONIZE
         )
@@ -953,9 +962,9 @@ class SudokuRepositoryTest {
 
         // Same puzzle with progress but no creation date in the file (parser falls back to the import time).
         repository.importPuzzles(
-            source = io.github.opensudokuce.game.io.ListPuzzleImportSource(
+            source = ListPuzzleImportSource(
                 listOf(
-                    io.github.opensudokuce.game.io.ParsedPuzzle(
+                    ParsedPuzzle(
                         folderName = "Sync",
                         originalValues = puzzle,
                         created = 9_000_000L,
@@ -981,8 +990,8 @@ class SudokuRepositoryTest {
             "100000000000000000000000000000000000000000000000000000000000000000000000000000000"
         )
         repository.importPuzzles(
-            source = io.github.opensudokuce.game.io.ListPuzzleImportSource(
-                puzzles.map { io.github.opensudokuce.game.io.ParsedPuzzle(folderName = "Batch", originalValues = it, created = 1700000005000L) }
+            source = ListPuzzleImportSource(
+                puzzles.map { ParsedPuzzle(folderName = "Batch", originalValues = it, created = 1700000005000L) }
             ),
             targetFolderId = folder.id
         )
@@ -1029,12 +1038,12 @@ class SudokuRepositoryTest {
 
         val listed = repository.getPuzzlesForFolder(folder.id).single()
 
-        listed.storedCommandStack.shouldBeNull()
+        listed.isHistoryOmitted shouldBe true
         listed.board.serialize() shouldBe savedBoard
         listed.state shouldBe SudokuGame.GAME_STATE_PLAYING
         listed.playingDuration shouldBe 42_000L
         shouldThrow<IllegalStateException> { repository.updatePuzzle(listed) }
-        shouldThrow<IllegalStateException> { listed.serializeCommandStackForExport() }
+        shouldThrow<IllegalStateException> { repository.insertPuzzle(listed) }
 
         val opened = repository.getPuzzle(id).shouldNotBeNull()
         opened.hasSomethingToUndo() shouldBe true

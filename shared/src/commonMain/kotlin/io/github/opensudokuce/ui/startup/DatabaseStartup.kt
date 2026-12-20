@@ -46,9 +46,9 @@ class DatabaseStartup(
 
     private val job = CoroutineScope(Dispatchers.Default).launch {
         try {
-            val database = OpenSudokuDatabase(driverFactory.createDriver())
-            if (DatabaseSeeder.seedIfEmpty(database)) onNewInstallation()
-            repository = SqlDelightSudokuRepository(database)
+            val driver = driverFactory.createDriver()
+            if (DatabaseSeeder.seedIfEmpty(OpenSudokuDatabase(driver))) onNewInstallation()
+            repository = SqlDelightSudokuRepository(driver, driverFactory::openBackup)
         } catch (e: Throwable) {
             failure = e
         }

@@ -25,7 +25,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import io.github.opensudokuce.db.AndroidDatabaseDriverFactory
-import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
 import kotlin.system.measureTimeMillis
@@ -57,7 +56,7 @@ class LargeFolderListDeviceTest {
             val factory = AndroidDatabaseDriverFactory(context, dbName)
             val driver = factory.createDriver()
             try {
-                val repository = SqlDelightSudokuRepository(OpenSudokuDatabase(driver))
+                val repository = SqlDelightSudokuRepository(driver)
                 timed("start $start: open the database") { repository.getFolderList() }
                 timed("start $start: first folder list with counts") {
                     assertEquals(PUZZLE_COUNT, repository.getFolderList(withCounts = true).single().puzzleCount)
@@ -81,18 +80,18 @@ class LargeFolderListDeviceTest {
 
     private fun createLargeDatabase() {
         val driver = AndroidDatabaseDriverFactory(context, dbName).createDriver()
-        SqlDelightSudokuRepository(OpenSudokuDatabase(driver)).getFolderList()
+        SqlDelightSudokuRepository(driver).getFolderList()
         driver.close()
         SQLiteDatabase.openDatabase(context.getDatabasePath(dbName).path, null, SQLiteDatabase.OPEN_READWRITE).use {
             it.execSQL("INSERT INTO folders (_id, created, name) VALUES (1, 1, 'Large');")
-            // Every 60th puzzle is played and has a 50 KB history.
+            // Every 60th puzzle is played and has a history of 2 KB.
             it.execSQL(
                 "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < $PUZZLE_COUNT) " +
                     "INSERT INTO puzzles (_id, folder_id, created, state, time, mistake_counter, hint_usage, last_played, " +
-                    "original_values, cells_data, command_stack, user_note) SELECT i, 1, 1700000000000 + i / 500, CASE WHEN i % 120 = 0 THEN 2 WHEN i % 60 = 0 THEN 0 ELSE 1 END, " +
+                    "original_values, board_state, history, user_note) SELECT i, 1, 1700000000000 + i / 500, CASE WHEN i % 120 = 0 THEN 2 WHEN i % 60 = 0 THEN 0 ELSE 1 END, " +
                     "CASE WHEN i % 60 = 0 THEN i ELSE 0 END, i % 3, i % 2, CASE WHEN i % 60 = 0 THEN 1700000000000 + i * 7919 % 1000003 ELSE 0 END, " +
-                    "substr(hex(randomblob(41)), 1, 81), hex(randomblob(CASE WHEN i % 60 = 0 THEN 700 ELSE 60 END)), " +
-                    "CASE WHEN i % 60 = 0 THEN hex(randomblob(25000)) ELSE '' END, '' FROM n;"
+                    "substr(hex(randomblob(41)), 1, 81), CASE WHEN i % 60 = 0 THEN randomblob(150) END, " +
+                    "CASE WHEN i % 60 = 0 THEN randomblob(2000) END, '' FROM n;"
             )
         }
     }

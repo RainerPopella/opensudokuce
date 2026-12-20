@@ -674,7 +674,6 @@
     <string name="restored_to_checkpoint">Restabilit la punctul de control</string>
     <string name="note_updated">Notă actualizată</string>
     <string name="all_puzzles_in_folder_reset">Toate puzzle-urile din folder au fost resetate</string>
-    <string name="exported_puzzle">Puzzle exportat</string>
     <string name="input_mode_control_panel_short">Celulă întâi</string>
     <string name="input_mode_insert_on_tap_short">Cifră întâi</string>
     <string name="select_color">Alege culoarea</string>

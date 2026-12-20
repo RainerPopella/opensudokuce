@@ -16,3 +16,10 @@ package io.github.opensudokuce.db
 import app.cash.sqldelight.db.SqlDriver
 
 expect fun createTestDriver(): SqlDriver
+
+/** Opens the SQLite file at [path]. It must have a schema version. */
+expect fun openTestBackup(path: String): SqlDriver
+
+expect fun temporaryFilePath(name: String): String
+
+expect fun writeTestFile(path: String, bytes: ByteArray)

@@ -684,7 +684,6 @@
     <string name="restored_to_checkpoint">சோதனைப்புள்ளிக்கு மீட்டமைக்கப்பட்டது</string>
     <string name="note_updated">குறிப்பு புதுப்பிக்கப்பட்டது</string>
     <string name="all_puzzles_in_folder_reset">கோப்புறையில் உள்ள அனைத்துப் புதிர்களும் மீட்டமைக்கப்பட்டன</string>
-    <string name="exported_puzzle">ஏற்றுமதி செய்யப்பட்ட புதிர்</string>
     <string name="input_mode_control_panel_short">அறை-முதலில்</string>
     <string name="input_mode_insert_on_tap_short">இலக்கம்-முதலில்</string>
     <string name="select_color">வண்ணத்தைத் தேர்ந்தெடு</string>

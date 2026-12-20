@@ -15,12 +15,12 @@ import androidx.compose.runtime.Composable
 
 interface PlatformShareService {
     fun shareText(text: String, title: String = "")
+
+    /** Offers a text file for saving, sharing and copying to the clipboard. */
     fun shareFile(fileName: String, content: String)
-    fun shareStreamedFile(fileName: String, writer: (Appendable) -> Unit) {
-        val sb = StringBuilder()
-        writer(sb)
-        shareFile(fileName, sb.toString())
-    }
+
+    /** Offers a file that [write] creates at the given path for saving and sharing. */
+    fun shareBinaryFile(fileName: String, write: (path: String) -> Unit)
 }
 
 @Composable

@@ -666,7 +666,6 @@
     <string name="restored_to_checkpoint">S'ha restaurat el punt de control</string>
     <string name="note_updated">S'ha actualitzat la nota</string>
     <string name="all_puzzles_in_folder_reset">S'han reiniciat tots els puzles de la carpeta</string>
-    <string name="exported_puzzle">S'ha exportat el puzle</string>
     <string name="input_mode_control_panel_short">Primer la cel·la</string>
     <string name="input_mode_insert_on_tap_short">Primer la xifra</string>
     <string name="select_color">Trieu un color</string>

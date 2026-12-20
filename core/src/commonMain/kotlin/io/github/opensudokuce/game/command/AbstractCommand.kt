@@ -44,6 +44,10 @@ abstract class AbstractCommand {
      * Undo this command.
      */
     abstract fun undo(): Cell?
+
+    /** The cell in which the player made this command, or null for a command on the whole board. */
+    open val focusCell: Cell? get() = null
+
     private interface CommandCreatorFunction {
         fun create(): AbstractCommand
     }

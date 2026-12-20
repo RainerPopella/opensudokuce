@@ -61,6 +61,7 @@ import org.jetbrains.compose.resources.stringResource
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import io.github.opensudokuce.gui.settings.PuzzleListItem
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
@@ -118,15 +119,8 @@ internal fun PuzzleListItemsDialog(
 }
 
 /** Reads the cells without creating [SudokuGame.board], which would stay in memory for every row scrolled past. */
-private fun loadCells(game: SudokuGame): Array<Array<Cell>> {
-    val clues = game.rawOriginalValues ?: return game.board.cells
-    val data = game.rawCellsData?.takeIf { it.isNotEmpty() } ?: clues
-    return try {
-        SudokuBoard.deserialize(data, false).first.cells
-    } catch (_: Exception) {
-        SudokuBoard.fromString(clues, false).cells
-    }
-}
+private fun loadCells(game: SudokuGame): Array<Array<Cell>> =
+    SudokuBoard.fromString(game.originalValues, false).also { SavedProgress(game.savedBoardState, null).restoreTo(it) }.cells
 
 /** A small picture of the board with its clues and entered values. Pencil marks would be too small to read. */
 @Composable
@@ -176,12 +170,11 @@ internal fun PuzzleThumbnail(game: SudokuGame, modifier: Modifier = Modifier) {
 internal fun PuzzleSuidText(game: SudokuGame, onSuidCalculated: (String) -> Unit) {
     val colors = LocalSudokuColors.current
     val suid by produceState(initialValue = game.suid.orEmpty(), game) {
-        val clues = game.rawOriginalValues
-        if (value.isNotEmpty() || clues.isNullOrEmpty()) return@produceState
+        if (value.isNotEmpty()) return@produceState
         delay(300L)
         // A board of its own: the one in the game is used by the screen at the same time.
         value = withContext(Dispatchers.Default) {
-            SuidGenerator3F().encode(SudokuBoard.fromString(clues, false))
+            SuidGenerator3F().encode(SudokuBoard.fromString(game.originalValues, false))
         }
         if (value.isNotEmpty()) {
             game.suid = value

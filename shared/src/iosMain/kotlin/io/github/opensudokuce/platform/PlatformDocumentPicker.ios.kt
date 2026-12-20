@@ -69,6 +69,7 @@ class IosPlatformDocumentPicker : PlatformDocumentPicker {
         activeDelegate = delegate
 
         val supportedTypes = buildList {
+            UTType.typeWithFilenameExtension("opensudokuce")?.let { add(it) }
             UTType.typeWithFilenameExtension("opensudoku")?.let { add(it) }
             UTType.typeWithFilenameExtension("sdm")?.let { add(it) }
             UTType.typeWithFilenameExtension("xml")?.let { add(it) }

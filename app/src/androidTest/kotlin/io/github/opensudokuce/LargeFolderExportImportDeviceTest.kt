@@ -19,14 +19,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import io.github.opensudokuce.backup.BackupContent
 import io.github.opensudokuce.db.AndroidDatabaseDriverFactory
-import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.CellMarks
+import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
-import io.github.opensudokuce.game.io.FilePuzzleImportSource
+import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
+import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.platform.copyToImportCache
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
 import java.io.File
@@ -35,7 +38,7 @@ import kotlin.concurrent.thread
 /**
  * One-off device check for issues #253 and #264: export a 400,000-puzzle folder and import it back with Sync,
  * on Android SQLite and within the app's real heap limit, through the same code paths as the app.
- * A run of consecutive puzzles is played with long undo histories, so whole export chunks are large (#264).
+ * Also imports an XML file of an older version with long undo histories (#264).
  * Uses its own database name, so the app's puzzles are not touched.
  *
  * Takes minutes, so it only runs when asked for:
@@ -66,9 +69,10 @@ class LargeFolderExportImportDeviceTest {
         val freshDbName = "stress-test-253-fresh"
         context.deleteDatabase(dbName)
         context.deleteDatabase(freshDbName)
-        val driver = AndroidDatabaseDriverFactory(context, dbName).createDriver()
-        val repository = SqlDelightSudokuRepository(OpenSudokuDatabase(driver))
-        val exportFile = File(context.cacheDir, "stress-export.opensudoku")
+        val factory = AndroidDatabaseDriverFactory(context, dbName)
+        val driver = factory.createDriver()
+        val repository = SqlDelightSudokuRepository(driver, factory::openBackup)
+        val exportFile = File(context.cacheDir, "stress-export.opensudokuce")
         try {
             // 1. Fill a folder with 400K distinct puzzles, in batches to stay within the device heap.
             val folder = repository.insertFolder("Stress Folder", 1000L)
@@ -83,15 +87,10 @@ class LargeFolderExportImportDeviceTest {
             assertEquals(total.toLong(), repository.countPuzzlesForFolder(folder.id))
 
             // 2. Put some puzzles in progress, with an undoable move.
-            val inProgressIds = mutableListOf<Long>()
-            val longHistoryIds = mutableListOf<Long>()
-            val lastIds = ArrayDeque<Long>()
-            repository.getPuzzlesForFolderSequence(folder.id).forEachIndexed { index, game ->
-                if (index % inProgressEvery == 0) inProgressIds.add(game.id)
-                else if (index - longHistoryStart in 0 until longHistoryCount) longHistoryIds.add(game.id)
-                lastIds.addLast(game.id)
-                if (lastIds.size > deletedCount) lastIds.removeFirst()
-            }
+            val ids = (1L..total).toList() // a new database numbers its puzzles from 1
+            val inProgressIds = ids.filterIndexed { index, _ -> index % inProgressEvery == 0 }
+            val longHistoryIds = (ids.subList(longHistoryStart, longHistoryStart + longHistoryCount)) - inProgressIds.toSet()
+            val lastIds = ids.takeLast(deletedCount)
             val movedCells = mutableMapOf<Long, Pair<Int, Int>>()
             heap.phase("play") {
                 for ((n, id) in inProgressIds.withIndex()) {
@@ -106,49 +105,24 @@ class LargeFolderExportImportDeviceTest {
                 }
             }
 
-            // 2b. Play consecutive puzzles almost to the end with all pencil marks filled in, and store their
-            // histories the way versions before issue #260 saved them: every value entry lists the marks of all
-            // 81 cells. Such rows stay in users' databases until they are compacted, so whole export chunks
-            // can still be this large (issue #264).
-            var historyChars = 0L
+            // 2b. Play consecutive puzzles almost to the end with all pencil marks filled in.
             heap.phase("play long histories") {
                 for ((n, id) in longHistoryIds.withIndex()) {
                     val game = repository.getPuzzle(id)!!
                     game.board.solutionCount
                     game.fillInMarksWithAllValuesManual()
-                    val start = game.commandStack.serialize()
-                    var commandCount = start.substringBefore('|').toInt()
-                    val legacyCommands = StringBuilder(start.substringAfter('|'))
                     val emptyCells = game.board.cells.flatten().filter { it.isEditable && it.value == 0 }
-                    for (cell in emptyCells.dropLast(1)) {
-                        val primaryBefore = allCellMarks(game) { it.primaryMarks }
-                        val secondaryBefore = allCellMarks(game) { it.secondaryMarks }
-                        game.setCellValue(cell, cell.solution, true)
-                        val stack = game.commandStack.serialize()
-                        legacyCommands.append("c0|")
-                            .append(legacyValueEntry(stack.substring(stack.lastIndexOf("|c6|") + 1), primaryBefore, secondaryBefore))
-                        commandCount += 2
-                    }
+                    for (cell in emptyCells.dropLast(1)) game.setCellValue(cell, cell.solution, true)
                     game.state = SudokuGame.GAME_STATE_PLAYING
                     game.playingDuration = 600_000L + n
                     game.lastPlayed = 1_710_000_000_000L + n
                     repository.updatePuzzle(game)
-                    val legacyHistory = "$commandCount|$legacyCommands"
-                    assertTrue(repository.updateCommandStackIfUnchanged(id, game.commandStack.serialize(), legacyHistory))
-                    historyChars += legacyHistory.length
                 }
             }
-            log("Long undo history: %d KB per puzzle".format(historyChars / longHistoryIds.size / 1024))
 
-            // 3. Export exactly as the app does: chunked sequence streamed into a buffered file writer.
+            // 3. Export the folder as the app does.
             heap.phase("export") {
-                exportFile.bufferedWriter(Charsets.UTF_8).use { out ->
-                    SudokuImportExport.exportToXmlTo(
-                        folder.name,
-                        repository.getPuzzlesForFolderSequence(folder.id).asIterable(),
-                        out
-                    )
-                }
+                repository.exportBackup(exportFile.path, BackupContent.Folder(folder.id), "test")
             }
             log("Export file size: ${exportFile.length() / MB} MB")
 
@@ -156,11 +130,11 @@ class LargeFolderExportImportDeviceTest {
             inProgressIds.forEach { repository.resetPuzzle(it) }
             lastIds.forEach { repository.deletePuzzle(it) }
 
-            // 5. Import with Sync as the app does: copy into the import cache, counting pass, streamed import.
-            lateinit var source: FilePuzzleImportSource
-            heap.phase("copy + scan for import dialog") {
+            // 5. Import with Sync as the app does: copy into the import cache, check, import.
+            lateinit var source: PuzzleImportSource
+            heap.phase("copy + check for import dialog") {
                 val importFile = copyToImportCache(context, exportFile.inputStream(), "stress-import.tmp", exportFile.name)
-                source = FilePuzzleImportSource.scan(importFile)
+                source = repository.openImportFile(importFile)
                 assertEquals(total, source.puzzleCount)
                 assertTrue(source.hasFolderNames)
             }
@@ -183,7 +157,7 @@ class LargeFolderExportImportDeviceTest {
                 assertEquals(0, game.board.getCell(row, col).value)
             }
 
-            // An old-format history survives export and import, and undoes back to the empty puzzle.
+            // A long history survives export and import, and undoes back to the empty puzzle.
             val longHistoryGame = repository.getPuzzle(longHistoryIds.first())!!
             while (longHistoryGame.hasSomethingToUndo()) longHistoryGame.undo()
             for (cell in longHistoryGame.board.cells.flatten().filter { it.isEditable }) {
@@ -194,16 +168,31 @@ class LargeFolderExportImportDeviceTest {
             // 6. Restore the backup on a fresh database (e.g. a new phone).
             val freshDriver = AndroidDatabaseDriverFactory(context, freshDbName).createDriver()
             try {
-                val freshRepository = SqlDelightSudokuRepository(OpenSudokuDatabase(freshDriver))
+                val freshRepository = SqlDelightSudokuRepository(freshDriver, factory::openBackup)
                 heap.phase("sync import (fresh DB)") {
                     val result = freshRepository.importPuzzles(source = source, importStrategy = ImportStrategy.SYNCHRONIZE)
                     assertEquals(total, result.importedCount)
                 }
                 val restoredFolder = freshRepository.getFolderInfoByName(folder.name)!!
                 assertEquals(total.toLong(), freshRepository.countPuzzlesForFolder(restoredFolder.id))
-                val restoredInProgress = freshRepository.getPuzzlesForFolderSequence(restoredFolder.id)
-                    .count { it.state == SudokuGame.GAME_STATE_PLAYING }
-                assertEquals(inProgressIds.size + longHistoryIds.size, restoredInProgress)
+                assertEquals(
+                    (inProgressIds.size + longHistoryIds.size).toLong(),
+                    freshRepository.countPuzzlesForFolder(restoredFolder.id, PuzzleStatusFilter.PLAYING)
+                )
+
+                // 7. A text file of an older version, with histories that list the marks of all 81 cells (issue #264).
+                val xmlFile = File(context.cacheDir, "stress-import.tmp")
+                heap.phase("write XML file") { writeXmlWithLongHistories(xmlFile) }
+                log("XML file size: ${xmlFile.length() / MB} MB")
+                heap.phase("XML import") {
+                    val xmlSource = freshRepository.openImportFile(ImportFile(xmlFile.path, xmlFile.name, xmlFile.length()))
+                    try {
+                        val result = freshRepository.importPuzzles(source = xmlSource, importStrategy = ImportStrategy.SYNCHRONIZE)
+                        assertEquals(longHistoryCount, result.importedCount)
+                    } finally {
+                        xmlSource.dispose()
+                    }
+                }
             } finally {
                 freshDriver.close()
             }
@@ -217,21 +206,36 @@ class LargeFolderExportImportDeviceTest {
         }
     }
 
-    /** `row|col|marks|` entries for all 81 cells. */
-    private fun allCellMarks(game: SudokuGame, marks: (Cell) -> CellMarks): String = buildString {
-        for (cell in game.board.cells.flatten()) {
-            append(cell.rowIndex).append('|').append(cell.columnIndex).append('|')
-            marks(cell).serialize(this)
+    /** Solved puzzles of a folder "Old", each with a history of about 50 KB. */
+    private fun writeXmlWithLongHistories(file: File) = file.bufferedWriter().use { out ->
+        out.append("<opensudoku version=\"3\"><folder name=\"Old\" created=\"1000\">\n")
+        repeat(longHistoryCount) { n ->
+            val board = SudokuBoard.fromString(generatePuzzle(n), false)
+            board.solutionCount
+            val cells = board.cells.flatten()
+            fun allMarks(marks: (Cell) -> CellMarks) = buildString {
+                append("81|")
+                for (cell in cells) {
+                    append(cell.rowIndex).append('|').append(cell.columnIndex).append('|')
+                    marks(cell).serialize(this)
+                }
+            }
+            val commands = StringBuilder()
+            var count = 0
+            board.fillInPrimaryMarks()
+            for (cell in cells.filter { it.value == 0 }) {
+                commands.append("c0|c6|").append(allMarks { it.primaryMarks }).append(allMarks { it.secondaryMarks })
+                    .append("${cell.rowIndex}|${cell.columnIndex}|${cell.solution}|0|")
+                board.removeMarksForChangedCell(cell, cell.solution)
+                cell.primaryMarks = CellMarks.EMPTY
+                cell.value = cell.solution
+                count += 2
+            }
+            out.append("<game created=\"$n\" state=\"2\" time=\"600000\" last_played=\"1700000000000\" cells_data=\"")
+                .append(board.serialize().replace("\n", "&#10;"))
+                .append("\" command_stack=\"$count|").append(commands).append("\" />\n")
         }
-    }
-
-    /** Turns a value entry ([compactC6], as stored now) into the old form that lists the marks of all 81 cells. */
-    private fun legacyValueEntry(compactC6: String, primaryBefore: String, secondaryBefore: String): String {
-        val tokens = compactC6.split('|')
-        var i = 1
-        i += 1 + 3 * tokens[i].toInt()
-        i += 1 + 3 * tokens[i].toInt()
-        return "c6|81|${primaryBefore}81|$secondaryBefore" + tokens.subList(i, tokens.size).joinToString("|")
+        out.append("</folder></opensudoku>\n")
     }
 
     /** Distinct valid puzzles: the base puzzle (or its transpose) with digits relabelled by the i-th permutation. */

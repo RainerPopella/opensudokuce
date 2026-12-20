@@ -15,10 +15,10 @@ package io.github.opensudokuce.db
 
 import app.cash.sqldelight.db.SqlDriver
 
-fun interface DatabaseDriverFactory {
+interface DatabaseDriverFactory {
+    /** Opens the app's own database and creates it if it does not exist. */
     fun createDriver(): SqlDriver
-}
 
-fun createDatabase(driver: SqlDriver): OpenSudokuDatabase {
-    return OpenSudokuDatabase(driver)
+    /** Opens the backup file at [path], whose header was already checked. */
+    fun openBackup(path: String): SqlDriver
 }

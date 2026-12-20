@@ -660,7 +660,6 @@
     <string name="restored_to_checkpoint">Відновлено до контрольної точки</string>
     <string name="note_updated">Нотатку оновлено</string>
     <string name="all_puzzles_in_folder_reset">Усі пазли в папці скинуто</string>
-    <string name="exported_puzzle">Пазл експортовано</string>
     <string name="input_mode_control_panel_short">Спочатку клітинка</string>
     <string name="input_mode_insert_on_tap_short">Спочатку цифра</string>
     <string name="input_mode_popup_dial_short">Спливне вікно</string>

@@ -662,7 +662,6 @@
     <string name="restored_to_checkpoint">已還原到檢查點</string>
     <string name="note_updated">筆記已更新</string>
     <string name="all_puzzles_in_folder_reset">資料夾中的所有謎題已重置</string>
-    <string name="exported_puzzle">已匯出謎題</string>
     <string name="input_mode_control_panel_short">先選格子</string>
     <string name="input_mode_insert_on_tap_short">先選數字</string>
     <string name="select_color">選擇顏色</string>

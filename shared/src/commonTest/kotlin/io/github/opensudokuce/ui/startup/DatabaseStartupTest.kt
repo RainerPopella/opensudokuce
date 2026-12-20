@@ -30,8 +30,13 @@ class DatabaseStartupTest {
     @AfterTest
     fun tearDown() = driver.close()
 
-    private fun start(factory: DatabaseDriverFactory = DatabaseDriverFactory { driver }): DatabaseStartup =
-        DatabaseStartup(factory, { newInstallations++ })
+    private fun start(createDriver: () -> SqlDriver = { driver }): DatabaseStartup {
+        val factory = object : DatabaseDriverFactory {
+            override fun createDriver() = createDriver()
+            override fun openBackup(path: String) = error("not used")
+        }
+        return DatabaseStartup(factory, { newInstallations++ })
+    }
 
     private fun DatabaseStartup.awaitEnd() = runBlocking {
         withTimeout(10_000) { while (repository == null && failure == null) delay(5) }

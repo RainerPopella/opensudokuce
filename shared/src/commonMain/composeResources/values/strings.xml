@@ -92,6 +92,9 @@
     <string name="show_time">Show Playing Timer</string>
     <string name="import_title">Import</string>
     <string name="unknown_import_error">Unknown error occurred while importing puzzles. Import was interrupted.</string>
+    <string name="backup_from_newer_version">This backup was made by a newer version of Open Sudoku. Update the app to import it.</string>
+    <string name="file_is_not_a_backup">This file is not an Open Sudoku backup, or it is damaged.</string>
+    <string name="no_puzzles_in_file">No puzzles were found in this file.</string>
     <string name="export_folder">Export folder</string>
     <string name="export_all_folders">Export all folders</string>
     <string name="unknown_export_error">An unknown error occurred while exporting puzzles</string>
@@ -771,7 +774,6 @@ zatrit
     <string name="restored_to_checkpoint">Restored to checkpoint</string>
     <string name="note_updated">Note updated</string>
     <string name="all_puzzles_in_folder_reset">All puzzles in folder reset</string>
-    <string name="exported_puzzle">Exported puzzle</string>
     <string name="input_mode_control_panel_short">Cell-First</string>
     <string name="input_mode_insert_on_tap_short">Digit-First</string>
     <string name="input_mode_popup_dial_short">Popup</string>

@@ -13,8 +13,13 @@
 
 package io.github.opensudokuce.repository
 
+import io.github.opensudokuce.backup.BackupContent
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.game.io.ListPuzzleImportSource
+import io.github.opensudokuce.game.io.ParsedPuzzle
+import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
@@ -58,14 +63,6 @@ interface SudokuRepository {
         withMistakes: Boolean = false,
         withHints: Boolean = false
     ): Long
-    /**
-     * Small chunks: a played puzzle's command stack stores pencil marks of up to 81 cells per move,
-     * so a single row can take 100+ KB and 1000 such rows exceed a 256 MB Android heap (issue #264).
-     */
-    fun getPuzzlesForFolderSequence(
-        folderId: Long,
-        chunkSize: Int = 100
-    ): Sequence<SudokuGame>
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)
     fun updatePuzzle(game: SudokuGame): Int
@@ -77,18 +74,6 @@ interface SudokuRepository {
         ratingStrategies: Map<StrategyIds, Int>
     )
     fun updatePuzzleSuid(puzzleId: Long, suid: String)
-
-    /** The largest puzzle ID, or 0 when there are no puzzles. */
-    fun getMaxPuzzleId(): Long
-
-    /**
-     * IDs in (afterId, untilId] of puzzles in the current board data version whose command stack
-     * lists all 81 cells for a value entry, as stacks saved before issue #260 do.
-     */
-    fun findPuzzleIdsWithFullMarksHistory(afterId: Long, untilId: Long): List<Long>
-
-    /** Replaces the stored command stack only if it still equals [oldStack]. Returns true if the row was updated. */
-    fun updateCommandStackIfUnchanged(puzzleId: Long, oldStack: String, newStack: String): Boolean
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
     fun updateUserNote(puzzleId: Long, userNote: String)
     fun resetAllPuzzles(folderId: Long)
@@ -101,15 +86,24 @@ interface SudokuRepository {
         folderId: Long? = null
     ): Long?
 
+    /** Writes a backup file to [path], replacing a file that is there. [appVersion] is noted in it. */
+    fun exportBackup(path: String, content: BackupContent, appVersion: String)
+
+    /**
+     * Prepares the import of a backup or text file. The returned source owns [file].
+     * Throws [UnreadableBackupException][io.github.opensudokuce.backup.UnreadableBackupException] if a backup cannot be read.
+     */
+    fun openImportFile(file: ImportFile): PuzzleImportSource
+
     fun batchInsertPuzzles(
         targetFolderId: Long = 0L,
-        puzzles: List<io.github.opensudokuce.game.io.ParsedPuzzle>,
+        puzzles: List<ParsedPuzzle>,
         targetFolderName: String? = null,
         importStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
         onProgress: ((current: Int, total: Int, imported: Int, duplicates: Int) -> Unit)? = null,
         isCancelled: () -> Boolean = { false }
     ): ImportResult = importPuzzles(
-        source = io.github.opensudokuce.game.io.ListPuzzleImportSource(puzzles),
+        source = ListPuzzleImportSource(puzzles),
         targetFolderId = targetFolderId,
         targetFolderName = targetFolderName,
         importStrategy = importStrategy,
@@ -119,7 +113,7 @@ interface SudokuRepository {
 
     /** Imports the puzzles of [source] in chunks, so a large file never has to be held in memory as a whole. */
     fun importPuzzles(
-        source: io.github.opensudokuce.game.io.PuzzleImportSource,
+        source: PuzzleImportSource,
         targetFolderId: Long = 0L,
         targetFolderName: String? = null,
         importStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,

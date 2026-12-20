@@ -663,7 +663,6 @@
     <string name="restored_to_checkpoint">Επαναφορά στο σημείο ελέγχου</string>
     <string name="note_updated">Η σημείωση ενημερώθηκε</string>
     <string name="all_puzzles_in_folder_reset">Έγινε επαναφορά όλων των παζλ του φακέλου</string>
-    <string name="exported_puzzle">Το παζλ εξήχθη</string>
     <string name="input_mode_control_panel_short">Πρώτα κελί</string>
     <string name="input_mode_insert_on_tap_short">Πρώτα ψηφίο</string>
     <string name="select_color">Επιλογή χρώματος</string>

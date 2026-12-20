@@ -674,7 +674,6 @@
     <string name="restored_to_checkpoint">Restaurado para o checkpoint</string>
     <string name="note_updated">Anotação atualizada</string>
     <string name="all_puzzles_in_folder_reset">Todos os quebra-cabeças da pasta foram redefinidos</string>
-    <string name="exported_puzzle">Quebra-cabeça exportado</string>
     <string name="input_mode_control_panel_short">Célula primeiro</string>
     <string name="input_mode_insert_on_tap_short">Dígito primeiro</string>
     <string name="select_color">Selecionar cor</string>

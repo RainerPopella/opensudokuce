@@ -48,32 +48,6 @@ class CommandStackTest {
     }
 
     @Test
-    fun `should manage checkpoints correctly`() {
-        val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
-        val board = SudokuBoard.fromString(puzzle, false)
-        val stack = CommandStack(board)
-
-        stack.hasCheckpoint().shouldBeFalse()
-
-        val cell02 = board.getCell(0, 2)
-        val cell03 = board.getCell(0, 3)
-
-        stack.execute(SetCellValueCommand(cell02, 4), true)
-        stack.setCheckpoint()
-        stack.hasCheckpoint().shouldBeTrue()
-
-        stack.execute(SetCellValueCommand(cell03, 1), true)
-        cell02.value shouldBe 4
-        cell03.value shouldBe 1
-
-        // Undo to checkpoint restores state at checkpoint
-        stack.undoToCheckpoint()
-        cell02.value shouldBe 4
-        cell03.value shouldBe 0
-        stack.hasCheckpoint().shouldBeTrue()
-    }
-
-    @Test
     fun `should roundtrip serialize and deserialize command stack`() {
         val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         val board = SudokuBoard.fromString(puzzle, false)

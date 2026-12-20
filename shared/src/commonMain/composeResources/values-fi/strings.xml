@@ -673,7 +673,6 @@
     <string name="restored_to_checkpoint">Palautettu paluupisteeseen</string>
     <string name="note_updated">Muistiinpano päivitetty</string>
     <string name="all_puzzles_in_folder_reset">Kaikki kansion pulmat nollattu</string>
-    <string name="exported_puzzle">Pulma viety</string>
     <string name="input_mode_control_panel_short">Solu ensin</string>
     <string name="input_mode_insert_on_tap_short">Numero ensin</string>
     <string name="select_color">Valitse väri</string>

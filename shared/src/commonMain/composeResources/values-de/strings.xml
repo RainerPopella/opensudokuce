@@ -674,7 +674,6 @@
     <string name="restored_to_checkpoint">Sicherungspunkt wiederhergestellt</string>
     <string name="note_updated">Notiz aktualisiert</string>
     <string name="all_puzzles_in_folder_reset">Alle Rätsel im Ordner zurückgesetzt</string>
-    <string name="exported_puzzle">Rätsel exportiert</string>
     <string name="input_mode_control_panel_short">Zelle zuerst</string>
     <string name="input_mode_insert_on_tap_short">Zahl zuerst</string>
     <string name="select_color">Farbe auswählen</string>

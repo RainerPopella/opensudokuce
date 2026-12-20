@@ -12,25 +12,25 @@
 package io.github.opensudokuce.repository
 
 import io.kotest.matchers.shouldBe
-import io.github.opensudokuce.db.OpenSudokuDatabase
+import io.github.opensudokuce.backup.BackupContent
 import io.github.opensudokuce.db.createTestDriver
+import io.github.opensudokuce.db.openTestBackup
 import io.github.opensudokuce.game.SudokuGame
-import io.github.opensudokuce.game.io.FilePuzzleImportSource
 import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
+import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import java.io.File
 import kotlin.concurrent.thread
 import kotlin.test.Test
 
 /**
- * One-off stress check for issue #253: export a 400,000-puzzle folder through the same streaming path as the app,
+ * One-off stress check for issue #253: export a 400,000-puzzle folder to a backup as the app does,
  * then import the file back with the Sync strategy.
  *
- * The file is imported the way the app does it: a counting pass, then a streamed import in chunks.
- *
  * Takes minutes, so it only runs when OPENSUDOKU_STRESS_TEST=1 is set:
- * OPENSUDOKU_STRESS_TEST=1 ./gradlew :shared:testAndroidHostTest --tests '*LargeFolderExportImportStressTest*'
+ * OPENSUDOKU_STRESS_TEST=1 ./gradlew :data:testAndroidHostTest --tests '*LargeFolderExportImportStressTest*'
  */
 class LargeFolderExportImportStressTest {
 
@@ -49,8 +49,8 @@ class LargeFolderExportImportStressTest {
         println("Max heap: ${Runtime.getRuntime().maxMemory() / MB} MB")
 
         val driver = createTestDriver()
-        val repository = SqlDelightSudokuRepository(OpenSudokuDatabase(driver))
-        val exportFile = File.createTempFile("stress-export", ".opensudoku")
+        val repository = SqlDelightSudokuRepository(driver, ::openTestBackup)
+        val exportFile = File.createTempFile("stress-export", ".opensudokuce")
         try {
             // 1. Fill a folder with 400K distinct puzzles.
             val folder = repository.insertFolder("Stress Folder", 1000L)
@@ -66,8 +66,7 @@ class LargeFolderExportImportStressTest {
             repository.countPuzzlesForFolder(folder.id) shouldBe total.toLong()
 
             // 2. Put some puzzles in progress, with an undoable move.
-            val ids = repository.getPuzzlesForFolderSequence(folder.id).map { it.id }.toList()
-            ids.size shouldBe total
+            val ids = (1L..total).toList() // a new database numbers its puzzles from 1
             val inProgressIds = ids.filterIndexed { index, _ -> index % inProgressEvery == 0 }
             val movedCells = mutableMapOf<Long, Pair<Int, Int>>()
             heap.phase("play") {
@@ -83,15 +82,9 @@ class LargeFolderExportImportStressTest {
                 }
             }
 
-            // 3. Export exactly as the app does: chunked sequence streamed into a buffered file writer.
+            // 3. Export the folder as the app does.
             heap.phase("export") {
-                exportFile.bufferedWriter(Charsets.UTF_8).use { out ->
-                    SudokuImportExport.exportToXmlTo(
-                        folder.name,
-                        repository.getPuzzlesForFolderSequence(folder.id).asIterable(),
-                        out
-                    )
-                }
+                repository.exportBackup(exportFile.path, BackupContent.Folder(folder.id), "test")
             }
             println("Export file size: ${exportFile.length() / MB} MB")
 
@@ -100,11 +93,11 @@ class LargeFolderExportImportStressTest {
             val deletedIds = ids.takeLast(deletedCount)
             deletedIds.forEach { repository.deletePuzzle(it) }
 
-            // 5. Import the file with Sync, as the app does: a counting pass for the dialog, then a streamed import.
+            // 5. Import the file with Sync, as the app does: checked for the dialog, then imported.
             val importFile = ImportFile(exportFile.absolutePath, exportFile.name, exportFile.length())
-            lateinit var source: FilePuzzleImportSource
-            heap.phase("scan for import dialog") {
-                source = FilePuzzleImportSource.scan(importFile)
+            lateinit var source: PuzzleImportSource
+            heap.phase("check for import dialog") {
+                source = repository.openImportFile(importFile)
                 source.puzzleCount shouldBe total
                 source.hasFolderNames shouldBe true
             }
@@ -121,17 +114,14 @@ class LargeFolderExportImportStressTest {
             // 6. Restore the backup on a fresh database (e.g. a new phone).
             val freshDriver = createTestDriver()
             try {
-                val freshRepository = SqlDelightSudokuRepository(OpenSudokuDatabase(freshDriver))
+                val freshRepository = SqlDelightSudokuRepository(freshDriver, ::openTestBackup)
                 heap.phase("sync import (fresh DB)") {
                     val result = freshRepository.importPuzzles(source = source, importStrategy = ImportStrategy.SYNCHRONIZE)
                     result.importedCount shouldBe total
                 }
                 val restoredFolder = freshRepository.getFolderInfoByName(folder.name)!!
                 freshRepository.countPuzzlesForFolder(restoredFolder.id) shouldBe total.toLong()
-                val restored = freshRepository.getPuzzlesForFolderSequence(restoredFolder.id)
-                    .filter { it.state == SudokuGame.GAME_STATE_PLAYING }
-                    .count()
-                restored shouldBe inProgressIds.size
+                freshRepository.countPuzzlesForFolder(restoredFolder.id, PuzzleStatusFilter.PLAYING) shouldBe inProgressIds.size.toLong()
             } finally {
                 freshDriver.close()
             }

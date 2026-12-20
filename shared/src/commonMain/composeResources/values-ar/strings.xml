@@ -694,7 +694,6 @@
     <string name="restored_to_checkpoint">تمت الاستعادة إلى نقطة الفحص</string>
     <string name="note_updated">تم تحديث الملاحظة</string>
     <string name="all_puzzles_in_folder_reset">تمت إعادة تعيين جميع الألغاز في المجلد</string>
-    <string name="exported_puzzle">تم تصدير اللغز</string>
     <string name="input_mode_control_panel_short">الخلية أولاً</string>
     <string name="input_mode_insert_on_tap_short">الرقم أولاً</string>
     <string name="select_color">اختر اللون</string>

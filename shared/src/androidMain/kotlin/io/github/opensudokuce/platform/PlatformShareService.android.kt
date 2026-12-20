@@ -63,7 +63,10 @@ import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import java.io.File
 import java.io.FileOutputStream
 
-private data class ExportTargetData(val fileName: String, val sourceFile: File, val fileSize: Long)
+/** @property clipboardText the content, if it can be copied to the clipboard */
+private data class ExportTargetData(val fileName: String, val sourceFile: File, val clipboardText: String?)
+
+private const val MAX_CLIPBOARD_LENGTH = 500_000
 
 private data class SaveAsConflictData(
     val target: ExportTargetData,
@@ -78,26 +81,25 @@ private const val EXPORT_URIS_PREFS = "opensudoku_export_uris"
 
 class AndroidPlatformShareService(
     private val context: Context,
-    private val onExportFileReady: (fileName: String, sourceFile: File) -> Unit
+    private val onExportFileReady: (fileName: String, sourceFile: File, clipboardText: String?) -> Unit
 ) : PlatformShareService {
     override fun shareText(text: String, title: String) {
         shareTextViaIntent(context, text, title)
     }
 
     override fun shareFile(fileName: String, content: String) {
-        shareStreamedFile(fileName) { out ->
-            out.append(content)
-        }
+        val file = exportFile(fileName)
+        file.writeText(content)
+        onExportFileReady(fileName, file, content.takeIf { it.length <= MAX_CLIPBOARD_LENGTH })
     }
 
-    override fun shareStreamedFile(fileName: String, writer: (Appendable) -> Unit) {
-        val cacheDir = File(context.cacheDir, "shared_files").apply { mkdirs() }
-        val file = File(cacheDir, fileName)
-        file.bufferedWriter(Charsets.UTF_8).use { bufferedWriter ->
-            writer(bufferedWriter)
-        }
-        onExportFileReady(fileName, file)
+    override fun shareBinaryFile(fileName: String, write: (path: String) -> Unit) {
+        val file = exportFile(fileName)
+        write(file.path)
+        onExportFileReady(fileName, file, null)
     }
+
+    private fun exportFile(fileName: String) = File(File(context.cacheDir, "shared_files").apply { mkdirs() }, fileName)
 }
 
 @Composable
@@ -473,26 +475,15 @@ actual fun rememberShareService(): PlatformShareService {
                         }
                     )
 
-                    if (target.fileSize <= 500_000L) {
+                    if (target.clipboardText != null) {
                         ExportOptionRow(
                             icon = "📋",
                             title = "Copy to Clipboard",
-                            subtitle = "Copy puzzle content to clipboard",
+                            subtitle = "Copy the content to clipboard",
                             onClick = {
                                 exportTarget = null
-                                coroutineScope.launch(Dispatchers.IO) {
-                                    try {
-                                        val text = target.sourceFile.readText(Charsets.UTF_8)
-                                        withContext(Dispatchers.Main) {
-                                            clipboardManager.setText(AnnotatedString(text))
-                                            Toast.makeText(context, "✓ Copied to clipboard", Toast.LENGTH_SHORT).show()
-                                        }
-                                    } catch (_: Throwable) {
-                                        withContext(Dispatchers.Main) {
-                                            Toast.makeText(context, "Content too large for clipboard", Toast.LENGTH_SHORT).show()
-                                        }
-                                    }
-                                }
+                                clipboardManager.setText(AnnotatedString(target.clipboardText))
+                                Toast.makeText(context, "✓ Copied to clipboard", Toast.LENGTH_SHORT).show()
                             }
                         )
                     }
@@ -513,8 +504,8 @@ actual fun rememberShareService(): PlatformShareService {
     }
 
     return remember(context) {
-        AndroidPlatformShareService(context) { fileName, sourceFile ->
-            exportTarget = ExportTargetData(fileName, sourceFile, sourceFile.length())
+        AndroidPlatformShareService(context) { fileName, sourceFile, clipboardText ->
+            exportTarget = ExportTargetData(fileName, sourceFile, clipboardText)
         }
     }
 }
@@ -960,7 +951,7 @@ private fun buildUniqueLegacyFile(directory: File, fileName: String): File {
 private fun prepareShareFileIntent(context: Context, fileName: String, file: File): Intent? {
     return try {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        val mimeType = if (fileName.endsWith(".sdm")) "text/plain" else "application/xml"
+        val mimeType = if (fileName.endsWith(".opensudokuce")) "application/octet-stream" else "text/plain"
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
             putExtra(Intent.EXTRA_STREAM, uri)
             clipData = ClipData.newRawUri(fileName, uri)

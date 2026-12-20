@@ -24,7 +24,7 @@ class SetCellValuePencilMarksTest {
 
     @Test
     fun `should clear all primary pencil marks when value is entered with remove marks enabled`() {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = true
 
         val cell = game.board.getCell(0, 2)
@@ -48,7 +48,7 @@ class SetCellValuePencilMarksTest {
 
     @Test
     fun `should clear all secondary pencil marks when value is entered with remove marks enabled`() {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = true
 
         val cell = game.board.getCell(0, 2)
@@ -72,7 +72,7 @@ class SetCellValuePencilMarksTest {
 
     @Test
     fun `should clear both primary and secondary pencil marks when value is entered`() {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = true
 
         val cell = game.board.getCell(0, 2)
@@ -99,7 +99,7 @@ class SetCellValuePencilMarksTest {
 
     @Test
     fun `should clear pencil marks when value is entered with remove marks disabled`() {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = false
 
         val cell = game.board.getCell(0, 2)
@@ -130,8 +130,8 @@ class SetCellValuePencilMarksTest {
     }
 
     @Test
-    fun `should roundtrip serialize and deserialize command stack restoring pencil marks on undo`() {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+    fun `a saved and reopened game restores pencil marks on undo`() {
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = false
 
         val cell = game.board.getCell(0, 2)
@@ -143,18 +143,12 @@ class SetCellValuePencilMarksTest {
         cell.primaryMarks.isEmpty.shouldBeTrue()
         cell.secondaryMarks.isEmpty.shouldBeTrue()
 
-        val serializedStack = game.commandStack.serialize()
-        serializedStack.isNotEmpty().shouldBeTrue()
-
-        // Deserialize stack into a new game with same initial board state
-        val game2 = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 }, serializedStack)
+        val game2 = SudokuGame(puzzle, game.savedProgress)
         val cell2 = game2.board.getCell(0, 2)
-        // Set cell2 to the current board state (value 4, empty marks)
-        cell2.value = 4
-        cell2.primaryMarks = CellMarks.EMPTY
-        cell2.secondaryMarks = CellMarks.EMPTY
+        cell2.value shouldBe 4
+        cell2.primaryMarks.isEmpty.shouldBeTrue()
+        cell2.secondaryMarks.isEmpty.shouldBeTrue()
 
-        // Undo the setCellValue command
         game2.undo()
         cell2.value shouldBe 0
         cell2.primaryMarks.marksValues shouldBe listOf(1, 4)
@@ -162,7 +156,7 @@ class SetCellValuePencilMarksTest {
     }
 
     private fun gameWithMarks(): SudokuGame {
-        val game = SudokuGame({ SudokuBoard.fromString(puzzle, false) to SudokuBoard.DATA_VERSION_5 })
+        val game = SudokuGame(SudokuBoard.fromString(puzzle, false))
         game.isRemoveMarksOnEntry = true
         game.setCellPrimaryMarks(game.board.getCell(0, 2), CellMarks().addNumber(1).addNumber(4), true)
         game.setCellSecondaryMarks(game.board.getCell(0, 2), CellMarks().addNumber(2), true)

@@ -7,9 +7,17 @@ CREATE TABLE puzzles (
     mistake_counter INTEGER DEFAULT NULL,
     hint_usage INTEGER DEFAULT NULL,
     last_played INTEGER NOT NULL DEFAULT 0,
+    title TEXT,
+    -- The puzzle's own digits, 0 for an empty cell.
     original_values TEXT NOT NULL,
-    cells_data TEXT,
-    command_stack TEXT,
+    -- PuzzleDefinitionCodec; NULL if original_values describe the puzzle completely.
+    definition BLOB,
+    -- Set only for puzzles with other than classic rules, which cannot be played.
+    definition_hash INTEGER,
+    -- BoardStateCodec; NULL if the player entered nothing.
+    board_state BLOB,
+    -- HistoryCodec; NULL if there are no moves to undo or redo.
+    history BLOB,
     user_note TEXT,
     rating_level INTEGER NOT NULL DEFAULT 0,
     rating_value INTEGER NOT NULL DEFAULT 0,
@@ -22,6 +30,7 @@ CREATE TABLE puzzles (
 
 CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
 CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
+CREATE INDEX puzzles_definition_hash_idx ON puzzles(definition_hash) WHERE definition_hash IS NOT NULL;
 -- Holds every column the puzzle list filters and sorts by, so a folder is sorted and counted without reading its rows.
 CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage);
 
@@ -32,34 +41,34 @@ selectById:
 SELECT * FROM puzzles WHERE _id = :id;
 
 selectByOriginalValues:
-SELECT * FROM puzzles WHERE original_values = :originalValues LIMIT 1;
+SELECT * FROM puzzles WHERE original_values = :originalValues AND definition_hash IS NULL LIMIT 1;
 
 isSolvedByOriginalValues:
-SELECT EXISTS (SELECT 1 FROM puzzles WHERE original_values = :originalValues AND state = :completedState);
+SELECT EXISTS (SELECT 1 FROM puzzles WHERE original_values = :originalValues AND definition_hash IS NULL AND state = :completedState);
 
 selectFolderNameByOriginalValues:
 SELECT folders.name FROM puzzles JOIN folders ON folders._id = puzzles.folder_id
-WHERE puzzles.original_values = :originalValues AND puzzles._id != :exceptPuzzleId
+WHERE puzzles.original_values = :originalValues AND puzzles.definition_hash IS NULL AND puzzles._id != :exceptPuzzleId
 LIMIT 1;
-
-selectByFolderAndOriginalValues:
-SELECT * FROM puzzles WHERE folder_id = :folderId AND original_values = :originalValues LIMIT 1;
 
 selectByFolderId:
 SELECT * FROM puzzles WHERE folder_id = :folderId ORDER BY _id ASC;
 
--- Keyset pagination for streaming exports: served by puzzles_folder_id_idx without sorting the folder per page.
-selectByFolderIdAfterId:
-SELECT * FROM puzzles WHERE folder_id = :folderId AND _id > :afterId ORDER BY _id ASC LIMIT :limit;
+-- One page of all puzzles, in the order of the table itself.
+selectAfterId:
+SELECT * FROM puzzles WHERE _id > :afterId ORDER BY _id ASC LIMIT :limit;
 
--- Puzzle list page. The undo history (command_stack) is not loaded: the list never needs it,
+countAll:
+SELECT COUNT(*) FROM puzzles;
+
+-- Puzzle list page. The undo history is not loaded: the list never needs it,
 -- and a played puzzle's history can be far larger than the rest of the row.
 -- Columns are in table order, so the rows map directly to Puzzles.
 -- The inner query picks the page from puzzles_list_idx alone: it must use only columns of that index.
 -- All sort columns are integers, so a negated value sorts in descending order.
 selectByFolderIdFiltered:
 SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
-       last_played, original_values, cells_data, CAST(NULL AS TEXT) AS command_stack, user_note,
+       last_played, title, original_values, definition, definition_hash, board_state, CAST(NULL AS BLOB) AS history, user_note,
        rating_level, rating_value, suid, solution, rating_strategies, rating_version,
        is_solver_used
 FROM puzzles
@@ -132,11 +141,19 @@ WHERE (:folderId IS NULL OR folder_id = :folderId)
 ORDER BY RANDOM()
 LIMIT 1;
 
-selectPuzzleDetailsForImportByFolderIdOriginalValueCreated:
-SELECT _id, folder_id, original_values, state, last_played,
-       rating_version, rating_strategies, rating_level, rating_value
-  FROM puzzles
-  WHERE folder_id = :folderId AND original_values = :originalValues AND created = :created;
+-- What an import has to know about the copies of a puzzle with classic rules.
+selectCopies:
+SELECT _id, folder_id, created, state, last_played, title, rating_version, rating_strategies, rating_level, rating_value
+FROM puzzles
+WHERE original_values = :originalValues AND definition_hash IS NULL
+ORDER BY _id;
+
+-- The same for other puzzles. Different puzzles can have the same hash, so the definitions must be compared too.
+selectCopiesByDefinitionHash:
+SELECT _id, folder_id, created, state, last_played, title, rating_version, rating_strategies, rating_level, rating_value, definition
+FROM puzzles
+WHERE definition_hash = :definitionHash
+ORDER BY _id;
 
 countPuzzlesByStateForFolder:
 SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP BY state;
@@ -144,12 +161,12 @@ SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP B
 insertPuzzle:
 INSERT INTO puzzles (
     folder_id, created, state, time, mistake_counter, hint_usage,
-    last_played, original_values, cells_data, command_stack, user_note,
+    last_played, title, original_values, definition, definition_hash, board_state, history, user_note,
     rating_level, rating_value, suid, solution, rating_strategies, rating_version,
     is_solver_used
 ) VALUES (
     :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
-    :last_played, :original_values, :cells_data, :command_stack, :user_note,
+    :last_played, :title, :original_values, :definition, :definition_hash, :board_state, :history, :user_note,
     :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version,
     :is_solver_used
 );
@@ -157,16 +174,17 @@ INSERT INTO puzzles (
 insertPuzzleWithId:
 INSERT OR REPLACE INTO puzzles (
     _id, folder_id, created, state, time, mistake_counter, hint_usage,
-    last_played, original_values, cells_data, command_stack, user_note,
+    last_played, title, original_values, definition, definition_hash, board_state, history, user_note,
     rating_level, rating_value, suid, solution, rating_strategies, rating_version,
     is_solver_used
 ) VALUES (
     :id, :folder_id, :created, :state, :time, :mistake_counter, :hint_usage,
-    :last_played, :original_values, :cells_data, :command_stack, :user_note,
+    :last_played, :title, :original_values, :definition, :definition_hash, :board_state, :history, :user_note,
     :rating_level, :rating_value, :suid, :solution, :rating_strategies, :rating_version,
     :is_solver_used
 );
 
+-- A definition describes one puzzle, so it does not outlive an edit of the puzzle's digits.
 updatePuzzle:
 UPDATE puzzles SET
     folder_id = :folder_id,
@@ -176,9 +194,11 @@ UPDATE puzzles SET
     mistake_counter = :mistake_counter,
     hint_usage = :hint_usage,
     last_played = :last_played,
+    title = :title,
+    definition = CASE WHEN original_values = :original_values THEN definition END,
     original_values = :original_values,
-    cells_data = :cells_data,
-    command_stack = :command_stack,
+    board_state = :board_state,
+    history = :history,
     user_note = :user_note,
     rating_level = :rating_level,
     rating_value = :rating_value,
@@ -206,32 +226,16 @@ UPDATE puzzles SET solution = :solution WHERE _id = :id;
 updateUserNote:
 UPDATE puzzles SET user_note = :user_note WHERE _id = :id;
 
-selectMaxId:
-SELECT MAX(_id) AS max_id FROM puzzles;
-
--- Rows in the ID range whose command stack lists all 81 cells for a value entry (saved before issue #260).
--- A current value entry changes at most 21 cells, so it never matches.
-selectIdsWithFullMarksHistory:
-SELECT _id FROM puzzles
-WHERE _id > :afterId AND _id <= :untilId
-  AND cells_data LIKE :cellsDataPrefix
-  AND command_stack LIKE '%c6|81|%'
-ORDER BY _id ASC;
-
--- Compare-and-set: leaves the row alone if it was saved since the old stack was read.
-updateCommandStackIfUnchanged:
-UPDATE puzzles SET command_stack = :newStack WHERE _id = :id AND command_stack = :oldStack;
-
 resetPuzzlesInFolder:
 UPDATE puzzles SET
-    cells_data = NULL,
+    board_state = NULL,
+    history = NULL,
     last_played = 0,
     state = 1,
     mistake_counter = 0,
     hint_usage = 0,
     time = 0,
     user_note = '',
-    command_stack = '',
     rating_version = 0,
     rating_level = 0,
     rating_value = 0,

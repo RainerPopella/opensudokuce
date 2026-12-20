@@ -679,7 +679,6 @@
     <string name="restored_to_checkpoint">Restaurado al punto de control</string>
     <string name="note_updated">Nota actualizada</string>
     <string name="all_puzzles_in_folder_reset">Se han reiniciado todos los puzles de la carpeta</string>
-    <string name="exported_puzzle">Puzle exportado</string>
     <string name="input_mode_control_panel_short">Celda primero</string>
     <string name="input_mode_insert_on_tap_short">Dígito primero</string>
     <string name="select_color">Seleccionar color</string>

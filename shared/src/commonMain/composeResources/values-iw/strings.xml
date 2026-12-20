@@ -656,7 +656,6 @@
     <string name="restored_to_checkpoint">שוחזר לנקודת הביקורת</string>
     <string name="note_updated">ההערה עודכנה</string>
     <string name="all_puzzles_in_folder_reset">כל החידות בתיקייה אופסו</string>
-    <string name="exported_puzzle">החידה יוצאה</string>
     <string name="input_mode_control_panel_short">משבצת תחילה</string>
     <string name="input_mode_insert_on_tap_short">ספרה תחילה</string>
     <string name="input_mode_popup_dial_short">חלון קופץ</string>

@@ -673,7 +673,6 @@
     <string name="restored_to_checkpoint">Dipulihkan ke titik simpan</string>
     <string name="note_updated">Catatan diperbarui</string>
     <string name="all_puzzles_in_folder_reset">Semua puzzle di folder telah direset</string>
-    <string name="exported_puzzle">Puzzle diekspor</string>
     <string name="input_mode_control_panel_short">Sel Dulu</string>
     <string name="input_mode_insert_on_tap_short">Angka Dulu</string>
     <string name="input_mode_popup_dial_short">Pop-up</string>

@@ -46,4 +46,6 @@ abstract class AbstractSingleCellCommand : AbstractCellCommand {
 
     val cell: Cell
         get() = cells.getCell(cellRow, cellColumn)
+
+    override val focusCell: Cell get() = cell
 }

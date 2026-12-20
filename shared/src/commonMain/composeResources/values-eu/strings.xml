@@ -672,7 +672,6 @@
     <string name="restored_to_checkpoint">Kontrol-puntura leheneratu da</string>
     <string name="note_updated">Oharra eguneratu da</string>
     <string name="all_puzzles_in_folder_reset">Karpetako sudoku guztiak berrezarri dira</string>
-    <string name="exported_puzzle">Sudokua esportatu da</string>
     <string name="input_mode_control_panel_short">Gelaxka lehenik</string>
     <string name="input_mode_insert_on_tap_short">Zifra lehenik</string>
     <string name="select_color">Hautatu kolorea</string>

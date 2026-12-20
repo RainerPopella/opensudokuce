@@ -681,7 +681,6 @@
     <string name="restored_to_checkpoint">Восстановлено до чекпоинта</string>
     <string name="note_updated">Заметка обновлена</string>
     <string name="all_puzzles_in_folder_reset">Все пазлы в папке сброшены</string>
-    <string name="exported_puzzle">Пазл экспортирован</string>
     <string name="input_mode_control_panel_short">Сначала ячейка</string>
     <string name="input_mode_insert_on_tap_short">Сначала цифра</string>
     <string name="select_color">Выберите цвет</string>

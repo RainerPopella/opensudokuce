@@ -15,9 +15,24 @@ package io.github.opensudokuce.db
 
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
+import co.touchlab.sqliter.JournalMode
 
 class IosDatabaseDriverFactory(
     private val databaseName: String = "opensudoku.db"
 ) : DatabaseDriverFactory {
     override fun createDriver(): SqlDriver = NativeSqliteDriver(OpenSudokuDatabase.Schema, databaseName)
+
+    override fun openBackup(path: String): SqlDriver = openBackupDriver(path)
 }
+
+/** The folder goes into the configuration, because a database name must not contain one. */
+internal fun openBackupDriver(path: String): SqlDriver = NativeSqliteDriver(
+    schema = OpenSudokuDatabase.Schema,
+    name = path.substringAfterLast('/'),
+    onConfiguration = { configuration ->
+        configuration.copy(
+            journalMode = JournalMode.DELETE, // no files next to the backup
+            extendedConfig = configuration.extendedConfig.copy(basePath = path.substringBeforeLast('/'))
+        )
+    }
+)

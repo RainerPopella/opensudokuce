@@ -31,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +39,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.backup.BackupContent
+import io.github.opensudokuce.backup.UnreadableBackupException
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
@@ -58,9 +59,6 @@ import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.gui.settings.PuzzleListItem
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
-import io.github.opensudokuce.maintenance.IdleMaintenanceRunner
-import io.github.opensudokuce.maintenance.StoredHistoryCompaction
-import io.github.opensudokuce.maintenance.UserActivityTracker
 import io.github.opensudokuce.repository.SudokuRepository
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.settings.THEME_AMOLED
@@ -74,12 +72,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import io.github.opensudokuce.game.io.FilePuzzleImportSource
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.ui.dialog.ImportProgressDialog
 import io.github.opensudokuce.ui.dialog.ImportProgressState
 import io.github.opensudokuce.ui.dialog.ImportPuzzlesDialog
+import io.github.opensudokuce.ui.dialog.importErrorMessage
 import io.github.opensudokuce.ui.dialog.RandomPuzzleDialog
 import io.github.opensudokuce.ui.dialog.SelectTargetFolderDialog
 import io.github.opensudokuce.ui.edit.PuzzleEditScreen
@@ -129,8 +127,8 @@ import opensudoku.shared.generated.resources.dismiss
 import opensudoku.shared.generated.resources.exporting_puzzles
 import opensudoku.shared.generated.resources.error
 import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.no_puzzles_in_file
 import opensudoku.shared.generated.resources.unknown_export_error
-import opensudoku.shared.generated.resources.unknown_import_error
 import opensudoku.shared.generated.resources.no_matching_puzzle
 import opensudoku.shared.generated.resources.preparing_export_file_please_wait
 
@@ -204,30 +202,6 @@ fun OpenSudokuApp(
     var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
     var activeListSession by remember { mutableStateOf<PuzzleListSession?>(null) }
 
-    // Background maintenance of stored puzzles runs only while the user is idle and no import or export runs.
-    val userActivity = remember { UserActivityTracker() }
-    val screenModifier = modifier.trackUserInput(userActivity)
-    val openPuzzleIds by rememberUpdatedState(setOfNotNull(activePlayPuzzleId, activeEditSession?.first?.puzzleId))
-    val isLongOperationRunning by rememberUpdatedState(isExporting || importProgressState?.isComplete == false)
-    val historyCompaction = remember(repository, settingsRepository) {
-        if (repository == null || settingsRepository == null) {
-            null
-        } else {
-            StoredHistoryCompaction(
-                repository = repository,
-                loadCheckedUntilId = { settingsRepository.historyCompactionAfterId },
-                saveCheckedUntilId = { settingsRepository.historyCompactionAfterId = it },
-                openPuzzleIds = { openPuzzleIds }
-            )
-        }
-    }
-    LaunchedEffect(historyCompaction) {
-        val task = historyCompaction ?: return@LaunchedEffect
-        withContext(Dispatchers.Default) {
-            IdleMaintenanceRunner(listOf(task), userActivity, isBusy = { isLongOperationRunning }).run()
-        }
-    }
-
     LaunchedEffect(navController.backStack.toList()) {
         if (navController.backStack.none { it is Screen.Play }) {
             activePlayGameState = null
@@ -247,14 +221,16 @@ fun OpenSudokuApp(
         val file = externalFile ?: return@LaunchedEffect
         val source = withContext(Dispatchers.Default) {
             try {
-                FilePuzzleImportSource.scan(file)
-            } catch (_: Exception) {
+                repository?.openImportFile(file)
+            } catch (e: Exception) {
+                operationError = importErrorMessage(e) to ""
                 null
             }
         }
         if (source != null && source.puzzleCount > 0) {
             pendingExternalImport = Pair(source, file.fileName)
         } else {
+            if (source != null) operationError = Res.string.no_puzzles_in_file to ""
             file.delete()
         }
         onExternalFileImported?.invoke()
@@ -314,6 +290,12 @@ fun OpenSudokuApp(
             }
         }
 
+        fun exportBackup(content: BackupContent, fileName: String) = runExport {
+            if (repository != null) {
+                shareService.shareBinaryFile(fileName) { path -> repository.exportBackup(path, content, OpenSudokuVersion.VERSION_NAME) }
+            }
+        }
+
         // Imports [source] in the background, showing progress. Puzzles are streamed into the database in
         // chunks; a failure is reported in a dialog instead of terminating the app.
         fun runImport(
@@ -354,11 +336,6 @@ fun OpenSudokuApp(
                     )
 
                     if (result != null) {
-                        if (result.updatedCount > 0) {
-                            // Updated rows keep their IDs, which may already have been checked.
-                            // New rows get higher IDs and are checked anyway.
-                            historyCompaction?.restart()
-                        }
                         importProgressState = importProgressState?.copy(
                             current = result.totalProcessed,
                             importedCount = result.importedCount,
@@ -379,7 +356,7 @@ fun OpenSudokuApp(
                 } catch (e: Throwable) {
                     withContext(Dispatchers.Main) {
                         importProgressState = null
-                        operationError = Res.string.unknown_import_error to e.message.orEmpty()
+                        operationError = importErrorMessage(e) to if (e is UnreadableBackupException) "" else e.message.orEmpty()
                     }
                 } finally {
                     source.dispose()
@@ -451,7 +428,7 @@ fun OpenSudokuApp(
                     onChallengeClicked = if (repository == null || !isChallengeShown) null else {
                         { navController.navigateTo(Screen.Play(repository.findOrAddDecemberChallenge(challengeFolderName, challengeText))) }
                     },
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -496,27 +473,10 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = { folderId, folderName ->
-                        runExport {
-                            val folderPuzzles = repository?.getPuzzlesForFolderSequence(folderId)?.asIterable() ?: emptyList()
-                            val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                            val timestamp = getTimestamp()
-                            shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
-                                SudokuImportExport.exportToXmlTo(folderName, folderPuzzles, out)
-                            }
-                        }
+                        exportBackup(BackupContent.Folder(folderId), backupFileName(folderName))
                     },
                     onExportAllFolders = {
-                        runExport {
-                            val allFolders = repository?.getFolderList() ?: emptyList()
-                            val foldersWithGames = allFolders.asSequence().map { folder ->
-                                val games = repository?.getPuzzlesForFolderSequence(folder.id)?.asIterable() ?: emptyList()
-                                folder to games
-                            }
-                            val timestamp = getTimestamp()
-                            shareService.shareStreamedFile("all-folders-$timestamp.opensudoku") { out ->
-                                SudokuImportExport.exportAllToXmlTo(foldersWithGames, out)
-                            }
-                        }
+                        exportBackup(BackupContent.AllFolders, backupFileName("all-folders"))
                     },
                     onImportPuzzles = { folderId ->
                         importTargetFolderId = folderId
@@ -536,7 +496,7 @@ fun OpenSudokuApp(
                     onAboutClicked = {
                         showAboutDialog = true
                     },
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -627,27 +587,10 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = {
-                        runExport {
-                            val folderPuzzles = repository?.getPuzzlesForFolderSequence(screen.folderId)?.asIterable() ?: emptyList()
-                            val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "folder" }
-                            val timestamp = getTimestamp()
-                            shareService.shareStreamedFile("$cleanFolderName-$timestamp.opensudoku") { out ->
-                                SudokuImportExport.exportToXmlTo(screen.folderName, folderPuzzles, out)
-                            }
-                        }
+                        exportBackup(BackupContent.Folder(screen.folderId), backupFileName(screen.folderName))
                     },
-                    onExportPuzzle = { listedGame ->
-                        runExport {
-                            // List rows are loaded without the undo history, which the export includes.
-                            val game = repository?.getPuzzle(listedGame.id) ?: return@runExport
-                            val cleanFolderName = screen.folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                            val timestamp = getTimestamp()
-                            val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
-                            val xml = SudokuImportExport.exportToXml(screen.folderName, game)
-                            withContext(Dispatchers.Main) {
-                                shareService.shareFile(fileName, xml)
-                            }
-                        }
+                    onExportPuzzle = { game ->
+                        exportBackup(BackupContent.Puzzle(game.id), backupFileName(screen.folderName, game.id))
                     },
                     onImportPuzzles = {
                         importTargetFolderId = screen.folderId
@@ -713,7 +656,7 @@ fun OpenSudokuApp(
                     onSettingsClicked = {
                         navController.navigateTo(Screen.Settings)
                     },
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -739,10 +682,13 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Settings)
                     },
                     onSettingsChanged = { settingsVersion++ },
+                    onExportPuzzle = { game, folderName ->
+                        exportBackup(BackupContent.Puzzle(game.id), backupFileName(folderName, game.id))
+                    },
                     isFolderAnnounced = announcedPuzzleId == screen.puzzleId,
                     onFolderAnnounced = { announcedPuzzleId = null },
                     isCustomTheme = themeVariant == (if (isDark) "custom_dark" else "custom_light"),
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -792,7 +738,7 @@ fun OpenSudokuApp(
                     },
                     findFolderWithPuzzle = { clues -> repository?.findFolderNameOfPuzzle(clues, exceptPuzzleId = screen.puzzleId) },
                     editSession = editSession,
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -809,7 +755,7 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.CustomTheme(isDarkTheme))
                     },
                     isScanPuzzleAvailable = onScanPuzzle != null,
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -823,7 +769,7 @@ fun OpenSudokuApp(
                     onSettingsChanged = {
                         settingsVersion++
                     },
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
 
@@ -832,7 +778,7 @@ fun OpenSudokuApp(
                     onNavigateBack = {
                         navController.popBackStack()
                     },
-                    modifier = screenModifier
+                    modifier = modifier
                 )
             }
         }
@@ -863,6 +809,7 @@ fun OpenSudokuApp(
                 initialFolderId = importTargetFolderId,
                 currentStrategy = settingsRepository?.importStrategy ?: ImportStrategy.NO_DUPLICATES,
                 onDismiss = { showImportDialog = false },
+                openFile = { file -> repository?.openImportFile(file) },
                 onImport = { targetFolderId, newFolderName, folderDisplayName, source, selectedStrategy ->
                     showImportDialog = false
                     runImport(source, targetFolderId, newFolderName, folderDisplayName, selectedStrategy)
@@ -1017,6 +964,13 @@ fun OpenSudokuApp(
     }
 }
 
+/** Name of an exported file. [puzzleId] is given if it holds only that puzzle. */
+private fun backupFileName(folderName: String, puzzleId: Long? = null): String {
+    val cleanName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
+    val puzzlePart = if (puzzleId == null) "" else "-puzzle-$puzzleId"
+    return "$cleanName$puzzlePart-${getTimestamp()}.opensudokuce"
+}
+
 /**
  * When reopening the puzzle played last, restores its keypad edit mode and armed digit
  * ("Insert on tap" / "Pop-up on cell tap"). Any other puzzle starts in value mode with no digit armed.
@@ -1067,6 +1021,7 @@ private fun PlayScreenContainer(
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
     onSettingsChanged: () -> Unit,
+    onExportPuzzle: (game: SudokuGame, folderName: String) -> Unit,
     isFolderAnnounced: Boolean,
     onFolderAnnounced: () -> Unit,
     isCustomTheme: Boolean,
@@ -1294,8 +1249,6 @@ private fun PlayScreenContainer(
     val highlightTouchedCell = settingsRepository?.highlightTouchedCell ?: true
     val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: io.github.opensudokuce.gui.settings.InputMethodMode.entries
     val showHints = settingsRepository?.isShowHints ?: true
-    val shareService = rememberShareService()
-    val coroutineScope = rememberCoroutineScope()
     var isLowContrastNoticeOpen by remember { mutableStateOf(false) }
 
     OpenSudokuPlayScreen(
@@ -1350,16 +1303,9 @@ private fun PlayScreenContainer(
             settingsRepository?.activeInputMethod = newMethod
         },
         onExportPuzzle = { game ->
-            coroutineScope.launch(Dispatchers.Default) {
-                val folderName = gameState.folderName.ifEmpty { defaultFolderName }
-                val cleanFolderName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { "puzzle" }
-                val timestamp = getTimestamp()
-                val fileName = "$cleanFolderName-puzzle-${game.id}-$timestamp.opensudoku"
-                val xml = SudokuImportExport.exportToXml(folderName, game)
-                withContext(Dispatchers.Main) {
-                    shareService.shareFile(fileName, xml)
-                }
-            }
+            // Files are written from the database, so the latest moves must be there.
+            repository?.updatePuzzle(game)
+            onExportPuzzle(game, gameState.folderName.ifEmpty { defaultFolderName })
         },
         modifier = modifier
     )

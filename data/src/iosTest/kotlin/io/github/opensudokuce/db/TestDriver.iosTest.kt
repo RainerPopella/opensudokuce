@@ -16,7 +16,26 @@ package io.github.opensudokuce.db
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
 import app.cash.sqldelight.driver.native.inMemoryDriver
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.convert
+import kotlinx.cinterop.usePinned
+import platform.Foundation.NSTemporaryDirectory
+import platform.posix.fclose
+import platform.posix.fopen
+import platform.posix.fwrite
 
 actual fun createTestDriver(): SqlDriver {
     return inMemoryDriver(OpenSudokuDatabase.Schema)
+}
+
+actual fun openTestBackup(path: String): SqlDriver = openBackupDriver(path)
+
+actual fun temporaryFilePath(name: String): String = NSTemporaryDirectory() + name
+
+@OptIn(ExperimentalForeignApi::class)
+actual fun writeTestFile(path: String, bytes: ByteArray) {
+    val file = checkNotNull(fopen(path, "wb"))
+    bytes.usePinned { fwrite(it.addressOf(0), 1.convert(), bytes.size.convert(), file) }
+    fclose(file)
 }

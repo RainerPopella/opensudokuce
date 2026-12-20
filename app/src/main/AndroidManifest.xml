@@ -78,10 +78,12 @@
 				<data android:scheme="file"/>
 				<data android:host="*"/>
 				<data android:pathPattern=".*\\.opensudoku"/>
+				<data android:pathPattern=".*\\.opensudokuce"/>
 				<data android:mimeType="*/*"/>
 				<data android:scheme="content"/>
 				<data android:host="*"/>
 				<data android:pathPattern=".*\\.opensudoku"/>
+				<data android:pathPattern=".*\\.opensudokuce"/>
 				<data android:mimeType="*/*"/>
 			</intent-filter>
 			<intent-filter>

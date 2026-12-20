@@ -673,7 +673,6 @@
     <string name="restored_to_checkpoint">Teruggezet naar checkpoint</string>
     <string name="note_updated">Opmerking bijgewerkt</string>
     <string name="all_puzzles_in_folder_reset">Alle puzzels in de map gereset</string>
-    <string name="exported_puzzle">Puzzel geëxporteerd</string>
     <string name="input_mode_control_panel_short">Cel eerst</string>
     <string name="input_mode_insert_on_tap_short">Cijfer eerst</string>
     <string name="select_color">Kleur kiezen</string>

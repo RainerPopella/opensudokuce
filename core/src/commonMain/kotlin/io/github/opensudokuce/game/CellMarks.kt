@@ -20,7 +20,7 @@ package io.github.opensudokuce.game
 /**
  * Marks attached to a cell. Immutable objects.
  */
-class CellMarks(private val binaryValue: Int = 0) {
+class CellMarks(internal val binaryValue: Int = 0) {
     /**
      * Marks associated with the cell.
      */

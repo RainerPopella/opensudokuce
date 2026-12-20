@@ -11,116 +11,50 @@
 
 package io.github.opensudokuce.game.io
 
-import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.currentTimeMillis
+import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
-import io.github.opensudokuce.game.rating.ratingStrategiesDeserialize
-import io.github.opensudokuce.game.rating.ratingStrategiesSerialize
 
-data class ParsedPuzzle(
+/**
+ * A puzzle read from a file or the clipboard.
+ *
+ * @property cellsData board in the text form used by XML files, with [commandStack] as its history
+ * @property definition encoded puzzle definition, null if [originalValues] describe the puzzle completely
+ * @property definitionHash set for puzzles with other than classic rules
+ * @property isSolverUsed null if the source does not tell
+ */
+class ParsedPuzzle(
     val folderName: String? = null,
     val originalValues: String,
-    private var _board: SudokuBoard? = null,
     val created: Long = currentTimeMillis(),
     val state: Int = SudokuGame.GAME_STATE_NOT_STARTED,
     val time: Long = 0L,
     val mistakeCounter: Int? = null,
     val hintUsage: Int? = null,
     val lastPlayed: Long = 0L,
-    val cellsData: String? = null,
-    val commandStack: String? = null,
+    private val cellsData: String? = null,
+    private val commandStack: String? = null,
+    private val storedProgress: SavedProgress? = null,
     val userNote: String = "",
     val ratingLevel: Int = 0,
     val ratingValue: Int = 0,
     val suid: String? = null,
     val solution: String? = null,
     val ratingStrategies: String? = null,
-    val ratingVersion: Int = 0
+    val ratingVersion: Int = 0,
+    val title: String? = null,
+    val definition: ByteArray? = null,
+    val definitionHash: Long? = null,
+    private val isSolverUsed: Boolean? = null
 ) {
-    val board: SudokuBoard
-        get() {
-            var b = _board
-            if (b == null) {
-                b = if (!cellsData.isNullOrEmpty()) {
-                    try {
-                        SudokuBoard.deserialize(cellsData, false).first
-                    } catch (_: Exception) {
-                        SudokuBoard.fromString(originalValues, false)
-                    }
-                } else {
-                    SudokuBoard.fromString(originalValues, false)
-                }
-                _board = b
-            }
-            return b
-        }
+    /** What was played in the puzzle. Text data is converted each time, so read it only for a puzzle that is really imported. */
+    val progress: SavedProgress
+        get() = storedProgress ?: SavedProgress.fromText(cellsData, commandStack)
 
-    constructor(
-        board: SudokuBoard,
-        folderName: String? = null,
-        created: Long = currentTimeMillis(),
-        state: Int = SudokuGame.GAME_STATE_NOT_STARTED,
-        time: Long = 0L,
-        mistakeCounter: Int? = null,
-        hintUsage: Int? = null,
-        lastPlayed: Long = 0L,
-        cellsData: String? = null,
-        commandStack: String? = null,
-        userNote: String = "",
-        ratingLevel: Int = 0,
-        ratingValue: Int = 0,
-        suid: String? = null,
-        solution: String? = null,
-        ratingStrategies: String? = null,
-        ratingVersion: Int = 0
-    ) : this(
-        folderName = folderName,
-        originalValues = board.originalValues,
-        _board = board,
-        created = created,
-        state = state,
-        time = time,
-        mistakeCounter = mistakeCounter,
-        hintUsage = hintUsage,
-        lastPlayed = lastPlayed,
-        cellsData = cellsData ?: board.serialize(),
-        commandStack = commandStack,
-        userNote = userNote,
-        ratingLevel = ratingLevel,
-        ratingValue = ratingValue,
-        suid = suid,
-        solution = solution,
-        ratingStrategies = ratingStrategies,
-        ratingVersion = ratingVersion
-    )
-
-    fun toSudokuGame(targetFolderId: Long): SudokuGame {
-        val cd = cellsData ?: board.serialize()
-        val dataVer = SudokuBoard.getDataVersion(cd).let { if (it < 0) SudokuBoard.DATA_VERSION_5 else it }
-        return SudokuGame(
-            boardProvider = { board to dataVer },
-            serializedCommandStack = commandStack,
-            rawCellsData = cd,
-            rawOriginalValues = originalValues
-        ).apply {
-            this.folderId = targetFolderId
-            this.created = this@ParsedPuzzle.created
-            this.state = this@ParsedPuzzle.state
-            this.playingDuration = this@ParsedPuzzle.time
-            this.mistakeCounter = this@ParsedPuzzle.mistakeCounter
-            this.hintUsage = this@ParsedPuzzle.hintUsage
-            this.lastPlayed = this@ParsedPuzzle.lastPlayed
-            this.userNote = this@ParsedPuzzle.userNote
-            this.ratingLevel = this@ParsedPuzzle.ratingLevel
-            this.ratingValue = this@ParsedPuzzle.ratingValue
-            this.ratingVersion = this@ParsedPuzzle.ratingVersion
-            this@ParsedPuzzle.ratingStrategies?.let { this.ratingStrategies = ratingStrategiesDeserialize(it) }
-            this.suid = this@ParsedPuzzle.suid
-            this.solution = this@ParsedPuzzle.solution
-        }
-    }
+    val usedSolver: Boolean
+        get() = isSolverUsed ?: (state == SudokuGame.GAME_STATE_COMPLETED && time == 0L)
 }
 
 object SudokuImportExport {
@@ -488,14 +422,14 @@ object SudokuImportExport {
     }
 
     /**
-     * Reads the starting clues straight from plain 81-digit, version 4 or version 5 cell data (the formats the app exports), without
+     * Reads the starting clues straight from plain 81-digit, version 4 or version 5 cell data (the formats in exported files), without
      * building a [SudokuBoard]: large imports parse every game once to count it and once to import it.
      * Gives the same result as `SudokuBoard.deserialize(cellsData, false).first.originalValues`, or null for
      * any other format or anything unexpected, so the caller can fall back to the full deserialization.
      */
     internal fun originalValuesFromCellsData(cellsData: String): String? {
         if (cellsData.length == 81) {
-            // Plain clues, `0` or `.` for an empty cell: how untouched puzzles are exported.
+            // Plain clues, `0` or `.` for an empty cell: the usual form of an untouched puzzle.
             val clues = StringBuilder(81)
             for (ch in cellsData) {
                 clues.append(
@@ -547,8 +481,7 @@ object SudokuImportExport {
         return try {
             val plainData = SuidGenerator3F().decode(encoded)
             if (plainData.length != 81) return null
-            val (board, _) = SudokuBoard.deserialize(plainData, false)
-            ParsedPuzzle(board = board, suid = encoded)
+            ParsedPuzzle(originalValues = SudokuBoard.fromString(plainData, false).originalValues, suid = encoded)
         } catch (_: Exception) {
             null
         }
@@ -663,126 +596,17 @@ object SudokuImportExport {
     }
 
     /**
-     * Exports a single puzzle into OpenSudoku v3 XML format.
-     */
-    fun exportToXml(folderName: String, game: SudokuGame): String {
-        return exportToXml(folderName, listOf(game))
-    }
-
-    /**
-     * Exports a list of puzzles into OpenSudoku v3 XML format.
-     */
-    fun exportToXml(folderName: String, games: List<SudokuGame>): String {
-        return buildString(256 + games.size * 950) {
-            exportToXmlTo(folderName, games, this)
-        }
-    }
-
-    /**
-     * Streams a list of puzzles into OpenSudoku v3 XML format directly to [out].
-     */
-    fun exportToXmlTo(folderName: String, games: Iterable<SudokuGame>, out: Appendable) {
-        out.appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
-        out.appendLine("""<opensudoku version="3">""")
-        out.append("""  <folder name="""")
-        appendXmlEscaped(out, folderName)
-        out.append("""" created="""").append(currentTimeMillis().toString()).appendLine("""">""")
-        for (game in games) {
-            appendGameXml(out, game)
-        }
-        out.appendLine("""  </folder>""")
-        out.appendLine("""</opensudoku>""")
-    }
-
-    /**
-     * Exports all folders and puzzles into a single OpenSudoku v3 XML backup document.
-     */
-    fun exportAllToXml(foldersWithGames: Iterable<Pair<FolderInfo, Iterable<SudokuGame>>>): String {
-        return buildString {
-            exportAllToXmlTo(foldersWithGames, this)
-        }
-    }
-
-    fun exportAllToXml(foldersWithGames: Sequence<Pair<FolderInfo, Iterable<SudokuGame>>>): String {
-        return exportAllToXml(foldersWithGames.asIterable())
-    }
-
-    /**
-     * Streams all folders and puzzles into a single OpenSudoku v3 XML backup document directly to [out].
-     */
-    fun exportAllToXmlTo(foldersWithGames: Iterable<Pair<FolderInfo, Iterable<SudokuGame>>>, out: Appendable) {
-        out.appendLine("""<?xml version="1.0" encoding="utf-8"?>""")
-        out.appendLine("""<opensudoku version="3">""")
-        for ((folder, games) in foldersWithGames) {
-            out.append("""  <folder name="""")
-            appendXmlEscaped(out, folder.name)
-            out.append("""" created="""").append(folder.created.toString()).appendLine("""">""")
-            for (game in games) {
-                appendGameXml(out, game)
-            }
-            out.appendLine("""  </folder>""")
-        }
-        out.appendLine("""</opensudoku>""")
-    }
-
-    fun exportAllToXmlTo(foldersWithGames: Sequence<Pair<FolderInfo, Iterable<SudokuGame>>>, out: Appendable) {
-        exportAllToXmlTo(foldersWithGames.asIterable(), out)
-    }
-
-    private fun appendGameXml(out: Appendable, game: SudokuGame) {
-        out.append("""    <game created="""").append(game.created.toString())
-            .append("""" state="""").append(game.state.toString())
-            .append("""" time="""").append(game.playingDuration.toString())
-            .append("""" mistake_counter="""").append((game.mistakeCounter ?: 0).toString())
-            .append("""" hint_usage="""").append((game.hintUsage ?: 0).toString())
-            .append("""" last_played="""").append(game.lastPlayed.toString())
-            .append("""" cells_data="""")
-        val cellsData = game.serializeBoardForExport()
-        val commandStack = game.serializeCommandStackForExport()
-        val clues = game.cluesIfUntouched(cellsData, commandStack)
-        if (clues != null) {
-            out.append(clues).append("""" command_stack="""")
-        } else {
-            appendXmlEscaped(out, cellsData)
-            out.append("""" command_stack="""")
-            appendXmlEscaped(out, commandStack)
-        }
-        out.append("""" user_note="""")
-        appendXmlEscaped(out, game.userNote)
-        out.append("""" rating_version="""").append(game.ratingVersion.toString())
-            .append("""" rating_level="""").append(game.ratingLevel.toString())
-            .append("""" rating_value="""").append(game.ratingValue.toString())
-            .append("""" rating_strategies="""").append(ratingStrategiesSerialize(game.ratingStrategies))
-            .appendLine("""" />""")
-    }
-
-    /**
      * Exports puzzles to SDM format (one 81-character puzzle per line).
      */
     fun exportToSdm(games: List<SudokuGame>): String {
-        return games.joinToString("\n") { it.getOriginalValuesForExport() }
+        return games.joinToString("\n") { it.originalValues }
     }
 
     /**
      * Exports a single puzzle to an 81-character string.
      */
     fun exportSinglePuzzle(game: SudokuGame): String {
-        return game.getOriginalValuesForExport()
-    }
-
-    private fun appendXmlEscaped(out: Appendable, str: String) {
-        for (i in 0 until str.length) {
-            when (val ch = str[i]) {
-                '&' -> out.append("&amp;")
-                '<' -> out.append("&lt;")
-                '>' -> out.append("&gt;")
-                '"' -> out.append("&quot;")
-                '\'' -> out.append("&apos;")
-                '\n' -> out.append("&#10;")
-                '\r' -> out.append("&#13;")
-                else -> out.append(ch)
-            }
-        }
+        return game.originalValues
     }
 
     /**

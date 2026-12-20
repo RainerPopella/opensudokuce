@@ -55,10 +55,11 @@ import opensudoku.shared.generated.resources.folder_number
 import opensudoku.shared.generated.resources.new_folder
 import opensudoku.shared.generated.resources.folder_name
 import opensudoku.shared.generated.resources.target_folder_defined_in_file
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.pluralStringResource
+import io.github.opensudokuce.backup.UnreadableBackupException
 import io.github.opensudokuce.game.FolderInfo
-import io.github.opensudokuce.game.io.FilePuzzleImportSource
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.PuzzleImportSource
@@ -70,16 +71,20 @@ import io.github.opensudokuce.ui.common.localizedImportStrategyTitle
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.analyzing_puzzles
+import opensudoku.shared.generated.resources.backup_from_newer_version
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.change_file
 import opensudoku.shared.generated.resources.create_new_folder_option
+import opensudoku.shared.generated.resources.file_is_not_a_backup
 import opensudoku.shared.generated.resources.from_clipboard
 import opensudoku.shared.generated.resources.from_file
 import opensudoku.shared.generated.resources.import_puzzles
+import opensudoku.shared.generated.resources.no_puzzles_in_file
 import opensudoku.shared.generated.resources.paste
 import opensudoku.shared.generated.resources.paste_puzzle_data_here
 import opensudoku.shared.generated.resources.select_file
 import opensudoku.shared.generated.resources.target_folder
+import opensudoku.shared.generated.resources.unknown_import_error
 import opensudoku.shared.generated.resources.file_size_kilobytes
 import opensudoku.shared.generated.resources.file_size_label
 import opensudoku.shared.generated.resources.file_size_megabytes
@@ -93,12 +98,20 @@ enum class ImportSourceTab { FROM_CLIPBOARD, FROM_FILE }
 private const val CREATE_NEW_FOLDER_ID = -1L
 private const val FOLDER_DEFINED_IN_FILE_ID = -2L
 
+/** The message for a file that could not be imported. */
+internal fun importErrorMessage(error: Throwable): StringResource = when {
+    error !is UnreadableBackupException -> Res.string.unknown_import_error
+    error.isNewer -> Res.string.backup_from_newer_version
+    else -> Res.string.file_is_not_a_backup
+}
+
 @Composable
 fun ImportPuzzlesDialog(
     folders: List<FolderInfo>,
     initialFolderId: Long? = null,
     currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
+    openFile: (ImportFile) -> PuzzleImportSource?,
     onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: PuzzleImportSource, strategy: ImportStrategy) -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -123,11 +136,13 @@ fun ImportPuzzlesDialog(
 
     var isScanning by remember { mutableStateOf(false) }
     var puzzleSource by remember { mutableStateOf<PuzzleImportSource?>(null) }
+    var fileError by remember { mutableStateOf<StringResource?>(null) }
 
     // Files are scanned in a streaming pass for the count only; their puzzles are read again while importing.
     LaunchedEffect(activeTab, inputText, selectedFile) {
         val file = selectedFile
         val text = inputText.trim()
+        fileError = null
         if (activeTab == ImportSourceTab.FROM_FILE && file == null || activeTab == ImportSourceTab.FROM_CLIPBOARD && text.isEmpty()) {
             puzzleSource = null
             isScanning = false
@@ -137,11 +152,12 @@ fun ImportPuzzlesDialog(
         puzzleSource = withContext(Dispatchers.Default) {
             try {
                 if (activeTab == ImportSourceTab.FROM_FILE && file != null) {
-                    FilePuzzleImportSource.scan(file)
+                    openFile(file).also { if (it?.puzzleCount == 0) fileError = Res.string.no_puzzles_in_file }
                 } else {
                     ListPuzzleImportSource(SudokuImportExport.parse(text))
                 }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                if (activeTab == ImportSourceTab.FROM_FILE) fileError = importErrorMessage(e)
                 null
             }
         }
@@ -597,6 +613,11 @@ fun ImportPuzzlesDialog(
                         fontSize = 13.sp,
                         color = colors.activeModeBackground
                     )
+                } else {
+                    fileError?.let { error ->
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = stringResource(error), fontSize = 13.sp, color = colors.textInvalid)
+                    }
                 }
             }
         },

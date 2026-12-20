@@ -684,7 +684,6 @@
     <string name="restored_to_checkpoint">Ripristinato al punto di controllo</string>
     <string name="note_updated">Nota aggiornata</string>
     <string name="all_puzzles_in_folder_reset">Tutti i puzzle della cartella sono stati reimpostati</string>
-    <string name="exported_puzzle">Puzzle esportato</string>
     <string name="input_mode_control_panel_short">Prima la cella</string>
     <string name="input_mode_insert_on_tap_short">Prima la cifra</string>
     <string name="select_color">Seleziona colore</string>

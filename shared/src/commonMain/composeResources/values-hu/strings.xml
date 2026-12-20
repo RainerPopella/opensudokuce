@@ -670,7 +670,6 @@
     <string name="restored_to_checkpoint">Mentett állapot visszaállítva</string>
     <string name="note_updated">Megjegyzés frissítve</string>
     <string name="all_puzzles_in_folder_reset">A mappa összes feladványa visszaállítva</string>
-    <string name="exported_puzzle">Feladvány exportálva</string>
     <string name="input_mode_control_panel_short">Cella először</string>
     <string name="input_mode_insert_on_tap_short">Szám először</string>
     <string name="select_color">Szín kiválasztása</string>

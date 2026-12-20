@@ -16,8 +16,6 @@ package io.github.opensudokuce.game
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.shouldBe
-import io.github.opensudokuce.game.command.CommandStack
-import io.github.opensudokuce.game.command.SetCellValueCommand
 import kotlin.test.Test
 
 class UndoToBeforeMistakeTest {
@@ -26,8 +24,8 @@ class UndoToBeforeMistakeTest {
     fun `should undo until board has no mistakes`() {
         val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         val board = SudokuBoard.fromString(puzzle, false)
-        val commandStack = CommandStack(board)
-        
+        val game = SudokuGame(board)
+
         // Ensure solution is calculated
         board.solutionCount shouldBe 1
         
@@ -36,17 +34,17 @@ class UndoToBeforeMistakeTest {
         val correctValue = targetCell.solution
         
         // 1. Valid move
-        commandStack.execute(SetCellValueCommand(targetCell, correctValue), true)
+        game.setCellValue(targetCell, correctValue, true)
         board.hasMistakes.shouldBeFalse()
 
         // 2. Mistake. (0, 3) is empty.
         val targetCell2 = board.getCell(0, 3)
         val wrongValue = if (targetCell2.solution == 1) 2 else 1
-        commandStack.execute(SetCellValueCommand(targetCell2, wrongValue), true)
+        game.setCellValue(targetCell2, wrongValue, true)
         board.hasMistakes.shouldBeTrue()
 
         // 3. Undo to solvable state
-        commandStack.undoToSolvableState()
+        game.undoToBeforeMistake()
 
         // 4. Assert
         board.hasMistakes.shouldBeFalse()

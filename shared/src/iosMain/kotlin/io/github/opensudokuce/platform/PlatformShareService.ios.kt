@@ -58,6 +58,7 @@ import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.NSUserDomainMask
 import platform.Foundation.create
+import platform.Foundation.dataUsingEncoding
 import platform.Foundation.dataWithContentsOfFile
 import platform.Foundation.writeToFile
 import platform.Foundation.writeToURL
@@ -78,11 +79,14 @@ import platform.darwin.dispatch_get_main_queue
 private const val BOOKMARKED_FOLDER_PREF_KEY = "opensudoku_ios_export_folder_bookmark"
 private const val BOOKMARKED_FILES_PREF_KEY = "opensudoku_ios_export_file_bookmarks"
 
+/** @property clipboardText the content, if it can be copied to the clipboard */
 private data class IosExportTargetData(
     val fileName: String,
     val filePath: String,
-    val fileSize: Long
+    val clipboardText: String?
 )
+
+private const val MAX_CLIPBOARD_LENGTH = 500_000
 
 private data class StashedExistingFile(
     val originalUrl: NSURL,
@@ -140,7 +144,7 @@ private class ExportDocumentPickerDelegate(
 private var activeExportPickerDelegate: ExportDocumentPickerDelegate? = null
 
 class IosPlatformShareService(
-    private val onExportFileReady: (fileName: String, filePath: String, fileSize: Long) -> Unit
+    private val onExportFileReady: (fileName: String, filePath: String, clipboardText: String?) -> Unit
 ) : PlatformShareService {
     override fun shareText(text: String, title: String) {
         val items = listOf(text)
@@ -150,17 +154,16 @@ class IosPlatformShareService(
     }
 
     override fun shareFile(fileName: String, content: String) {
-        shareStreamedFile(fileName) { out ->
-            out.append(content)
-        }
+        offer(fileName, content.takeIf { it.length <= MAX_CLIPBOARD_LENGTH }) { path -> writeTextFile(path, content) }
     }
 
-    override fun shareStreamedFile(fileName: String, writer: (Appendable) -> Unit) {
-        val tempDir = NSTemporaryDirectory()
-        val filePath = if (tempDir.endsWith("/")) "$tempDir$fileName" else "$tempDir/$fileName"
-        val fileSize = writeStreamedFile(filePath, writer)
+    override fun shareBinaryFile(fileName: String, write: (path: String) -> Unit) = offer(fileName, null, write)
+
+    private fun offer(fileName: String, clipboardText: String?, write: (path: String) -> Unit) {
+        val filePath = NSTemporaryDirectory().trimEnd('/') + "/" + fileName
+        write(filePath)
         dispatch_async(dispatch_get_main_queue()) {
-            onExportFileReady(fileName, filePath, fileSize)
+            onExportFileReady(fileName, filePath, clipboardText)
         }
     }
 }
@@ -419,24 +422,15 @@ actual fun rememberShareService(): PlatformShareService {
                         }
                     )
 
-                    if (target.fileSize <= 500_000L) {
+                    if (target.clipboardText != null) {
                         IosExportOptionRow(
                             icon = "📋",
                             title = "Copy to Clipboard",
-                            subtitle = "Copy puzzle content to clipboard",
+                            subtitle = "Copy the content to clipboard",
                             onClick = {
                                 exportTarget = null
-                                coroutineScope.launch(Dispatchers.Default) {
-                                    val text = readUtf8FileText(target.filePath)
-                                    withContext(Dispatchers.Main) {
-                                        if (text != null) {
-                                            clipboardManager.setText(AnnotatedString(text))
-                                            statusMessage = "✓ Copied to clipboard"
-                                        } else {
-                                            statusMessage = "Content too large for clipboard"
-                                        }
-                                    }
-                                }
+                                clipboardManager.setText(AnnotatedString(target.clipboardText))
+                                statusMessage = "✓ Copied to clipboard"
                             }
                         )
                     }
@@ -457,8 +451,8 @@ actual fun rememberShareService(): PlatformShareService {
     }
 
     return remember {
-        IosPlatformShareService { fileName, filePath, fileSize ->
-            exportTarget = IosExportTargetData(fileName, filePath, fileSize)
+        IosPlatformShareService { fileName, filePath, clipboardText ->
+            exportTarget = IosExportTargetData(fileName, filePath, clipboardText)
         }
     }
 }
@@ -501,11 +495,10 @@ private fun IosExportOptionRow(
     }
 }
 
-@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun readUtf8FileText(filePath: String): String? {
-    val data = NSData.dataWithContentsOfFile(filePath) ?: return null
-    val nsString = NSString.create(data = data, encoding = NSUTF8StringEncoding) ?: return null
-    return nsString.toString()
+@OptIn(BetaInteropApi::class)
+private fun writeTextFile(filePath: String, text: String) {
+    val data = NSString.create(string = text).dataUsingEncoding(NSUTF8StringEncoding)
+    check(data?.writeToFile(filePath, atomically = true) == true) { "Cannot write $filePath" }
 }
 
 private fun buildNextSuffixedFileName(

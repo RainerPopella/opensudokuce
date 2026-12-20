@@ -16,18 +16,21 @@ package io.github.opensudokuce.game.command
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.StringTokenizer
+import io.github.opensudokuce.game.state.HistoryAction
+import io.github.opensudokuce.game.state.HistoryCheckpoint
+import io.github.opensudokuce.game.state.HistoryData
+import io.github.opensudokuce.game.state.HistoryRecord
+import io.github.opensudokuce.game.state.MoveHistory
 
+/**
+ * Undo history in the text form that XML files use. The app only reads it, converting it with [toHistoryData];
+ * playing and writing the text are there for the tests of that conversion.
+ */
 class CommandStack(private val board: SudokuBoard) {
 
     private val commandStack = ArrayDeque<AbstractCommand>()
-    var onEmptyChangeListener: (() -> Unit)? = null
     var isEmpty = true // true if no commands are recorded on this CommandStack
-        set(value) {
-            if (field != value) {
-                field = value
-                onEmptyChangeListener?.invoke()
-            }
-        }
+        private set
 
     fun serialize(): String {
         val sb = StringBuilder()
@@ -76,49 +79,6 @@ class CommandStack(private val board: SudokuBoard) {
         push(CheckpointCommand())
     }
 
-    fun hasCheckpoint(): Boolean = commandStack.any { it is CheckpointCommand }
-
-    fun undoToCheckpoint() {
-        if (isEmpty) return
-
-        board.beginBatchUpdate()
-        var c: AbstractCommand
-        do {
-            c = pop()
-            c.undo()
-        } while (!isEmpty && commandStack.lastOrNull() !is CheckpointCommand)
-        board.endBatchUpdate()
-
-        board.validateAllCells()
-    }
-
-    fun undoToSolvableState() {
-        require(board.solutionCount == 1) { "This puzzle has " + board.solutionCount + " solutions" }
-        board.beginBatchUpdate()
-        while (!isEmpty && board.hasMistakes) {
-            undo()
-        }
-        board.endBatchUpdate()
-        board.validateAllCells()
-    }
-
-    val lastCommandCell: Cell?
-        get() {
-            val iterator: ListIterator<AbstractCommand> = commandStack.listIterator(commandStack.size)
-            while (iterator.hasPrevious()) {
-                when (val o = iterator.previous()) {
-                    is AbstractSingleCellCommand -> {
-                        return o.cell
-                    }
-
-                    is SetCellValueAndRemoveMarksCommand -> {
-                        return o.cell
-                    }
-                }
-            }
-            return null
-        }
-
     private fun push(command: AbstractCommand) {
         if (command is AbstractCellCommand) {
             command.cells = board
@@ -131,7 +91,6 @@ class CommandStack(private val board: SudokuBoard) {
 
     private fun pop(): AbstractCommand {
         val lastCommand = commandStack.removeLast()
-        @Suppress("UsePropertyAccessSyntax")
         isEmpty = commandStack.isEmpty()
         return lastCommand
     }
@@ -150,31 +109,52 @@ class CommandStack(private val board: SudokuBoard) {
             }
             push(command)
         }
-        compactMarksHistory()
     }
 
     /**
-     * Shrinks a history saved when multi-marks commands recorded the marks of every cell (before issue #260),
-     * keeping only the cells each command changed. Undo results stay exactly the same.
-     * Works on a copy of the board, walking back from the current state, so the board itself is not touched.
+     * Converts this history to the new form by undoing it on a copy of the board and comparing the board before and after
+     * each action, so undoing the result gives exactly the same boards. Actions that changed nothing are left out.
+     * If the history turns out to be damaged, the actions made after the damaged one are kept.
      */
-    private fun compactMarksHistory() {
-        if (commandStack.none { it is AbstractMultiMarksCommand && it.recordsAllCells() }) return
+    fun toHistoryData(): HistoryData {
         val scratch = SudokuBoard.deserialize(board.serialize(), board.isEditMode).first
         val cellCommands = commandStack.filterIsInstance<AbstractCellCommand>()
         cellCommands.forEach { it.cells = scratch }
+        val newestFirst = ArrayList<HistoryRecord>()
+        var after = MoveHistory.snapshot(scratch)
+        var focusCell: Cell? = null
+
+        fun finishAction() {
+            val before = MoveHistory.snapshot(scratch)
+            val changes = MoveHistory.changesBetween(before, after)
+            if (changes.isNotEmpty()) {
+                newestFirst.add(HistoryAction.of(focusCell?.let { it.rowIndex * SudokuBoard.SUDOKU_SIZE + it.columnIndex }, changes))
+            }
+            after = before
+            focusCell = null
+        }
+
         try {
             for (command in commandStack.asReversed()) {
-                if (command is AbstractMultiMarksCommand) {
-                    command.dropUnchangedEntries()
+                when (command) {
+                    is ManualActionCommand -> finishAction()
+                    is CheckpointCommand -> {
+                        finishAction()
+                        if (newestFirst.lastOrNull() !is HistoryCheckpoint) newestFirst.add(HistoryCheckpoint)
+                    }
+                    else -> {
+                        if (focusCell == null) focusCell = command.focusCell
+                        command.undo()
+                    }
                 }
-                command.undo()
             }
+            finishAction()
         } catch (_: Exception) {
-            // Entries dropped so far are correct; older commands keep all their entries.
+            // The records made so far are correct.
         } finally {
             cellCommands.forEach { it.cells = board }
         }
+        return HistoryData(newestFirst.reversed(), newestFirst.size)
     }
 
     fun clean() {

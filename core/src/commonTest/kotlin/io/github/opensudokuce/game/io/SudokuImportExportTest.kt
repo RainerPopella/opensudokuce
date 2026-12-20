@@ -13,11 +13,12 @@ package io.github.opensudokuce.game.io
 
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.string.shouldContain
+import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
-import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.command.CommandStack
+import io.github.opensudokuce.game.command.SetCellValueCommand
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import kotlin.test.Test
 
@@ -30,7 +31,7 @@ class SudokuImportExportTest {
     fun parseSingleLineSdm() {
         val puzzles = SudokuImportExport.parse(sampleSdm1)
         puzzles shouldHaveSize 1
-        puzzles[0].board.originalValues shouldBe sampleSdm1
+        puzzles[0].originalValues shouldBe sampleSdm1
     }
 
     @Test
@@ -38,8 +39,8 @@ class SudokuImportExportTest {
         val sdm = "$sampleSdm1\n$sampleSdm2\n"
         val puzzles = SudokuImportExport.parse(sdm)
         puzzles shouldHaveSize 2
-        puzzles[0].board.originalValues shouldBe sampleSdm1
-        puzzles[1].board.originalValues shouldBe sampleSdm2
+        puzzles[0].originalValues shouldBe sampleSdm1
+        puzzles[1].originalValues shouldBe sampleSdm2
     }
 
     @Test
@@ -47,29 +48,37 @@ class SudokuImportExportTest {
         val dotSdm = sampleSdm1.replace('0', '.')
         val puzzles = SudokuImportExport.parse(dotSdm)
         puzzles shouldHaveSize 1
-        puzzles[0].board.originalValues shouldBe sampleSdm1
+        puzzles[0].originalValues shouldBe sampleSdm1
     }
 
     @Test
-    fun exportAndImportXml() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val game = SudokuGame(board).apply {
-            folderId = 42L
-            userNote = "Test Note & Special <Chars>"
-            mistakeCounter = 3
-        }
+    fun parseXmlAttributes() {
+        val xml = XmlFixtures.file(
+            "Challenging Puzzles" to listOf(
+                XmlFixtures.Game(
+                    sampleSdm1, "",
+                    "created" to 1_700_000_005_000L, "state" to 2, "time" to 61_000, "mistake_counter" to 3, "hint_usage" to 4,
+                    "last_played" to 1_700_000_009_000L, "user_note" to "Test Note & Special <Chars>",
+                    "rating_version" to 2, "rating_level" to 3, "rating_value" to 42, "rating_strategies" to "S5*4S12*1"
+                )
+            )
+        )
 
-        val xml = SudokuImportExport.exportToXml("Challenging Puzzles", listOf(game))
-        xml shouldContain "<opensudoku version=\"3\">"
-        xml shouldContain "name=\"Challenging Puzzles\""
-        xml shouldContain "user_note=\"Test Note &amp; Special &lt;Chars&gt;\""
-
-        val parsed = SudokuImportExport.parse(xml)
-        parsed shouldHaveSize 1
-        parsed[0].folderName shouldBe "Challenging Puzzles"
-        parsed[0].userNote shouldBe "Test Note & Special <Chars>"
-        parsed[0].originalValues shouldBe sampleSdm1
-        parsed[0].board.originalValues shouldBe sampleSdm1
+        val puzzle = SudokuImportExport.parse(xml).single()
+        puzzle.folderName shouldBe "Challenging Puzzles"
+        puzzle.originalValues shouldBe sampleSdm1
+        puzzle.created shouldBe 1_700_000_005_000L
+        puzzle.state shouldBe 2
+        puzzle.time shouldBe 61_000L
+        puzzle.mistakeCounter shouldBe 3
+        puzzle.hintUsage shouldBe 4
+        puzzle.lastPlayed shouldBe 1_700_000_009_000L
+        puzzle.userNote shouldBe "Test Note & Special <Chars>"
+        puzzle.ratingVersion shouldBe 2
+        puzzle.ratingLevel shouldBe 3
+        puzzle.ratingValue shouldBe 42
+        puzzle.ratingStrategies shouldBe "S5*4S12*1"
+        puzzle.progress.isEmpty shouldBe true
     }
 
     @Test
@@ -90,58 +99,6 @@ class SudokuImportExportTest {
     }
 
     @Test
-    fun exportSinglePuzzleToXmlTest() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val game = SudokuGame(board).apply {
-            id = 7L
-            userNote = "Single puzzle export note"
-            ratingLevel = 1
-            ratingValue = 15
-        }
-        val xml = SudokuImportExport.exportToXml("Medium Puzzles", game)
-        xml shouldContain "<opensudoku version=\"3\">"
-        xml shouldContain "name=\"Medium Puzzles\""
-        xml shouldContain "user_note=\"Single puzzle export note\""
-
-        val parsed = SudokuImportExport.parse(xml)
-        parsed shouldHaveSize 1
-        parsed[0].folderName shouldBe "Medium Puzzles"
-        parsed[0].userNote shouldBe "Single puzzle export note"
-        parsed[0].board.originalValues shouldBe sampleSdm1
-    }
-
-    @Test
-    fun exportSinglePuzzleWithRatingToXmlTest() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val game = SudokuGame(board).apply {
-            id = 8L
-            userNote = "Rating test"
-            ratingVersion = 2
-            ratingLevel = 3
-            ratingValue = 42
-            ratingStrategies = mapOf(StrategyIds.NAKED_SINGLE to 4, StrategyIds.HIDDEN_PAIR to 1)
-        }
-        val xml = SudokuImportExport.exportToXml("Rated Puzzles", game)
-        xml shouldContain "rating_version=\"2\""
-        xml shouldContain "rating_level=\"3\""
-        xml shouldContain "rating_value=\"42\""
-        xml shouldContain "rating_strategies=\"S5*4S12*1\""
-
-        val parsed = SudokuImportExport.parse(xml)
-        parsed shouldHaveSize 1
-        parsed[0].ratingVersion shouldBe 2
-        parsed[0].ratingLevel shouldBe 3
-        parsed[0].ratingValue shouldBe 42
-        parsed[0].ratingStrategies shouldBe "S5*4S12*1"
-
-        val restoredGame = parsed[0].toSudokuGame(targetFolderId = 1L)
-        restoredGame.ratingVersion shouldBe 2
-        restoredGame.ratingLevel shouldBe 3
-        restoredGame.ratingValue shouldBe 42
-        restoredGame.ratingStrategies shouldBe mapOf(StrategyIds.NAKED_SINGLE to 4, StrategyIds.HIDDEN_PAIR to 1)
-    }
-
-    @Test
     fun parseEmptyOrInvalidText() {
         SudokuImportExport.parse("") shouldHaveSize 0
         SudokuImportExport.parse("   ") shouldHaveSize 0
@@ -150,9 +107,7 @@ class SudokuImportExportTest {
 
     @Test
     fun parseXmlWithEscapedQuotesAndSingleQuotes() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val game = SudokuGame(board).apply { userNote = "Note \"1\"" }
-        val xml = SudokuImportExport.exportToXml("Folder \"Quotes\" Test", game)
+        val xml = XmlFixtures.file("Folder \"Quotes\" Test" to listOf(XmlFixtures.Game(sampleSdm1, "", "user_note" to "Note \"1\"")))
 
         val parsed = SudokuImportExport.parse(xml)
         parsed shouldHaveSize 1
@@ -186,47 +141,13 @@ class SudokuImportExportTest {
     }
 
     @Test
-    fun exportAllToXmlTest() {
-        val (board1, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val (board2, _) = SudokuBoard.deserialize(sampleSdm2, false)
-
-        val folder1 = io.github.opensudokuce.game.FolderInfo(id = 1L, name = "Folder A", created = 1000L)
-        val folder2 = io.github.opensudokuce.game.FolderInfo(id = 2L, name = "Folder B", created = 2000L)
-
-        val game1 = SudokuGame(board1).apply { userNote = "Note 1" }
-        val game2 = SudokuGame(board2).apply { userNote = "Note 2" }
-
-        val backupXml = SudokuImportExport.exportAllToXml(
-            listOf(
-                folder1 to listOf(game1),
-                folder2 to listOf(game2)
-            )
-        )
-
-        backupXml.contains("""<folder name="Folder A"""") shouldBe true
-        backupXml.contains("""<folder name="Folder B"""") shouldBe true
-
-        // Verify roundtrip parsing
-        val parsed = SudokuImportExport.parse(backupXml)
-        parsed shouldHaveSize 2
-        parsed[0].folderName shouldBe "Folder A"
-        parsed[0].userNote shouldBe "Note 1"
-        parsed[1].folderName shouldBe "Folder B"
-        parsed[1].userNote shouldBe "Note 2"
-    }
-
-    @Test
     fun streamedParsingMatchesWholeTextParsing() {
-        val (board1, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val (board2, _) = SudokuBoard.deserialize(sampleSdm2, false)
-        val xml = SudokuImportExport.exportAllToXml(
-            listOf(
-                io.github.opensudokuce.game.FolderInfo(id = 1L, name = "Łatwe – żółć", created = 1000L) to
-                    listOf(SudokuGame(board1).apply { userNote = "Zażółć 🧩 \"gęślą\"\njaźń" }),
-                io.github.opensudokuce.game.FolderInfo(id = 2L, name = "数独", created = 2000L) to
-                    listOf(SudokuGame(board2).apply { userNote = "Ünïcödé" })
-            )
+        val xml = XmlFixtures.file(
+            "Łatwe – żółć" to listOf(XmlFixtures.Game(sampleSdm1, "", "user_note" to "Zażółć 🧩 \"gęślą\"\njaźń")),
+            "数独" to listOf(XmlFixtures.Game(sampleSdm2, "", "user_note" to "Ünïcödé"))
         )
+        SudokuImportExport.parse(xml).map { listOf(it.folderName, it.userNote) } shouldBe
+            listOf(listOf("Łatwe – żółć", "Zażółć 🧩 \"gęślą\"\njaźń"), listOf("数独", "Ünïcödé"))
         val sdm = "$sampleSdm1\r\n\r\n12 $sampleSdm2 3.5\n"
 
         for (text in listOf(xml, sdm)) {
@@ -249,8 +170,8 @@ class SudokuImportExportTest {
             val streamed = Utf8TextChunkReader(source, bufferSize = 8).use { reader ->
                 SudokuImportExport.parseSequence(reader).toList()
             }
-            streamed.map { listOf(it.folderName, it.originalValues, it.userNote, it.cellsData, it.ratingValue) } shouldBe
-                expected.map { listOf(it.folderName, it.originalValues, it.userNote, it.cellsData, it.ratingValue) }
+            streamed.map { listOf(it.folderName, it.originalValues, it.userNote, it.ratingValue) } shouldBe
+                expected.map { listOf(it.folderName, it.originalValues, it.userNote, it.ratingValue) }
         }
     }
 
@@ -277,19 +198,19 @@ class SudokuImportExportTest {
         // Standard SUID: prefix
         val parsed1 = SudokuImportExport.parse("SUID:$suid")
         parsed1 shouldHaveSize 1
-        parsed1[0].board.originalValues shouldBe uniquePuzzle
+        parsed1[0].originalValues shouldBe uniquePuzzle
         parsed1[0].suid shouldBe suid
 
         // Case-insensitive prefix and spaces
         val parsed2 = SudokuImportExport.parse("suid:  $suid  ")
         parsed2 shouldHaveSize 1
-        parsed2[0].board.originalValues shouldBe uniquePuzzle
+        parsed2[0].originalValues shouldBe uniquePuzzle
         parsed2[0].suid shouldBe suid
 
         // Raw base62 SUID without prefix
         val parsed3 = SudokuImportExport.parse(suid)
         parsed3 shouldHaveSize 1
-        parsed3[0].board.originalValues shouldBe uniquePuzzle
+        parsed3[0].originalValues shouldBe uniquePuzzle
         parsed3[0].suid shouldBe suid
     }
 
@@ -301,9 +222,9 @@ class SudokuImportExportTest {
         val multiLine = "SUID:$suid\n$sampleSdm2\n"
         val puzzles = SudokuImportExport.parse(multiLine)
         puzzles shouldHaveSize 2
-        puzzles[0].board.originalValues shouldBe uniquePuzzle
+        puzzles[0].originalValues shouldBe uniquePuzzle
         puzzles[0].suid shouldBe suid
-        puzzles[1].board.originalValues shouldBe sampleSdm2
+        puzzles[1].originalValues shouldBe sampleSdm2
     }
 
     @Test
@@ -431,72 +352,29 @@ class SudokuImportExportTest {
 
         val importedPuzzle = parsed[0]
         importedPuzzle.suid shouldBe suid
-        importedPuzzle.board.originalValues shouldBe uniquePuzzle
+        importedPuzzle.originalValues shouldBe uniquePuzzle
 
-        // Verify that imported puzzle has NO user-inputted values (only initial starting clues)
-        importedPuzzle.board.getCell(0, 2).value shouldBe 0
-        importedPuzzle.board.getCell(0, 2).isEditable shouldBe true
-        importedPuzzle.board.getCell(0, 3).value shouldBe 0
-        importedPuzzle.board.getCell(0, 3).isEditable shouldBe true
-
-        // Verify starting clue cell (0, 0) remains 5
-        importedPuzzle.board.getCell(0, 0).value shouldBe 5
-        importedPuzzle.board.getCell(0, 0).isEditable shouldBe false
+        // Only the puzzle's own digits are imported, nothing that the user entered.
+        importedPuzzle.progress.isEmpty shouldBe true
+        importedPuzzle.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
     }
 
-    @Test
-    fun toSudokuGamePreservesCommandStackTest() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val game = SudokuGame(board).apply {
-            folderId = 10L
-            userNote = "Command stack test"
-            // Perform a manual move on an editable (empty) cell
-            setCellValue(this.board.getCell(0, 0), 4, true)
-        }
-
-        // Export to XML
-        val xml = SudokuImportExport.exportToXml("In Progress Folder", listOf(game))
-        val parsed = SudokuImportExport.parse(xml)
-        parsed shouldHaveSize 1
-        (parsed[0].commandStack.isNullOrEmpty()) shouldBe false
-
-        // Convert ParsedPuzzle to SudokuGame via toSudokuGame
-        val restoredGame = parsed[0].toSudokuGame(targetFolderId = 10L)
-        restoredGame.hasSomethingToUndo() shouldBe true
-
-        // Undo the move on the restored SudokuGame
-        restoredGame.undo()
-        restoredGame.board.getCell(0, 0).value shouldBe 0
-    }
+    /** Opens an imported puzzle as the app does after saving it. */
+    private fun open(puzzle: ParsedPuzzle) = SudokuGame(puzzle.originalValues, puzzle.progress)
 
     @Test
-    fun lazyGameExportKeepsCommandStackWithoutLoadingBoard() {
-        val (board, _) = SudokuBoard.deserialize(sampleSdm1, false)
-        val played = SudokuGame(board).apply {
-            setCellValue(this.board.getCell(0, 0), 4, true)
-        }
-        val cellsData = played.board.serialize()
-        val commandStackData = played.commandStack.serialize()
+    fun historyFromXmlCanBeUndone() {
+        val board = SudokuBoard.fromString(sampleSdm1, false)
+        val stack = CommandStack(board).apply { execute(SetCellValueCommand(board.getCell(0, 0), 4), true) }
 
-        var boardLoads = 0
-        val lazyGame = SudokuGame(
-            boardProvider = {
-                boardLoads++
-                SudokuBoard.deserialize(cellsData, false)
-            },
-            serializedCommandStack = commandStackData,
-            rawCellsData = cellsData,
-            rawOriginalValues = sampleSdm1
-        )
+        val parsed = SudokuImportExport.parse(XmlFixtures.file("F" to listOf(XmlFixtures.Game(board.serialize(), stack.serialize())))).single()
+        val game = open(parsed)
 
-        val xml = SudokuImportExport.exportToXml("Lazy", listOf(lazyGame))
-        boardLoads shouldBe 0
-
-        val restoredGame = SudokuImportExport.parse(xml)[0].toSudokuGame(targetFolderId = 1L)
-        restoredGame.board.getCell(0, 0).value shouldBe 4
-        restoredGame.hasSomethingToUndo() shouldBe true
-        restoredGame.undo()
-        restoredGame.board.getCell(0, 0).value shouldBe 0
+        game.board.getCell(0, 0).value shouldBe 4
+        game.hasSomethingToUndo() shouldBe true
+        game.undo()
+        game.board.getCell(0, 0).value shouldBe 0
+        game.hasSomethingToUndo() shouldBe false
     }
 
     @Test
@@ -511,7 +389,7 @@ class SudokuImportExportTest {
 
         val parsed = SudokuImportExport.parse(xml)
         parsed shouldHaveSize 1
-        parsed[0].board.getCell(0, 0).value shouldBe 6
+        parsed[0].originalValues[0] shouldBe '6'
     }
 
     @Test
@@ -538,7 +416,7 @@ class SudokuImportExportTest {
         SudokuImportExport.originalValuesFromCellsData(sampleSdm1.substring(1)) shouldBe null
         SudokuImportExport.originalValuesFromCellsData(sampleSdm1.replaceFirst("3", "x")) shouldBe null
 
-        // Plain clues, as untouched puzzles are exported, with `0` or `.` for an empty cell.
+        // Plain clues, with `0` or `.` for an empty cell.
         val dotted = sampleSdm1.replace("0", ".")
         SudokuImportExport.originalValuesFromCellsData(sampleSdm1) shouldBe sampleSdm1
         SudokuImportExport.originalValuesFromCellsData(dotted) shouldBe SudokuBoard.deserialize(dotted, false).first.originalValues
@@ -573,59 +451,33 @@ class SudokuImportExportTest {
         SudokuImportExport.parseAttributes("") shouldBe emptyMap()
     }
 
-    private fun lazyGame(cellsData: String, commandStack: String?) = SudokuGame(
-        boardProvider = { SudokuBoard.deserialize(cellsData, false) },
-        serializedCommandStack = commandStack,
-        rawCellsData = cellsData,
-        rawOriginalValues = sampleSdm1
-    )
-
     @Test
-    fun untouchedPuzzlesAreExportedAsPlainClues() {
+    fun untouchedPuzzlesHaveNoProgress() {
         val untouchedData = SudokuBoard.fromString(sampleSdm1, false).serialize()
-        val loaded = SudokuGame(SudokuBoard.fromString(sampleSdm1, false))
 
-        for (game in listOf(loaded, lazyGame(untouchedData, null), lazyGame(untouchedData, "0|"))) {
-            game.created = 1_700_000_005_000L
-            val xml = SudokuImportExport.exportToXml("Plain", listOf(game))
-            xml shouldContain """cells_data="$sampleSdm1" command_stack="""""
-
-            val restored = SudokuImportExport.parse(xml).single().toSudokuGame(targetFolderId = 1L)
-            restored.created shouldBe 1_700_000_005_000L
-            restored.board.originalValues shouldBe sampleSdm1
-            restored.board.serialize() shouldBe untouchedData
-            restored.hasSomethingToUndo() shouldBe false
+        for (cellsData in listOf(sampleSdm1, untouchedData)) {
+            for (history in listOf("", "0|")) {
+                val puzzle = SudokuImportExport.parse(XmlFixtures.file("Plain" to listOf(XmlFixtures.Game(cellsData, history)))).single()
+                puzzle.originalValues shouldBe sampleSdm1
+                puzzle.progress.isEmpty shouldBe true
+                open(puzzle).board.serialize() shouldBe untouchedData
+            }
         }
     }
 
     @Test
-    fun puzzlesWithAnyInputKeepFullCellData() {
-        val played = SudokuGame(SudokuBoard.fromString(sampleSdm1, false))
-        played.setCellValue(played.board.getCell(0, 0), 4, true)
-
-        val marked = SudokuBoard.fromString(sampleSdm1, false)
-        marked.getCell(0, 0).primaryMarks = CellMarks.fromIntArray(arrayOf(4, 5))
-        val secondaryMarked = SudokuBoard.fromString(sampleSdm1, false)
-        secondaryMarked.getCell(0, 0).secondaryMarks = CellMarks.fromIntArray(arrayOf(4))
-        val colored = SudokuBoard.fromString(sampleSdm1, false)
-        colored.getCell(0, 0).color = 3
-        val untouchedData = SudokuBoard.fromString(sampleSdm1, false).serialize()
-
-        val games = listOf(
-            played,
-            lazyGame(marked.serialize(), null),
-            lazyGame(secondaryMarked.serialize(), null),
-            lazyGame(colored.serialize(), null),
-            // A board back to its clues after undo keeps its history.
-            lazyGame(untouchedData, played.commandStack.serialize())
+    fun entriesOfEveryKindAreImported() {
+        fun board(change: (Cell) -> Unit) = SudokuBoard.fromString(sampleSdm1, false).also { change(it.getCell(0, 0)) }
+        val boards = listOf(
+            board { it.value = 4 },
+            board { it.primaryMarks = CellMarks.fromIntArray(arrayOf(4, 5)) },
+            board { it.secondaryMarks = CellMarks.fromIntArray(arrayOf(4)) },
+            board { it.color = 3 }
         )
-        for (game in games) {
-            val cellsData = game.serializeBoardForExport()
-            val xml = SudokuImportExport.exportToXml("Full", listOf(game))
-            xml shouldContain """cells_data="${cellsData.replace("\n", "&#10;")}""""
-
-            val restored = SudokuImportExport.parse(xml).single().toSudokuGame(targetFolderId = 1L)
-            restored.board.serialize() shouldBe cellsData
+        for (board in boards) {
+            val puzzle = SudokuImportExport.parse(XmlFixtures.file("Full" to listOf(XmlFixtures.Game(board.serialize())))).single()
+            puzzle.originalValues shouldBe sampleSdm1
+            open(puzzle).board.serialize() shouldBe board.serialize()
         }
     }
 }

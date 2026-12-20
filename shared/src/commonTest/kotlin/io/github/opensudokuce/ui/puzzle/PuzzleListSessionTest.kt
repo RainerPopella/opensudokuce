@@ -14,7 +14,6 @@
 package io.github.opensudokuce.ui.puzzle
 
 import app.cash.sqldelight.db.SqlDriver
-import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
@@ -29,7 +28,7 @@ import kotlin.test.Test
 
 class PuzzleListSessionTest {
     private val driver: SqlDriver = createTestDriver()
-    private val repository = SqlDelightSudokuRepository(OpenSudokuDatabase(driver))
+    private val repository = SqlDelightSudokuRepository(driver)
 
     @AfterTest
     fun tearDown() = driver.close()

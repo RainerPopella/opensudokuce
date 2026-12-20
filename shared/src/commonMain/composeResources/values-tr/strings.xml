@@ -673,7 +673,6 @@
     <string name="restored_to_checkpoint">Kontrol noktasına geri dönüldü</string>
     <string name="note_updated">Not güncellendi</string>
     <string name="all_puzzles_in_folder_reset">Klasördeki tüm bulmacalar sıfırlandı</string>
-    <string name="exported_puzzle">Bulmaca dışa aktarıldı</string>
     <string name="input_mode_control_panel_short">Önce Hücre</string>
     <string name="input_mode_insert_on_tap_short">Önce Rakam</string>
     <string name="select_color">Renk Seçin</string>

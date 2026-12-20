@@ -36,6 +36,8 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        // Test puzzles are in a folder of their own, so that other modules can add it to their tests too.
+        commonTest.configure { kotlin.srcDir("src/commonTest/fixtures") }
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotest.assertions.core)

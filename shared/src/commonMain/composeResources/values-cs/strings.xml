@@ -681,7 +681,6 @@
     <string name="restored_to_checkpoint">Obnoveno do záchytného bodu</string>
     <string name="note_updated">Poznámka aktualizována</string>
     <string name="all_puzzles_in_folder_reset">Všechna sudoku ve složce byla resetována</string>
-    <string name="exported_puzzle">Sudoku exportováno</string>
     <string name="input_mode_control_panel_short">Nejdřív buňka</string>
     <string name="input_mode_insert_on_tap_short">Nejdřív číslice</string>
     <string name="select_color">Vyberte barvu</string>

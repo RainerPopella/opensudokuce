@@ -675,7 +675,6 @@
     <string name="restored_to_checkpoint">Återställd till kontrollpunkt</string>
     <string name="note_updated">Noteringen uppdaterades</string>
     <string name="all_puzzles_in_folder_reset">Alla pussel i mappen har återställts</string>
-    <string name="exported_puzzle">Pusslet exporterades</string>
     <string name="input_mode_control_panel_short">Cell först</string>
     <string name="input_mode_insert_on_tap_short">Siffra först</string>
     <string name="select_color">Välj färg</string>

@@ -17,7 +17,6 @@ import io.kotest.matchers.ints.shouldBeLessThan
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.command.AbstractCommand
 import io.github.opensudokuce.game.command.CommandStack
-import io.github.opensudokuce.game.command.EditCellPrimaryMarksCommand
 import io.github.opensudokuce.game.command.FillInMarksCommand
 import io.github.opensudokuce.game.command.FillInMarksWithAllValuesCommand
 import io.github.opensudokuce.game.command.SetCellValueAndRemoveMarksCommand
@@ -136,83 +135,6 @@ class MultiMarksCommandStorageTest {
         stack.undo()
 
         board.serialize() shouldBe before
-    }
-
-    @Test
-    fun `loading a stack that stores all 81 cells keeps only changed cells`() {
-        // Same game played with the current commands, for the expected compact history.
-        val compactBoard = markedBoard()
-        val compactStack = CommandStack(compactBoard)
-        compactStack.execute(FillInMarksCommand(), true)
-        compactStack.execute(EditCellPrimaryMarksCommand(compactBoard.getCell(0, 2), marks(4)), true)
-        playToSolution(compactBoard, compactStack)
-
-        val board = markedBoard()
-        val before = board.serialize()
-        val legacyStack = playLegacyGame(board)
-
-        val stack = CommandStack(board)
-        stack.deserialize(legacyStack, SudokuBoard.DATA_VERSION_5)
-
-        stack.serialize() shouldBe compactStack.serialize()
-        board.serialize() shouldBe compactBoard.serialize() // loading does not change the board
-        undoAll(stack)
-        board.serialize() shouldBe before
-    }
-
-    @Test
-    fun `loading a compact stack leaves it unchanged`() {
-        val board = markedBoard()
-        val stack = CommandStack(board)
-        stack.execute(FillInMarksCommand(), true)
-        playToSolution(board, stack)
-        val serialized = stack.serialize()
-
-        val restored = CommandStack(board)
-        restored.deserialize(serialized, SudokuBoard.DATA_VERSION_5)
-
-        restored.serialize() shouldBe serialized
-    }
-
-    /** Builds a history the way it was saved before issue #260 (marks of all 81 cells) while playing the moves on [board]. */
-    private fun playLegacyGame(board: SudokuBoard): String {
-        val commands = StringBuilder()
-        var count = 0
-        fun appendAllMarks() {
-            commands.append("81|")
-            board.cells.forEach { row -> row.forEach { commands.append("${it.rowIndex}|${it.columnIndex}|"); it.primaryMarks.serialize(commands) } }
-            commands.append("81|")
-            board.cells.forEach { row -> row.forEach { commands.append("${it.rowIndex}|${it.columnIndex}|"); it.secondaryMarks.serialize(commands) } }
-        }
-
-        commands.append("c0|c3|")
-        appendAllMarks()
-        board.fillInPrimaryMarks()
-        count += 2
-
-        val edited = board.getCell(0, 2)
-        commands.append("c0|c2|0|2|")
-        marks(4).serialize(commands)
-        edited.primaryMarks.serialize(commands)
-        edited.primaryMarks = marks(4)
-        count += 2
-
-        board.cells.forEach { row ->
-            row.forEach { cell ->
-                if (cell.value == 0) {
-                    val digit = solution[cell.rowIndex * 9 + cell.columnIndex].digitToInt()
-                    commands.append("c0|c6|")
-                    appendAllMarks()
-                    commands.append("${cell.rowIndex}|${cell.columnIndex}|$digit|0|")
-                    board.removeMarksForChangedCell(cell, digit)
-                    cell.primaryMarks = CellMarks.EMPTY
-                    cell.secondaryMarks = CellMarks.EMPTY
-                    cell.value = digit
-                    count += 2
-                }
-            }
-        }
-        return "$count|$commands"
     }
 
     private fun playToSolution(board: SudokuBoard, stack: CommandStack) {

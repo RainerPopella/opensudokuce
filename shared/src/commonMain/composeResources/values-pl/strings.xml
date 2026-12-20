@@ -679,7 +679,6 @@
     <string name="restored_to_checkpoint">Przywrócono punkt kontrolny</string>
     <string name="note_updated">Zaktualizowano notatkę</string>
     <string name="all_puzzles_in_folder_reset">Zresetowano wszystkie łamigłówki w katalogu</string>
-    <string name="exported_puzzle">Wyeksportowano łamigłówkę</string>
     <string name="input_mode_control_panel_short">Najpierw komórka</string>
     <string name="input_mode_insert_on_tap_short">Najpierw cyfra</string>
     <string name="select_color">Wybierz kolor</string>

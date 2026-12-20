@@ -12,13 +12,12 @@
  */
 package io.github.opensudokuce.game
 
-import io.github.opensudokuce.game.command.AbstractCommand
+import io.github.opensudokuce.game.command.AbstractCellCommand
 import io.github.opensudokuce.game.command.ClearAllColorsCommand
 import io.github.opensudokuce.game.command.ClearAllMarksCommand
 import io.github.opensudokuce.game.command.ClearAllPrimaryMarksCommand
 import io.github.opensudokuce.game.command.ClearAllSecondaryMarksCommand
 import io.github.opensudokuce.game.command.ClearAllValuesCommand
-import io.github.opensudokuce.game.command.CommandStack
 import io.github.opensudokuce.game.command.EditCellPrimaryMarksCommand
 import io.github.opensudokuce.game.command.EditCellSecondaryMarksCommand
 import io.github.opensudokuce.game.command.FillInMarksCommand
@@ -27,28 +26,34 @@ import io.github.opensudokuce.game.command.SetCellColorCommand
 import io.github.opensudokuce.game.command.SetCellValueAndRemoveMarksCommand
 import io.github.opensudokuce.game.command.SetCellValueCommand
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.state.HistoryData
+import io.github.opensudokuce.game.state.MoveHistory
+import io.github.opensudokuce.game.state.SavedProgress
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 class SudokuGame {
     private var _board: SudokuBoard? = null
-    private var boardProvider: (() -> Pair<SudokuBoard, Int>)? = null
-    private var serializedCommandStack: String? = null
 
-    /** The command stack text as it was read from storage, before it was deserialized. */
-    val storedCommandStack: String?
-        get() = serializedCommandStack
+    /** The puzzle's own digits as stored, null for a game created from a board. */
+    private val storedOriginalValues: String?
+    private val storedProgress: SavedProgress
+    private val isEditMode: Boolean
+    private var _history: MoveHistory? = null
 
     /**
-     * Loaded without its undo history (puzzle list rows). Such a game must not be saved or exported:
+     * Loaded without its undo history (puzzle list rows). Such a game must not be saved:
      * load it again by ID first.
      */
-    var isCommandStackOmitted = false
-    private var _commandStack: CommandStack? = null
-    var rawCellsData: String? = null
-        internal set
-    var rawOriginalValues: String? = null
-        internal set
+    var isHistoryOmitted = false
+
+    /** Encoded [PuzzleDefinition][io.github.opensudokuce.game.definition.PuzzleDefinition], null if the puzzle is fully described by its digits. */
+    var definitionData: ByteArray? = null
+
+    /** Set for puzzles with other than classic rules, which cannot be played. */
+    var definitionHash: Long? = null
+
+    var title: String? = null
 
     var id: Long = -1
     var folderId: Long = -1
@@ -84,74 +89,47 @@ class SudokuGame {
     var onInvalidDigitEnteredListener: (() -> Unit)? = null
 
     var board: SudokuBoard
-        get() {
-            var b = _board
-            if (b == null) {
-                val provider = boardProvider
-                val dataVersion: Int
-                if (provider != null) {
-                    val pair = provider()
-                    b = pair.first
-                    dataVersion = pair.second
-                } else {
-                    b = SudokuBoard.createEmpty(false)
-                    dataVersion = 0
-                }
-                b.game = this
-                b.ensureOnChangeListener {
-                    if (b.isEditMode) {
-                        suid = null
-                        solution = null
-                    }
-                }
-                _board = b
-                if (_commandStack == null) {
-                    val cs = CommandStack(b)
-                    cs.onEmptyChangeListener = onHasUndoChangedListener
-                    if (!serializedCommandStack.isNullOrEmpty()) {
-                        try {
-                            cs.deserialize(serializedCommandStack!!, dataVersion)
-                        } catch (_: Exception) {
-                            cs.clean()
-                        }
-                    }
-                    _commandStack = cs
-                }
-            }
-            return b
+        get() = _board ?: SudokuBoard.fromString(storedOriginalValues.orEmpty(), isEditMode).also { loaded ->
+            attach(loaded)
+            _history = storedProgress.restoreTo(loaded)
         }
-        set(newCells) {
-            _board = newCells
-            newCells.game = this
-            newCells.validateAllCells()
-            val cs = CommandStack(newCells)
-            cs.onEmptyChangeListener = onHasUndoChangedListener
-            _commandStack = cs
-            newCells.ensureOnChangeListener {
-                if (newCells.isEditMode) {
-                    suid = null
-                    solution = null
-                }
-            }
+        set(newBoard) {
+            attach(newBoard)
+            newBoard.validateAllCells()
+            _history = MoveHistory(newBoard)
         }
 
-    var onHasUndoChangedListener: (() -> Unit)? = null
-        set(newValue) {
-            field = newValue
-            _commandStack?.onEmptyChangeListener = newValue
+    private fun attach(newBoard: SudokuBoard) {
+        _board = newBoard
+        newBoard.game = this
+        newBoard.ensureOnChangeListener {
+            if (newBoard.isEditMode) {
+                suid = null
+                solution = null
+            }
+        }
+    }
+
+    private val history: MoveHistory
+        get() {
+            board // loads the history too
+            return _history!!
         }
 
-    var commandStack: CommandStack
+    /** The puzzle's own 81 digits, 0 for an empty cell. Reading them does not load the board. */
+    val originalValues: String
+        get() = _board?.originalValues ?: storedOriginalValues.orEmpty()
+
+    /** The board state to store or show, without loading the board. */
+    val savedBoardState: ByteArray?
+        get() = if (_board == null) storedProgress.boardState else SavedProgress.of(board, HistoryData(emptyList(), 0)).boardState
+
+    /** What the player did so far. The moves of the puzzle editor are not part of the game. */
+    val savedProgress: SavedProgress
         get() {
-            if (_commandStack == null) {
-                // Trigger lazy board creation which initializes _commandStack
-                board
-            }
-            return _commandStack!!
-        }
-        set(value) {
-            _commandStack = value
-            value.onEmptyChangeListener = onHasUndoChangedListener
+            check(!isHistoryOmitted) { "Puzzle $id was loaded without its undo history" }
+            val loadedBoard = _board ?: return storedProgress
+            return if (loadedBoard.isEditMode) SavedProgress.EMPTY else SavedProgress.of(loadedBoard, history.data)
         }
 
     private var activeTimeMark: TimeMark? = null
@@ -175,154 +153,18 @@ class SudokuGame {
         }
 
     constructor(board: SudokuBoard) {
-        this._board = board
-        board.game = this
-        val cs = CommandStack(board)
-        cs.onEmptyChangeListener = onHasUndoChangedListener
-        this._commandStack = cs
-        board.ensureOnChangeListener {
-            if (board.isEditMode) {
-                suid = null
-                solution = null
-            }
-        }
+        storedOriginalValues = null
+        storedProgress = SavedProgress.EMPTY
+        isEditMode = board.isEditMode
+        attach(board)
+        _history = MoveHistory(board)
     }
 
-    constructor(
-        boardProvider: () -> Pair<SudokuBoard, Int>,
-        serializedCommandStack: String? = null,
-        rawCellsData: String? = null,
-        rawOriginalValues: String? = null
-    ) {
-        this.boardProvider = boardProvider
-        this.serializedCommandStack = serializedCommandStack
-        this.rawCellsData = rawCellsData
-        this.rawOriginalValues = rawOriginalValues
-    }
-
-    /**
-     * Writes a board holding only the clues in [clues] (81 digits, `0` or `.` for an empty cell)
-     * in the current data format.
-     */
-    private fun appendCluesOnlyBoard(out: Appendable, clues: String) {
-        out.append("version: ${SudokuBoard.CURRENT_DATA_VERSION}\n")
-        var count = 0
-        for (i in 0 until clues.length) {
-            val ch = clues[i]
-            val d = if (ch == '.') '0' else if (ch in '0'..'9') ch else continue
-            out.append(d).append("|0|0|0|").append(if (d == '0') '1' else '0').append('|')
-            count++
-            if (count == 81) break
-        }
-        while (count < 81) {
-            out.append("0|0|0|0|1|")
-            count++
-        }
-    }
-
-    /**
-     * Returns the 81 clue digits when [cellsData] and [commandStack] (as exported) hold nothing but the clues:
-     * no entered values, pencil marks, colors or history. An export can then write these digits instead,
-     * about 10 times shorter, which every OpenSudoku version reads back to the same puzzle.
-     */
-    internal fun cluesIfUntouched(cellsData: String, commandStack: String): String? {
-        if (commandStack.isNotEmpty() && commandStack != "0|") return null
-        val clues = getOriginalValuesForExport()
-        if (clues.length != 81 || clues.any { it !in '0'..'9' }) return null
-        val untouched = StringBuilder(16 + 81 * 10)
-        appendCluesOnlyBoard(untouched, clues)
-        return if (untouched.contentEquals(cellsData)) clues else null
-    }
-
-    /**
-     * Appends the serialized board string for XML export directly to [out] without
-     * materializing or caching a full [SudokuBoard] and [CommandStack] in memory.
-     */
-    fun appendSerializedBoardForExport(out: Appendable) {
-        val loadedBoard = _board
-        if (loadedBoard != null) {
-            out.append(loadedBoard.serialize())
-            return
-        }
-        val data = rawCellsData?.takeIf { it.isNotEmpty() } ?: rawOriginalValues?.takeIf { it.isNotEmpty() }
-        if (data != null) {
-            val currentHeader = "version: ${SudokuBoard.CURRENT_DATA_VERSION}\n"
-            if (data.startsWith(currentHeader)) {
-                out.append(data)
-                return
-            }
-            if (!data.startsWith("version:")) {
-                appendCluesOnlyBoard(out, data)
-                return
-            }
-            val converted = try {
-                SudokuBoard.deserialize(data, false).first.serialize()
-            } catch (_: Exception) {
-                null
-            }
-            if (converted != null) {
-                out.append(converted)
-                return
-            }
-        }
-        val tempBoard = boardProvider?.invoke()?.first ?: SudokuBoard.createEmpty(false)
-        out.append(tempBoard.serialize())
-    }
-
-    fun serializeBoardForExport(): String {
-        val loadedBoard = _board
-        if (loadedBoard != null) {
-            return loadedBoard.serialize()
-        }
-        val data = rawCellsData?.takeIf { it.isNotEmpty() } ?: rawOriginalValues?.takeIf { it.isNotEmpty() }
-        if (data != null) {
-            val currentHeader = "version: ${SudokuBoard.CURRENT_DATA_VERSION}\n"
-            if (data.startsWith(currentHeader)) {
-                return data
-            }
-        }
-        return buildString(10 + 81 * 10) {
-            appendSerializedBoardForExport(this)
-        }
-    }
-
-    /**
-     * Returns the serialized command stack for XML export without materializing a full
-     * [SudokuBoard] and [CommandStack] when the stored data is already in the current format.
-     * A stack that cannot be read is exported empty, like when the puzzle is opened.
-     */
-    fun serializeCommandStackForExport(): String {
-        check(!isCommandStackOmitted) { "Puzzle $id was loaded without its undo history" }
-        _commandStack?.let { return it.serialize() }
-        val raw = serializedCommandStack
-        if (raw.isNullOrEmpty()) return ""
-        // The stack format follows the board data version, so it may be copied verbatim
-        // only when the board data is exported verbatim too.
-        if (rawCellsData?.startsWith("version: ${SudokuBoard.CURRENT_DATA_VERSION}\n") == true) {
-            return raw
-        }
-        return try {
-            commandStack.serialize()
-        } catch (_: Exception) {
-            ""
-        }
-    }
-
-    /**
-     * Returns the 81-character original values string without materializing or caching
-     * a full [SudokuBoard] in memory when the puzzle has not been opened.
-     */
-    fun getOriginalValuesForExport(): String {
-        val loadedBoard = _board
-        if (loadedBoard != null) {
-            return loadedBoard.originalValues
-        }
-        val orig = rawOriginalValues?.takeIf { it.isNotEmpty() }
-        if (orig != null) {
-            return orig
-        }
-        val tempBoard = boardProvider?.invoke()?.first ?: SudokuBoard.createEmpty(false)
-        return tempBoard.originalValues
+    /** A stored puzzle. Its board is created when it is first needed. */
+    constructor(originalValues: String, progress: SavedProgress = SavedProgress.EMPTY, isEditMode: Boolean = false) {
+        storedOriginalValues = originalValues
+        storedProgress = progress
+        this.isEditMode = isEditMode
     }
 
     /** Whether [value] entered in [cell] would be highlighted as wrong with the current error checking. */
@@ -343,11 +185,11 @@ class SudokuGame {
         require(!(value < 0 || value > 9)) { @Suppress("HardCodedStringLiteral") "Value must be between 0-9." }
 
         if (isManual && value > 0 && !board.isEditMode && isShownAsMistake(cell, value)) {
-            executeCommand(SetCellValueCommand(cell, value, isKeepingMarks = true), isManual)
+            execute(SetCellValueCommand(cell, value, isKeepingMarks = true))
         } else if (isRemoveMarksOnEntry) {
-            executeCommand(SetCellValueAndRemoveMarksCommand(cell, value), isManual)
+            execute(SetCellValueAndRemoveMarksCommand(cell, value))
         } else {
-            executeCommand(SetCellValueCommand(cell, value), isManual)
+            execute(SetCellValueCommand(cell, value))
         }
 
         if (board.isEditMode) {
@@ -377,7 +219,7 @@ class SudokuGame {
      */
     fun setCellPrimaryMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
         if (cell.isEditable && cell.primaryMarks != marks) {
-            executeCommand(EditCellPrimaryMarksCommand(cell, marks), isManual)
+            execute(EditCellPrimaryMarksCommand(cell, marks))
             return true
         }
         return false
@@ -389,7 +231,7 @@ class SudokuGame {
     fun removeNumberFromCellPrimaryMarks(cell: Cell, number: Int, isManual: Boolean): Boolean {
         val marks = cell.primaryMarks.removeNumber(number)
         if (cell.isEditable && cell.primaryMarks != marks) {
-            executeCommand(EditCellPrimaryMarksCommand(cell, marks), isManual)
+            execute(EditCellPrimaryMarksCommand(cell, marks))
             return true
         }
         return false
@@ -400,7 +242,7 @@ class SudokuGame {
      */
     fun setCellSecondaryMarks(cell: Cell, marks: CellMarks, isManual: Boolean): Boolean {
         if (cell.isEditable && cell.secondaryMarks != marks) {
-            executeCommand(EditCellSecondaryMarksCommand(cell, marks), isManual)
+            execute(EditCellSecondaryMarksCommand(cell, marks))
             return true
         }
         return false
@@ -408,45 +250,34 @@ class SudokuGame {
 
     fun setCellColor(cell: Cell, color: Int, isManual: Boolean): Boolean {
         if (cell.color != color) {
-            executeCommand(SetCellColorCommand(cell, color), isManual)
+            execute(SetCellColorCommand(cell, color))
             return true
         }
         return false
     }
 
-    private fun executeCommand(c: AbstractCommand, isManual: Boolean) {
-        commandStack.execute(c, isManual)
+    private fun execute(command: AbstractCellCommand) {
+        command.cells = board
+        history.record(command.focusCell) { command.execute() }
     }
 
     /**
      * Undo last command.
      */
-    fun undo(): Cell? {
-        val cell = commandStack.undo()
-        if (board.isEditMode && cell != null) {
-            cell.isEditable = cell.value == 0
-        }
-        return cell
-    }
+    fun undo(): Cell? = history.undo()
 
-    fun hasSomethingToUndo(): Boolean = !commandStack.isEmpty
+    fun hasSomethingToUndo(): Boolean = history.canUndo
 
-    fun setUndoCheckpoint() {
-        commandStack.setCheckpoint()
-    }
+    fun setUndoCheckpoint() = history.setCheckpoint()
 
-    fun undoToCheckpoint() {
-        commandStack.undoToCheckpoint()
-    }
+    fun undoToCheckpoint() = history.undoToCheckpoint()
 
-    fun hasUndoCheckpoint(): Boolean = commandStack.hasCheckpoint()
+    fun hasUndoCheckpoint(): Boolean = history.hasCheckpoint
 
-    fun undoToBeforeMistake() {
-        commandStack.undoToSolvableState()
-    }
+    fun undoToBeforeMistake() = history.undoToSolvableState()
 
     val lastCommandCell: Cell?
-        get() = commandStack.lastCommandCell
+        get() = history.lastFocusCell
 
     /**
      * Start game-play.
@@ -495,7 +326,7 @@ class SudokuGame {
                 setCellValue(cell, cell.solution, false)
             }
         }
-        commandStack.clean()
+        history.clear()
         return 1
     }
 
@@ -541,7 +372,7 @@ class SudokuGame {
                 cell.secondaryMarks = CellMarks()
             }
         }
-        commandStack = CommandStack(board)
+        history.clear()
         board.validateAllCells()
         mistakeCounter = 0
         hintUsage = 0
@@ -561,25 +392,25 @@ class SudokuGame {
     private val isSolved: Boolean
         get() = board.isSolved
 
-    fun clearAllMarksManual() = executeCommand(ClearAllMarksCommand(), true)
+    fun clearAllMarksManual() = execute(ClearAllMarksCommand())
 
-    fun clearAllPrimaryMarksManual() = executeCommand(ClearAllPrimaryMarksCommand(), true)
+    fun clearAllPrimaryMarksManual() = execute(ClearAllPrimaryMarksCommand())
 
-    fun clearAllSecondaryMarksManual() = executeCommand(ClearAllSecondaryMarksCommand(), true)
+    fun clearAllSecondaryMarksManual() = execute(ClearAllSecondaryMarksCommand())
 
-    fun clearAllColorsManual() = executeCommand(ClearAllColorsCommand(), true)
+    fun clearAllColorsManual() = execute(ClearAllColorsCommand())
 
-    fun clearAllValuesManual() = executeCommand(ClearAllValuesCommand(), true)
+    fun clearAllValuesManual() = execute(ClearAllValuesCommand())
 
     /**
      * Fills in possible values which can be entered in each cell.
      */
-    fun fillInMarksManual() = executeCommand(FillInMarksCommand(), true)
+    fun fillInMarksManual() = execute(FillInMarksCommand())
 
     /**
      * Fills in all values which can be entered in each cell.
      */
-    fun fillInMarksWithAllValuesManual() = executeCommand(FillInMarksWithAllValuesCommand(), true)
+    fun fillInMarksWithAllValuesManual() = execute(FillInMarksWithAllValuesCommand())
 
     companion object {
         const val GAME_STATE_PLAYING = 0

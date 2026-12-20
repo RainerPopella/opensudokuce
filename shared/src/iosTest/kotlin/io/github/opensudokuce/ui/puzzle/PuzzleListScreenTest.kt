@@ -45,11 +45,9 @@ import kotlin.test.Test
 class PuzzleListScreenTest {
     private val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
 
-    private fun listedGame() = SudokuGame(
-        boardProvider = { error("the list must not create the game's board") },
-        rawCellsData = "",
-        rawOriginalValues = clues
-    ).apply {
+    private val progress = SudokuGame(SudokuBoard.fromString(clues, false)).apply { setCellValue(board.getCell(0, 2), 4, true) }.savedProgress
+
+    private fun listedGame() = SudokuGame(clues, progress).apply {
         id = 7
         state = SudokuGame.GAME_STATE_PLAYING
         lastPlayed = 1_700_000_000_000L
@@ -90,6 +88,8 @@ class PuzzleListScreenTest {
         for (text in listOf("Last played", "01:05", "tricky", "SUID: $storedSuid")) {
             onNode(hasText(text, substring = true)).assertExists()
         }
+        // The list must not create the game's board: the stored data is passed on as it is only without one.
+        (game.savedProgress.boardState === progress.boardState) shouldBe true
     }
 
     @Test

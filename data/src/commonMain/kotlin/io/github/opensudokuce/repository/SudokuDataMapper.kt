@@ -16,30 +16,24 @@ package io.github.opensudokuce.repository
 import io.github.opensudokuce.db.Folders
 import io.github.opensudokuce.db.Puzzles
 import io.github.opensudokuce.game.FolderInfo
-import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.rating.ratingStrategiesDeserialize
+import io.github.opensudokuce.game.state.SavedProgress
 
 fun Folders.toFolderInfo(): FolderInfo {
     return FolderInfo(_id, name, created)
 }
 
 fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
-    val serializedData = if (isEditMode) original_values else if (!cells_data.isNullOrEmpty()) cells_data else original_values
-    val cmdStack = if (isEditMode) null else command_stack
     return SudokuGame(
-        boardProvider = {
-            try {
-                SudokuBoard.deserialize(serializedData, isEditMode)
-            } catch (_: Exception) {
-                SudokuBoard.fromString(original_values, isEditMode) to SudokuBoard.DATA_VERSION_PLAIN
-            }
-        },
-        serializedCommandStack = cmdStack,
-        rawCellsData = if (isEditMode) null else cells_data,
-        rawOriginalValues = original_values
+        originalValues = original_values,
+        progress = if (isEditMode) SavedProgress.EMPTY else SavedProgress(board_state, history),
+        isEditMode = isEditMode
     ).apply {
         id = this@toSudokuGame._id
+        title = this@toSudokuGame.title
+        definitionData = definition
+        definitionHash = definition_hash
         created = this@toSudokuGame.created
         lastPlayed = if (isEditMode) 0L else this@toSudokuGame.last_played
         state = if (isEditMode) SudokuGame.GAME_STATE_NOT_STARTED else this@toSudokuGame.state.toInt()
