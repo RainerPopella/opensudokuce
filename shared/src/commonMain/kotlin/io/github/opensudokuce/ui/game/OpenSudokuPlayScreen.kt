@@ -484,6 +484,15 @@ fun OpenSudokuPlayScreen(
                             gameState.undo()
                         }
                     },
+                    canRedo = gameState.canRedo && !gameState.isPaused && !isViewingSolved,
+                    onRedoClicked = {
+                        if (!gameState.isPaused) {
+                            if (isHapticFeedbackEnabled) {
+                                platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                            }
+                            gameState.redo()
+                        }
+                    },
                     onNavigateBack = onNavigateBack,
                     onSettingsClicked = null,
                     onPauseToggleClicked = {

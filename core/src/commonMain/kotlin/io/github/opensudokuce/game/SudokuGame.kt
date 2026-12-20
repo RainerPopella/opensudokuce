@@ -211,10 +211,13 @@ class SudokuGame {
             }
         }
 
-        if (isSolved) {
-            markGameAsCompletedAndPause()
-            onPuzzleSolvedListener?.invoke()
-        }
+        completeIfSolved()
+    }
+
+    private fun completeIfSolved() {
+        if (!isSolved) return
+        markGameAsCompletedAndPause()
+        onPuzzleSolvedListener?.invoke()
     }
 
     /**
@@ -270,6 +273,16 @@ class SudokuGame {
     fun undo(): Cell? = history.undo()
 
     fun hasSomethingToUndo(): Boolean = history.canUndo
+
+    /** Makes the last undone move again. Like an entered value, it can solve the puzzle, but it never counts as a new mistake. */
+    fun redo(): Cell? {
+        if (!history.canRedo) return null
+        val cell = history.redo()
+        completeIfSolved()
+        return cell
+    }
+
+    fun hasSomethingToRedo(): Boolean = history.canRedo
 
     fun setUndoCheckpoint() = history.setCheckpoint()
 

@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.SudokuSolver
@@ -86,7 +87,9 @@ import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
+import io.github.opensudokuce.ui.common.HistoryShortcut
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
+import io.github.opensudokuce.ui.common.historyShortcut
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.control.SudokuKeypad
@@ -119,6 +122,7 @@ import opensudoku.shared.generated.resources.puzzle_already_exists
 import opensudoku.shared.generated.resources.save_anyway
 import opensudoku.shared.generated.resources.save_incomplete_puzzle
 import opensudoku.shared.generated.resources.save_to_folder
+import opensudoku.shared.generated.resources.redo
 import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.you_have_unsaved_changes_to_this_puzzle_are_you_sure_you_want_to_discard_them
 import opensudoku.shared.generated.resources.folder_number
@@ -324,8 +328,34 @@ fun PuzzleEditScreen(
         isModified = true
     }
 
+    /** Selects the cell changed by an undone or redone move. */
+    fun onHistoryStep(changed: Cell?) {
+        if (changed != null) selectCell(changed.rowIndex, changed.columnIndex)
+        boardVersion++
+        isModified = true
+    }
+
+    fun undo() {
+        if (game.hasSomethingToUndo()) onHistoryStep(game.undo())
+    }
+
+    fun redo() {
+        if (game.hasSomethingToRedo()) onHistoryStep(game.redo())
+    }
+
     fun handleKeyEvent(event: KeyEvent): Boolean {
         if (event.type != KeyEventType.KeyDown) return false
+        when (event.historyShortcut) {
+            HistoryShortcut.UNDO -> {
+                undo()
+                return true
+            }
+            HistoryShortcut.REDO -> {
+                redo()
+                return true
+            }
+            null -> {}
+        }
         if (selectedRow !in 0..8 || selectedCol !in 0..8) {
             if (event.key in arrowKeys) {
                 selectCell(0, 0)
@@ -374,21 +404,26 @@ fun PuzzleEditScreen(
                     val canUndo = game.hasSomethingToUndo()
                     IconButton(
                         modifier = Modifier.size(40.dp),
-                        onClick = {
-                            val undone = game.undo()
-                            if (undone != null) {
-                                selectedRow = undone.rowIndex
-                                selectedCol = undone.columnIndex
-                            }
-                            boardVersion++
-                            isModified = true
-                        },
+                        onClick = ::undo,
                         enabled = canUndo
                     ) {
                         Icon(
                             imageVector = SudokuIcons.Undo,
                             contentDescription = stringResource(Res.string.undo),
                             tint = colors.keypadButtonContent.copy(alpha = if (canUndo) 1f else 0.3f)
+                        )
+                    }
+
+                    val canRedo = game.hasSomethingToRedo()
+                    IconButton(
+                        modifier = Modifier.size(40.dp),
+                        onClick = ::redo,
+                        enabled = canRedo
+                    ) {
+                        Icon(
+                            imageVector = SudokuIcons.Redo,
+                            contentDescription = stringResource(Res.string.redo),
+                            tint = colors.keypadButtonContent.copy(alpha = if (canRedo) 1f else 0.3f)
                         )
                     }
 

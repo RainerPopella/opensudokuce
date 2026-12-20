@@ -181,6 +181,24 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun `undone moves can be redone after reopening the puzzle`() {
+        val folder = repository.insertFolder("Redo", 1000L)
+        val game = SudokuGame("530070000600195000098000060800060003400803001700020006060000280000419005000080079").apply { folderId = folder.id }
+        val puzzleId = repository.insertPuzzle(game)
+        game.id = puzzleId
+        game.setCellValue(game.board.getCell(0, 2), 4, isManual = true)
+        game.undo()
+        repository.updatePuzzle(game)
+
+        val reopened = repository.getPuzzle(puzzleId).shouldNotBeNull()
+        reopened.board.getCell(0, 2).value shouldBe 0
+        reopened.hasSomethingToRedo() shouldBe true
+        reopened.redo() shouldBe reopened.board.getCell(0, 2)
+        reopened.board.getCell(0, 2).value shouldBe 4
+        reopened.hasSomethingToRedo() shouldBe false
+    }
+
+    @Test
     fun testRatingAndSuidUpdates() {
         val folder = repository.insertFolder("RatingFolder", 1000L)
         val puzzleString = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"

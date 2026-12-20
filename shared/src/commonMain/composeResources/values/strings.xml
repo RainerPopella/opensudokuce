@@ -33,6 +33,7 @@
     <string name="solved">Solved</string>
     <string name="last_played_at">Last played %1$s</string>
     <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
     <string name="restart">Restart Puzzle</string>
     <string name="congrats">Congratulations, you have solved the puzzle!</string>
     <string name="congrats_duration">\nDuration: %1$s</string>

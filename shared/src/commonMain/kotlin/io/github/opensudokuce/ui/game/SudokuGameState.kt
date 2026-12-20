@@ -39,6 +39,8 @@ import io.github.opensudokuce.gui.settings.TapSafetyZone
 import io.github.opensudokuce.gui.settings.TapSafetyZoneMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.ui.board.shouldHighlightAsInvalid
+import io.github.opensudokuce.ui.common.HistoryShortcut
+import io.github.opensudokuce.ui.common.historyShortcut
 import io.github.opensudokuce.ui.control.SudokuEditMode
 
 data class PendingOverwrite(
@@ -256,6 +258,12 @@ class SudokuGameState(
         get() {
             boardVersion
             return game.hasSomethingToUndo()
+        }
+
+    val canRedo: Boolean
+        get() {
+            boardVersion
+            return game.hasSomethingToRedo()
         }
 
     val hasCheckpoint: Boolean
@@ -554,13 +562,16 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
-    fun undo() {
+    fun undo() = stepInHistory { game.undo() }
+
+    fun redo() = stepInHistory { game.redo() }
+
+    private fun stepInHistory(step: () -> Cell?) {
         pendingOverwrite = null
         clearHintHighlights()
-        val undone = game.undo()
-        if (undone != null) {
-            selectedRow = undone.rowIndex
-            selectedCol = undone.columnIndex
+        step()?.let { changed ->
+            selectedRow = changed.rowIndex
+            selectedCol = changed.columnIndex
         }
         boardVersion++
         isCompleted = game.board.isSolved
@@ -890,6 +901,17 @@ class SudokuGameState(
 
     fun handleKeyEvent(keyEvent: KeyEvent): Boolean {
         if (keyEvent.type != KeyEventType.KeyDown || isInputBlocked) return false
+        when (keyEvent.historyShortcut) {
+            HistoryShortcut.UNDO -> {
+                if (canUndo) undo()
+                return true
+            }
+            HistoryShortcut.REDO -> {
+                if (canRedo) redo()
+                return true
+            }
+            null -> {}
+        }
         when (keyEvent.key) {
             Key.DirectionUp -> return moveCellSelection(0, -1)
             Key.DirectionDown -> return moveCellSelection(0, 1)

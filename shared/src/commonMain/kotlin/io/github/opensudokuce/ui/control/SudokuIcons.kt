@@ -38,6 +38,21 @@ object SudokuIcons {
         ).build()
     }
 
+    val Redo: ImageVector by lazy {
+        ImageVector.Builder(
+            name = "ic_redo",
+            defaultWidth = 24.dp,
+            defaultHeight = 24.dp,
+            viewportWidth = 24f,
+            viewportHeight = 24f
+        ).addPath(
+            pathData = PathParser().parsePathString(
+                "M11.5,8c2.65,0 5.05,0.99 6.9,2.6L22,7v9h-9l3.62,-3.62c-1.39,-1.16 -3.16,-1.88 -5.12,-1.88 -3.54,0 -6.55,2.31 -7.6,5.5l-2.37,-0.78C2.92,11.03 6.85,8 11.5,8z"
+            ).toNodes(),
+            fill = SolidColor(Color.White)
+        ).build()
+    }
+
     val EnterNumber: ImageVector by lazy {
         ImageVector.Builder(
             name = "ic_enter_number",

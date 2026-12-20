@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -122,6 +123,35 @@ class PlayScreenTest {
         waitForIdle()
         gameState.selectedCell!!.value shouldBe 4
         gameState.selectedCell!!.secondaryMarks.isEmpty shouldBe true
+    }
+
+    @Test
+    fun `undo and redo work with buttons and the keyboard`() = runComposeUiTest {
+        val gameState = SudokuGameState(newGame())
+        gameState.selectCell(0, 2)
+        gameState.inputDigit(4)
+        showPlayScreen(gameState)
+        waitForIdle()
+        val cell = gameState.game.board.getCell(0, 2)
+        fun check(value: Int, action: () -> Unit) {
+            action()
+            waitForIdle()
+            cell.value shouldBe value
+        }
+
+        onNodeWithContentDescription("Redo").assertIsNotEnabled()
+        check(0) { onNodeWithContentDescription("Undo").performClick() }
+        check(4) { onNodeWithContentDescription("Redo").performClick() }
+        check(0) { onRoot().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Z) } } }
+        check(4) { onRoot().performKeyInput { withKeyDown(Key.CtrlLeft) { withKeyDown(Key.ShiftLeft) { pressKey(Key.Z) } } } }
+        check(0) { onRoot().performKeyInput { withKeyDown(Key.MetaLeft) { pressKey(Key.Z) } } }
+        check(4) { onRoot().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Y) } } }
+
+        gameState.undo()
+        gameState.isPaused = true
+        waitForIdle()
+        onNodeWithContentDescription("Redo").assertIsNotEnabled()
+        check(0) { onRoot().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Y) } } }
     }
 
     @Test

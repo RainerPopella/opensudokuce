@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,7 @@ import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.mistakes_counter
 import opensudoku.shared.generated.resources.hints_counter
 import opensudoku.shared.generated.resources.paused_status
+import opensudoku.shared.generated.resources.redo
 import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.sudoku_title
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
@@ -55,6 +57,8 @@ fun SudokuHeader(
     showMistakes: Boolean = true,
     canUndo: Boolean = false,
     onUndoClicked: (() -> Unit)? = null,
+    canRedo: Boolean = false,
+    onRedoClicked: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
@@ -199,23 +203,11 @@ fun SudokuHeader(
                 }
             }
 
-            // Undo action button matching Android toolbar
             if (onUndoClicked != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (canUndo) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
-                        .clickable(enabled = canUndo) { onUndoClicked() }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = SudokuIcons.Undo,
-                        contentDescription = stringResource(Res.string.undo),
-                        tint = if (canUndo) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.3f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                HistoryButton(SudokuIcons.Undo, stringResource(Res.string.undo), canUndo, onUndoClicked)
+            }
+            if (onRedoClicked != null) {
+                HistoryButton(SudokuIcons.Redo, stringResource(Res.string.redo), canRedo, onRedoClicked)
             }
 
             actions?.invoke()
@@ -235,5 +227,25 @@ fun SudokuHeader(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HistoryButton(icon: ImageVector, description: String, isEnabled: Boolean, onClick: () -> Unit) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (isEnabled) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .clickable(enabled = isEnabled) { onClick() }
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = description,
+            tint = if (isEnabled) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.3f),
+            modifier = Modifier.size(18.dp)
+        )
     }
 }

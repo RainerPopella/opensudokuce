@@ -269,6 +269,92 @@ class SudokuGameStateTest {
         gameState.selectedCell?.value shouldBe 0
     }
 
+    private fun enter(row: Int, col: Int, digit: Int) {
+        gameState.selectCell(row, col)
+        gameState.inputDigit(digit)
+    }
+
+    @Test
+    fun `redo makes the undone move again and selects its cell`() {
+        gameState.canRedo shouldBe false
+        enter(0, 0, 8)
+        gameState.canRedo shouldBe false
+        gameState.undo()
+        gameState.canRedo shouldBe true
+        gameState.selectCell(5, 5)
+        var changes = 0
+        gameState.onStateChanged = { changes++ }
+
+        gameState.redo()
+
+        game.board.getCell(0, 0).value shouldBe 8
+        listOf(gameState.selectedRow, gameState.selectedCol) shouldBe listOf(0, 0)
+        gameState.canRedo shouldBe false
+        gameState.canUndo shouldBe true
+        changes shouldBe 1
+    }
+
+    @Test
+    fun `a new move drops the undone ones`() {
+        enter(0, 0, 8)
+        gameState.undo()
+        enter(0, 3, 4)
+        gameState.canRedo shouldBe false
+        gameState.redo()
+        game.board.getCell(0, 0).value shouldBe 0
+    }
+
+    @Test
+    fun `moves undone to the checkpoint can be redone`() {
+        enter(0, 0, 3)
+        gameState.setCheckpoint()
+        enter(0, 3, 1)
+        enter(0, 4, 2)
+        gameState.undoToCheckpoint()
+
+        gameState.redo()
+        game.board.getCell(0, 3).value shouldBe 1
+        gameState.redo()
+        game.board.getCell(0, 4).value shouldBe 2
+        gameState.canRedo shouldBe false
+        gameState.hasCheckpoint shouldBe true
+    }
+
+    @Test
+    fun `a mistake undone by undo to before mistake can be redone without counting again`() {
+        game.board.solutionCount
+        enter(0, 0, if (game.board.getCell(0, 0).solution == 1) 2 else 1)
+        gameState.mistakesCount shouldBe 1
+        gameState.undoToBeforeMistake()
+        gameState.hasMistakes shouldBe false
+
+        gameState.redo()
+
+        gameState.hasMistakes shouldBe true
+        gameState.mistakesCount shouldBe 1
+    }
+
+    @Test
+    fun `redoing the last move solves the puzzle`() {
+        game.board.solutionCount
+        val emptyCells = game.board.cells.flatMap { it.toList() }.filter { it.value == 0 }
+        for (cell in emptyCells.dropLast(1)) game.setCellValue(cell, cell.solution, isManual = true)
+        val last = emptyCells.last()
+        game.setCellValue(last, last.solution, isManual = true)
+        game.undo()
+        game.state = SudokuGame.GAME_STATE_PLAYING
+        gameState = SudokuGameState(game)
+        gameState.isCompleted shouldBe false
+        var solvedCount = 0
+        game.onPuzzleSolvedListener = { solvedCount++ }
+
+        gameState.redo()
+
+        gameState.isCompleted shouldBe true
+        game.state shouldBe SudokuGame.GAME_STATE_COMPLETED
+        solvedCount shouldBe 1
+    }
+
     @Test
     fun testHintSolvesCell() {
         // Find an empty cell
