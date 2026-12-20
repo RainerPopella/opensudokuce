@@ -13,8 +13,22 @@ More puzzles can be downloaded from the web, and it also allows you to enter you
 
 ## Download
 
-The Community Edition has not been released yet. Links to the app stores will appear on the
-[website](https://opensudokuce.github.io/#download) when it is available.
+The Community Edition is in beta and not in the app stores yet. The Android beta is on the
+[releases page](https://github.com/opensudokuce/opensudoku/releases); the [website](https://opensudokuce.github.io/#download)
+explains how to install it. Links to the app stores will appear there as well.
+
+## Testing
+
+Testers are very welcome, and no experience is needed:
+
+* **Android, through Google Play:** join the [testers group](https://groups.google.com/g/opensudokuce-testers) with the
+  Google account you use in Google Play. The test opens after Google's review.
+* **Android, without Google Play:** install the newest APK from the
+  [releases page](https://github.com/opensudokuce/opensudoku/releases).
+* **iPhone and iPad:** the TestFlight link will appear on the website after Apple's review.
+
+See the [testing instructions](https://opensudokuce.github.io/#testing) for what to try. Report problems as
+[issues](https://github.com/opensudokuce/opensudoku/issues/new/choose) or write to opensudoku2@gmail.com.
 
 ## Translations
 
