@@ -13,6 +13,11 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.ui.common.puzzleNumber
+import io.github.opensudokuce.ui.common.puzzleTitle
+import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
+import opensudoku.shared.generated.resources.title_updated
+import opensudoku.shared.generated.resources.share_as_json
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
 import androidx.compose.ui.layout.onPlaced
@@ -155,7 +160,6 @@ import opensudoku.shared.generated.resources.pasted_one_puzzle_from_clipboard
 import opensudoku.shared.generated.resources.pasted_puzzles_from_clipboard
 import opensudoku.shared.generated.resources.playing_items_count
 import opensudoku.shared.generated.resources.puzzle_not_started
-import opensudoku.shared.generated.resources.puzzle_number_title
 import opensudoku.shared.generated.resources.puzzle_playing
 import opensudoku.shared.generated.resources.puzzle_playing_solver
 import opensudoku.shared.generated.resources.puzzle_solved
@@ -199,10 +203,12 @@ fun PuzzleListScreen(
     onCopyPuzzle: (SudokuGame) -> Unit = {},
     onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
     onUpdatePuzzleSuid: ((puzzleId: Long, suid: String) -> Unit)? = null,
+    onUpdateTitle: ((puzzleId: Long, title: String?) -> Unit)? = null,
     onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
     onResetFolder: (() -> Unit)? = null,
     onImportParsedPuzzles: ((puzzles: List<ParsedPuzzle>, asCopies: Boolean) -> Unit)? = null,
-    findFolderWithPuzzle: (clues: String) -> String? = { null },
+    findFolderWithPuzzle: (puzzle: ParsedPuzzle) -> String? = { null },
+    onSharePuzzleJson: (SudokuGame) -> Unit = {},
     onScanPuzzle: (() -> Unit)? = null,
     onNavigateBack: () -> Unit,
     onSettingsClicked: () -> Unit,
@@ -227,6 +233,7 @@ fun PuzzleListScreen(
     var resettingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var deletingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var ratingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
+    var editingTitlePuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var editingNotePuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var copyingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var showCustomizeListDialog by remember { mutableStateOf(false) }
@@ -376,7 +383,7 @@ fun PuzzleListScreen(
                                         if (parsed.isEmpty()) {
                                             pasteAlertDialogMessage = unrecognizedClipboardMessage
                                         } else {
-                                            val existing = parsed.mapNotNull { findFolderWithPuzzle(it.originalValues)?.let { folder -> it to folder } }
+                                            val existing = parsed.mapNotNull { findFolderWithPuzzle(it)?.let { folder -> it to folder } }
                                             if (existing.isEmpty()) {
                                                 pastePuzzles(parsed, false)
                                             } else {
@@ -611,6 +618,7 @@ fun PuzzleListScreen(
                             onEdit = { onEditPuzzle(game.id) },
                             onEditNote = { editingNotePuzzle = game },
                             onExport = { onExportPuzzle(game) },
+                            onShareJson = { onSharePuzzleJson(game) },
                             onCopy = { copyingPuzzle = game },
                             onRate = { ratingPuzzle = game },
                             onReset = { resettingPuzzle = game },
@@ -650,19 +658,31 @@ fun PuzzleListScreen(
     }
 
     // Puzzle Details Dialog
-    detailsPuzzle?.let { game ->
+    // Hidden while a dialog opened from it is shown, and then shown again with the change.
+    detailsPuzzle?.takeIf { editingTitlePuzzle == null && editingNotePuzzle == null && ratingPuzzle == null }?.let { game ->
         PuzzleDetailsDialog(
             game = game,
             folderName = folderName,
-            title = stringResource(Res.string.puzzle_number_title, game.id),
             elapsedSeconds = game.playingDuration / 1000L,
             isActivelyPlaying = false,
             onDismiss = { detailsPuzzle = null },
-            onEditNote = {
-                detailsPuzzle = null
-                editingNotePuzzle = game
-            },
+            onEditTitle = { editingTitlePuzzle = game },
+            onEditNote = { editingNotePuzzle = game },
             onRate = { ratingPuzzle = game }
+        )
+    }
+
+    // Edit Title Dialog
+    editingTitlePuzzle?.let { game ->
+        EditPuzzleTitleDialog(
+            initialTitle = game.title,
+            onDismiss = { editingTitlePuzzle = null },
+            onSave = { newTitle ->
+                game.title = newTitle
+                onUpdateTitle?.invoke(game.id, newTitle)
+                editingTitlePuzzle = null
+                bannerMessage = LocalizedUiMessage(Res.string.title_updated, prefix = "✓ ")
+            }
         )
     }
 
@@ -670,7 +690,7 @@ fun PuzzleListScreen(
     editingNotePuzzle?.let { game ->
         EditUserNoteDialog(
             initialNote = game.userNote,
-            puzzleTitle = stringResource(Res.string.puzzle_number_title, game.id),
+            puzzleTitle = puzzleTitle(game),
             onDismiss = { editingNotePuzzle = null },
             onSave = { newNote ->
                 game.userNote = newNote
@@ -825,6 +845,10 @@ fun PuzzleListScreen(
             game = game,
             onDismiss = { ratingPuzzle = null },
             onApplyRating = { level, value, strategies ->
+                game.ratingLevel = level
+                game.ratingValue = value
+                game.ratingStrategies = strategies
+                game.ratingVersion = StrategyIds.RATING_VERSION
                 onUpdatePuzzleRating?.invoke(game.id, level, value, strategies)
                 ratingPuzzle = null
             }
@@ -934,6 +958,7 @@ private fun PuzzleRow(
     onEdit: () -> Unit = {},
     onEditNote: () -> Unit = {},
     onExport: () -> Unit = {},
+    onShareJson: () -> Unit = {},
     onCopy: () -> Unit = {},
     onRate: () -> Unit = {},
     onReset: () -> Unit,
@@ -1001,7 +1026,7 @@ private fun PuzzleRow(
                         itemVerticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = stringResource(Res.string.puzzle_number_title, game.id),
+                            text = puzzleTitle(game),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.uiText
@@ -1055,13 +1080,15 @@ private fun PuzzleRow(
                                     onShowDetails()
                                 }
                             )
-                            DropdownMenuItem(
-                                text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
-                                onClick = {
-                                    showMenu = false
-                                    onRate()
-                                }
-                            )
+                            if (game.isPlayable) {
+                                DropdownMenuItem(
+                                    text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
+                                    onClick = {
+                                        showMenu = false
+                                        onRate()
+                                    }
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text("📝  " + stringResource(Res.string.edit_note_2)) },
                                 onClick = {
@@ -1081,6 +1108,13 @@ private fun PuzzleRow(
                                 onClick = {
                                     showMenu = false
                                     onExport()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🧩  " + stringResource(Res.string.share_as_json)) },
+                                onClick = {
+                                    showMenu = false
+                                    onShareJson()
                                 }
                             )
                             DropdownMenuItem(
@@ -1116,6 +1150,10 @@ private fun PuzzleRow(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
+                    if (!game.title.isNullOrBlank()) {
+                        Text(text = puzzleNumber(game), fontSize = 11.sp, color = colors.keypadButtonContent.copy(alpha = 0.6f))
+                    }
+
                     if (PuzzleListItem.DIFFICULTY in visibleItems && game.ratingLevel > 0) {
                         val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
                         val levelColor = when (levelEnum) {
@@ -1170,7 +1208,7 @@ private fun PuzzleRow(
                     }
                 }
 
-                if (PuzzleListItem.SUID in visibleItems) {
+                if (PuzzleListItem.SUID in visibleItems && game.isPlayable) {
                     PuzzleSuidText(game = game, onSuidCalculated = onSuidCalculated)
                 }
             }

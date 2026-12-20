@@ -13,6 +13,10 @@
 
 package io.github.opensudokuce.ui
 
+import io.github.opensudokuce.ui.common.puzzleTitle
+import io.github.opensudokuce.game.io.json.PuzzleSharing
+import opensudoku.shared.generated.resources.puzzle_not_playable_yet
+import opensudoku.shared.generated.resources.puzzle_not_playable_yet_description
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -44,7 +48,6 @@ import io.github.opensudokuce.backup.UnreadableBackupException
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
-import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.getTimestamp
 import io.github.opensudokuce.game.isDecember
 import io.github.opensudokuce.ui.common.LocalizedUiMessage
@@ -191,6 +194,7 @@ fun OpenSudokuApp(
     var pendingExternalImport by remember { mutableStateOf<Pair<PuzzleImportSource, String?>?>(null) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
+        var showNotPlayableDialog by remember { mutableStateOf(false) }
     var showWhatsNewDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var showHintStrategiesDialog by remember { mutableStateOf(false) }
@@ -290,6 +294,11 @@ fun OpenSudokuApp(
             }
         }
 
+        // Neither the play screen nor the editor can show the other puzzles.
+        fun openIfPlayable(screen: Screen, puzzleId: Long) {
+            if (repository?.getPuzzle(puzzleId)?.isPlayable == false) showNotPlayableDialog = true else navController.navigateTo(screen)
+        }
+
         fun exportBackup(content: BackupContent, fileName: String) = runExport {
             if (repository != null) {
                 shareService.shareBinaryFile(fileName) { path -> repository.exportBackup(path, content, OpenSudokuVersion.VERSION_NAME) }
@@ -379,11 +388,7 @@ fun OpenSudokuApp(
 
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
-                    resumePuzzleTitle = if (hasResumePuzzle) {
-                        stringResource(Res.string.puzzle_number_title, lastPuzzleId)
-                    } else {
-                        null
-                    },
+                    resumePuzzleTitle = if (hasResumePuzzle) puzzleTitle(lastPuzzle) else null,
                     onContinueClicked = {
                         val puzzleId = if (lastPuzzleId > 0L) lastPuzzleId else 1L
                         navController.navigateTo(Screen.Play(puzzleId))
@@ -568,13 +573,13 @@ fun OpenSudokuApp(
                         settingsRepository?.setPuzzleListItemVisible(item, isVisible)
                     },
                     onPuzzleClicked = { puzzleId ->
-                        navController.navigateTo(Screen.Play(puzzleId))
+                        openIfPlayable(Screen.Play(puzzleId), puzzleId)
                     },
                     onCreatePuzzle = {
                         navController.navigateTo(Screen.Edit(puzzleId = null, folderId = screen.folderId))
                     },
                     onEditPuzzle = { puzzleId ->
-                        navController.navigateTo(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId))
+                        openIfPlayable(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId), puzzleId)
                     },
                     onResetPuzzle = { puzzleId ->
                         repository?.resetPuzzle(puzzleId)
@@ -607,6 +612,10 @@ fun OpenSudokuApp(
                     onUpdatePuzzleSuid = { puzzleId, suid ->
                         repository?.updatePuzzleSuid(puzzleId, suid)
                     },
+                    onUpdateTitle = { puzzleId, title ->
+                        repository?.updateTitle(puzzleId, title)
+                        refreshTrigger++
+                    },
                     onUpdateUserNote = { puzzleId, note ->
                         repository?.updateUserNote(puzzleId, note)
                         refreshTrigger++
@@ -615,19 +624,13 @@ fun OpenSudokuApp(
                         repository?.resetAllPuzzles(screen.folderId)
                         refreshTrigger++
                     },
-                    findFolderWithPuzzle = { clues -> repository?.findFolderNameOfPuzzle(clues) },
+                    findFolderWithPuzzle = { puzzle -> repository?.findFolderNameOfPuzzle(puzzle) },
+                    onSharePuzzleJson = { game -> shareService.shareFile(PuzzleSharing.fileName(game), PuzzleSharing.toJson(game)) },
                     onImportParsedPuzzles = { list, asCopies ->
                         coroutineScope.launch(Dispatchers.Default) {
                             if (asCopies) {
                                 // The user chose to add the puzzles even though some already exist.
-                                list.forEach { puzzle ->
-                                    repository?.insertPuzzle(
-                                        SudokuGame(SudokuBoard.fromString(puzzle.originalValues, false)).apply {
-                                            folderId = screen.folderId
-                                            created = currentTimeMillis()
-                                        }
-                                    )
-                                }
+                                repository?.insertCopies(screen.folderId, list)
                             } else repository?.batchInsertPuzzles(
                                 targetFolderId = screen.folderId,
                                 puzzles = list,
@@ -859,6 +862,19 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Play(randomId))
                     } else {
                         showNoRandomPuzzleDialog = true
+                    }
+                }
+            )
+        }
+
+        if (showNotPlayableDialog) {
+            AlertDialog(
+                onDismissRequest = { showNotPlayableDialog = false },
+                title = { Text(stringResource(Res.string.puzzle_not_playable_yet)) },
+                text = { Text(stringResource(Res.string.puzzle_not_playable_yet_description)) },
+                confirmButton = {
+                    TextButton(onClick = { showNotPlayableDialog = false }) {
+                        Text(stringResource(Res.string.ok))
                     }
                 }
             )

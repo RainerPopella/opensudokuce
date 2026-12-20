@@ -13,6 +13,10 @@
 
 package io.github.opensudokuce.ui.game
 
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -118,5 +122,19 @@ class PlayScreenTest {
         waitForIdle()
         gameState.selectedCell!!.value shouldBe 4
         gameState.selectedCell!!.secondaryMarks.isEmpty shouldBe true
+    }
+
+    @Test
+    fun `the title is shown above the board and can be changed in the details`() = runComposeUiTest {
+        showPlayScreen(SudokuGameState(newGame().apply { title = "Thermo test" }))
+        onNodeWithText("Thermo test").assertExists()
+        onNodeWithText("⋮").performClick()
+        onNode(hasText("Puzzle Details", substring = true)).performClick()
+        onNodeWithContentDescription("Edit Title").performClick()
+        onNode(hasSetTextAction()).performTextReplacement("New name")
+        onNodeWithText("Save").performClick()
+        waitForIdle()
+        onAllNodesWithText("New name").fetchSemanticsNodes().size shouldBe 2
+        onNodeWithContentDescription("Edit Title").assertExists()
     }
 }

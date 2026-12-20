@@ -29,6 +29,7 @@ import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
+import io.github.opensudokuce.game.io.json.PuzzleSharing
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import kotlin.test.AfterTest
@@ -315,6 +316,18 @@ class SudokuRepositoryTest {
         val retrieved3 = repository.getPuzzle(puzzleId)
         retrieved3.shouldNotBeNull()
         retrieved3.userNote shouldBe ""
+    }
+
+    @Test
+    fun aTitleCanBeChangedAndRemoved() {
+        val folder = repository.insertFolder("Titles", 1L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val id = repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = folder.id })
+        for (title in listOf("First", "Second", null)) {
+            repository.updateTitle(id, title)
+            repository.getPuzzle(id)!!.title shouldBe title
+            repository.getPuzzlesForFolder(folder.id).single().title shouldBe title
+        }
     }
 
     @Test
@@ -1106,6 +1119,27 @@ class SudokuRepositoryTest {
 
         repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).apply { folderId = easy.id })
         repository.findFolderNameOfPuzzle(clues, exceptPuzzleId = id) shouldBe "Easy"
+    }
+
+    @Test
+    fun sharedVariantsAreStoredButNeverOfferedForPlaying() {
+        val json = """{"format":"opensudoku-puzzle","version":1,"title":"Small","size":[4,4],"givens":["1...","..2.",".3..","...4"],"antiking":true}"""
+        val variant = SudokuImportExport.parse(json).single()
+        val folder = repository.insertFolder("Variants", 1L)
+        repository.findFolderNameOfPuzzle(variant).shouldBeNull()
+        repository.batchInsertPuzzles(targetFolderId = folder.id, puzzles = listOf(variant), importStrategy = ImportStrategy.NO_DUPLICATES)
+        repository.findFolderNameOfPuzzle(variant) shouldBe "Variants"
+
+        repository.insertCopies(folder.id, listOf(variant))
+        val stored = repository.getPuzzlesForFolder(folder.id)
+        stored shouldHaveSize 2
+        for (game in stored) {
+            game.isPlayable shouldBe false
+            game.title shouldBe "Small"
+            val shared = SudokuImportExport.parse(PuzzleSharing.toJson(game)).single()
+            shared.definitionHash shouldBe variant.definitionHash
+        }
+        repository.getRandomPuzzleId(folderId = folder.id, unsolved = false, withMistakes = false, withHints = false).shouldBeNull()
     }
 
     @Test

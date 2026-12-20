@@ -53,6 +53,9 @@ class SudokuGame {
     /** Set for puzzles with other than classic rules, which cannot be played. */
     var definitionHash: Long? = null
 
+    /** False for puzzles with rules or a board that this app can only store and share. */
+    val isPlayable: Boolean get() = definitionHash == null
+
     var title: String? = null
 
     var id: Long = -1

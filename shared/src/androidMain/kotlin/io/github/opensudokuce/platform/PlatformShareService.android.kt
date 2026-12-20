@@ -906,6 +906,7 @@ private fun saveFileToDownloads(
             val mimeType = when {
                 fileName.endsWith(".xml", ignoreCase = true) -> "application/xml"
                 fileName.endsWith(".txt", ignoreCase = true) -> "text/plain"
+                fileName.endsWith(".json", ignoreCase = true) -> "application/json"
                 else -> "application/octet-stream"
             }
             val contentValues = ContentValues().apply {
@@ -951,7 +952,11 @@ private fun buildUniqueLegacyFile(directory: File, fileName: String): File {
 private fun prepareShareFileIntent(context: Context, fileName: String, file: File): Intent? {
     return try {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        val mimeType = if (fileName.endsWith(".opensudokuce")) "application/octet-stream" else "text/plain"
+        val mimeType = when {
+            fileName.endsWith(".opensudokuce") -> "application/octet-stream"
+            fileName.endsWith(".json") -> "application/json"
+            else -> "text/plain"
+        }
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
             putExtra(Intent.EXTRA_STREAM, uri)
             clipData = ClipData.newRawUri(fileName, uri)

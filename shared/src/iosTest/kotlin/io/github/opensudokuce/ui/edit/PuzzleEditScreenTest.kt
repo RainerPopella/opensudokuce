@@ -13,6 +13,13 @@
 
 package io.github.opensudokuce.ui.edit
 
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.io.json.PuzzleSharing
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -36,10 +43,11 @@ class PuzzleEditScreenTest {
     private val game = SudokuGame(SudokuBoard.fromString(clues, isEditMode = true))
     private var savedCount = 0
 
-    private fun ComposeUiTest.showEditor(puzzleId: Long?) = setContent {
+    private fun ComposeUiTest.showEditor(puzzleId: Long?, folders: List<FolderInfo> = emptyList()) = setContent {
         OpenSudokuTheme {
             PuzzleEditScreen(
                 puzzleId = puzzleId,
+                availableFolders = folders,
                 initialGame = game,
                 onSavePuzzle = { _, _ -> savedCount++ },
                 onNavigateBack = {},
@@ -81,5 +89,27 @@ class PuzzleEditScreenTest {
         onNodeWithContentDescription("Save").performClick()
         onNodeWithText("This puzzle already exists in the Hard folder.").assertExists()
         savedCount shouldBe 0
+    }
+
+    @Test
+    fun `a new puzzle is saved with the pasted title`() = runComposeUiTest {
+        showEditor(puzzleId = null, folders = listOf(FolderInfo(1L, "Easy", created = 1L)))
+        onNodeWithText("⋮").performClick()
+        onNodeWithText("Paste puzzle", ignoreCase = true).performClick()
+        onNode(hasSetTextAction()).performTextReplacement(PuzzleSharing.toJson(SudokuGame(clues.replaceFirst('5', '0')).apply { title = "Shared one" }))
+        onNodeWithText("Apply", substring = true).performClick()
+        waitForIdle()
+        game.board.getCell(0, 0).value shouldBe 0
+
+        onNodeWithContentDescription("Save").performClick()
+        waitForIdle()
+        onNode(hasText("Save Anyway")).performClick()
+        waitForIdle()
+        onNode(hasSetTextAction()).performTextInput("!")
+        onNode(hasText("Save") and hasClickAction()).performClick()
+        waitForIdle()
+        savedCount shouldBe 1
+        game.title?.replace("!", "") shouldBe "Shared one"
+        game.title?.length shouldBe 11
     }
 }

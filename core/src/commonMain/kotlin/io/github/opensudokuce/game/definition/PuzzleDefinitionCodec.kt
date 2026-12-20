@@ -157,6 +157,9 @@ object PuzzleDefinitionCodec {
         is NewerRule -> rule.record
     }
 
+    /** Reads one rule as it is stored in a definition. */
+    internal fun decodeRule(bytes: ByteArray): PuzzleRule = decodeRule(CborValue.decode(bytes))
+
     private fun decodeRule(value: CborValue): PuzzleRule {
         val record = value as? CborArray ?: fail("Wrong rule")
         val items = record.items

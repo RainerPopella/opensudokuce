@@ -425,6 +425,11 @@
     <string name="copy">Copy</string>
     <string name="includes_user_entered_numbers">Includes user entered numbers</string>
     <string name="starting_puzzle_clues_only">Starting puzzle clues only</string>
+    <string name="puzzle_json">Puzzle (JSON)</string>
+    <string name="puzzle_json_description">The complete puzzle with its rules, title and author</string>
+    <string name="share_as_json">Share as JSON</string>
+    <string name="puzzle_not_playable_yet">This puzzle can't be played yet</string>
+    <string name="puzzle_not_playable_yet_description">It has additional rules or a different grid, which the app doesn't support yet. You can keep it in your folders, copy it and export it.</string>
     <string name="unique_identifier_for_valid_sudoku">Unique identifier for valid Sudoku</string>
     <string name="edit_user_note">Edit User Note</string>
     <string name="add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle">Add custom hints, personal strategy memos, or remarks for this puzzle:</string>
@@ -489,7 +494,7 @@
     <string name="clear_board_2">Clear Board?</string>
     <string name="are_you_sure_you_want_to_clear_all_clues_from_this_board">Are you sure you want to clear all clues from this board?</string>
     <string name="paste_puzzle_string">Paste Puzzle String</string>
-    <string name="paste_puzzle_string_81_digits_dots_or_suid">Paste puzzle string (81 digits, dots, or SUID):</string>
+    <string name="paste_puzzle_string_81_digits_dots_or_suid">Paste a puzzle (81 digits or dots, SUID, JSON or an f-puzzles link):</string>
     <string name="total_puzzles">Total Puzzles</string>
     <string name="loading_folders">Loading folders...</string>
     <string name="no_puzzle_folders_available">No puzzle folders available.</string>
@@ -772,6 +777,9 @@ zatrit
     <string name="input_mode">Input: %1$s</string>
     <string name="checkpoint_saved">Checkpoint saved</string>
     <string name="restored_to_checkpoint">Restored to checkpoint</string>
+    <string name="title_optional">Title (optional)</string>
+    <string name="edit_title">Edit Title</string>
+    <string name="title_updated">Title updated</string>
     <string name="note_updated">Note updated</string>
     <string name="all_puzzles_in_folder_reset">All puzzles in folder reset</string>
     <string name="input_mode_control_panel_short">Cell-First</string>

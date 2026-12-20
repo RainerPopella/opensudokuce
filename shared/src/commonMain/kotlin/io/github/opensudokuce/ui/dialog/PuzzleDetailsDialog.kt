@@ -13,6 +13,13 @@
 
 package io.github.opensudokuce.ui.dialog
 
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import io.github.opensudokuce.ui.common.puzzleTitle
+import opensudoku.shared.generated.resources.edit_title
+import opensudoku.shared.generated.resources.sort_puzzle_number
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -64,7 +71,6 @@ import opensudoku.shared.generated.resources.note
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.playing_time
 import opensudoku.shared.generated.resources.status
-import opensudoku.shared.generated.resources.puzzle_number_title
 import opensudoku.shared.generated.resources.puzzle_not_started
 import opensudoku.shared.generated.resources.puzzle_solved_status_solver
 import opensudoku.shared.generated.resources.puzzle_solved_status
@@ -89,12 +95,12 @@ import opensudoku.shared.generated.resources.difficulty_rating_details
 fun PuzzleDetailsDialog(
     game: SudokuGame,
     folderName: String = "",
-    title: String? = null,
     elapsedSeconds: Long = game.playingDuration / 1000L,
     isActivelyPlaying: Boolean = false,
     isPaused: Boolean = false,
     hasCheckpoint: Boolean = false,
     onDismiss: () -> Unit,
+    onEditTitle: (() -> Unit)? = null,
     onEditNote: (() -> Unit)? = null,
     onRate: (() -> Unit)? = null
 ) {
@@ -105,14 +111,18 @@ fun PuzzleDetailsDialog(
     val minutes = totalSeconds / 60
     val seconds = totalSeconds % 60
     val formattedTime = "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-    val givens = game.givensCount
-    val completed = game.inputtedCellsCount
+    // Only a puzzle that can be played has a 9×9 board to count on.
+    val givens = if (game.isPlayable) game.givensCount else {
+        val emptyCell = if ('.' in game.originalValues) '.' else '0'
+        game.originalValues.count { it != emptyCell }
+    }
+    val completed = if (game.isPlayable) game.inputtedCellsCount else 0
     val totalToFill = 81 - givens
     val progressPercent = if (totalToFill > 0) {
         ((completed * 100) / totalToFill).coerceIn(0, 100)
     } else 0
 
-    val isSolved = game.board.isSolved || game.state == SudokuGame.GAME_STATE_COMPLETED
+    val isSolved = game.isPlayable && game.board.isSolved || game.state == SudokuGame.GAME_STATE_COMPLETED
     val usedSolver = game.usedSolver()
 
     val status = when {
@@ -126,7 +136,7 @@ fun PuzzleDetailsDialog(
     }
 
     val suid = remember(game.id, game.suid) {
-        game.suid?.takeIf { it.isNotBlank() } ?: run {
+        if (!game.isPlayable) null else game.suid?.takeIf { it.isNotBlank() } ?: run {
             val encoded = SuidGenerator3F().encode(game.board)
             if (encoded.isNotEmpty()) {
                 game.suid = encoded
@@ -149,9 +159,19 @@ fun PuzzleDetailsDialog(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = "ℹ️ ", fontSize = 20.sp)
                 Text(
-                    text = title ?: stringResource(Res.string.puzzle_number_title, game.id),
-                    fontWeight = FontWeight.Bold
+                    text = puzzleTitle(game),
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
+                if (onEditTitle != null) {
+                    val editTitleLabel = stringResource(Res.string.edit_title)
+                    IconButton(
+                        onClick = onEditTitle,
+                        modifier = Modifier.semantics { contentDescription = editTitleLabel }
+                    ) {
+                        Text(text = "✏️", fontSize = 16.sp, modifier = Modifier.clearAndSetSemantics {})
+                    }
+                }
             }
         },
         text = {
@@ -164,6 +184,9 @@ fun PuzzleDetailsDialog(
                     .verticalScroll(detailsScroll),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                if (game.id > 0 && !game.title.isNullOrBlank()) {
+                    InfoRow(label = stringResource(Res.string.sort_puzzle_number), value = "${game.id}")
+                }
                 InfoRow(
                     label = stringResource(Res.string.folder),
                     value = if (folderName.isBlank()) stringResource(Res.string.unfiled) else folderName
@@ -203,30 +226,15 @@ fun PuzzleDetailsDialog(
                 )
                 if (onEditNote != null) {
                     Spacer(modifier = Modifier.height(4.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(stringResource(Res.string.note), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                        Text(
-                            text = if (game.userNote.isNotBlank()) {
-                                "✏️ " + stringResource(Res.string.edit)
-                            } else {
-                                "+ " + stringResource(Res.string.add_note)
-                            },
-                            fontSize = 12.sp,
-                            color = colors.activeModeBackground,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .clickable {
-                                    onDismiss()
-                                    onEditNote()
-                                }
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
+                    EditRow(
+                        label = stringResource(Res.string.note),
+                        action = if (game.userNote.isNotBlank()) {
+                            "✏️ " + stringResource(Res.string.edit)
+                        } else {
+                            "+ " + stringResource(Res.string.add_note)
+                        },
+                        onClick = onEditNote
+                    )
                     if (game.userNote.isNotBlank()) {
                         Text(
                             game.userNote,
@@ -261,7 +269,7 @@ fun PuzzleDetailsDialog(
                         )
                     }
                 }
-                if (onRate != null && (isRatingMissing || game.ratingVersion < StrategyIds.RATING_VERSION)) {
+                if (onRate != null && game.isPlayable && (isRatingMissing || game.ratingVersion < StrategyIds.RATING_VERSION)) {
                     Text(
                         text = stringResource(Res.string.difficulty_rating_details),
                         fontSize = 12.sp,
@@ -269,10 +277,7 @@ fun PuzzleDetailsDialog(
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
-                            .clickable {
-                                onDismiss()
-                                onRate()
-                            }
+                            .clickable(onClick = onRate)
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
@@ -317,6 +322,28 @@ private fun InfoRow(
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = if (onClick != null) colors.activeModeBackground else colors.keypadButtonContent
+        )
+    }
+}
+
+/** A label with a button for changing what is shown elsewhere in the dialog. */
+@Composable
+private fun EditRow(label: String, action: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(
+            text = action,
+            fontSize = 12.sp,
+            color = LocalSudokuColors.current.activeModeBackground,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier
+                .clip(RoundedCornerShape(4.dp))
+                .clickable(onClick = onClick)
+                .padding(horizontal = 6.dp, vertical = 2.dp)
         )
     }
 }

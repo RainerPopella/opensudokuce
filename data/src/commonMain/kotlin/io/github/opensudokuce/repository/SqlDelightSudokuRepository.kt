@@ -124,6 +124,13 @@ class SqlDelightSudokuRepository(
     override fun findFolderNameOfPuzzle(originalValues: String, exceptPuzzleId: Long?): String? =
         puzzleQueries.selectFolderNameByOriginalValues(originalValues, exceptPuzzleId ?: -1L).executeAsOneOrNull()
 
+    override fun findFolderNameOfPuzzle(puzzle: ParsedPuzzle): String? =
+        findCopies(puzzle).firstNotNullOfOrNull { it.folderId }?.let { getFolderInfo(it)?.name }
+
+    override fun insertCopies(folderId: Long, puzzles: List<ParsedPuzzle>) = database.transaction {
+        puzzles.forEach { insertImported(it, folderId, isProgressKept = false) }
+    }
+
     override fun findOrAddDecemberChallenge(folderName: String, userNote: String): Long {
         puzzleQueries.selectByOriginalValues(DECEMBER_CHALLENGE).executeAsOneOrNull()?.let { return it._id }
         val challenge = SudokuGame(SudokuBoard.fromString(DECEMBER_CHALLENGE, false)).apply {
@@ -312,6 +319,10 @@ class SqlDelightSudokuRepository(
 
     override fun updatePuzzleSolution(puzzleId: Long, solution: String?) {
         puzzleQueries.updatePuzzleSolution(solution, puzzleId)
+    }
+
+    override fun updateTitle(puzzleId: Long, title: String?) {
+        puzzleQueries.updateTitle(title = title, id = puzzleId)
     }
 
     override fun updateUserNote(puzzleId: Long, userNote: String) {

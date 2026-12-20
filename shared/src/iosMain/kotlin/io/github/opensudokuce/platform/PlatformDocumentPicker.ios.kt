@@ -74,6 +74,7 @@ class IosPlatformDocumentPicker : PlatformDocumentPicker {
             UTType.typeWithFilenameExtension("sdm")?.let { add(it) }
             UTType.typeWithFilenameExtension("xml")?.let { add(it) }
             UTType.typeWithFilenameExtension("txt")?.let { add(it) }
+            UTType.typeWithFilenameExtension("json")?.let { add(it) }
         }
 
         val picker = UIDocumentPickerViewController(forOpeningContentTypes = supportedTypes)

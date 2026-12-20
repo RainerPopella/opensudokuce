@@ -11,6 +11,9 @@
 
 package io.github.opensudokuce.ui.edit
 
+import io.github.opensudokuce.ui.dialog.PuzzleTitleField
+import io.github.opensudokuce.game.io.SudokuImportExport
+import opensudoku.shared.generated.resources.puzzle_not_playable_yet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -225,6 +228,7 @@ fun PuzzleEditScreen(
     val emptyPuzzleMessage = stringResource(Res.string.invalid_empty_puzzle)
     val pastedPuzzleMessage = stringResource(Res.string.pasted_puzzle_from_clipboard)
     val invalidPuzzleFormatMessage = stringResource(Res.string.invalid_puzzle_format_paste)
+    val notPlayableMessage = stringResource(Res.string.puzzle_not_playable_yet)
 
     val selectedFolder = availableFolders.firstOrNull { it.id == selectedFolderId }
     val folderDisplayName = selectedFolder?.name ?: stringResource(Res.string.folder_number, selectedFolderId)
@@ -562,58 +566,63 @@ fun PuzzleEditScreen(
 
     // Folder choice when a new puzzle is saved for the first time
     if (showFolderDialog) {
+        var title by remember { mutableStateOf(game.title.orEmpty()) }
         AlertDialog(
             onDismissRequest = { showFolderDialog = false },
             title = { Text(stringResource(Res.string.save_to_folder), fontWeight = FontWeight.Bold) },
             text = {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(colors.keypadButtonBackground)
-                            .clickable { showFolderMenu = true }
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = folderDisplayName,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.keypadButtonContent,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-                        Text("▾", fontSize = 16.sp, color = colors.keypadButtonContent)
-                    }
-
-                    DropdownMenu(
-                        expanded = showFolderMenu,
-                        onDismissRequest = { showFolderMenu = false },
-                        modifier = Modifier.heightIn(max = 280.dp)
-                    ) {
-                        for (folder in availableFolders) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = folder.name,
-                                        fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                },
-                                onClick = {
-                                    selectedFolderId = folder.id
-                                    pickedFolderId = folder.id
-                                    showFolderMenu = false
-                                }
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(colors.keypadButtonBackground)
+                                .clickable { showFolderMenu = true }
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = folderDisplayName,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.keypadButtonContent,
+                                modifier = Modifier.weight(1f, fill = false)
                             )
+                            Text("▾", fontSize = 16.sp, color = colors.keypadButtonContent)
+                        }
+
+                        DropdownMenu(
+                            expanded = showFolderMenu,
+                            onDismissRequest = { showFolderMenu = false },
+                            modifier = Modifier.heightIn(max = 280.dp)
+                        ) {
+                            for (folder in availableFolders) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = folder.name,
+                                            fontWeight = if (folder.id == selectedFolderId) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedFolderId = folder.id
+                                        pickedFolderId = folder.id
+                                        showFolderMenu = false
+                                    }
+                                )
+                            }
                         }
                     }
+                    PuzzleTitleField(title = title, onTitleChanged = { title = it })
                 }
             },
             confirmButton = {
                 Button(
                     onClick = {
                         showFolderDialog = false
+                        game.title = title.trim().ifEmpty { null }
                         saveToFolder()
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -813,7 +822,11 @@ fun PuzzleEditScreen(
                 Button(
                     onClick = {
                         val trimmed = pasteInputText.trim()
-                        val parsedBoard: SudokuBoard? = if (trimmed.startsWith("SUID:", ignoreCase = true)) {
+                        val isSharedPuzzle = trimmed.startsWith("{") || trimmed.startsWith("http", ignoreCase = true)
+                        val sharedPuzzle = if (isSharedPuzzle) SudokuImportExport.parse(trimmed).firstOrNull() else null
+                        val parsedBoard: SudokuBoard? = if (isSharedPuzzle) {
+                            sharedPuzzle?.takeIf { it.definitionHash == null }?.let { SudokuBoard.fromString(it.originalValues, isEditMode = true) }
+                        } else if (trimmed.startsWith("SUID:", ignoreCase = true)) {
                             try {
                                 val plainData = SuidGenerator3F().decode(trimmed.substring(5).trim())
                                 val (b, _) = SudokuBoard.deserialize(plainData, isEditMode = true)
@@ -859,6 +872,7 @@ fun PuzzleEditScreen(
 
                         if (parsedBoard != null) {
                             game.board.setCells(parsedBoard.cells)
+                            if (isCreatingNew) game.title = sharedPuzzle?.title
                             boardVersion++
                             isModified = true
                             showPasteDialog = false
@@ -867,7 +881,7 @@ fun PuzzleEditScreen(
                             }
                         } else {
                             scope.launch {
-                                snackbarHostState.showSnackbar(invalidPuzzleFormatMessage)
+                                snackbarHostState.showSnackbar(if (sharedPuzzle == null) invalidPuzzleFormatMessage else notPlayableMessage)
                             }
                         }
                     }

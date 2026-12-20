@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.ui.dialog
 
+import io.github.opensudokuce.game.io.json.PuzzleSharing
+import opensudoku.shared.generated.resources.puzzle_json
+import opensudoku.shared.generated.resources.puzzle_json_description
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -70,7 +73,8 @@ import opensudoku.shared.generated.resources.puzzle_has_no_solution_cannot_assig
 enum class PuzzleCopyFormat {
     CURRENT_VALUES,
     INITIAL_VALUES,
-    SUID
+    SUID,
+    JSON
 }
 
 @Composable
@@ -88,10 +92,16 @@ fun CopyToClipboardDialog(
     val cannotAssignSuidMessage = stringResource(Res.string.puzzle_cannot_be_assigned_suid)
     // Without entered values the current values are the clues, so only that option is offered.
     val hasEnteredValues = remember(game) {
-        (0..8).any { row -> (0..8).any { col -> game.board.getCell(row, col).let { it.isEditable && it.value != 0 } } }
+        game.isPlayable && (0..8).any { row -> (0..8).any { col -> game.board.getCell(row, col).let { it.isEditable && it.value != 0 } } }
     }
     var selectedFormat by remember {
-        mutableStateOf(if (hasEnteredValues) PuzzleCopyFormat.CURRENT_VALUES else PuzzleCopyFormat.INITIAL_VALUES)
+        mutableStateOf(
+            when {
+                !game.isPlayable -> PuzzleCopyFormat.JSON
+                hasEnteredValues -> PuzzleCopyFormat.CURRENT_VALUES
+                else -> PuzzleCopyFormat.INITIAL_VALUES
+            }
+        )
     }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -152,6 +162,7 @@ fun CopyToClipboardDialog(
                     title = stringResource(Res.string.puzzle_value_initial),
                     subtitle = stringResource(Res.string.starting_puzzle_clues_only),
                     selected = selectedFormat == PuzzleCopyFormat.INITIAL_VALUES,
+                    enabled = game.isPlayable,
                     onClick = { selectedFormat = PuzzleCopyFormat.INITIAL_VALUES }
                 )
 
@@ -159,7 +170,15 @@ fun CopyToClipboardDialog(
                     title = stringResource(Res.string.puzzle_value_suid),
                     subtitle = stringResource(Res.string.unique_identifier_for_valid_sudoku),
                     selected = selectedFormat == PuzzleCopyFormat.SUID,
+                    enabled = game.isPlayable,
                     onClick = { selectedFormat = PuzzleCopyFormat.SUID }
+                )
+
+                CopyFormatOption(
+                    title = stringResource(Res.string.puzzle_json),
+                    subtitle = stringResource(Res.string.puzzle_json_description),
+                    selected = selectedFormat == PuzzleCopyFormat.JSON,
+                    onClick = { selectedFormat = PuzzleCopyFormat.JSON }
                 )
             }
         },
@@ -179,6 +198,12 @@ fun CopyToClipboardDialog(
                                 game.board.serialize(SudokuBoard.DATA_VERSION_PLAIN)
                             }
                             clipboardManager.setText(AnnotatedString(initial))
+                            onCopied(copiedMessage)
+                            onDismiss()
+                        }
+
+                        PuzzleCopyFormat.JSON -> {
+                            clipboardManager.setText(AnnotatedString(PuzzleSharing.toJson(game)))
                             onCopied(copiedMessage)
                             onDismiss()
                         }

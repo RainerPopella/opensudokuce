@@ -142,7 +142,7 @@ object PuzzleFixtures {
     )
 
     val all: List<PuzzleFixture> =
-        listOf(classic, withMetadata, unknownRule, allRulesTogether) + singleRules + gridRules + boards
+        listOf(classic, withMetadata, unknownRule, allRulesTogether) + singleRules + gridRules + boards + SoloFixtures.all
 
     private fun ruleName(rule: PuzzleRule): String = when (rule) {
         is FlagRule -> rule.type.jsonName

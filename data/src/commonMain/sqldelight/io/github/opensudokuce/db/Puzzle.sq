@@ -32,7 +32,8 @@ CREATE INDEX puzzles_folder_id_idx ON puzzles(folder_id);
 CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
 CREATE INDEX puzzles_definition_hash_idx ON puzzles(definition_hash) WHERE definition_hash IS NOT NULL;
 -- Holds every column the puzzle list filters and sorts by, so a folder is sorted and counted without reading its rows.
-CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage);
+-- With definition_hash it also serves the choice of a random puzzle.
+CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash);
 
 selectAll:
 SELECT * FROM puzzles;
@@ -132,9 +133,11 @@ WHERE folder_id = :folderId
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0));
 
+-- Only puzzles with classic rules can be played.
 selectRandomPuzzleId:
 SELECT _id FROM puzzles
-WHERE (:folderId IS NULL OR folder_id = :folderId)
+WHERE definition_hash IS NULL
+  AND (:folderId IS NULL OR folder_id = :folderId)
   AND (:unsolved = 0 OR state != 2)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
@@ -222,6 +225,9 @@ UPDATE puzzles SET suid = :suid WHERE _id = :id;
 
 updatePuzzleSolution:
 UPDATE puzzles SET solution = :solution WHERE _id = :id;
+
+updateTitle:
+UPDATE puzzles SET title = :title WHERE _id = :id;
 
 updateUserNote:
 UPDATE puzzles SET user_note = :user_note WHERE _id = :id;

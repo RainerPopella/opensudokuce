@@ -13,6 +13,11 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performTextReplacement
+import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.game.FolderInfo
 import androidx.compose.ui.test.hasClickAction
@@ -205,5 +210,93 @@ class PuzzleListScreenTest {
         onNodeWithText("Board Thumbnail").performClick()
         waitForIdle()
         changes shouldBe listOf(PuzzleListItem.THUMBNAIL to true)
+    }
+
+    @Test
+    fun `a title replaces the number and can be changed in the details`() = runComposeUiTest {
+        var games by mutableStateOf(listOf(listedGame().apply { title = "Thermo test" }))
+        val titles = mutableListOf<String?>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = games,
+                    visibleItems = emptySet(),
+                    onUpdateTitle = { _, title ->
+                        titles += title
+                        // The app reads the list again after a change.
+                        games = listOf(listedGame().apply { this.title = title })
+                    },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("Thermo test").assertExists()
+        onNodeWithText("Puzzle #7").assertExists()
+
+        onAllNodesWithText("⋮")[0].performClick()
+        onNode(hasText("Puzzle Details", substring = true)).performClick()
+        onNodeWithContentDescription("Edit Title").performClick()
+        onNodeWithText("Cancel").performClick()
+        // Each edit returns to the details, which show the new title like the row behind them.
+        for ((newTitle, shownTitle) in listOf("  New name " to "New name", " " to "Puzzle #7")) {
+            onNodeWithContentDescription("Edit Title").performClick()
+            onNode(hasSetTextAction()).performTextReplacement(newTitle)
+            onNodeWithText("Save").performClick()
+            waitForIdle()
+            onAllNodesWithText(shownTitle).fetchSemanticsNodes().size shouldBe 2
+        }
+        titles shouldBe listOf("New name", null)
+
+        onNode(hasText("Edit", substring = true) and hasClickAction()).performClick()
+        onNode(hasSetTextAction()).performTextReplacement("new note")
+        onNodeWithText("Save").performClick()
+        waitForIdle()
+        onNodeWithText("new note").assertExists()
+
+        // The creation date and the rating.
+        onAllNodesWithText("N/A").fetchSemanticsNodes().size shouldBe 2
+        onNodeWithText("Assess and show Difficulty Rating").performScrollTo().performClick()
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithText("OK").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithText("OK").performClick()
+        waitForIdle()
+        onNodeWithContentDescription("Edit Title").assertExists()
+        onAllNodesWithText("N/A").fetchSemanticsNodes().size shouldBe 1
+    }
+
+    @Test
+    fun `a puzzle that cannot be played is listed with all details`() = runComposeUiTest {
+        val json = """{"format":"opensudoku-puzzle","version":1,"title":"Small","size":[6,4],"digits":"012345","givens":["1.....","..0...",".3....","...4.."],"antiking":true}"""
+        val puzzle = SudokuImportExport.parse(json).single()
+        fun variant(puzzleId: Long, data: ByteArray?) = SudokuGame(puzzle.originalValues).apply {
+            id = puzzleId
+            title = puzzle.title + puzzleId
+            definitionData = data
+            definitionHash = puzzle.definitionHash
+        }
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(variant(8, puzzle.definition), variant(9, byteArrayOf(1))),
+                    visibleItems = PuzzleListItem.entries.toSet(),
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        waitForIdle()
+        onNodeWithText("Small8").assertExists()
+        onNodeWithText("Small9").assertExists()
+        onNode(hasText("SUID", substring = true)).assertDoesNotExist()
+
+        onAllNodesWithText("⋮")[0].performClick()
+        onNode(hasText("Difficulty Rating", substring = true)).assertDoesNotExist()
+        onNode(hasText("Puzzle Details", substring = true)).performClick()
+        waitForIdle()
+        onNodeWithText("4").assertExists()
     }
 }

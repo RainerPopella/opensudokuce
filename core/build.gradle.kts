@@ -36,6 +36,9 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        commonMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
+        }
         // Test puzzles are in a folder of their own, so that other modules can add it to their tests too.
         commonTest.configure { kotlin.srcDir("src/commonTest/fixtures") }
         commonTest.dependencies {

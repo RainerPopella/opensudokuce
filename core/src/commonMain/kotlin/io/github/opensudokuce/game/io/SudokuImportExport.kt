@@ -14,6 +14,7 @@ package io.github.opensudokuce.game.io
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.currentTimeMillis
+import io.github.opensudokuce.game.io.json.PuzzleSharing
 import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 
@@ -70,6 +71,7 @@ object SudokuImportExport {
      * - OpenSudoku XML (v1, v2, v3 or single game elements)
      * - SUID: encoded format
      * - SDM / 81-character puzzle strings (one or multiple lines)
+     * - JSON with one puzzle, and f-puzzles links
      */
     fun parse(text: String): List<ParsedPuzzle> {
         val trimmed = text.trim()
@@ -85,6 +87,11 @@ object SudokuImportExport {
         val head = StringBuilder()
         while (head.length < FORMAT_DETECTION_WINDOW) {
             head.append(reader.next() ?: break)
+        }
+        if (head.firstOrNull { !it.isWhitespace() } == '{') {
+            while (head.length <= PuzzleSharing.MAX_LENGTH) head.append(reader.next() ?: break)
+            if (head.length <= PuzzleSharing.MAX_LENGTH) PuzzleSharing.parseJson(head.toString())?.let { yield(it) }
+            return@sequence
         }
         val isXml = head.contains("<opensudoku") || head.contains("<game")
         val cursor = TextCursor(reader, head)
@@ -543,6 +550,8 @@ object SudokuImportExport {
             }
 
             if (clean.length < 81) return null
+
+            if (clean.startsWith("http", ignoreCase = true)) return PuzzleSharing.parseLink(clean)
 
             // 1. Direct 81-char SDM check (fast path)
             if (clean.length == 81 && isValid81(clean)) {

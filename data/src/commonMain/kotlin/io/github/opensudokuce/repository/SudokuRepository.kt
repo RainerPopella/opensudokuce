@@ -41,6 +41,12 @@ interface SudokuRepository {
     /** The name of a folder that already holds a puzzle with these clues, other than the puzzle [exceptPuzzleId]. */
     fun findFolderNameOfPuzzle(originalValues: String, exceptPuzzleId: Long? = null): String?
 
+    /** The name of a folder that already holds [puzzle], whatever kind of puzzle it is. */
+    fun findFolderNameOfPuzzle(puzzle: ParsedPuzzle): String?
+
+    /** Adds [puzzles] to a folder even if they already exist. */
+    fun insertCopies(folderId: Long, puzzles: List<ParsedPuzzle>)
+
     /** The ID of the December challenge puzzle. Adds the puzzle, in the folder [folderName], if it is not there yet. */
     fun findOrAddDecemberChallenge(folderName: String, userNote: String): Long
 
@@ -75,6 +81,7 @@ interface SudokuRepository {
     )
     fun updatePuzzleSuid(puzzleId: Long, suid: String)
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
+    fun updateTitle(puzzleId: Long, title: String?)
     fun updateUserNote(puzzleId: Long, userNote: String)
     fun resetAllPuzzles(folderId: Long)
     fun resetPuzzle(puzzleId: Long)

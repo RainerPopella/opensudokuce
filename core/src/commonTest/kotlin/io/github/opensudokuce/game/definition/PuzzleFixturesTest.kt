@@ -48,12 +48,19 @@ class PuzzleFixturesTest {
             val houses = solution.indices.groupBy { it / board.width }.values +
                 solution.indices.groupBy { it % board.width }.values +
                 solution.indices.filter { board.regions[it] >= 0 }.groupBy { board.regions[it] }.values
-            houses.all { house -> house.map { solution[it] }.toSet().size == house.size } shouldBe true
-            for (rule in definition.rules) withClue(rule) { isFulfilled(rule, solution) shouldBe true }
+            houses.all { isWithoutRepeats(it, solution) } shouldBe true
+            for (rule in definition.rules) withClue(rule) { isFulfilled(rule, board, solution) shouldBe true }
         }
     }
 
-    private fun isFulfilled(rule: PuzzleRule, solution: List<Int>): Boolean = when (rule) {
+    private fun isWithoutRepeats(cells: List<Int>, solution: List<Int>): Boolean = cells.map { solution[it] }.toSet().size == cells.size
+
+    private fun isFulfilled(rule: PuzzleRule, board: PuzzleBoard, solution: List<Int>): Boolean = when (rule) {
+        is FlagRule -> when (rule.type) {
+            RuleType.POSITIVE_DIAGONAL -> isWithoutRepeats(solution.indices.filter { it / board.width + it % board.width == board.width - 1 }, solution)
+            RuleType.NEGATIVE_DIAGONAL -> isWithoutRepeats(solution.indices.filter { it / board.width == it % board.width }, solution)
+            else -> error("No check for ${rule.type}")
+        }
         is CellsRule -> isFulfilled(rule, rule.cells.map { solution[it] }, solution)
         is CloneRule -> rule.cells.map { solution[it] } == rule.cloneCells.map { solution[it] }
         is QuadrupleRule -> rule.cells.map { solution[it] }.containsAll(rule.digits)

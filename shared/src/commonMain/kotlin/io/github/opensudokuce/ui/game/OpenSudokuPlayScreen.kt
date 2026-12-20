@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.ui.game
 
+import io.github.opensudokuce.ui.common.puzzleTitle
+import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
+import opensudoku.shared.generated.resources.title_updated
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -187,8 +190,6 @@ import opensudoku.shared.generated.resources.hint_detail_level_cell_coordinates
 import opensudoku.shared.generated.resources.hint_detail_level_full_deduction
 import opensudoku.shared.generated.resources.no_solution_alert
 import opensudoku.shared.generated.resources.multiple_solutions_alert
-import opensudoku.shared.generated.resources.puzzle_number_title
-import opensudoku.shared.generated.resources.puzzle_generic_title
 import opensudoku.shared.generated.resources.checkpoint_saved
 import opensudoku.shared.generated.resources.copied_to_clipboard
 import opensudoku.shared.generated.resources.filled_all_pencil_marks
@@ -259,11 +260,7 @@ fun OpenSudokuPlayScreen(
     gameState.areSecondaryMarksEnabled = doubleMarksMode != DoubleMarksMode.SINGLE
     val isViewingSolved = gameState.isViewingSolved
     val colors = LocalSudokuColors.current
-    val localizedPuzzleTitle = if (gameState.game.id > 0) {
-        stringResource(Res.string.puzzle_number_title, gameState.game.id)
-    } else {
-        stringResource(Res.string.puzzle_generic_title)
-    }
+    val localizedPuzzleTitle = puzzleTitle(gameState.game)
     val localizedSolverStringResolver = rememberLocalizedSolverStringResolver()
     SideEffect {
         gameState.hintStringResolver = localizedSolverStringResolver
@@ -411,6 +408,7 @@ fun OpenSudokuPlayScreen(
     var showInfoDialog by remember { mutableStateOf(false) }
     var showRatingDialog by remember { mutableStateOf(false) }
     var showEditNoteDialog by remember { mutableStateOf(false) }
+    var showEditTitleDialog by remember { mutableStateOf(false) }
     var showCopyDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showClearPencilMarksDialog by remember { mutableStateOf(false) }
@@ -1433,16 +1431,17 @@ fun OpenSudokuPlayScreen(
         }
 
         // Puzzle Details Dialog
-        if (showInfoDialog) {
+        // Hidden while a dialog opened from it is shown, and then shown again with the change.
+        if (showInfoDialog && !showEditTitleDialog && !showEditNoteDialog && !showRatingDialog) {
             PuzzleDetailsDialog(
                 game = gameState.game,
                 folderName = gameState.folderName,
-                title = localizedPuzzleTitle,
                 elapsedSeconds = gameState.elapsedSeconds,
                 isActivelyPlaying = true,
                 isPaused = gameState.isPaused,
                 hasCheckpoint = gameState.hasCheckpoint,
                 onDismiss = { showInfoDialog = false },
+                onEditTitle = { showEditTitleDialog = true },
                 onEditNote = { showEditNoteDialog = true },
                 onRate = { showRatingDialog = true }
             )
@@ -1460,6 +1459,20 @@ fun OpenSudokuPlayScreen(
                     gameState.game.ratingVersion = StrategyIds.RATING_VERSION
                     gameState.onStateChanged?.invoke()
                     showRatingDialog = false
+                }
+            )
+        }
+
+        // Edit Title Dialog
+        if (showEditTitleDialog) {
+            EditPuzzleTitleDialog(
+                initialTitle = gameState.game.title,
+                onDismiss = { showEditTitleDialog = false },
+                onSave = { newTitle ->
+                    gameState.game.title = newTitle
+                    gameState.onStateChanged?.invoke()
+                    showEditTitleDialog = false
+                    bannerMessage = LocalizedUiMessage(Res.string.title_updated, prefix = "✓ ")
                 }
             )
         }

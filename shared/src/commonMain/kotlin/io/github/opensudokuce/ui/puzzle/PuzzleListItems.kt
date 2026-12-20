@@ -13,6 +13,8 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.game.definition.PuzzleBoard
+import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -58,7 +60,6 @@ import opensudoku.shared.generated.resources.show_on_the_list
 import opensudoku.shared.generated.resources.status
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.state.SavedProgress
@@ -118,50 +119,83 @@ internal fun PuzzleListItemsDialog(
     )
 }
 
-/** Reads the cells without creating [SudokuGame.board], which would stay in memory for every row scrolled past. */
-private fun loadCells(game: SudokuGame): Array<Array<Cell>> =
-    SudokuBoard.fromString(game.originalValues, false).also { SavedProgress(game.savedBoardState, null).restoreTo(it) }.cells
+/** The digits of one puzzle and its board, which can have another size and other regions than the classic one. */
+private class ThumbnailData(val board: PuzzleBoard, val values: List<Int>, val givens: List<Boolean>)
 
-/** A small picture of the board with its clues and entered values. Pencil marks would be too small to read. */
+/** Reads the cells without creating [SudokuGame.board], which would stay in memory for every row scrolled past. */
+private fun loadThumbnail(game: SudokuGame): ThumbnailData? {
+    if (!game.isPlayable) {
+        val definition = try {
+            game.definitionData?.let { PuzzleDefinitionCodec.decode(it) }
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        return definition?.let { ThumbnailData(it.board, it.givens, it.givens.map { value -> value != 0 }) }
+    }
+    val cells = SudokuBoard.fromString(game.originalValues, false).also { SavedProgress(game.savedBoardState, null).restoreTo(it) }.cells.flatten()
+    return ThumbnailData(PuzzleBoard.CLASSIC, cells.map { it.value }, cells.map { !it.isEditable })
+}
+
+/** A small picture of the board with its clues and entered values. Pencil marks and additional rules would be too small to read. */
 @Composable
 internal fun PuzzleThumbnail(game: SudokuGame, modifier: Modifier = Modifier) {
     val colors = LocalSudokuColors.current
     val textMeasurer = rememberTextMeasurer(cacheSize = 40)
     val symbols = LocalGameSettingsRepository.current?.selectedFont.orEmpty()
-    val cells = remember(game) { loadCells(game) }
+    val thumbnail = remember(game) { loadThumbnail(game) }
 
     Canvas(modifier = modifier) {
-        val cellSize = size.width / 9f
-        for (row in 0..8) {
-            for (col in 0..8) {
-                val cell = cells[row][col]
-                val cellColors = resolveCellColors(
-                    colors = colors,
-                    isEvenBox = colors.isEvenBoxShaded && (row / 3 + col / 3) % 2 == 1,
-                    isGiven = !cell.isEditable
+        val (board, values, givens) = thumbnail?.let { Triple(it.board, it.values, it.givens) } ?: return@Canvas
+        val cellSize = minOf(size.width / board.width, size.height / board.height)
+        val boardSize = Size(cellSize * board.width, cellSize * board.height)
+        val start = Offset((size.width - boardSize.width) / 2f, (size.height - boardSize.height) / 2f)
+        val isClassicBoard = board == PuzzleBoard.CLASSIC
+        val hasUsualDigits = PuzzleBoard.CLASSIC.digits.startsWith(board.digits)
+
+        for (index in values.indices) {
+            val row = index / board.width
+            val column = index % board.width
+            val cellColors = resolveCellColors(
+                colors = colors,
+                isEvenBox = isClassicBoard && colors.isEvenBoxShaded && (row / 3 + column / 3) % 2 == 1,
+                isGiven = givens[index]
+            )
+            val topLeft = start + Offset(column * cellSize, row * cellSize)
+            drawRect(color = cellColors.background, topLeft = topLeft, size = Size(cellSize, cellSize))
+            val value = values[index]
+            if (value != 0) {
+                val digit = textMeasurer.measure(
+                    text = if (hasUsualDigits) formatSudokuDigit(value, symbols) else board.digits[value - 1].toString(),
+                    style = TextStyle(fontSize = (cellSize * 0.8f).toSp(), color = cellColors.valueText)
                 )
-                val topLeft = Offset(col * cellSize, row * cellSize)
-                drawRect(color = cellColors.background, topLeft = topLeft, size = Size(cellSize, cellSize))
-                if (cell.value != 0) {
-                    val digit = textMeasurer.measure(
-                        text = formatSudokuDigit(cell.value, symbols),
-                        style = TextStyle(fontSize = (cellSize * 0.8f).toSp(), color = cellColors.valueText)
-                    )
-                    drawText(
-                        textLayoutResult = digit,
-                        topLeft = topLeft + Offset((cellSize - digit.size.width) / 2f, (cellSize - digit.size.height) / 2f)
-                    )
-                }
+                drawText(
+                    textLayoutResult = digit,
+                    topLeft = topLeft + Offset((cellSize - digit.size.width) / 2f, (cellSize - digit.size.height) / 2f)
+                )
             }
         }
-        for (i in 0..9) {
-            val isBoxBorder = i % 3 == 0
-            val color = if (isBoxBorder) colors.sectorLine else colors.gridLine
-            val lineWidth = if (isBoxBorder) 1.dp.toPx() else 0.5.dp.toPx()
-            val position = i * cellSize
-            drawLine(color, Offset(position, 0f), Offset(position, size.height), lineWidth)
-            drawLine(color, Offset(0f, position), Offset(size.width, position), lineWidth)
+
+        fun line(isRegionBorder: Boolean, from: Offset, to: Offset) = drawLine(
+            color = if (isRegionBorder) colors.sectorLine else colors.gridLine,
+            start = start + from,
+            end = start + to,
+            strokeWidth = if (isRegionBorder) 1.dp.toPx() else 0.5.dp.toPx()
+        )
+        // Region borders are drawn last, so that thin lines do not cross them.
+        for (isRegionBorder in listOf(false, true)) {
+            for (index in values.indices) {
+                val row = index / board.width
+                val column = index % board.width
+                val x = column * cellSize
+                val y = row * cellSize
+                val isLeftBorder = column == 0 || board.regions[index] != board.regions[index - 1]
+                val isTopBorder = row == 0 || board.regions[index] != board.regions[index - board.width]
+                if (isLeftBorder == isRegionBorder) line(isRegionBorder, Offset(x, y), Offset(x, y + cellSize))
+                if (isTopBorder == isRegionBorder) line(isRegionBorder, Offset(x, y), Offset(x + cellSize, y))
+            }
         }
+        line(true, Offset(boardSize.width, 0f), Offset(boardSize.width, boardSize.height))
+        line(true, Offset(0f, boardSize.height), Offset(boardSize.width, boardSize.height))
     }
 }
 
