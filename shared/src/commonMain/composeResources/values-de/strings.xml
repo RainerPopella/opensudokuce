@@ -25,6 +25,7 @@
     <string name="solved">Gelöst</string>
     <string name="last_played_at">Zuletzt gespielt %1$s</string>
     <string name="undo">Rückgängig</string>
+    <string name="redo">Wiederholen</string>
     <string name="restart">Spiel neu starten</string>
     <string name="congrats">Herzlichen Glückwunsch, Sie haben das Rätsel gelöst!</string>
     <string name="congrats_duration">\nDauer: %1$s</string>
@@ -443,6 +444,9 @@
     <string name="puzzle_json">Rätsel (JSON)</string>
     <string name="puzzle_json_description">Das vollständige Rätsel mit Regeln, Titel und Autor</string>
     <string name="share_as_json">Als JSON teilen</string>
+    <string name="puzzle_authors">Autor</string>
+    <string name="puzzle_source">Quelle</string>
+    <string name="puzzle_licence">Lizenz</string>
     <string name="puzzle_not_playable_yet">Dieses Rätsel kann noch nicht gespielt werden</string>
     <string name="puzzle_not_playable_yet_description">Es hat zusätzliche Regeln oder ein anderes Gitter, was die App noch nicht unterstützt. Du kannst es in deinen Ordnern behalten, kopieren und exportieren.</string>
     <string name="unique_identifier_for_valid_sudoku">Eindeutige Kennung für ein gültiges Sudoku</string>

@@ -147,6 +147,7 @@
     <string name="solved">Terpecahkan</string>
     <string name="last_played_at">Terakhir dimainkan %1$s</string>
     <string name="undo">Urungkan</string>
+    <string name="redo">Ulangi</string>
     <string name="congrats_mistakes">\nJumlah kesalahan: %1$d</string>
     <string name="congrats_hints">\nPenggunaan petunjuk: %1$d poin</string>
     <string name="well_done">Kerja bagus!</string>
@@ -419,6 +420,9 @@
     <string name="puzzle_json">Puzzle (JSON)</string>
     <string name="puzzle_json_description">Puzzle lengkap dengan aturan, judul, dan pembuatnya</string>
     <string name="share_as_json">Bagikan sebagai JSON</string>
+    <string name="puzzle_authors">Pembuat</string>
+    <string name="puzzle_source">Sumber</string>
+    <string name="puzzle_licence">Lisensi</string>
     <string name="puzzle_not_playable_yet">Puzzle ini belum bisa dimainkan</string>
     <string name="puzzle_not_playable_yet_description">Puzzle ini memiliki aturan tambahan atau kisi yang berbeda, yang belum didukung aplikasi. Anda dapat menyimpannya di folder, menyalinnya, dan mengekspornya.</string>
     <string name="unique_identifier_for_valid_sudoku">Pengenal unik untuk Sudoku yang valid</string>

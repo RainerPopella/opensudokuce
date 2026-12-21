@@ -29,6 +29,7 @@
     <string name="solved">Vyřešeno</string>
     <string name="last_played_at">Naposledy hráno %1$s</string>
     <string name="undo">Zpět</string>
+    <string name="redo">Znovu</string>
     <string name="restart">Restartovat</string>
     <string name="congrats">Gratuluji, sudoku je vyřešené!</string>
     <string name="congrats_duration">\nTrvání: %1$s</string>
@@ -438,6 +439,9 @@
     <string name="puzzle_json">Sudoku (JSON)</string>
     <string name="puzzle_json_description">Celé sudoku včetně pravidel, názvu a autora</string>
     <string name="share_as_json">Sdílet jako JSON</string>
+    <string name="puzzle_authors">Autor</string>
+    <string name="puzzle_source">Zdroj</string>
+    <string name="puzzle_licence">Licence</string>
     <string name="puzzle_not_playable_yet">Toto sudoku zatím nelze hrát</string>
     <string name="puzzle_not_playable_yet_description">Má další pravidla nebo jinou mřížku, které aplikace zatím nepodporuje. Můžete si ho ponechat ve složkách, kopírovat a exportovat.</string>
     <string name="unique_identifier_for_valid_sudoku">Jedinečný identifikátor platného sudoku</string>

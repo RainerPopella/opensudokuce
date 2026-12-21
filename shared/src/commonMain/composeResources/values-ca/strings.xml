@@ -18,6 +18,7 @@
     <string name="solved">Resolt</string>
     <string name="last_played_at">Jugat per última vegada %1$s</string>
     <string name="undo">Desfés</string>
+    <string name="redo">Refés</string>
     <string name="restart">Reinicia</string>
     <string name="congrats">Enhorabona, heu resolt el puzle!</string>
     <string name="congrats_duration">\nDurada: %1$s</string>
@@ -432,6 +433,9 @@
     <string name="puzzle_json">Puzle (JSON)</string>
     <string name="puzzle_json_description">El puzle complet amb les regles, el títol i l'autor</string>
     <string name="share_as_json">Comparteix com a JSON</string>
+    <string name="puzzle_authors">Autor</string>
+    <string name="puzzle_source">Font</string>
+    <string name="puzzle_licence">Llicència</string>
     <string name="puzzle_not_playable_yet">Aquest puzle encara no es pot jugar</string>
     <string name="puzzle_not_playable_yet_description">Té regles addicionals o una graella diferent, que l'aplicació encara no admet. El podeu conservar a les carpetes, copiar-lo i exportar-lo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador únic per a un sudoku vàlid</string>

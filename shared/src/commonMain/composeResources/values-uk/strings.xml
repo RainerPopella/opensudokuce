@@ -22,6 +22,7 @@
     <string name="solved">Розв'язано</string>
     <string name="last_played_at">Остання гра: %1$s</string>
     <string name="undo">Скасувати</string>
+    <string name="redo">Повторити</string>
     <string name="restart">Почати пазл заново</string>
     <string name="congrats">Вітаємо, ви розв'язали пазл!</string>
     <string name="congrats_duration">\nТривалість: %1$s</string>
@@ -399,6 +400,9 @@
     <string name="puzzle_json">Пазл (JSON)</string>
     <string name="puzzle_json_description">Увесь пазл із правилами, назвою та автором</string>
     <string name="share_as_json">Поділитися як JSON</string>
+    <string name="puzzle_authors">Автор</string>
+    <string name="puzzle_source">Джерело</string>
+    <string name="puzzle_licence">Ліцензія</string>
     <string name="puzzle_not_playable_yet">У цей пазл поки не можна грати</string>
     <string name="puzzle_not_playable_yet_description">Він має додаткові правила або іншу сітку, які застосунок поки не підтримує. Його можна зберігати в папках, копіювати й експортувати.</string>
     <string name="unique_identifier_for_valid_sudoku">Унікальний ідентифікатор коректного судоку</string>

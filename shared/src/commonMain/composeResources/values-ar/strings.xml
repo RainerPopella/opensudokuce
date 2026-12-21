@@ -29,6 +29,7 @@
     <string name="solved">تم الحل</string>
     <string name="last_played_at">آخر مرة لُعبت %1$s</string>
     <string name="undo">تراجع</string>
+    <string name="redo">إعادة</string>
     <string name="restart">إعادة البدء</string>
     <string name="congrats">تهانينا، لقد قمت بحل اللغز!</string>
     <string name="congrats_duration">\nالمدة: %1$s</string>
@@ -460,6 +461,9 @@
     <string name="puzzle_json">اللغز (JSON)</string>
     <string name="puzzle_json_description">اللغز كاملًا مع قواعده وعنوانه ومؤلفه</string>
     <string name="share_as_json">مشاركة بصيغة JSON</string>
+    <string name="puzzle_authors">المؤلف</string>
+    <string name="puzzle_source">المصدر</string>
+    <string name="puzzle_licence">الترخيص</string>
     <string name="puzzle_not_playable_yet">لا يمكن لعب هذا اللغز بعد</string>
     <string name="puzzle_not_playable_yet_description">يحتوي على قواعد إضافية أو شبكة مختلفة لا يدعمها التطبيق بعد. يمكنك الاحتفاظ به في مجلداتك ونسخه وتصديره.</string>
     <string name="unique_identifier_for_valid_sudoku">معرّف فريد لسودوكو صالح</string>

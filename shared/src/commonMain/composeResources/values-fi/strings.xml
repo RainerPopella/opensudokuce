@@ -31,6 +31,7 @@
     <string name="delete_folder">Poista kansio</string>
     <string name="last_played_at">Viimeksi pelattu %1$s</string>
     <string name="undo">Kumoa</string>
+    <string name="redo">Tee uudelleen</string>
     <string name="congrats">Onnittelut, ratkaisit pulman!</string>
     <string name="congrats_duration">\nKesto: %1$s</string>
     <string name="clear_all_marks_confirm">Haluatko varmasti poistaa kaikki apumerkinnät?</string>
@@ -439,6 +440,9 @@
     <string name="puzzle_json">Pulma (JSON)</string>
     <string name="puzzle_json_description">Koko pulma sääntöineen, otsikoineen ja tekijöineen</string>
     <string name="share_as_json">Jaa JSON-muodossa</string>
+    <string name="puzzle_authors">Tekijä</string>
+    <string name="puzzle_source">Lähde</string>
+    <string name="puzzle_licence">Lisenssi</string>
     <string name="puzzle_not_playable_yet">Tätä pulmaa ei voi vielä pelata</string>
     <string name="puzzle_not_playable_yet_description">Siinä on lisäsääntöjä tai erilainen ruudukko, joita sovellus ei vielä tue. Voit säilyttää sen kansioissasi, kopioida sen ja viedä sen.</string>
     <string name="unique_identifier_for_valid_sudoku">Yksilöllinen tunniste kelvolliselle Sudokulle</string>

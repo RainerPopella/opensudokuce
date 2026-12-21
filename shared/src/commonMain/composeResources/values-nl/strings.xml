@@ -29,6 +29,7 @@
     <string name="solved">Opgelost</string>
     <string name="last_played_at">Laatst gespeeld %1$s</string>
     <string name="undo">Annuleren</string>
+    <string name="redo">Opnieuw</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
     <string name="congrats_duration">\nDuur: %1$s</string>
@@ -439,6 +440,9 @@
     <string name="puzzle_json">Puzzel (JSON)</string>
     <string name="puzzle_json_description">De volledige puzzel met regels, titel en maker</string>
     <string name="share_as_json">Delen als JSON</string>
+    <string name="puzzle_authors">Auteur</string>
+    <string name="puzzle_source">Bron</string>
+    <string name="puzzle_licence">Licentie</string>
     <string name="puzzle_not_playable_yet">Deze puzzel kan nog niet worden gespeeld</string>
     <string name="puzzle_not_playable_yet_description">De puzzel heeft extra regels of een ander raster, wat de app nog niet ondersteunt. Je kunt hem in je mappen bewaren, kopiëren en exporteren.</string>
     <string name="unique_identifier_for_valid_sudoku">Unieke ID voor een geldige Sudoku</string>

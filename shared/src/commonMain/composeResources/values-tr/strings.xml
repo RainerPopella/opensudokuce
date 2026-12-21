@@ -29,6 +29,7 @@
     <string name="solved">Çözüldü</string>
     <string name="last_played_at">Son oynanma: %1$s</string>
     <string name="undo">Geri al</string>
+    <string name="redo">Yinele</string>
     <string name="restart">Tekrar başlat</string>
     <string name="congrats">Tebrikler, bulmacayı çözdünüz!</string>
     <string name="congrats_duration">\nSüre: %1$s</string>
@@ -442,6 +443,9 @@
     <string name="puzzle_json">Bulmaca (JSON)</string>
     <string name="puzzle_json_description">Kuralları, başlığı ve hazırlayanıyla birlikte bulmacanın tamamı</string>
     <string name="share_as_json">JSON olarak paylaş</string>
+    <string name="puzzle_authors">Yazar</string>
+    <string name="puzzle_source">Kaynak</string>
+    <string name="puzzle_licence">Lisans</string>
     <string name="puzzle_not_playable_yet">Bu bulmaca henüz oynanamıyor</string>
     <string name="puzzle_not_playable_yet_description">Uygulamanın henüz desteklemediği ek kuralları veya farklı bir ızgarası var. Klasörlerinizde tutabilir, kopyalayabilir ve dışa aktarabilirsiniz.</string>
     <string name="unique_identifier_for_valid_sudoku">Geçerli Sudoku için benzersiz kimlik</string>

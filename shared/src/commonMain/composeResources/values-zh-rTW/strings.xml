@@ -18,6 +18,7 @@
     <string name="solved">已解決</string>
     <string name="last_played_at">上次遊玩於 %1$s</string>
     <string name="undo">復原</string>
+    <string name="redo">重做</string>
     <string name="congrats_duration">\n經過時間：%1$s</string>
     <string name="well_done">非常好！</string>
     <string name="welcome">歡迎</string>
@@ -425,6 +426,9 @@
     <string name="puzzle_json">謎題（JSON）</string>
     <string name="puzzle_json_description">完整的謎題，包括規則、標題和作者</string>
     <string name="share_as_json">以 JSON 分享</string>
+    <string name="puzzle_authors">作者</string>
+    <string name="puzzle_source">來源</string>
+    <string name="puzzle_licence">授權條款</string>
     <string name="puzzle_not_playable_yet">此謎題目前還無法遊玩</string>
     <string name="puzzle_not_playable_yet_description">它包含應用程式尚未支援的附加規則或不同的盤面。您可以將它保留在資料夾中、複製和匯出。</string>
     <string name="unique_identifier_for_valid_sudoku">有效數獨的唯一識別碼</string>

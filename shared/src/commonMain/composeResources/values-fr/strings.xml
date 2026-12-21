@@ -29,6 +29,7 @@
     <string name="solved">Résolu</string>
     <string name="last_played_at">Dernière partie %1$s</string>
     <string name="undo">Annuler</string>
+    <string name="redo">Rétablir</string>
     <string name="restart">Redémarrer</string>
     <string name="congrats">Félicitations, vous avez résolu la grille !</string>
     <string name="congrats_duration">\nDurée : %1$s</string>
@@ -446,6 +447,9 @@
     <string name="puzzle_json">Grille (JSON)</string>
     <string name="puzzle_json_description">La grille complète avec ses règles, son titre et son auteur</string>
     <string name="share_as_json">Partager en JSON</string>
+    <string name="puzzle_authors">Auteur</string>
+    <string name="puzzle_source">Source</string>
+    <string name="puzzle_licence">Licence</string>
     <string name="puzzle_not_playable_yet">Cette grille n'est pas encore jouable</string>
     <string name="puzzle_not_playable_yet_description">Elle a des règles supplémentaires ou un format différent, que l'application ne prend pas encore en charge. Vous pouvez la garder dans vos dossiers, la copier et l'exporter.</string>
     <string name="unique_identifier_for_valid_sudoku">Identifiant unique d'un sudoku valide</string>

@@ -27,6 +27,7 @@
     <string name="settings">Настройки</string>
     <string name="about">О приложении</string>
     <string name="undo">Вернуть</string>
+    <string name="redo">Повторить</string>
     <string name="restart">Начать заново</string>
     <string name="congrats">Поздравляем, вы завершили пазл!</string>
     <string name="congrats_duration">\nДлительность: %1$s</string>
@@ -447,6 +448,9 @@
     <string name="puzzle_json">Пазл (JSON)</string>
     <string name="puzzle_json_description">Весь пазл с правилами, названием и автором</string>
     <string name="share_as_json">Поделиться как JSON</string>
+    <string name="puzzle_authors">Автор</string>
+    <string name="puzzle_source">Источник</string>
+    <string name="puzzle_licence">Лицензия</string>
     <string name="puzzle_not_playable_yet">В этот пазл пока нельзя играть</string>
     <string name="puzzle_not_playable_yet_description">В нём есть дополнительные правила или другая сетка, которые приложение пока не поддерживает. Его можно хранить в папках, копировать и экспортировать.</string>
     <string name="unique_identifier_for_valid_sudoku">Уникальный идентификатор корректного судоку</string>

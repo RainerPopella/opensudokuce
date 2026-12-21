@@ -91,6 +91,7 @@
     <string name="localization_contributors_label">மொழிபெயர்ப்பாளர்கள்</string>
     <string name="last_played_at">கடைசியாக விளையாடியது %1$s</string>
     <string name="undo">செயல்தவிர்</string>
+    <string name="redo">மீண்டும் செய்</string>
     <string name="restart">மறுதொடக்கம்</string>
     <string name="hint">குறிப்பு</string>
     <string name="help">உதவி</string>
@@ -451,6 +452,9 @@
     <string name="puzzle_json">புதிர் (JSON)</string>
     <string name="puzzle_json_description">விதிகள், தலைப்பு, ஆசிரியர் ஆகியவற்றுடன் முழுப் புதிர்</string>
     <string name="share_as_json">JSON ஆகப் பகிர்</string>
+    <string name="puzzle_authors">ஆசிரியர்</string>
+    <string name="puzzle_source">மூலம்</string>
+    <string name="puzzle_licence">உரிமம்</string>
     <string name="puzzle_not_playable_yet">இந்தப் புதிரை இன்னும் விளையாட முடியாது</string>
     <string name="puzzle_not_playable_yet_description">இதில் கூடுதல் விதிகள் அல்லது வேறு கட்டம் உள்ளது, அதைச் செயலி இன்னும் ஆதரிக்கவில்லை. இதை உங்கள் கோப்புறைகளில் வைத்திருக்கலாம், நகலெடுக்கலாம், ஏற்றுமதி செய்யலாம்.</string>
     <string name="unique_identifier_for_valid_sudoku">செல்லுபடியாகும் சுடோகுவுக்கான தனித்த அடையாளங்காட்டி</string>

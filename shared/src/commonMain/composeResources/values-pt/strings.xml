@@ -29,6 +29,7 @@
     <string name="solved">Concluído</string>
     <string name="last_played_at">Último jogo: %1$s</string>
     <string name="undo">Desfazer</string>
+    <string name="redo">Refazer</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Parabéns, você resolveu o jogo!</string>
     <string name="congrats_duration">\nDuração: %1$s</string>
@@ -437,6 +438,9 @@
     <string name="puzzle_json">Puzzle (JSON)</string>
     <string name="puzzle_json_description">O puzzle completo com as regras, o título e o autor</string>
     <string name="share_as_json">Partilhar como JSON</string>
+    <string name="puzzle_authors">Autor</string>
+    <string name="puzzle_source">Fonte</string>
+    <string name="puzzle_licence">Licença</string>
     <string name="puzzle_not_playable_yet">Ainda não é possível jogar este puzzle</string>
     <string name="puzzle_not_playable_yet_description">Tem regras adicionais ou uma grelha diferente, que a aplicação ainda não suporta. Pode guardá-lo nas suas pastas, copiá-lo e exportá-lo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador único de um Sudoku válido</string>

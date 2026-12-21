@@ -29,6 +29,7 @@
     <string name="solved">Megoldott</string>
     <string name="last_played_at">Utoljára teljesítve: %1$s</string>
     <string name="undo">Visszavonás</string>
+    <string name="redo">Újra</string>
     <string name="restart">Újrakezdés</string>
     <string name="congrats">Gratulálok!</string>
     <string name="congrats_duration">\nTeljes játékidő: %1$s</string>
@@ -434,6 +435,9 @@
     <string name="puzzle_json">Feladvány (JSON)</string>
     <string name="puzzle_json_description">A teljes feladvány a szabályaival, címével és szerzőjével</string>
     <string name="share_as_json">Megosztás JSON-ként</string>
+    <string name="puzzle_authors">Szerző</string>
+    <string name="puzzle_source">Forrás</string>
+    <string name="puzzle_licence">Licenc</string>
     <string name="puzzle_not_playable_yet">Ez a feladvány még nem játszható</string>
     <string name="puzzle_not_playable_yet_description">További szabályai vagy eltérő rácsa van, amit az alkalmazás még nem támogat. Megtarthatod a mappáidban, másolhatod és exportálhatod.</string>
     <string name="unique_identifier_for_valid_sudoku">Érvényes Sudoku egyedi azonosítója</string>

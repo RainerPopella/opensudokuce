@@ -25,6 +25,7 @@
     <string name="solved">Löst</string>
     <string name="last_played_at">Senast spelad %1$s</string>
     <string name="undo">Ångra</string>
+    <string name="redo">Gör om</string>
     <string name="restart">Starta om</string>
     <string name="congrats">Grattis, du har löst pusslet!</string>
     <string name="congrats_duration">\nVaraktighet: %1$s</string>
@@ -43,7 +44,7 @@
     <string name="welcome">Välkommen</string>
     <string name="hint">Tips</string>
     <string name="help">Hjälp</string>
-    <string name="that_is_all">Det är allt</string>
+    <string name="that_is_all">Det var allt</string>
     <string name="first_run_hint">Det finns fler sätt att mata in nummer, för att hjälpa dig komma igång kommer vi visa hjälptexter medans du går igenom alla sätten. Du kan stänga av dessa hjälptexter i spelinställningarna.</string>
     <string name="im_select_on_tap_tutorial">Du är nu i inmatningsläget &lt;i&gt;Markera vid celltryckning&lt;/i&gt;. Knapparna fungerar som ett vanligt tangentbord. Du måste först markera en cell genom att trycka på den och sedan trycka på knappen för att ändra den valda cellen.</string>
     <string name="im_insert_on_tap_tutorial">Du är nu i inmatningsläget &lt;i&gt;Infoga vid celltryckning&lt;/i&gt;. Välj först valfri tangentknapp genom att trycka på den. Tryck sedan bara på cellerna där du vill att den valda tangenten ska tillämpas.</string>
@@ -162,7 +163,7 @@
     <string name="save_logs">Spara felsökningsloggar</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Ruta ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Ruta ➠ %1$s ➠ %2$s ➠ %3$s</string>
-    <string name="homepage_introduction">Mer information (inklusive hur man rapporterar idéer och problem) finns på projektets hemsida:</string>
+    <string name="homepage_introduction">Mer information (inklusive hur man rapporterar idéer och problem) finns på projektets webbplats:</string>
     <string name="dark_theme_colors_title">Mörka temafärger</string>
     <string name="hint_strategy_no_step_found">Nästa steg hittades inte</string>
     <string name="hint_strategy_wrong_value">Felaktigt värde</string>
@@ -441,6 +442,9 @@
     <string name="puzzle_json">Pussel (JSON)</string>
     <string name="puzzle_json_description">Hela pusslet med regler, titel och upphovsperson</string>
     <string name="share_as_json">Dela som JSON</string>
+    <string name="puzzle_authors">Skapare</string>
+    <string name="puzzle_source">Källa</string>
+    <string name="puzzle_licence">Licens</string>
     <string name="puzzle_not_playable_yet">Det här pusslet går inte att spela ännu</string>
     <string name="puzzle_not_playable_yet_description">Det har extra regler eller ett annat rutnät, vilket appen inte stöder ännu. Du kan ha kvar det i dina mappar, kopiera det och exportera det.</string>
     <string name="unique_identifier_for_valid_sudoku">Unik identifierare för giltig Sudoku</string>

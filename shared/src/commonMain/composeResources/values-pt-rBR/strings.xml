@@ -29,6 +29,7 @@
     <string name="solved">Resolvido</string>
     <string name="last_played_at">Último jogo: %1$s</string>
     <string name="undo">Desfazer</string>
+    <string name="redo">Refazer</string>
     <string name="restart">Reiniciar</string>
     <string name="congrats">Parabéns, você resolveu o jogo!</string>
     <string name="congrats_duration">\nDuração: %1$s</string>
@@ -439,6 +440,9 @@
     <string name="puzzle_json">Quebra-cabeça (JSON)</string>
     <string name="puzzle_json_description">O quebra-cabeça completo com regras, título e autor</string>
     <string name="share_as_json">Compartilhar como JSON</string>
+    <string name="puzzle_authors">Autor</string>
+    <string name="puzzle_source">Fonte</string>
+    <string name="puzzle_licence">Licença</string>
     <string name="puzzle_not_playable_yet">Ainda não é possível jogar este quebra-cabeça</string>
     <string name="puzzle_not_playable_yet_description">Ele tem regras adicionais ou uma grade diferente, que o aplicativo ainda não suporta. Você pode mantê-lo em suas pastas, copiá-lo e exportá-lo.</string>
     <string name="unique_identifier_for_valid_sudoku">Identificador único de um Sudoku válido</string>

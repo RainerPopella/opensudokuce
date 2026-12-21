@@ -29,6 +29,7 @@
     <string name="solved">已解决</string>
     <string name="last_played_at">最后解决在 %1$s</string>
     <string name="undo">撤销</string>
+    <string name="redo">重做</string>
     <string name="restart">重新开始</string>
     <string name="congrats">恭喜你，你已经解决了这个难题！</string>
     <string name="congrats_duration">\n用时： %1$s</string>
@@ -435,6 +436,9 @@
     <string name="puzzle_json">谜题（JSON）</string>
     <string name="puzzle_json_description">完整的谜题，包括规则、标题和作者</string>
     <string name="share_as_json">以 JSON 分享</string>
+    <string name="puzzle_authors">作者</string>
+    <string name="puzzle_source">来源</string>
+    <string name="puzzle_licence">许可证</string>
     <string name="puzzle_not_playable_yet">此谜题暂时无法游玩</string>
     <string name="puzzle_not_playable_yet_description">它包含应用尚不支持的附加规则或不同的盘面。您可以将它保留在分类中、复制和导出。</string>
     <string name="unique_identifier_for_valid_sudoku">有效数独的唯一标识符</string>

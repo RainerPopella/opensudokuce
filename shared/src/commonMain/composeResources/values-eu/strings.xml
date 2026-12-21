@@ -29,6 +29,7 @@
     <string name="solved">Ebatzita</string>
     <string name="last_played_at">Azkenengoz %1$s jolastuta</string>
     <string name="undo">Desegin</string>
+    <string name="redo">Berregin</string>
     <string name="restart">Berrasi</string>
     <string name="congrats">Zorionak, sudokua ebatzi duzu!</string>
     <string name="congrats_duration">\nIraupena: %1$s</string>
@@ -429,6 +430,9 @@
     <string name="puzzle_json">Sudokua (JSON)</string>
     <string name="puzzle_json_description">Sudoku osoa, bere arau, izenburu eta egilearekin</string>
     <string name="share_as_json">Partekatu JSON gisa</string>
+    <string name="puzzle_authors">Egilea</string>
+    <string name="puzzle_source">Iturria</string>
+    <string name="puzzle_licence">Lizentzia</string>
     <string name="puzzle_not_playable_yet">Sudoku honetan ezin da oraindik jokatu</string>
     <string name="puzzle_not_playable_yet_description">Arau gehigarriak edo bestelako sareta bat ditu, eta aplikazioak ez ditu oraindik onartzen. Zure karpetetan gorde, kopiatu eta esporta dezakezu.</string>
     <string name="unique_identifier_for_valid_sudoku">Sudoku baliodunaren identifikatzaile bakarra</string>

@@ -9,6 +9,7 @@
     <string name="solved">Λυμένα</string>
     <string name="last_played_at">Τελευταίο παιχνίδι %1$s</string>
     <string name="undo">Αναίρεση</string>
+    <string name="redo">Επανάληψη</string>
     <string name="restart">Επανεκκίνηση</string>
     <string name="congrats">Συγχαρητήρια, λύσατε το παζλ!</string>
     <string name="congrats_duration">\nΔιάρκεια: %1$s</string>
@@ -430,6 +431,9 @@
     <string name="puzzle_json">Παζλ (JSON)</string>
     <string name="puzzle_json_description">Ολόκληρο το παζλ με τους κανόνες, τον τίτλο και τον δημιουργό του</string>
     <string name="share_as_json">Κοινοποίηση ως JSON</string>
+    <string name="puzzle_authors">Δημιουργός</string>
+    <string name="puzzle_source">Πηγή</string>
+    <string name="puzzle_licence">Άδεια χρήσης</string>
     <string name="puzzle_not_playable_yet">Αυτό το παζλ δεν μπορεί να παιχτεί ακόμη</string>
     <string name="puzzle_not_playable_yet_description">Έχει πρόσθετους κανόνες ή διαφορετικό πλέγμα, που η εφαρμογή δεν υποστηρίζει ακόμη. Μπορείτε να το κρατήσετε στους φακέλους σας, να το αντιγράψετε και να το εξαγάγετε.</string>
     <string name="unique_identifier_for_valid_sudoku">Μοναδικό αναγνωριστικό για έγκυρο Sudoku</string>

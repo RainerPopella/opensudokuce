@@ -19,6 +19,7 @@
     <string name="solved">פתורה</string>
     <string name="last_played_at">שוחקה לאחרונה %1$s</string>
     <string name="undo">ביטול פעולה</string>
+    <string name="redo">ביצוע מחדש</string>
     <string name="restart">התחלת החידה מחדש</string>
     <string name="congrats">כל הכבוד, פתרת את החידה!</string>
     <string name="congrats_duration">\nמשך: %1$s</string>
@@ -394,6 +395,9 @@
     <string name="puzzle_json">חידה (JSON)</string>
     <string name="puzzle_json_description">החידה המלאה עם הכללים, הכותרת והיוצר</string>
     <string name="share_as_json">שיתוף כ-JSON</string>
+    <string name="puzzle_authors">מחבר</string>
+    <string name="puzzle_source">מקור</string>
+    <string name="puzzle_licence">רישיון</string>
     <string name="puzzle_not_playable_yet">עדיין אי אפשר לשחק בחידה הזאת</string>
     <string name="puzzle_not_playable_yet_description">יש בה כללים נוספים או לוח שונה, שהיישום עדיין לא תומך בהם. אפשר לשמור אותה בתיקיות, להעתיק אותה ולייצא אותה.</string>
     <string name="unique_identifier_for_valid_sudoku">מזהה ייחודי לסודוקו תקין</string>
