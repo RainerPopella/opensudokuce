@@ -22,10 +22,12 @@ explains how to install it. Links to the app stores will appear there as well.
 Testers are very welcome, and no experience is needed:
 
 * **Android, through Google Play:** join the [testers group](https://groups.google.com/g/opensudokuce-testers) with the
-  Google account you use in Google Play. The test opens after Google's review.
+  Google account you use in Google Play, then open the
+  [test link](https://play.google.com/apps/testing/io.github.opensudokuce) with the same account.
 * **Android, without Google Play:** install the newest APK from the
   [releases page](https://github.com/opensudokuce/opensudoku/releases).
-* **iPhone and iPad:** the TestFlight link will appear on the website after Apple's review.
+* **iPhone and iPad:** install Apple's TestFlight app, then open the
+  [TestFlight link](https://testflight.apple.com/join/B3NWnuGV) on your device.
 
 See the [testing instructions](https://opensudokuce.github.io/#testing) for what to try. Report problems as
 [issues](https://github.com/opensudokuce/opensudoku/issues/new/choose) or write to opensudoku2@gmail.com.
