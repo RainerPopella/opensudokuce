@@ -390,6 +390,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ نقلة إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ نقلات إجبارية ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ خلية مستحيلة ➠ %1$s ليس لها مرشحون صالحون</string>
+    <string name="changes_in_v1_2_0">- يمكن إعادة الحركات التي تم التراجع عنها، في شاشة اللعب وفي محرر الألغاز وبلوحة المفاتيح\n- تعرض تفاصيل اللغز المؤلف والمصدر والترخيص للألغاز المستوردة\n- يمكن مشاركة اللغز بصيغة JSON أثناء اللعب، مع حله الكامل\n- لم يعد "تراجع إلى نقطة الفحص" يتراجع عن اللعبة بأكملها</string>
     <string name="changes_in_v1_1_0">- يمكن إعطاء الألغاز عناوين\n- يمكن مشاركة الألغاز ونسخها بصيغة JSON، واستيراد ألغاز من f-puzzles.com\n- يمكن استيراد ألغاز بقواعد إضافية (killer، ومقاييس الحرارة، والأسهم وغيرها) وبأحجام أخرى والاحتفاظ بها؛ وسيُتاح لعبها لاحقًا\n- النسخ الاحتياطية أسرع وأصغر، ولها نوع ملفات جديد، .opensudokuce، لا يستطيع Open Sudoku الأصلي فتحه</string>
     <string name="changes_in_v1_0_1">- يظهر التطبيق على الشاشة الرئيسية باسم OpenSudokuCE ليسهل تمييزه عن Open Sudoku الأصلي\n- تُرجمت رسائل ماسح الكاميرا إلى جميع اللغات</string>
     <string name="changes_in_v1_0_0">- الإصدار الأول من Open Sudoku: Community Edition، وهو استمرار لـ Open Sudoku 5\n- لأجهزة Android وiPhone وiPad\n- لنقل ألغازك وتقدمك من التطبيق السابق، استخدم "تصدير جميع المجلدات" هناك ثم استورد الملف هنا\n- بلا إعلانات ولا حسابات ولا تتبع</string>

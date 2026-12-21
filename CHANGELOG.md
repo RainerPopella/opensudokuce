@@ -1,3 +1,11 @@
+**1.2.0**
+- Undone moves can be redone: on the play screen, in the puzzle editor and with the keyboard (Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y) \[Bart Uliasz\]
+- Puzzle Details shows the author, source and licence of imported puzzles \[Bart Uliasz\]
+- Puzzles can be shared as JSON from the menu of the play screen \[Bart Uliasz\]
+- The shared JSON of a played puzzle contains its complete solution \[Bart Uliasz\]
+- "Undo to Checkpoint" no longer undoes the whole game when there is only one checkpoint and no moves after it \[Bart Uliasz, Óscar García Amor\]
+- Translations updates \[Andreas Pettersson, Bart Uliasz\]
+
 **1.1.0**
 - Puzzles can have a title, shown in the puzzle list and while playing \[Bart Uliasz\]
 - Puzzles can be shared and copied as JSON, and puzzles from f-puzzles.com can be imported \[Bart Uliasz\]

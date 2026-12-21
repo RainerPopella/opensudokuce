@@ -136,6 +136,7 @@
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="sort_folders_by_name">İsim</string>
     <string name="sort_folders_by_folder_date">Tarih</string>
+    <string name="changes_in_v1_2_0">- Geri alınan hamleler oyun ekranında, düzenleyicide ve klavyeyle yinelenebilir\n- Bulmaca ayrıntıları, içe aktarılan bulmacaların yazarını, kaynağını ve lisansını gösterir\n- Bulmaca oynarken tam çözümüyle birlikte JSON olarak paylaşılabilir\n- "Kontrol noktasına geri dön" artık tüm oyunu geri almıyor</string>
     <string name="changes_in_v1_1_0">- Bulmacaların başlığı olabilir\n- Bulmacalar JSON olarak paylaşılabilir ve kopyalanabilir, f-puzzles.com bulmacaları içe aktarılabilir\n- Ek kurallı (killer, termometre, ok ve daha fazlası) ve farklı boyutlu bulmacalar içe aktarılıp saklanabilir; ileride oynanabilecekler\n- Yedekler daha hızlı ve daha küçük; yeni dosya türleri olan .opensudokuce, orijinal Open Sudoku'da açılamaz</string>
     <string name="changes_in_v1_0_1">- Uygulama, özgün Open Sudoku'dan kolayca ayırt edilsin diye ana ekranda OpenSudokuCE adını taşır\n- Kamera tarayıcısının iletileri tüm dillere çevrildi</string>
     <string name="changes_in_v1_0_0">- Open Sudoku 5'in devamı olan Open Sudoku: Community Edition'ın ilk sürümü\n- Android, iPhone ve iPad için\n- Bulmacalarınızı ve ilerlemenizi önceki uygulamadan taşımak için orada "Tüm klasörleri dışa aktar" seçeneğini kullanın ve dosyayı burada içe aktarın\n- Reklam, hesap ve izleme yok</string>

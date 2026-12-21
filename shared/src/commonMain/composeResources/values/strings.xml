@@ -365,6 +365,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_2_0">- Undone moves can be redone, on the play screen, in the editor and with the keyboard\n- Puzzle Details shows the author, source and licence of imported puzzles\n- A puzzle can be shared as JSON while playing, with its complete solution\n- "Undo to Checkpoint" no longer undoes the whole game</string>
     <string name="changes_in_v1_1_0">- Puzzles can have a title\n- Puzzles can be shared and copied as JSON, and puzzles from f-puzzles.com can be imported\n- Puzzles with additional rules (killer, thermometers, arrows and more) and other sizes can be imported and kept; playing them will come later\n- Backups are faster and smaller, with a new file type, .opensudokuce, which the original Open Sudoku cannot open</string>
     <string name="changes_in_v1_0_1">- The app is called OpenSudokuCE on the home screen, so that it is easy to tell apart from the original Open Sudoku\n- The camera scanner's messages are translated into all languages</string>
     <string name="changes_in_v1_0_0">- First version of Open Sudoku: Community Edition, which continues Open Sudoku 5\n- For Android, iPhone and iPad\n- To bring your puzzles and progress from the earlier app, use "Export all folders" there and import the file here\n- No ads, no accounts and no tracking</string>
