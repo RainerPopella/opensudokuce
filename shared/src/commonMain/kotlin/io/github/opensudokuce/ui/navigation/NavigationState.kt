@@ -41,8 +41,9 @@ class NavigationController(initialScreen: Screen = Screen.Title) {
     val currentScreen: Screen
         get() = backStack.lastOrNull() ?: Screen.Title
 
-    fun navigateTo(screen: Screen) {
-        backStack.add(screen)
+    /** Opens the last of [screens]. Going back from it leads through the others, which are not shown on the way in. */
+    fun navigateTo(vararg screens: Screen) {
+        backStack.addAll(screens)
     }
 
     fun popBackStack(): Boolean {

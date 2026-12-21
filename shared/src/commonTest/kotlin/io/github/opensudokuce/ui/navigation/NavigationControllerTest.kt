@@ -101,6 +101,22 @@ class NavigationControllerTest {
     }
 
     @Test
+    fun testSeveralScreensOpenedAtOnce() {
+        val nav = NavigationController(Screen.Title)
+        nav.navigateTo(Screen.PuzzleList(1L, "Easy"), Screen.Play(10L))
+        nav.currentScreen shouldBe Screen.Play(10L)
+
+        val saved = with(NavigationController.Saver) { SaverScope { true }.save(nav) }
+        val restored = NavigationController.Saver.restore(saved!!)!!
+        restored.backStack.toList() shouldBe listOf(Screen.Title, Screen.PuzzleList(1L, "Easy"), Screen.Play(10L))
+
+        restored.popBackStack() shouldBe true
+        restored.currentScreen shouldBe Screen.PuzzleList(1L, "Easy")
+        restored.popBackStack() shouldBe true
+        restored.currentScreen shouldBe Screen.Title
+    }
+
+    @Test
     fun testSaverRestoration() {
         val original = NavigationController(Screen.Title)
         original.navigateTo(Screen.FolderList)

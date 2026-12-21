@@ -33,7 +33,9 @@ kotlin {
         androidResources {
             enable = true
         }
-        withHostTest {}
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
     }
 
     listOf(
@@ -81,6 +83,9 @@ kotlin {
         getByName("androidHostTest") {
             dependencies {
                 implementation(libs.sqldelight.sqlite.driver)
+                implementation(libs.robolectric)
+                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+                implementation(compose.uiTest)
             }
         }
     }

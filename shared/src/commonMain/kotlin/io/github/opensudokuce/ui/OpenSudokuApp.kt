@@ -391,7 +391,13 @@ fun OpenSudokuApp(
                     resumePuzzleTitle = if (hasResumePuzzle) puzzleTitle(lastPuzzle) else null,
                     onContinueClicked = {
                         val puzzleId = if (lastPuzzleId > 0L) lastPuzzleId else 1L
-                        navController.navigateTo(Screen.Play(puzzleId))
+                        val folder = lastPuzzle?.let { repository?.getFolderInfo(it.folderId) }
+                        if (folder != null) {
+                            // Going back from the game leads to the list with this puzzle.
+                            navController.navigateTo(Screen.PuzzleList(folder.id, folder.name), Screen.Play(puzzleId))
+                        } else {
+                            navController.navigateTo(Screen.Play(puzzleId))
+                        }
                     },
                     onRandomClicked = {
                         val unsolved = settingsRepository?.randomOnlyUnsolved ?: true

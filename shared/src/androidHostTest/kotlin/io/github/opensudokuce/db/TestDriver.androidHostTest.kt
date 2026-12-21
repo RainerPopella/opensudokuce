@@ -17,6 +17,8 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 
 actual fun createTestDriver(): SqlDriver {
+    // DriverManager looks for drivers only once per JVM, but Robolectric tests have their own class loader: register the driver for the current one.
+    Class.forName("org.sqlite.JDBC")
     val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
     OpenSudokuDatabase.Schema.create(driver)
     return driver
