@@ -26,6 +26,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import kotlin.test.Test
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -104,8 +105,34 @@ class PuzzleJsonTest {
     fun aSolutionThatDoesNotFitTheCluesIsIgnored() {
         val fixture = PuzzleFixtures.singleRules.first()
         val solution = fixture.solutionText()!!
-        val json = PuzzleJson.write(SharedPuzzle(null, fixture.definition, "1" + solution.drop(1)))
-        SudokuImportExport.parse(json).single().solution.shouldBeNull()
+        val json = PuzzleJson.write(SharedPuzzle(null, fixture.definition, solution))
+        val firstRow = solution.take(9)
+        json shouldContain "\"$firstRow\""
+        val wrong = json.replace("\"$firstRow\"", "\"1${firstRow.drop(1)}\"")
+        SudokuImportExport.parse(wrong).single().solution.shouldBeNull()
+    }
+
+    @Test
+    fun theSolutionOfAPlayedPuzzleIsWrittenWithTheClues() {
+        val game = SudokuGame(PuzzleFixtures.CLASSIC_GIVENS)
+        game.board.solutionCount shouldBe 1
+        game.solution = game.board.serializeSolution()
+        game.solution!!.take(9) shouldBe "004608912"
+
+        val json = PuzzleSharing.toJson(game)
+        json shouldContain "\"solution\": [\"534678912\""
+        PuzzleJson.read(Json.parseToJsonElement(json).jsonObject).solution shouldBe PuzzleFixtures.classic.solutionText()
+    }
+
+    @Test
+    fun anIncompleteSolutionIsNotWritten() {
+        val solution = PuzzleFixtures.classic.solutionText()!!
+        // The third cell is not a clue, the first one is.
+        val incomplete = listOf("none", "", solution.dropLast(1), solution.replaceRange(2, 3, "0"), "1" + solution.drop(1))
+        for (text in incomplete) withClue(text) {
+            val game = SudokuGame(PuzzleFixtures.CLASSIC_GIVENS).apply { this.solution = text }
+            PuzzleSharing.toJson(game) shouldNotContain "\"solution\""
+        }
     }
 
     @Test

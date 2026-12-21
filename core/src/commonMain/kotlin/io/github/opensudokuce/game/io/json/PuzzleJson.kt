@@ -110,7 +110,7 @@ internal object PuzzleJson {
         }
         if (!board.hasStandardRegions) properties["regions"] = writeRegions(board)
         properties += ruleJson.write(definition.rules, definition.cosmetics).filterKeys { it !in ownProperties || it == RuleJson.NEWER_RULES }
-        puzzle.solution?.takeIf { it.length == board.cellCount }?.let { properties["solution"] = rows(board, it.toList()) }
+        puzzle.solution?.let { completeSolution(definition, it) }?.let { properties["solution"] = rows(board, it.toList()) }
         if (metadata.extras.isNotEmpty()) properties["extras"] = JsonObject(metadata.extras.mapValues { it.value.toJson() })
 
         // One property per line: readable, and not as long as a line for every cell.
@@ -161,6 +161,18 @@ internal object PuzzleJson {
         )
         val solution = json["solution"]?.let { readDigits(it, board) }?.let { solutionText(definition, it) }
         return SharedPuzzle(json.text("title"), definition, solution)
+    }
+
+    /**
+     * The [stored] solution with the givens filled in, or null if it is still incomplete or does not fit them.
+     *
+     * The solution stored with a played puzzle has 0 in the cells of the givens, or is "none" if there is no solution.
+     */
+    private fun completeSolution(definition: PuzzleDefinition, stored: String): String? {
+        if (stored.length != definition.board.cellCount) return null
+        return solutionText(definition, stored.mapIndexed { cell, symbol ->
+            if (symbol == '0') definition.givens[cell] else definition.board.digits.indexOf(symbol) + 1
+        })
     }
 
     /** The solution as text, or null if it is incomplete or does not fit the givens. */
