@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -89,6 +90,10 @@ import opensudoku.shared.generated.resources.add_note
 import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.completed_progress_value
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.definition.PuzzleAttribution
+import opensudoku.shared.generated.resources.puzzle_authors
+import opensudoku.shared.generated.resources.puzzle_source
+import opensudoku.shared.generated.resources.puzzle_licence
 import opensudoku.shared.generated.resources.difficulty_rating_details
 
 @Composable
@@ -144,6 +149,7 @@ fun PuzzleDetailsDialog(
             } else null
         }
     }
+    val attribution = remember(game.id, game.definitionData) { PuzzleAttribution.of(game.definitionData) }
     var suidCopied by remember { mutableStateOf(false) }
 
     LaunchedEffect(suidCopied) {
@@ -187,6 +193,9 @@ fun PuzzleDetailsDialog(
                 if (game.id > 0 && !game.title.isNullOrBlank()) {
                     InfoRow(label = stringResource(Res.string.sort_puzzle_number), value = "${game.id}")
                 }
+                attribution.authors?.let { InfoRow(label = stringResource(Res.string.puzzle_authors), value = it) }
+                attribution.source?.let { InfoRow(label = stringResource(Res.string.puzzle_source), value = it) }
+                attribution.license?.let { InfoRow(label = stringResource(Res.string.puzzle_licence), value = it) }
                 InfoRow(
                     label = stringResource(Res.string.folder),
                     value = if (folderName.isBlank()) stringResource(Res.string.unfiled) else folderName
@@ -321,6 +330,8 @@ private fun InfoRow(
             text = value,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f, fill = false).padding(start = 12.dp),
             color = if (onClick != null) colors.activeModeBackground else colors.keypadButtonContent
         )
     }

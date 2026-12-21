@@ -430,6 +430,9 @@
     <string name="puzzle_json">Puzzle (JSON)</string>
     <string name="puzzle_json_description">The complete puzzle with its rules, title and author</string>
     <string name="share_as_json">Share as JSON</string>
+    <string name="puzzle_authors">Author</string>
+    <string name="puzzle_source">Source</string>
+    <string name="puzzle_licence">Licence</string>
     <string name="puzzle_not_playable_yet">This puzzle can't be played yet</string>
     <string name="puzzle_not_playable_yet_description">It has additional rules or a different grid, which the app doesn't support yet. You can keep it in your folders, copy it and export it.</string>
     <string name="unique_identifier_for_valid_sudoku">Unique identifier for valid Sudoku</string>

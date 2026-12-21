@@ -169,6 +169,7 @@ import opensudoku.shared.generated.resources.resume
 import opensudoku.shared.generated.resources.reveal_more_detail
 import opensudoku.shared.generated.resources.set_checkpoint_2
 import opensudoku.shared.generated.resources.settings
+import opensudoku.shared.generated.resources.share_as_json
 import opensudoku.shared.generated.resources.solve_cell_2
 import opensudoku.shared.generated.resources.solve_entire_board
 import opensudoku.shared.generated.resources.solve_entire_puzzle
@@ -247,6 +248,7 @@ fun OpenSudokuPlayScreen(
     onNavigateBack: () -> Unit = {},
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null,
+    onSharePuzzleJson: ((SudokuGame) -> Unit)? = null,
     onToggleBell: ((Boolean) -> Unit)? = null,
     onInputMethodChanged: ((InputMethodMode) -> Unit)? = null,
     hasSeenLongTapTutorial: Boolean = true,
@@ -685,6 +687,15 @@ fun OpenSudokuPlayScreen(
                                         onClick = {
                                             showOptionsMenu = false
                                             onExportPuzzle(gameState.game)
+                                        }
+                                    )
+                                }
+                                if (onSharePuzzleJson != null) {
+                                    DropdownMenuItem(
+                                        text = { Text("🧩  " + stringResource(Res.string.share_as_json)) },
+                                        onClick = {
+                                            showOptionsMenu = false
+                                            onSharePuzzleJson(gameState.game)
                                         }
                                     )
                                 }

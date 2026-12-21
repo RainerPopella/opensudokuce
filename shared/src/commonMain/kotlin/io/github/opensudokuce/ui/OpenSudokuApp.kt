@@ -688,6 +688,7 @@ fun OpenSudokuApp(
                     onExportPuzzle = { game, folderName ->
                         exportBackup(BackupContent.Puzzle(game.id), backupFileName(folderName, game.id))
                     },
+                    onSharePuzzleJson = { game -> shareService.shareFile(PuzzleSharing.fileName(game), PuzzleSharing.toJson(game)) },
                     isFolderAnnounced = announcedPuzzleId == screen.puzzleId,
                     onFolderAnnounced = { announcedPuzzleId = null },
                     isCustomTheme = themeVariant == (if (isDark) "custom_dark" else "custom_light"),
@@ -1038,6 +1039,7 @@ private fun PlayScreenContainer(
     onSettingsClicked: () -> Unit,
     onSettingsChanged: () -> Unit,
     onExportPuzzle: (game: SudokuGame, folderName: String) -> Unit,
+    onSharePuzzleJson: (SudokuGame) -> Unit,
     isFolderAnnounced: Boolean,
     onFolderAnnounced: () -> Unit,
     isCustomTheme: Boolean,
@@ -1323,6 +1325,7 @@ private fun PlayScreenContainer(
             repository?.updatePuzzle(game)
             onExportPuzzle(game, gameState.folderName.ifEmpty { defaultFolderName })
         },
+        onSharePuzzleJson = onSharePuzzleJson,
         modifier = modifier
     )
 
