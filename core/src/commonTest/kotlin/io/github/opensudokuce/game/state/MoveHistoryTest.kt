@@ -133,13 +133,37 @@ class MoveHistoryTest {
         history.hasCheckpoint.shouldBeTrue()
 
         history.undoToCheckpoint()
-        board.getCell(0, 2).value shouldBe 0
+        board.getCell(0, 2).value shouldBe 4
         history.hasCheckpoint.shouldBeFalse()
 
-        repeat(4) { history.redo() }
+        repeat(3) { history.redo() }
         history.canRedo.shouldBeFalse()
         board.getCell(0, 6).value shouldBe 9
         history.hasCheckpoint.shouldBeTrue()
+    }
+
+    @Test
+    fun `undo to the only checkpoint with no moves after it just removes it`() {
+        enter(0, 2, 4)
+        history.setCheckpoint()
+        enter(0, 3, 6)
+        history.undoToCheckpoint()
+
+        history.undoToCheckpoint()
+        history.hasCheckpoint.shouldBeFalse()
+        board.getCell(0, 2).value shouldBe 4
+
+        history.undo()
+        history.redo()
+        history.hasCheckpoint.shouldBeFalse()
+        history.redo() shouldBe board.getCell(0, 3)
+    }
+
+    @Test
+    fun `checkpoint set before any move can be removed`() {
+        history.setCheckpoint()
+        history.undoToCheckpoint()
+        history.hasCheckpoint.shouldBeFalse()
     }
 
     @Test

@@ -72,9 +72,16 @@ class MoveHistory(private val board: SudokuBoard, data: HistoryData = HistoryDat
         records.add(position++, HistoryCheckpoint)
     }
 
-    /** Undoes at least one action, back to the last checkpoint or to the start if there is none. */
+    /**
+     * Undoes the actions made after the last checkpoint, or all of them if there is none. If no action was made
+     * after it, goes back to the checkpoint before. The only checkpoint is then just removed, and all actions stay.
+     */
     fun undoToCheckpoint() {
-        if (!canUndo) return
+        if (position == 0) return
+        if (records[position - 1] is HistoryCheckpoint && records.indexOf(HistoryCheckpoint) == position - 1) {
+            records.removeAt(--position)
+            return
+        }
         inBatch {
             do {
                 stepBack()
