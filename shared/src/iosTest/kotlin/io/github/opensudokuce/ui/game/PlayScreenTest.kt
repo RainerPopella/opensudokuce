@@ -15,6 +15,7 @@ package io.github.opensudokuce.ui.game
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.getBoundsInRoot
@@ -47,6 +48,7 @@ import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.gui.settings.DoubleMarksMode
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.WindowSizing
+import io.github.opensudokuce.ui.control.SudokuHeader
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import kotlin.math.abs
 import kotlin.test.Test
@@ -226,5 +228,24 @@ class PlayScreenTest {
         val reveal = bounds("Reveal More Detail")
         reveal.left shouldBe close.left
         reveal.right shouldBe apply.right
+    }
+
+    @Test
+    fun `both counters fit in the header of a narrow screen`() = runComposeUiTest {
+        setContent {
+            OpenSudokuTheme {
+                Box(Modifier.requiredSize(360.dp, 330.dp)) {
+                    SudokuHeader(
+                        title = "Puzzle #78", elapsedSeconds = 804, mistakesCount = 12, hintsCount = 34,
+                        onUndoClicked = {}, onRedoClicked = {}, onNavigateBack = {}, actions = { Box(Modifier.size(36.dp)) }
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        val mistakes = onNodeWithText("Mistakes: 12").getBoundsInRoot()
+        val hints = onNodeWithText("Hints: 34").getBoundsInRoot()
+        hints.top shouldBeGreaterThanOrEqualTo mistakes.bottom
+        (hints.right - hints.left) shouldBeGreaterThan 40.dp
     }
 }

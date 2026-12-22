@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -113,22 +114,25 @@ fun SudokuHeader(
                 if (showMistakes) {
                     val count = mistakesCount ?: 0
                     val hints = hintsCount ?: 0
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.mistakes_counter, count),
-                            fontSize = 11.sp,
-                            color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1
-                        )
-                        Text(
-                            text = "•",
-                            fontSize = 11.sp,
-                            color = colors.uiTextSecondary.copy(alpha = 0.7f)
-                        )
+                    // on narrow screens and in longer languages the second counter goes to its own line
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.mistakes_counter, count),
+                                fontSize = 11.sp,
+                                color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = "•",
+                                fontSize = 11.sp,
+                                color = colors.uiTextSecondary.copy(alpha = 0.7f)
+                            )
+                        }
                         Text(
                             text = stringResource(Res.string.hints_counter, hints),
                             fontSize = 11.sp,
