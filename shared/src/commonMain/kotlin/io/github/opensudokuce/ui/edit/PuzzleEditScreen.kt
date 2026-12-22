@@ -11,7 +11,11 @@
 
 package io.github.opensudokuce.ui.edit
 
+import io.github.opensudokuce.ui.game.keypadHeight
+import io.github.opensudokuce.ui.game.keypadWidth
+import io.github.opensudokuce.ui.game.narrowKeypadWidth
 import io.github.opensudokuce.ui.game.resolveLargePortraitLayout
+import io.github.opensudokuce.ui.game.resolveSquareScreenLayout
 import io.github.opensudokuce.ui.game.resolveLargeLandscapeLayout
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.dialog.PuzzleTitleField
@@ -545,7 +549,7 @@ fun PuzzleEditScreen(
                 }
             }
 
-            val keypadSection = @Composable { buttonSize: Dp ->
+            val keypadSection = @Composable { buttonSize: Dp, isNarrow: Boolean ->
                     SudokuKeypad(
                         digitsPlacedCount = digitsCount,
                         digitCountMode = DigitCountMode.OFF,
@@ -553,6 +557,7 @@ fun PuzzleEditScreen(
                         boardVersion = boardVersion,
                         isEditMode = true,
                         buttonHeight = buttonSize,
+                        isNarrow = isNarrow,
                         highlightedDigit = highlightedValue,
                         selectedFont = selectedFont,
                         isHighlightingEnabled = isKeypadHighlighting,
@@ -563,31 +568,50 @@ fun PuzzleEditScreen(
             }
 
             // Sized like the play screen: square keypad buttons, the board takes the rest.
-            if (isLandscape) {
+            val largeLayout = when {
+                !isLargeWindow -> null
+                isLandscape -> resolveLargeLandscapeLayout(screenMaxWidth, screenMaxHeight - 8.dp, 0.dp)
+                else -> resolveLargePortraitLayout(screenMaxWidth, screenMaxHeight - 12.dp, hintGap = null)
+            }
+            val portraitButtonSize = largeLayout?.buttonSize ?: minOf(
+                ((screenMaxWidth - 32.dp) / 5f).coerceAtLeast(36.dp),
+                ((screenMaxHeight - screenMaxWidth - 24.dp) / 3f).coerceAtLeast(36.dp),
+                72.dp
+            )
+            val squareLayout = if (LocalWindowSizing.current.isNearlySquare) {
+                resolveSquareScreenLayout(
+                    width = screenMaxWidth,
+                    height = screenMaxHeight - 8.dp,
+                    showHints = false,
+                    isLargeWindow = isLargeWindow,
+                    ordinaryBoardSize = when {
+                        largeLayout != null -> largeLayout.boardSize
+                        isLandscape -> minOf(screenMaxHeight - 8.dp, screenMaxWidth / 2f - 6.dp)
+                        else -> minOf(screenMaxWidth, screenMaxHeight - keypadHeight(portraitButtonSize) - 12.dp)
+                    }
+                )
+            } else {
+                null
+            }
+            if (isLandscape || squareLayout != null) {
                 val maxButtonHeight = ((screenMaxHeight - 24.dp) / 3f).coerceAtLeast(36.dp)
                 val maxButtonWidth = ((screenMaxWidth / 2f - 16.dp - 32.dp) / 5f).coerceAtLeast(36.dp)
-                val largeLayout = if (isLargeWindow) resolveLargeLandscapeLayout(screenMaxWidth, screenMaxHeight - 8.dp, 0.dp) else null
-                val buttonSize = largeLayout?.buttonSize ?: minOf(maxButtonHeight, maxButtonWidth, 68.dp)
+                val fixedLayout = squareLayout ?: largeLayout
+                val buttonSize = fixedLayout?.buttonSize ?: minOf(maxButtonHeight, maxButtonWidth, 68.dp)
                 Row(
                     modifier = Modifier.fillMaxSize().padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    boardContent((if (largeLayout != null) Modifier.width(largeLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp)).fillMaxHeight())
+                    boardContent((if (fixedLayout != null) Modifier.width(fixedLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp)).fillMaxHeight())
                     Box(
                         modifier = Modifier.weight(1f).fillMaxHeight().padding(start = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(modifier = Modifier.width(buttonSize * 5 + 32.dp)) { keypadSection(buttonSize) }
+                        val sectionWidth = if (squareLayout != null) narrowKeypadWidth(buttonSize) else keypadWidth(buttonSize)
+                        Box(modifier = Modifier.width(sectionWidth)) { keypadSection(buttonSize, squareLayout != null) }
                     }
                 }
             } else {
-                val maxButtonWidth = ((screenMaxWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
-                val maxButtonHeight = ((screenMaxHeight - screenMaxWidth - 24.dp) / 3f).coerceAtLeast(36.dp)
-                val buttonSize = if (isLargeWindow) {
-                    resolveLargePortraitLayout(screenMaxWidth, screenMaxHeight - 12.dp, hintGap = null).buttonSize
-                } else {
-                    minOf(maxButtonWidth, maxButtonHeight, 72.dp)
-                }
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.SpaceBetween,
@@ -595,10 +619,10 @@ fun PuzzleEditScreen(
                 ) {
                     boardContent(Modifier.fillMaxWidth().weight(1f, fill = false).padding(vertical = 4.dp))
                     Box(
-                        modifier = Modifier.width(buttonSize * 5 + 32.dp).padding(bottom = 4.dp),
+                        modifier = Modifier.width(keypadWidth(portraitButtonSize)).padding(bottom = 4.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        keypadSection(buttonSize)
+                        keypadSection(portraitButtonSize, false)
                     }
                 }
             }

@@ -18,7 +18,11 @@ import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 
 /** Size of the square keypad buttons in portrait and where the Hint button goes. */
-internal data class PortraitKeypadLayout(val buttonSize: Dp, val isHintAbove: Boolean)
+internal data class PortraitKeypadLayout(val buttonSize: Dp, val isHintAbove: Boolean) {
+    /** Side of the board, which gets the space left by the header and the keypad. */
+    fun boardSize(screenWidth: Dp, screenHeight: Dp): Dp =
+        minOf(screenWidth, screenHeight - HEADER_AND_SPACING - keypadHeight(buttonSize) - if (isHintAbove) HINT_ROW_HEIGHT else 0.dp)
+}
 
 private val MIN_BUTTON_SIZE = 36.dp
 private val MAX_BUTTON_SIZE = 72.dp

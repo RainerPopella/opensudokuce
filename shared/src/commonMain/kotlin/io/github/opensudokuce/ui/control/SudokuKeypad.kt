@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -156,7 +157,9 @@ fun isKeypadDigitHighlighted(
  * 5x3 Virtual Keypad matching the Android OpenSudoku layout:
  * - Columns 0..2: 3x3 numpad for digits 1–9
  * - Column 3: Mode selectors (Value, Corner Pencil Marks, Center Pencil Marks)
- * - Column 4: Clear/Erase, Cell Color Mode, and Reserved slot for cell coloring
+ * - Column 4: Erase, Cell Coloring, input method switch
+ *
+ * With [isNarrow] it is 3x5: the digits, the mode selectors and the buttons of column 4, each in rows of three.
  */
 @Composable
 fun SudokuKeypad(
@@ -184,6 +187,7 @@ fun SudokuKeypad(
     isHighlightingEnabled: Boolean = true,
     showHighlightFrame: Boolean = isHighlightingEnabled,
     showOnlyInputModeButton: Boolean = false,
+    isNarrow: Boolean = false,
     onDigitClicked: (Int) -> Unit = {},
     onDigitLongClicked: ((Int) -> Unit)? = null,
     onEditModeChanged: (SudokuEditMode) -> Unit = {},
@@ -210,11 +214,13 @@ fun SudokuKeypad(
     val isValueKeysDimmed = (isNonModifiableCell && editMode != SudokuEditMode.COLOR) || isPencilMarksModeOnFilledCell
     val isEraseEnabled = (!isNonModifiableCell || editMode == SudokuEditMode.COLOR) && !isPencilMarksModeOnFilledCell
 
+    val columns = if (isNarrow) 3 else 5
+
     BoxWithConstraints(
         modifier = modifier
     ) {
         val totalKeypadWidth = maxWidth
-        val computedButtonWidth = ((totalKeypadWidth - 12.dp - 20.dp) / 5f).coerceAtLeast(32.dp)
+        val computedButtonWidth = ((totalKeypadWidth - 12.dp - 5.dp * (columns - 1)) / columns).coerceAtLeast(32.dp)
         val effectiveButtonHeight = if (buttonHeight != Dp.Unspecified && buttonHeight > 0.dp) {
             buttonHeight
         } else {
@@ -240,7 +246,7 @@ fun SudokuKeypad(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            repeat(4) { Box(modifier = Modifier.weight(1f)) }
+                            repeat(columns - 1) { Box(modifier = Modifier.weight(1f)) }
                             SwitchInputModeKeypadButton(
                                 inputMethod = inputMethod,
                                 isEnabled = true,
@@ -252,76 +258,24 @@ fun SudokuKeypad(
                     return@Column
                 }
 
-            // Row 0: [ 1 ] [ 2 ] [ 3 ] [ Value Mode ] [ Erase ]
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .onGloballyPositioned { coordinates ->
-                            onDigitGridBoundsChanged?.let { onBoundsChanged ->
-                                val position = coordinates.positionInRoot()
-                                val spacingPx = with(density) { rowSpacing.toPx() }
-                                val digitButtonWidth =
-                                    (coordinates.size.width - spacingPx * 4) / 5f
-                                val digitGridWidth = digitButtonWidth * 3 + spacingPx * 2
-                                val digitGridHeight =
-                                    coordinates.size.height * 3f + spacingPx * 2
-                                onBoundsChanged(
-                                    Rect(
-                                        left = position.x,
-                                        top = position.y,
-                                        right = position.x + digitGridWidth,
-                                        bottom = position.y + digitGridHeight
-                                    )
-                                )
-                            }
-                        },
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
+                val digitButton: @Composable RowScope.(Int) -> Unit = { digit ->
                     DigitKeypadButton(
-                        digit = 1,
+                        digit = digit,
                         selectedFont = selectedFont,
                         digitsPlacedCount = digitsPlacedCount,
                         digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(1, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(1, inputMethod, selectedKeypadDigit, highlightedDigit),
+                        isSelected = isKeypadDigitSelected(digit, inputMethod, selectedCell, editMode, selectedKeypadDigit),
+                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(digit, inputMethod, selectedKeypadDigit, highlightedDigit),
                         isDimmed = isValueKeysDimmed,
                         editMode = editMode,
                         selectedCellColor = selectedCellColor,
                         modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(1) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(1) } }
+                        onClick = { onDigitClicked(digit) },
+                        onLongClick = digitLongClicked?.let { lambda -> { lambda(digit) } }
                     )
-                    DigitKeypadButton(
-                        digit = 2,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(2, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(2, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(2) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(2) } }
-                    )
-                    DigitKeypadButton(
-                        digit = 3,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(3, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(3, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(3) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(3) } }
-                    )
+                }
+                val valueModeButton: @Composable RowScope.() -> Unit = {
                     ModeKeypadButton(
                         icon = SudokuIcons.EnterNumber,
                         contentDescription = stringResource(Res.string.value_mode),
@@ -330,6 +284,29 @@ fun SudokuKeypad(
                         modifier = Modifier.weight(1f),
                         onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
                     )
+                }
+                val primaryMarksButton: @Composable RowScope.() -> Unit = {
+                    ModeKeypadButton(
+                        icon = SudokuIcons.PrimaryMark,
+                        contentDescription = stringResource(Res.string.primary_pencil_marks),
+                        isSelected = editMode == SudokuEditMode.CORNER_NOTE,
+                        isVisible = !isPopupMode,
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.PRIMARY_MARKS, !isPopupMode, onTutorialTargetBoundsChanged),
+                        onClick = { onEditModeChanged(SudokuEditMode.CORNER_NOTE) }
+                    )
+                }
+                val secondaryMarksButton: @Composable RowScope.() -> Unit = {
+                    val isVisible = !isPopupMode && isDoubleMarksEnabled
+                    ModeKeypadButton(
+                        icon = SudokuIcons.SecondaryMark,
+                        contentDescription = stringResource(Res.string.secondary_pencil_marks),
+                        isSelected = editMode == SudokuEditMode.CENTER_NOTE,
+                        isVisible = isVisible,
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.SECONDARY_MARKS, isVisible, onTutorialTargetBoundsChanged),
+                        onClick = { onEditModeChanged(SudokuEditMode.CENTER_NOTE) }
+                    )
+                }
+                val eraseButton: @Composable RowScope.() -> Unit = {
                     ActionKeypadButton(
                         icon = SudokuIcons.Eraser,
                         contentDescription = stringResource(Res.string.erase),
@@ -341,143 +318,74 @@ fun SudokuKeypad(
                         onLongClick = onEraseLongClicked
                     )
                 }
-
-                // Row 1: [ 4 ] [ 5 ] [ 6 ] [ Corner Pencil Marks ] [ Background Color ]
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    DigitKeypadButton(
-                        digit = 4,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(4, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(4, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(4) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(4) } }
-                    )
-                    DigitKeypadButton(
-                        digit = 5,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(5, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(5, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(5) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(5) } }
-                    )
-                    DigitKeypadButton(
-                        digit = 6,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(6, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(6, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(6) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(6) } }
-                    )
-                    ModeKeypadButton(
-                        icon = SudokuIcons.PrimaryMark,
-                        contentDescription = stringResource(Res.string.primary_pencil_marks),
-                        isSelected = editMode == SudokuEditMode.CORNER_NOTE,
-                        isVisible = !isPopupMode,
-                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.PRIMARY_MARKS, !isPopupMode, onTutorialTargetBoundsChanged),
-                        onClick = {
-                            onEditModeChanged(SudokuEditMode.CORNER_NOTE)
-                        }
-                    )
+                val colorButton: @Composable RowScope.() -> Unit = {
+                    val isVisible = !isPopupMode && isColoringEnabled
                     ColorModeKeypadButton(
                         isSelected = editMode == SudokuEditMode.COLOR,
-                        isVisible = !isPopupMode && isColoringEnabled,
-                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.COLOR, !isPopupMode && isColoringEnabled, onTutorialTargetBoundsChanged),
-                        onClick = {
-                            onEditModeChanged(SudokuEditMode.COLOR)
-                        }
+                        isVisible = isVisible,
+                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.COLOR, isVisible, onTutorialTargetBoundsChanged),
+                        onClick = { onEditModeChanged(SudokuEditMode.COLOR) }
                     )
                 }
-
-                // Row 2: [ 7 ] [ 8 ] [ 9 ] [ Secondary Pencil Marks ] [ Reserved for Cell Coloring ]
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    DigitKeypadButton(
-                        digit = 7,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(7, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(7, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(7) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(7) } }
-                    )
-                    DigitKeypadButton(
-                        digit = 8,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(8, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(8, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(8) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(8) } }
-                    )
-                    DigitKeypadButton(
-                        digit = 9,
-                        selectedFont = selectedFont,
-                        digitsPlacedCount = digitsPlacedCount,
-                        digitCountMode = digitCountMode,
-                        highlightCompletedValues = highlightCompletedValues,
-                        isSelected = isKeypadDigitSelected(9, inputMethod, selectedCell, editMode, selectedKeypadDigit),
-                        isBorderHighlighted = showHighlightFrame && isKeypadDigitBorderHighlighted(9, inputMethod, selectedKeypadDigit, highlightedDigit),
-                        isDimmed = isValueKeysDimmed,
-                        editMode = editMode,
-                        selectedCellColor = selectedCellColor,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onDigitClicked(9) },
-                        onLongClick = digitLongClicked?.let { lambda -> { lambda(9) } }
-                    )
-                    ModeKeypadButton(
-                        icon = SudokuIcons.SecondaryMark,
-                        contentDescription = stringResource(Res.string.secondary_pencil_marks),
-                        isSelected = editMode == SudokuEditMode.CENTER_NOTE,
-                        isVisible = !isPopupMode && isDoubleMarksEnabled,
-                        modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.SECONDARY_MARKS, !isPopupMode && isDoubleMarksEnabled, onTutorialTargetBoundsChanged),
-                        onClick = {
-                            onEditModeChanged(SudokuEditMode.CENTER_NOTE)
-                        }
-                    )
+                val inputMethodButton: @Composable RowScope.() -> Unit = {
                     SwitchInputModeKeypadButton(
                         inputMethod = inputMethod,
                         isEnabled = canCycleInputMode,
                         modifier = Modifier.weight(1f).reportTutorialBounds(TutorialTarget.INPUT_METHOD_SWITCH, true, onTutorialTargetBoundsChanged),
                         onClick = onCycleInputMethod
                     )
+                }
+                // Three digits per row, with the other buttons beside them or, in a narrow keypad, in two rows below.
+                val buttonsBeside = listOf(
+                    listOf(valueModeButton, eraseButton),
+                    listOf(primaryMarksButton, colorButton),
+                    listOf(secondaryMarksButton, inputMethodButton)
+                )
+                val buttonsBelow = listOf(
+                    listOf(valueModeButton, primaryMarksButton, secondaryMarksButton),
+                    listOf(eraseButton, colorButton, inputMethodButton)
+                )
+
+                repeat(3) { row ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(
+                                if (row == 0) {
+                                    Modifier.onGloballyPositioned { coordinates ->
+                                        onDigitGridBoundsChanged?.let { onBoundsChanged ->
+                                            val position = coordinates.positionInRoot()
+                                            val spacingPx = with(density) { rowSpacing.toPx() }
+                                            val digitButtonWidth = (coordinates.size.width - spacingPx * (columns - 1)) / columns
+                                            onBoundsChanged(
+                                                Rect(
+                                                    left = position.x,
+                                                    top = position.y,
+                                                    right = position.x + digitButtonWidth * 3 + spacingPx * 2,
+                                                    bottom = position.y + coordinates.size.height * 3f + spacingPx * 2
+                                                )
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    Modifier
+                                }
+                            ),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        repeat(3) { column -> digitButton(row * 3 + column + 1) }
+                        if (!isNarrow) buttonsBeside[row].forEach { it() }
+                    }
+                }
+                if (isNarrow) {
+                    buttonsBelow.forEach { buttons ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            buttons.forEach { it() }
+                        }
+                    }
                 }
             }
         }

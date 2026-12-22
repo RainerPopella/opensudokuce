@@ -46,4 +46,12 @@ class WindowSizingTest {
             (sizing.width - sizing.listSidePadding() * 2).value shouldBe (READABLE_WIDTH.value plusOrMinus 0.01f)
         }
     }
+
+    @Test
+    fun nearlySquareWindows() {
+        resolveWindowSizing(360.dp, 360.dp).isNearlySquare shouldBe true
+        resolveWindowSizing(673.dp, 841.dp).isNearlySquare shouldBe true
+        resolveWindowSizing(1376.dp, 1032.dp).isNearlySquare shouldBe false
+        resolveWindowSizing(360.dp, 640.dp).isNearlySquare shouldBe false
+    }
 }

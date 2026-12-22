@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.dp
 internal data class LargeBoardLayout(val boardSize: Dp, val buttonSize: Dp)
 
 /** Limits of the button size as a part of the board. The board gives up some space, so that the buttons are bigger than its cells. */
-private const val MIN_BUTTON_TO_BOARD = 1f / 8f
-private const val MAX_BUTTON_TO_BOARD = 1f / 7f
+internal const val MIN_BUTTON_TO_BOARD = 1f / 8f
+internal const val MAX_BUTTON_TO_BOARD = 1f / 7f
 
 /** Width of a keypad with buttons of the given size: five columns with their gaps and side padding. */
 internal fun keypadWidth(buttonSize: Dp): Dp = buttonSize * 5 + 32.dp

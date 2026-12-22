@@ -734,24 +734,19 @@ fun OpenSudokuPlayScreen(
                 }
             }
 
-            val keypadSection = @Composable { buttonHeight: Dp, showHintAbove: Boolean ->
+            val keypadSection = @Composable { buttonHeight: Dp, showHintAbove: Boolean, isNarrow: Boolean ->
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     if (showHints && showHintAbove) {
-                        val hintButtonHeight = when {
-                            buttonHeight < 45.dp -> 32.dp
-                            buttonHeight >= 60.dp -> 44.dp
-                            else -> 38.dp
-                        }
                         SudokuControls(
                             modifier = Modifier.onGloballyPositioned { tutorialTargetBounds[TutorialTarget.HINT] = it.boundsInRoot() },
-                            buttonHeight = hintButtonHeight,
+                            buttonHeight = hintButtonHeight(buttonHeight),
                             onHintClicked = onHintClicked
                         )
 
-                        Spacer(modifier = Modifier.height(if (buttonHeight < 45.dp) 2.dp else 4.dp))
+                        Spacer(modifier = Modifier.height(hintKeypadGap(buttonHeight)))
                     }
 
                     SudokuKeypad(
@@ -785,6 +780,7 @@ fun OpenSudokuPlayScreen(
                             if (!gameState.isPaused) {
                                 if (isHapticFeedbackEnabled) {
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
+                        isNarrow = isNarrow,
                                 }
                                 gameState.onKeypadDigitClicked(digit)
                             }
@@ -844,21 +840,43 @@ fun OpenSudokuPlayScreen(
                 }
             }
 
-            if (isLandscape) {
-                val availableLandscapeHeight = screenMaxHeight - 50.dp
+            val isLargeWindow = LocalWindowSizing.current.isLarge
+            val availableLandscapeHeight = screenMaxHeight - 50.dp
+            val largeLandscapeLayout = if (isLandscape && isLargeWindow) {
+                resolveLargeLandscapeLayout(screenMaxWidth, availableLandscapeHeight - 8.dp, if (showHints) 52.dp else 0.dp)
+            } else {
+                null
+            }
+            val portraitHintGap = 5.dp
+            val portraitLayout = resolvePortraitKeypadLayout(
+                screenMaxWidth, screenMaxHeight, screenMaxWidth - (8 + screenBorderSize).dp * 2, showHints, portraitHintGap, isLargeWindow
+            )
+            val squareLayout = if (LocalWindowSizing.current.isNearlySquare) {
+                resolveSquareScreenLayout(
+                    width = screenMaxWidth,
+                    height = availableLandscapeHeight - 8.dp,
+                    showHints = showHints,
+                    isLargeWindow = isLargeWindow,
+                    ordinaryBoardSize = when {
+                        largeLandscapeLayout != null -> largeLandscapeLayout.boardSize
+                        isLandscape -> minOf(availableLandscapeHeight - 8.dp, screenMaxWidth / 2f - 6.dp)
+                        else -> portraitLayout.boardSize(screenMaxWidth, screenMaxHeight)
+                    }
+                )
+            } else {
+                null
+            }
+
+            if (isLandscape || squareLayout != null) {
                 val landscapeHintReserve = if (showHints) 44.dp else 0.dp
                 val maxLandscapeButtonHeight = ((availableLandscapeHeight - landscapeHintReserve - 14.dp) / 3f).coerceAtLeast(36.dp)
                 val availableLandscapeRightPaneWidth = (screenMaxWidth / 2f) - 16.dp
                 val maxLandscapeButtonWidth = ((availableLandscapeRightPaneWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
                 val theoreticalPortraitButtonSize = ((screenMaxHeight - (8 + screenBorderSize).dp * 2 - 32.dp) / 5f).coerceIn(40.dp, 72.dp)
-                val largeLayout = if (LocalWindowSizing.current.isLarge) {
-                    resolveLargeLandscapeLayout(screenMaxWidth, availableLandscapeHeight - 8.dp, if (showHints) 52.dp else 0.dp)
-                } else {
-                    null
-                }
-                val landscapeButtonSize = largeLayout?.buttonSize
+                val fixedLayout = squareLayout ?: largeLandscapeLayout
+                val landscapeButtonSize = fixedLayout?.buttonSize
                     ?: minOf(theoreticalPortraitButtonSize, maxLandscapeButtonHeight, maxLandscapeButtonWidth, 68.dp).coerceAtLeast(36.dp)
-                val landscapeKeypadWidth = landscapeButtonSize * 5 + 32.dp
+                val landscapeKeypadWidth = if (squareLayout != null) narrowKeypadWidth(landscapeButtonSize) else keypadWidth(landscapeButtonSize)
 
                 Column(
                     modifier = Modifier.fillMaxSize(),
@@ -886,7 +904,7 @@ fun OpenSudokuPlayScreen(
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             highlightWrongValues = highlightWrongValues,
                             highlightTouchedCell = highlightTouchedCell,
-                            modifier = (if (largeLayout != null) Modifier.width(largeLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp))
+                            modifier = (if (fixedLayout != null) Modifier.width(fixedLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp))
                                 .fillMaxHeight()
                         )
 
@@ -902,17 +920,12 @@ fun OpenSudokuPlayScreen(
                                     .width(landscapeKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (!isViewingSolved) keypadSection(landscapeButtonSize, true)
+                                if (!isViewingSolved) keypadSection(landscapeButtonSize, true, squareLayout != null)
                             }
                         }
                     }
                 }
             } else {
-                val availablePortraitWidth = screenMaxWidth - (8 + screenBorderSize).dp * 2
-                val portraitHintGap = 5.dp
-                val portraitLayout = resolvePortraitKeypadLayout(
-                    screenMaxWidth, screenMaxHeight, availablePortraitWidth, showHints, portraitHintGap, LocalWindowSizing.current.isLarge
-                )
                 val portraitButtonSize = portraitLayout.buttonSize
                 val portraitKeypadWidth = portraitButtonSize * 5 + 32.dp
                 // Matches the keypad grid: three rows with 5.dp gaps inside 2.dp vertical padding.
@@ -964,7 +977,7 @@ fun OpenSudokuPlayScreen(
                                 modifier = Modifier.width(portraitKeypadWidth),
                                 contentAlignment = Alignment.Center
                             ) {
-                                keypadSection(portraitButtonSize, portraitLayout.isHintAbove)
+                                keypadSection(portraitButtonSize, portraitLayout.isHintAbove, false)
                             }
                         }
                     }

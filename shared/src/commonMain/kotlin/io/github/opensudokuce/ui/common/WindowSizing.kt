@@ -26,14 +26,22 @@ import androidx.compose.ui.unit.dp
 
 /**
  * How the UI adapts to the window. All sizes in the app are multiplied by [scale], so [width] is already divided by it.
- * Windows that are not large (phones) have the scale 1.
+ * Windows that are not large (phones) have the scale 1. [isNearlySquare] windows have little space below or beside the board.
  */
-internal data class WindowSizing(val width: Dp = 0.dp, val isLarge: Boolean = false, val scale: Float = 1f)
+internal data class WindowSizing(
+    val width: Dp = 0.dp,
+    val isLarge: Boolean = false,
+    val scale: Float = 1f,
+    val isNearlySquare: Boolean = false
+)
 
 /** Shorter side from which a window counts as large, and the one at which [MAX_SCALE] is reached. */
 private val LARGE_WINDOW_SIDE = 600.dp
 private val FULL_SCALE_SIDE = 1000.dp
 private const val MAX_SCALE = 1.25f
+
+/** Longest side of a nearly square window, as a part of the shorter one. A 4:3 tablet is above it. */
+private const val MAX_SQUARE_RATIO = 1.25f
 
 /** Widest column of cards and text that is still comfortable to read. */
 internal val READABLE_WIDTH = 600.dp
@@ -44,7 +52,12 @@ internal fun resolveWindowSizing(windowWidth: Dp, windowHeight: Dp): WindowSizin
     val shorterSide = minOf(windowWidth, windowHeight)
     val progress = ((shorterSide - LARGE_WINDOW_SIDE) / (FULL_SCALE_SIDE - LARGE_WINDOW_SIDE)).coerceIn(0f, 1f)
     val scale = 1f + (MAX_SCALE - 1f) * progress
-    return WindowSizing(width = windowWidth / scale, isLarge = shorterSide >= LARGE_WINDOW_SIDE, scale = scale)
+    return WindowSizing(
+        width = windowWidth / scale,
+        isLarge = shorterSide >= LARGE_WINDOW_SIDE,
+        scale = scale,
+        isNearlySquare = maxOf(windowWidth, windowHeight) <= shorterSide * MAX_SQUARE_RATIO
+    )
 }
 
 /** Space on each side of a scrolled list, which keeps its items in a centered column in large windows. */
