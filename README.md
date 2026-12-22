@@ -7,7 +7,8 @@ functionalities and improvements for the already existing ones.
 The Community Edition is an independent continuation of the original Open Sudoku project, based on its
 source code and published under the same license, the [GNU GPLv3](LICENSE).
 
-It's designed to be controlled both by finger and keyboard.
+It plays on phones, tablets and Android TV, and it's designed to be controlled by finger, keyboard
+and TV remote control.
 It's preloaded with 90 puzzles in 3 difficulty levels.
 More puzzles can be downloaded from the web, and it also allows you to enter your own puzzles.
 
@@ -26,6 +27,9 @@ Testers are very welcome, and no experience is needed:
   [test link](https://play.google.com/apps/testing/io.github.opensudokuce) with the same account.
 * **Android, without Google Play:** install the newest APK from the
   [releases page](https://github.com/opensudokuce/opensudoku/releases).
+* **Android TV:** the app works with a remote control since version 1.3.0. Join the Google Play test as above with the
+  account you use on the TV, then look for the app in Google Play there. Google checks the TV version separately, so it
+  can appear a little later than on phones.
 * **iPhone and iPad:** install Apple's TestFlight app, then open the
   [TestFlight link](https://testflight.apple.com/join/B3NWnuGV) on your device.
 
