@@ -18,22 +18,21 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.listContentPadding
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -229,7 +228,7 @@ fun FolderListScreen(
                         DropdownMenu(
                             expanded = showOptionsMenu,
                             onDismissRequest = { showOptionsMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
+                            maxHeight = 280.dp
                         ) {
                             if (onAboutClicked != null) {
                                 DropdownMenuItem(
@@ -327,7 +326,7 @@ fun FolderListScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues),
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = listContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(sortedFolders, key = { it.id }) { folder ->
@@ -620,7 +619,7 @@ private fun FolderCard(
                     DropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false },
-                        modifier = Modifier.heightIn(max = 280.dp)
+                        maxHeight = 280.dp
                     ) {
                         DropdownMenuItem(
                             text = { Text(stringResource(Res.string.rename_folder)) },

@@ -20,13 +20,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
@@ -344,7 +343,8 @@ fun ImportPuzzlesDialog(
                         DropdownMenu(
                             expanded = showFolderDropdown,
                             onDismissRequest = { showFolderDropdown = false },
-                            modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 280.dp)
+                            modifier = Modifier.fillMaxWidth(0.75f),
+                            maxHeight = 280.dp
                         ) {
                             if (hasFolderNames) {
                                 DropdownMenuItem(
@@ -494,7 +494,8 @@ fun ImportPuzzlesDialog(
                             DropdownMenu(
                                 expanded = showFolderDropdown,
                                 onDismissRequest = { showFolderDropdown = false },
-                                modifier = Modifier.fillMaxWidth(0.75f).heightIn(max = 280.dp)
+                                modifier = Modifier.fillMaxWidth(0.75f),
+                                maxHeight = 280.dp
                             ) {
                                 if (hasFolderNames) {
                                     DropdownMenuItem(

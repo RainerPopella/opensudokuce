@@ -25,6 +25,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.luminance
 
+import io.github.opensudokuce.ui.common.ProvideWindowSizing
 import io.github.opensudokuce.platform.SystemBarsAppearance
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
@@ -126,7 +127,7 @@ fun OpenSudokuTheme(
         MaterialTheme(
             colorScheme = materialColors,
             typography = proportionalTypography,
-            content = content
+            content = { ProvideWindowSizing(content) }
         )
     }
 }

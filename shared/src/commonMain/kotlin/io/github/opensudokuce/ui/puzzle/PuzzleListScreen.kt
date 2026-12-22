@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.ui.common.LocalWindowSizing
+import io.github.opensudokuce.ui.common.READABLE_WIDTH
+import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.puzzleNumber
 import io.github.opensudokuce.ui.common.puzzleTitle
 import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
@@ -33,27 +36,26 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -466,7 +468,7 @@ fun PuzzleListScreen(
             if (!isLoading || folderInfo != null) {
                 // Horizontal Filter Chips Row
                 Row(
-                    modifier = Modifier
+                    modifier = (if (LocalWindowSizing.current.isLarge) Modifier.align(Alignment.CenterHorizontally).widthIn(max = READABLE_WIDTH + 32.dp) else Modifier)
                         .fillMaxWidth()
                         .horizontalScroll(filterScrollState)
                         .padding(horizontal = 16.dp, vertical = 6.dp),
@@ -604,7 +606,7 @@ fun PuzzleListScreen(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = listContentPadding(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(filteredAndSortedPuzzles, key = { it.id }) { game ->
@@ -1071,7 +1073,7 @@ private fun PuzzleRow(
                         DropdownMenu(
                             expanded = showMenu,
                             onDismissRequest = { showMenu = false },
-                            modifier = Modifier.heightIn(max = 460.dp)
+                            maxHeight = 460.dp
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(Res.string.i_puzzle_details)) },

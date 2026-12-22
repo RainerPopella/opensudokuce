@@ -32,14 +32,20 @@ private val HINT_ROW_HEIGHT = 52.dp
 /**
  * On a screen tall enough for the board, full-width keypad and a Hint row, the Hint button goes above the keypad.
  * Otherwise it takes a sixth column to the left of the keypad, [hintGap] apart, which makes all buttons narrower.
+ * In a large window it is always there, and the sizes come from [resolveLargePortraitLayout].
  */
 internal fun resolvePortraitKeypadLayout(
     screenWidth: Dp,
     screenHeight: Dp,
     availableWidth: Dp,
     showHints: Boolean,
-    hintGap: Dp
+    hintGap: Dp,
+    isLargeWindow: Boolean = false
 ): PortraitKeypadLayout {
+    if (isLargeWindow) {
+        val layout = resolveLargePortraitLayout(screenWidth, screenHeight - HEADER_AND_SPACING, hintGap.takeIf { showHints })
+        return PortraitKeypadLayout(layout.buttonSize, isHintAbove = false)
+    }
     // The board is a square as wide as the screen.
     val keypadHeight = screenHeight - screenWidth - HEADER_AND_SPACING - KEYPAD_VERTICAL_GAPS
     val fullWidthButtonSize = minOf((availableWidth - KEYPAD_HORIZONTAL_GAPS) / 5f, MAX_BUTTON_SIZE)

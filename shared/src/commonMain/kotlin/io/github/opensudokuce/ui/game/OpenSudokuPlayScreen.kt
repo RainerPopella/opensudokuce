@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui.game
 
+import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.puzzleTitle
 import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
 import opensudoku.shared.generated.resources.title_updated
@@ -44,10 +45,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
@@ -520,9 +521,7 @@ fun OpenSudokuPlayScreen(
                             DropdownMenu(
                                 expanded = showOptionsMenu,
                                 onDismissRequest = { showOptionsMenu = false },
-                                modifier = Modifier.heightIn(
-                                    max = (screenMaxHeight - 24.dp).coerceAtLeast(200.dp)
-                                )
+                                maxHeight = (screenMaxHeight - 24.dp).coerceAtLeast(200.dp)
                             ) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(Res.string.i_puzzle_details)) },
@@ -852,7 +851,13 @@ fun OpenSudokuPlayScreen(
                 val availableLandscapeRightPaneWidth = (screenMaxWidth / 2f) - 16.dp
                 val maxLandscapeButtonWidth = ((availableLandscapeRightPaneWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
                 val theoreticalPortraitButtonSize = ((screenMaxHeight - (8 + screenBorderSize).dp * 2 - 32.dp) / 5f).coerceIn(40.dp, 72.dp)
-                val landscapeButtonSize = minOf(theoreticalPortraitButtonSize, maxLandscapeButtonHeight, maxLandscapeButtonWidth, 68.dp).coerceAtLeast(36.dp)
+                val largeLayout = if (LocalWindowSizing.current.isLarge) {
+                    resolveLargeLandscapeLayout(screenMaxWidth, availableLandscapeHeight - 8.dp, if (showHints) 52.dp else 0.dp)
+                } else {
+                    null
+                }
+                val landscapeButtonSize = largeLayout?.buttonSize
+                    ?: minOf(theoreticalPortraitButtonSize, maxLandscapeButtonHeight, maxLandscapeButtonWidth, 68.dp).coerceAtLeast(36.dp)
                 val landscapeKeypadWidth = landscapeButtonSize * 5 + 32.dp
 
                 Column(
@@ -881,10 +886,8 @@ fun OpenSudokuPlayScreen(
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             highlightWrongValues = highlightWrongValues,
                             highlightTouchedCell = highlightTouchedCell,
-                            modifier = Modifier
-                                .weight(1f)
+                            modifier = (if (largeLayout != null) Modifier.width(largeLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp))
                                 .fillMaxHeight()
-                                .padding(end = 6.dp)
                         )
 
                         Box(
@@ -907,7 +910,9 @@ fun OpenSudokuPlayScreen(
             } else {
                 val availablePortraitWidth = screenMaxWidth - (8 + screenBorderSize).dp * 2
                 val portraitHintGap = 5.dp
-                val portraitLayout = resolvePortraitKeypadLayout(screenMaxWidth, screenMaxHeight, availablePortraitWidth, showHints, portraitHintGap)
+                val portraitLayout = resolvePortraitKeypadLayout(
+                    screenMaxWidth, screenMaxHeight, availablePortraitWidth, showHints, portraitHintGap, LocalWindowSizing.current.isLarge
+                )
                 val portraitButtonSize = portraitLayout.buttonSize
                 val portraitKeypadWidth = portraitButtonSize * 5 + 32.dp
                 // Matches the keypad grid: three rows with 5.dp gaps inside 2.dp vertical padding.

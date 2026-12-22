@@ -35,8 +35,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.listSidePadding
+import io.github.opensudokuce.ui.common.LocalWindowSizing
+import io.github.opensudokuce.ui.common.AlertDialog
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -359,7 +361,11 @@ fun CustomThemeScreen(
                                 .padding(vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            val boardSize = minOf(screenMaxWidth - 32.dp, 280.dp)
+                            val boardSize = if (LocalWindowSizing.current.isLarge) {
+                                minOf(screenMaxWidth - 32.dp, screenMaxHeight * 0.45f)
+                            } else {
+                                minOf(screenMaxWidth - 32.dp, 280.dp)
+                            }
                             SudokuBoardCanvas(
                                 board = previewBoard,
                                 boardVersion = themeUpdateVersion,
@@ -391,7 +397,11 @@ fun CustomThemeScreen(
                         // Bottom: Scrollable Categories
                         LazyColumn(
                             modifier = Modifier.weight(1f).fillMaxWidth(),
-                            contentPadding = PaddingValues(bottom = 24.dp),
+                            contentPadding = PaddingValues(
+                                start = LocalWindowSizing.current.listSidePadding() - 16.dp,
+                                end = LocalWindowSizing.current.listSidePadding() - 16.dp,
+                                bottom = 24.dp
+                            ),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             renderColorCategoryItems(

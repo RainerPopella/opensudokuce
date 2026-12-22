@@ -39,6 +39,13 @@ class PortraitKeypadLayoutTest {
     }
 
     @Test
+    fun largeWindowsHaveBiggerButtonsWithTheHintBeside() {
+        val large = resolvePortraitKeypadLayout(810.dp, 1060.dp, 794.dp, showHints = true, hintGap = 5.dp, isLargeWindow = true)
+        large.isHintAbove shouldBe false
+        large.buttonSize.value shouldBeGreaterThan 72f
+    }
+
+    @Test
     fun noHintRowWhenHintsAreOff() {
         layout(392.dp, 820.dp, showHints = false).isHintAbove shouldBe false
     }

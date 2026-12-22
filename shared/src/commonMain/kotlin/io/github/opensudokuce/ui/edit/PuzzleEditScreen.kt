@@ -11,6 +11,9 @@
 
 package io.github.opensudokuce.ui.edit
 
+import io.github.opensudokuce.ui.game.resolveLargePortraitLayout
+import io.github.opensudokuce.ui.game.resolveLargeLandscapeLayout
+import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.dialog.PuzzleTitleField
 import io.github.opensudokuce.game.io.SudokuImportExport
 import opensudoku.shared.generated.resources.puzzle_not_playable_yet
@@ -27,16 +30,15 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -455,7 +457,7 @@ fun PuzzleEditScreen(
                         DropdownMenu(
                             expanded = showOptionsMenu,
                             onDismissRequest = { showOptionsMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
+                            maxHeight = 280.dp
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
@@ -522,6 +524,7 @@ fun PuzzleEditScreen(
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
             val isLandscape = screenMaxWidth > screenMaxHeight
+            val isLargeWindow = LocalWindowSizing.current.isLarge
             val currentSelectedCell = if (selectedRow in 0..8 && selectedCol in 0..8) game.board.getCell(selectedRow, selectedCol) else null
 
             val boardContent = @Composable { boardModifier: Modifier ->
@@ -563,12 +566,13 @@ fun PuzzleEditScreen(
             if (isLandscape) {
                 val maxButtonHeight = ((screenMaxHeight - 24.dp) / 3f).coerceAtLeast(36.dp)
                 val maxButtonWidth = ((screenMaxWidth / 2f - 16.dp - 32.dp) / 5f).coerceAtLeast(36.dp)
-                val buttonSize = minOf(maxButtonHeight, maxButtonWidth, 68.dp)
+                val largeLayout = if (isLargeWindow) resolveLargeLandscapeLayout(screenMaxWidth, screenMaxHeight - 8.dp, 0.dp) else null
+                val buttonSize = largeLayout?.buttonSize ?: minOf(maxButtonHeight, maxButtonWidth, 68.dp)
                 Row(
                     modifier = Modifier.fillMaxSize().padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    boardContent(Modifier.weight(1f).fillMaxHeight().padding(end = 6.dp))
+                    boardContent((if (largeLayout != null) Modifier.width(largeLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp)).fillMaxHeight())
                     Box(
                         modifier = Modifier.weight(1f).fillMaxHeight().padding(start = 6.dp),
                         contentAlignment = Alignment.Center
@@ -579,7 +583,11 @@ fun PuzzleEditScreen(
             } else {
                 val maxButtonWidth = ((screenMaxWidth - 32.dp) / 5f).coerceAtLeast(36.dp)
                 val maxButtonHeight = ((screenMaxHeight - screenMaxWidth - 24.dp) / 3f).coerceAtLeast(36.dp)
-                val buttonSize = minOf(maxButtonWidth, maxButtonHeight, 72.dp)
+                val buttonSize = if (isLargeWindow) {
+                    resolveLargePortraitLayout(screenMaxWidth, screenMaxHeight - 12.dp, hintGap = null).buttonSize
+                } else {
+                    minOf(maxButtonWidth, maxButtonHeight, 72.dp)
+                }
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.SpaceBetween,
@@ -631,7 +639,7 @@ fun PuzzleEditScreen(
                         DropdownMenu(
                             expanded = showFolderMenu,
                             onDismissRequest = { showFolderMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
+                            maxHeight = 280.dp
                         ) {
                             for (folder in availableFolders) {
                                 DropdownMenuItem(

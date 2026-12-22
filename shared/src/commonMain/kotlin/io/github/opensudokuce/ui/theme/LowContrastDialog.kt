@@ -13,7 +13,7 @@
 
 package io.github.opensudokuce.ui.theme
 
-import androidx.compose.material3.AlertDialog
+import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable

@@ -41,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.LocalWindowSizing
+import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.OpenSudokuVersion
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
@@ -99,7 +101,7 @@ fun AboutScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .padding(horizontal = maxOf(20.dp, LocalWindowSizing.current.listSidePadding()), vertical = 16.dp)
         )
     }
 }

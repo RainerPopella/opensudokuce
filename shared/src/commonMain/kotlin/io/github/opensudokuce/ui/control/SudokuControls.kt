@@ -112,11 +112,11 @@ fun SudokuVerticalHintButton(
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(text = "💡", fontSize = if (width >= 42.dp) 20.sp else 16.sp)
+            Text(text = "💡", fontSize = if (width >= 42.dp) 20.sp * keypadContentScale(width) else 16.sp)
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(Res.string.hint),
-                fontSize = if (width >= 50.dp) 14.sp else 12.sp,
+                fontSize = if (width >= 50.dp) 14.sp * keypadContentScale(width) else 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.keypadButtonContent,
                 maxLines = 1,

@@ -27,14 +27,15 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
+import androidx.compose.ui.unit.Dp
+import io.github.opensudokuce.ui.common.LocalWindowSizing
+import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -139,7 +140,7 @@ fun TitleScreen(
                         DropdownMenu(
                             expanded = showOptionsMenu,
                             onDismissRequest = { showOptionsMenu = false },
-                            modifier = Modifier.heightIn(max = 280.dp)
+                            maxHeight = 280.dp
                         ) {
                             DropdownMenuItem(
                                 text = { Text("ℹ️  " + stringResource(Res.string.about)) },
@@ -183,6 +184,11 @@ fun TitleScreen(
         ) {
             val isLandscape = maxWidth > maxHeight
             val isCompact = isLandscape && maxHeight < 480.dp
+            val logoSize = when {
+                isCompact -> 115.dp
+                LocalWindowSizing.current.isLarge -> 220.dp
+                else -> 165.dp
+            }
 
             LaunchedEffect(isLandscape) {
                 showOptionsMenu = false
@@ -212,7 +218,7 @@ fun TitleScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            TitleBrandSection(isCompact = isCompact)
+                            TitleBrandSection(isCompact = isCompact, logoSize = logoSize)
                         }
                     }
 
@@ -256,7 +262,7 @@ fun TitleScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    TitleBrandSection(isCompact = false)
+                    TitleBrandSection(isCompact = false, logoSize = logoSize)
 
                     Spacer(modifier = Modifier.height(36.dp))
 
@@ -270,7 +276,8 @@ fun TitleScreen(
                         onWhatsNewClicked = onWhatsNewClicked,
                         onAboutClicked = onAboutClicked,
                         onChallengeClicked = onChallengeClicked,
-                        isCompact = false
+                        isCompact = false,
+                        modifier = if (LocalWindowSizing.current.isLarge) Modifier.widthIn(max = 460.dp) else Modifier
                     )
                 }
             }
@@ -281,6 +288,7 @@ fun TitleScreen(
 @Composable
 private fun TitleBrandSection(
     isCompact: Boolean,
+    logoSize: Dp,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -293,7 +301,7 @@ private fun TitleBrandSection(
         Image(
             painter = painterResource(Res.drawable.main_banner),
             contentDescription = null,
-            modifier = Modifier.size(if (isCompact) 115.dp else 165.dp)
+            modifier = Modifier.size(logoSize)
         )
 
         Spacer(modifier = Modifier.height(if (isCompact) 8.dp else 16.dp))

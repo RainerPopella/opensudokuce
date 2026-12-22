@@ -82,6 +82,12 @@ import opensudoku.shared.generated.resources.cell_coloring_mode
 
 private val LocalKeypadButtonHeight = compositionLocalOf { 58.dp }
 
+/** Largest button at which digits and icons have their ordinary size. In bigger buttons (large windows) they grow with the button. */
+private val ORDINARY_BUTTON_SIZE_LIMIT = 72.dp
+
+/** How much the content of a keypad button of the given size is enlarged. */
+internal fun keypadContentScale(buttonSize: Dp): Float = maxOf(1f, buttonSize / ORDINARY_BUTTON_SIZE_LIMIT)
+
 /**
  * Determines whether a keypad digit should be green-selected (filled background).
  * - In [InputMethodMode.CONTROL_PANEL] ("Select on cell tap"):
@@ -506,6 +512,7 @@ private fun DigitKeypadButton(
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
+    val contentScale = keypadContentScale(buttonHeight)
     val isColorMode = editMode == SudokuEditMode.COLOR
     val placed = digitsPlacedCount[digit] ?: 0
     val isCompleted = highlightCompletedValues && placed >= 9 && !isColorMode
@@ -571,7 +578,7 @@ private fun DigitKeypadButton(
             val digitFontSize = when {
                 buttonHeight < 45.dp -> 19.sp
                 buttonHeight < 58.dp -> 23.sp
-                else -> 27.sp
+                else -> 27.sp * contentScale
             }
             Text(
                 text = io.github.opensudokuce.ui.board.formatSudokuDigit(digit, selectedFont),
@@ -584,8 +591,8 @@ private fun DigitKeypadButton(
                 if (isColorSelected) {
                     Text(
                         text = "●",
-                        fontSize = if (buttonHeight < 45.dp) 7.sp else 9.sp,
-                        lineHeight = if (buttonHeight < 45.dp) 8.sp else 10.sp,
+                        fontSize = if (buttonHeight < 45.dp) 7.sp else 9.sp * contentScale,
+                        lineHeight = if (buttonHeight < 45.dp) 8.sp else 10.sp * contentScale,
                         fontWeight = FontWeight.Bold,
                         color = contentColor
                     )
@@ -593,8 +600,8 @@ private fun DigitKeypadButton(
             } else if (digitCountMode != DigitCountMode.OFF && placed > 0) {
                 Text(
                     text = if (isCompleted) "✓" else "${digitCountMode.countFor(placed)}",
-                    fontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp,
-                    lineHeight = if (buttonHeight < 45.dp) 11.sp else 13.sp,
+                    fontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp * contentScale,
+                    lineHeight = if (buttonHeight < 45.dp) 11.sp else 13.sp * contentScale,
                     fontWeight = FontWeight.Medium,
                     color = if (isCompleted) contentColor.copy(alpha = 0.7f) else contentColor
                 )
@@ -645,7 +652,7 @@ private fun ModeKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp else 24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp * keypadContentScale(buttonHeight) else 24.dp)
         )
     }
 }
@@ -686,7 +693,7 @@ private fun ColorModeKeypadButton(
             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
             contentDescription = stringResource(Res.string.cell_coloring_mode),
             tint = Color.Unspecified,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp else 24.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp * keypadContentScale(buttonHeight) else 24.dp)
         )
     }
 }
@@ -744,7 +751,7 @@ private fun ActionKeypadButton(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = iconTint,
-            modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else if (buttonHeight >= 60.dp) 26.dp else 22.dp)
+            modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else if (buttonHeight >= 60.dp) 26.dp * keypadContentScale(buttonHeight) else 22.dp)
         )
     }
 }
