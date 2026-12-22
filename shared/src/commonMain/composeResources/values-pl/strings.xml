@@ -306,7 +306,7 @@
     <string name="hint_strategy_level_intermediate">Średni</string>
     <string name="hint_strategy_level_advanced">Zaawansowany</string>
     <string name="hint_strategy_level_master">Mistrzowski</string>
-    <string name="reset">Domyślne</string>
+    <string name="reset">Zresetuj</string>
     <string name="hint_apply_nextstep">Zastosuj</string>
     <string name="playing_random_puzzle_toast">Uruchomiono łamigłówkę z katalogu %1$s. Użyj opcji 'Informacje o łamigłówce' aby uzyskać więcej szczegółów.</string>
     <string name="whats_new">Co nowego</string>

@@ -16,17 +16,19 @@ package io.github.opensudokuce.ui.dialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,8 +52,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
@@ -69,6 +75,7 @@ import opensudoku.shared.generated.resources.new
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.original
 import opensudoku.shared.generated.resources.presets
+import opensudoku.shared.generated.resources.reset
 import opensudoku.shared.generated.resources.hue_value
 import opensudoku.shared.generated.resources.lightness_percent
 import opensudoku.shared.generated.resources.opacity_percent
@@ -78,6 +85,11 @@ import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.tv.remoteTextField
 import io.github.opensudokuce.ui.tv.remoteVerticalExit
+
+internal const val ORIGINAL_COLOR_TAG = "originalColor"
+internal const val NEW_COLOR_TAG = "newColor"
+internal const val SLIDER_BAR_TAG = "sliderBar"
+internal const val SLIDER_HANDLE_TAG = "sliderHandle"
 
 private val PRESET_COLORS = listOf(
     Color(0xFF000000), // Black
@@ -110,10 +122,11 @@ fun ColorPickerDialog(
     val sudokuColors = LocalSudokuColors.current
 
     val initialHsl = remember(initialColor) { initialColor.toHsl() }
+    val initialAlpha = if (allowAlpha) initialColor.alpha else 1f
     var hue by remember { mutableFloatStateOf(initialHsl.hue) }
     var saturation by remember { mutableFloatStateOf(initialHsl.saturation) }
     var lightness by remember { mutableFloatStateOf(initialHsl.lightness) }
-    var alpha by remember { mutableFloatStateOf(if (allowAlpha) initialColor.alpha else 1f) }
+    var alpha by remember { mutableFloatStateOf(initialAlpha) }
 
     val currentColor = remember(hue, saturation, lightness, alpha) {
         hslToColor(hue, saturation, lightness, alpha)
@@ -153,35 +166,16 @@ fun ColorPickerDialog(
                     .border(1.dp, sudokuColors.gridLine, RoundedCornerShape(8.dp)),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Previous
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .background(initialColor),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.original),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colorOnBackground(initialColor)
-                    )
-                }
-
-                // New
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .background(currentColor),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.new),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colorOnBackground(currentColor)
-                    )
-                }
+                ComparedColor(
+                    label = stringResource(Res.string.original),
+                    color = initialColor,
+                    modifier = Modifier.weight(1f).testTag(ORIGINAL_COLOR_TAG)
+                )
+                ComparedColor(
+                    label = stringResource(Res.string.new),
+                    color = currentColor,
+                    modifier = Modifier.weight(1f).testTag(NEW_COLOR_TAG)
+                )
             }
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -232,11 +226,9 @@ fun ColorPickerDialog(
                 },
                 valueRange = 0f..360f,
                 modifier = Modifier.remoteInitialFocus(),
-                trackBrush = Brush.horizontalGradient(
-                    listOf(
-                        Color.Red, Color.Yellow, Color.Green,
-                        Color.Cyan, Color.Blue, Color.Magenta, Color.Red
-                    )
+                trackColors = listOf(
+                    Color.Red, Color.Yellow, Color.Green,
+                    Color.Cyan, Color.Blue, Color.Magenta, Color.Red
                 )
             )
 
@@ -250,11 +242,9 @@ fun ColorPickerDialog(
                     isHexError = false
                 },
                 valueRange = 0f..1f,
-                trackBrush = Brush.horizontalGradient(
-                    listOf(
-                        hslToColor(hue, 0f, lightness),
-                        hslToColor(hue, 1f, lightness)
-                    )
+                trackColors = listOf(
+                    hslToColor(hue, 0f, lightness),
+                    hslToColor(hue, 1f, lightness)
                 )
             )
 
@@ -268,12 +258,10 @@ fun ColorPickerDialog(
                     isHexError = false
                 },
                 valueRange = 0f..1f,
-                trackBrush = Brush.horizontalGradient(
-                    listOf(
-                        Color.Black,
-                        hslToColor(hue, saturation, 0.5f),
-                        Color.White
-                    )
+                trackColors = listOf(
+                    Color.Black,
+                    hslToColor(hue, saturation, 0.5f),
+                    Color.White
                 )
             )
 
@@ -288,11 +276,9 @@ fun ColorPickerDialog(
                         isHexError = false
                     },
                     valueRange = 0f..1f,
-                    trackBrush = Brush.horizontalGradient(
-                        listOf(
-                            currentColor.copy(alpha = 0f),
-                            currentColor.copy(alpha = 1f)
-                        )
+                    trackColors = listOf(
+                        currentColor.copy(alpha = 0f),
+                        currentColor.copy(alpha = 1f)
                     )
                 )
             }
@@ -343,46 +329,86 @@ fun ColorPickerDialog(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // Action Buttons
-            Row(
+            // Action buttons: Reset at the start, the others at the end, or below it if a long translation needs the room.
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                TextButton(onClick = onDismiss) {
+                TextButton(
+                    onClick = {
+                        hue = initialHsl.hue
+                        saturation = initialHsl.saturation
+                        lightness = initialHsl.lightness
+                        alpha = initialAlpha
+                        hexText = hslToColor(hue, saturation, lightness, alpha).toHex(allowAlpha)
+                        isHexError = false
+                    }
+                ) {
                     Text(
-                        text = stringResource(Res.string.cancel),
+                        text = stringResource(Res.string.reset),
                         color = sudokuColors.activeModeBackground,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                TextButton(
-                    onClick = {
-                        onColorSelected(currentColor)
-                        onDismiss()
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = onDismiss) {
+                        Text(
+                            text = stringResource(Res.string.cancel),
+                            color = sudokuColors.activeModeBackground,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
-                ) {
-                    Text(
-                        text = stringResource(Res.string.ok),
-                        color = sudokuColors.activeModeBackground,
-                        fontWeight = FontWeight.Bold
-                    )
+                    TextButton(
+                        onClick = {
+                            onColorSelected(currentColor)
+                            onDismiss()
+                        }
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.ok),
+                            color = sudokuColors.activeModeBackground,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
     }
 }
 
+/** One half of the bar that compares the original color with the new one. */
+@Composable
+private fun ComparedColor(label: String, color: Color, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .background(color),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            // A translucent color is seen mixed with the dialog background.
+            color = colorOnBackground(color.compositeOver(LocalSudokuColors.current.surface))
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ColorSlider(
     label: String,
     value: Float,
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
-    trackBrush: Brush,
+    trackColors: List<Color>,
     modifier: Modifier = Modifier
 ) {
     val sudokuColors = LocalSudokuColors.current
+    val interactionSource = remember { MutableInteractionSource() }
+    // The slider is mirrored in right-to-left languages, a gradient is not.
+    val isMirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Text(
@@ -391,25 +417,41 @@ private fun ColorSlider(
             fontWeight = FontWeight.Medium,
             color = sudokuColors.uiText
         )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(18.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(trackBrush)
-        )
         Slider(
             value = value,
             onValueChange = onValueChange,
             valueRange = valueRange,
-            colors = SliderDefaults.colors(
-                thumbColor = sudokuColors.activeModeBackground,
-                activeTrackColor = Color.Transparent,
-                inactiveTrackColor = Color.Transparent
-            ),
+            interactionSource = interactionSource,
+            thumb = {
+                Box(modifier = Modifier.fillMaxHeight(), contentAlignment = Alignment.Center) {
+                    // The gap in the bar keeps the handle visible on a similar color.
+                    Box(
+                        modifier = Modifier
+                            .size(width = 8.dp, height = 28.dp)
+                            .background(sudokuColors.surface)
+                            .testTag(SLIDER_HANDLE_TAG),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        SliderDefaults.Thumb(
+                            interactionSource = interactionSource,
+                            colors = SliderDefaults.colors(thumbColor = sudokuColors.activeModeBackground)
+                        )
+                    }
+                }
+            },
+            track = {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(18.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(Brush.horizontalGradient(if (isMirrored) trackColors.reversed() else trackColors))
+                        .testTag(SLIDER_BAR_TAG)
+                )
+            },
             modifier = modifier
                 .fillMaxWidth()
-                .height(28.dp)
+                .height(40.dp)
                 .remoteVerticalExit()
         )
     }
