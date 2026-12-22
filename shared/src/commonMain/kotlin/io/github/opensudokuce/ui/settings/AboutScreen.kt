@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.OpenSudokuVersion
@@ -105,6 +106,7 @@ fun AboutScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .remoteInitialFocus()
+                .verticalScrollIndicator(scrollState, colors.uiTextSecondary, isInside = true)
                 .remoteScroll(scrollState)
                 .verticalScroll(scrollState)
                 .padding(horizontal = maxOf(20.dp, LocalWindowSizing.current.listSidePadding()), vertical = 16.dp)

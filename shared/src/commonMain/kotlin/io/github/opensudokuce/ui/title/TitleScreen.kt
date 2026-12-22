@@ -34,6 +34,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.util.lerp
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -79,6 +87,21 @@ import opensudoku.shared.generated.resources.whats_new
 import opensudoku.shared.generated.resources.xmas_challenge
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+
+internal const val TITLE_LOGO_TAG = "titleLogo"
+
+private const val MIN_LOGO_SCALE = 0.7f
+private const val MIN_TITLE_SCALE = 0.85f
+private val LOGO_GAP = 16.dp
+private val MIN_LOGO_GAP = 8.dp
+private val BUTTON_GAP = 36.dp
+private val MIN_BUTTON_GAP = 16.dp
+
+/** Height of the space below the top bar from which the buttons have their full size in portrait. All of them with the smallest logo fit in it. */
+private val FULL_BUTTONS_HEIGHT = 580.dp
+
+/** How much higher each row of compact buttons may get when there is space left. */
+private val MAX_EXTRA_ROW_HEIGHT = 12.dp
 
 @Composable
 fun TitleScreen(
@@ -189,6 +212,8 @@ fun TitleScreen(
         ) {
             val isLandscape = maxWidth > maxHeight
             val isCompact = isLandscape && maxHeight < 480.dp
+            // Larger system fonts make the buttons higher, so they need more space.
+            val hasCompactButtons = maxHeight < FULL_BUTTONS_HEIGHT * LocalDensity.current.fontScale.coerceAtLeast(1f)
             val logoSize = when {
                 isCompact -> 115.dp
                 LocalWindowSizing.current.isLarge -> 220.dp
@@ -219,7 +244,7 @@ fun TitleScreen(
                                 .fillMaxHeight()
                                 .widthIn(max = 360.dp)
                                 .fillMaxWidth()
-                                .verticalScroll(rememberScrollState()),
+                                .scrollWithBar(),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
@@ -239,7 +264,7 @@ fun TitleScreen(
                                 .fillMaxHeight()
                                 .widthIn(max = 440.dp)
                                 .fillMaxWidth()
-                                .verticalScroll(rememberScrollState()),
+                                .scrollWithBar(),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
@@ -260,32 +285,29 @@ fun TitleScreen(
                     }
                 }
             } else {
-                Column(
+                PortraitTitleLayout(
+                    logoSize = logoSize,
+                    hasCompactButtons = hasCompactButtons,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
-                        .verticalScroll(rememberScrollState()),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    TitleBrandSection(isCompact = false, logoSize = logoSize)
-
-                    Spacer(modifier = Modifier.height(36.dp))
-
-                    TitleActionButtonsSection(
-                        hasResumePuzzle = hasResumePuzzle,
-                        resumePuzzleTitle = resumePuzzleTitle,
-                        onContinueClicked = onContinueClicked,
-                        onRandomClicked = onRandomClicked,
-                        onRandomFilterClicked = onRandomFilterClicked,
-                        onFoldersClicked = onFoldersClicked,
-                        onWhatsNewClicked = onWhatsNewClicked,
-                        onAboutClicked = onAboutClicked,
-                        onChallengeClicked = onChallengeClicked,
-                        isCompact = false,
-                        modifier = if (LocalWindowSizing.current.isLarge) Modifier.widthIn(max = 460.dp) else Modifier
-                    )
-                }
+                        .scrollWithBar(),
+                    buttons = {
+                        TitleActionButtonsSection(
+                            hasResumePuzzle = hasResumePuzzle,
+                            resumePuzzleTitle = resumePuzzleTitle,
+                            onContinueClicked = onContinueClicked,
+                            onRandomClicked = onRandomClicked,
+                            onRandomFilterClicked = onRandomFilterClicked,
+                            onFoldersClicked = onFoldersClicked,
+                            onWhatsNewClicked = onWhatsNewClicked,
+                            onAboutClicked = onAboutClicked,
+                            onChallengeClicked = onChallengeClicked,
+                            isCompact = hasCompactButtons,
+                            modifier = if (LocalWindowSizing.current.isLarge) Modifier.widthIn(max = 460.dp) else Modifier
+                        )
+                    }
+                )
             }
         }
     }
@@ -297,21 +319,32 @@ private fun TitleBrandSection(
     logoSize: Dp,
     modifier: Modifier = Modifier
 ) {
-    val colors = LocalSudokuColors.current
-
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Brand Logo / Hero Image
-        Image(
-            painter = painterResource(Res.drawable.main_banner),
-            contentDescription = null,
-            modifier = Modifier.size(logoSize)
-        )
+        TitleLogo(modifier = Modifier.size(logoSize))
 
         Spacer(modifier = Modifier.height(if (isCompact) 8.dp else 16.dp))
 
+        TitleTexts(isCompact = isCompact)
+    }
+}
+
+@Composable
+private fun TitleLogo(modifier: Modifier = Modifier) {
+    Image(
+        painter = painterResource(Res.drawable.main_banner),
+        contentDescription = null,
+        modifier = modifier.testTag(TITLE_LOGO_TAG)
+    )
+}
+
+@Composable
+private fun TitleTexts(isCompact: Boolean) {
+    val colors = LocalSudokuColors.current
+
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = stringResource(Res.string.app_name),
             fontSize = if (isCompact) 24.sp else 30.sp,
@@ -336,6 +369,86 @@ private fun TitleBrandSection(
     }
 }
 
+/**
+ * The logo with the titles above the [buttons]. When they do not fit in the height of the window, the logo, titles and gaps get smaller,
+ * but only as far as needed and down to [MIN_LOGO_SCALE] and [MIN_TITLE_SCALE]; below that the screen has to be scrolled.
+ * With [hasCompactButtons] they always have the smallest size, and the space left makes the buttons higher.
+ * It reads the height of the window from the minimum height, which the scroll modifier passes on.
+ */
+@Composable
+private fun PortraitTitleLayout(
+    logoSize: Dp,
+    hasCompactButtons: Boolean,
+    modifier: Modifier = Modifier,
+    buttons: @Composable () -> Unit
+) {
+    Layout(
+        contents = listOf({ TitleLogo() }, { TitleTexts(isCompact = false) }, buttons),
+        modifier = modifier
+    ) { (logoMeasurables, titleMeasurables, buttonMeasurables), constraints ->
+        val content = constraints.copy(minWidth = 0, minHeight = 0)
+        val titles = titleMeasurables.single().measure(content)
+
+        fun brandHeight(logo: Float, titleScale: Float, logoGap: Dp, buttonGap: Dp) =
+            logoSize.toPx() * logo + titles.height * titleScale + (logoGap + buttonGap).toPx()
+
+        val fullHeight = brandHeight(1f, 1f, LOGO_GAP, BUTTON_GAP)
+        val smallHeight = brandHeight(MIN_LOGO_SCALE, MIN_TITLE_SCALE, MIN_LOGO_GAP, MIN_BUTTON_GAP)
+        val buttonSpace = if (hasCompactButtons) (constraints.minHeight - smallHeight).toInt().coerceAtLeast(0) else 0
+        val buttonArea = buttonMeasurables.single().measure(content.copy(minHeight = buttonSpace))
+        val space = constraints.minHeight - buttonArea.height
+        // 1 for the full size, 0 for the smallest one
+        val fraction = if (hasCompactButtons) 0f else ((space - smallHeight) / (fullHeight - smallHeight)).coerceIn(0f, 1f)
+
+        val logoSide = (logoSize.toPx() * lerp(MIN_LOGO_SCALE, 1f, fraction)).toInt()
+        val logo = logoMeasurables.single().measure(Constraints.fixed(logoSide, logoSide))
+        val titleScale = lerp(MIN_TITLE_SCALE, 1f, fraction)
+        val titlesTop = logoSide + lerp(MIN_LOGO_GAP, LOGO_GAP, fraction).roundToPx()
+        val buttonsTop = titlesTop + (titles.height * titleScale).toInt() + lerp(MIN_BUTTON_GAP, BUTTON_GAP, fraction).roundToPx()
+        val contentHeight = buttonsTop + buttonArea.height
+
+        val width = constraints.maxWidth
+        val height = maxOf(contentHeight, constraints.minHeight)
+        layout(width, height) {
+            val top = (height - contentHeight) / 2
+            logo.place((width - logo.width) / 2, top)
+            titles.placeWithLayer((width - titles.width) / 2, top + titlesTop) {
+                transformOrigin = TransformOrigin(0.5f, 0f)
+                scaleX = titleScale
+                scaleY = titleScale
+            }
+            buttonArea.place((width - buttonArea.width) / 2, top + buttonsTop)
+        }
+    }
+}
+
+@Composable
+private fun Modifier.scrollWithBar(): Modifier {
+    val state = rememberScrollState()
+    return verticalScrollIndicator(state, LocalSudokuColors.current.uiTextSecondary).verticalScroll(state)
+}
+
+/** A column whose rows all get higher by the same amount, up to [maxExtraHeight], to fill the minimum height. */
+@Composable
+private fun StretchedColumn(spacing: Dp, maxExtraHeight: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val gap = spacing.roundToPx()
+        val gaps = gap * (measurables.size - 1).coerceAtLeast(0)
+        val heights = measurables.map { it.maxIntrinsicHeight(width) }
+        val extra = ((constraints.minHeight - heights.sum() - gaps) / measurables.size.coerceAtLeast(1)).coerceIn(0, maxExtraHeight.roundToPx())
+        val rows = measurables.mapIndexed { index, row -> row.measure(Constraints.fixed(width, heights[index] + extra)) }
+        // Larger minimum height than the rows can fill is left to the parent.
+        layout(width, rows.sumOf { it.height } + gaps) {
+            var y = 0
+            rows.forEach { row ->
+                row.placeRelative(0, y)
+                y += row.height + gap
+            }
+        }
+    }
+}
+
 @Composable
 private fun TitleActionButtonsSection(
     hasResumePuzzle: Boolean,
@@ -354,9 +467,10 @@ private fun TitleActionButtonsSection(
     val buttonSpacing = if (isCompact) 8.dp else 14.dp
     val randomRow = rememberRemoteRow()
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(buttonSpacing)
+    StretchedColumn(
+        spacing = buttonSpacing,
+        maxExtraHeight = if (isCompact) MAX_EXTRA_ROW_HEIGHT else 0.dp,
+        modifier = modifier.fillMaxWidth()
     ) {
         if (hasResumePuzzle) {
             TitleActionButton(
@@ -415,6 +529,7 @@ private fun TitleActionButtonsSection(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .fillMaxHeight()
                     .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
                     .background(colors.keypadButtonBackground)
                     .clickable { onWhatsNewClicked() }
@@ -438,6 +553,7 @@ private fun TitleActionButtonsSection(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .fillMaxHeight()
                     .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
                     .background(colors.keypadButtonBackground)
                     .clickable { onAboutClicked() }
@@ -504,7 +620,8 @@ private fun TitleActionButton(
             .background(bg)
             .then(if (remoteRow != null) Modifier.remoteRow(remoteRow) else Modifier)
             .clickable(onClick = onClick)
-            .padding(horizontal = horizontalPadding, vertical = verticalPadding)
+            .padding(horizontal = horizontalPadding, vertical = verticalPadding),
+        contentAlignment = Alignment.Center
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

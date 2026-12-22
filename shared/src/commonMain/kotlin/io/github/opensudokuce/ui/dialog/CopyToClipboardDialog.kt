@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui.dialog
 
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.game.io.json.PuzzleSharing
 import opensudoku.shared.generated.resources.puzzle_json
 import opensudoku.shared.generated.resources.puzzle_json_description
@@ -147,7 +148,7 @@ fun CopyToClipboardDialog(
         },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().verticalScrollWithIndicator(),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 CopyFormatOption(

@@ -13,6 +13,8 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.ui.common.horizontalScrollFade
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.READABLE_WIDTH
 import io.github.opensudokuce.ui.common.listContentPadding
@@ -476,6 +478,7 @@ fun PuzzleListScreen(
                 Row(
                     modifier = (if (LocalWindowSizing.current.isLarge) Modifier.align(Alignment.CenterHorizontally).widthIn(max = READABLE_WIDTH + 32.dp) else Modifier)
                         .fillMaxWidth()
+                        .horizontalScrollFade(filterScrollState, colors.background)
                         .horizontalScroll(filterScrollState)
                         .padding(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -611,7 +614,10 @@ fun PuzzleListScreen(
 
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().remoteInitialFocus(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScrollIndicator(listState, colors.uiTextSecondary, isInside = true, totalItems = totalPuzzleCount)
+                        .remoteInitialFocus(),
                     contentPadding = listContentPadding(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {

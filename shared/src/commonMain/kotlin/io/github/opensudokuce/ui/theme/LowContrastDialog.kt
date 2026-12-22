@@ -13,6 +13,8 @@
 
 package io.github.opensudokuce.ui.theme
 
+import androidx.compose.ui.Modifier
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,8 +43,9 @@ internal fun LowContrastDialog(checks: List<ContrastCheck>, onFix: () -> Unit, o
         title = { Text(stringResource(Res.string.low_contrast_title)) },
         text = {
             Text(
-                lowContrastMessage(checks) + "\n\n" +
-                        stringResource(Res.string.low_contrast_fix_question)
+                text = lowContrastMessage(checks) + "\n\n" +
+                        stringResource(Res.string.low_contrast_fix_question),
+                modifier = Modifier.verticalScrollWithIndicator(isTextOnly = true)
             )
         },
         confirmButton = {

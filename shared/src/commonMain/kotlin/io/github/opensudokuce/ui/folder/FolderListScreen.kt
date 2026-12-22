@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -329,10 +331,13 @@ fun FolderListScreen(
                 }
             }
         } else {
+            val listState = rememberLazyListState()
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
+                    .verticalScrollIndicator(listState, colors.uiTextSecondary, isInside = true)
                     .remoteInitialFocus(),
                 contentPadding = listContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)

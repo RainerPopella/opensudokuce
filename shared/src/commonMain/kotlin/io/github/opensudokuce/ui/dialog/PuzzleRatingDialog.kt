@@ -222,6 +222,7 @@ fun PuzzleRatingDialog(
                         modifier = Modifier
                             .verticalScrollIndicator(listState, colors.uiTextSecondary)
                             .fillMaxWidth()
+                            .weight(1f, fill = false)
                             .heightIn(max = 220.dp)
                             .remoteScroll(listState)
                             .remoteReadable(),

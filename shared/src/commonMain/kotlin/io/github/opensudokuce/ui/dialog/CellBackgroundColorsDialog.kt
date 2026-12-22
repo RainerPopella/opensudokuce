@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -80,6 +81,7 @@ fun CellBackgroundColorsDialog(
                 .clip(RoundedCornerShape(16.dp))
                 .background(sudokuColors.surface)
                 .padding(20.dp)
+                .verticalScrollWithIndicator()
         ) {
             Text(
                 text = stringResource(Res.string.cell_background_colors),

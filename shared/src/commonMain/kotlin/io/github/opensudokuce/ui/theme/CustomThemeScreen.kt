@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.AlertDialog
@@ -323,10 +325,13 @@ fun CustomThemeScreen(
                         }
 
                         // Right: Scrollable Settings (50% width)
+                        val listState = rememberLazyListState()
                         LazyColumn(
+                            state = listState,
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
+                                .verticalScrollIndicator(listState, LocalSudokuColors.current.uiTextSecondary)
                                 .remoteInitialFocus(),
                             contentPadding = PaddingValues(bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -397,8 +402,14 @@ fun CustomThemeScreen(
                         }
 
                         // Bottom: Scrollable Categories
+                        val listState = rememberLazyListState()
                         LazyColumn(
-                            modifier = Modifier.weight(1f).fillMaxWidth().remoteInitialFocus(),
+                            state = listState,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScrollIndicator(listState, LocalSudokuColors.current.uiTextSecondary)
+                                .remoteInitialFocus(),
                             contentPadding = PaddingValues(
                                 start = LocalWindowSizing.current.listSidePadding() - 16.dp,
                                 end = LocalWindowSizing.current.listSidePadding() - 16.dp,

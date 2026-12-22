@@ -49,6 +49,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.lazy.rememberLazyListState
+import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.game.nextstep.HintLevels
 import io.github.opensudokuce.gui.settings.DigitCountMode
@@ -333,10 +335,13 @@ fun SettingsScreen(
             )
         }
     ) { paddingValues ->
+        val listState = rememberLazyListState()
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .verticalScrollIndicator(listState, colors.uiTextSecondary, isInside = true)
                 .remoteInitialFocus(),
             contentPadding = listContentPadding(),
             verticalArrangement = Arrangement.spacedBy(14.dp)

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -302,7 +303,12 @@ fun TutorialSpotlight(
                     }
                 }
 
-                paragraphs.forEach { Text(it) }
+                Column(
+                    modifier = Modifier.weight(1f, fill = false).verticalScrollWithIndicator(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    paragraphs.forEach { Text(it) }
+                }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

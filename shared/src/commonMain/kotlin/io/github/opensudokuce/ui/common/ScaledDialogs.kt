@@ -14,6 +14,7 @@
 package io.github.opensudokuce.ui.common
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.BasicAlertDialog as MaterialBasicAlertDialog
 import androidx.compose.material3.DropdownMenu as MaterialDropdownMenu
+import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteWindow
 
 /** Material dialog with its content enlarged in large windows. Use it instead of the Material one. */
@@ -59,7 +61,7 @@ internal fun BasicAlertDialog(onDismissRequest: () -> Unit, content: @Composable
     MaterialBasicAlertDialog(onDismissRequest = onDismissRequest, modifier = Modifier.remoteWindow()) { ScaledContent(content) }
 }
 
-/** Material menu with its items enlarged in large windows. Use it instead of the Material one, with the height limit in [maxHeight]. */
+/** Material menu with its items enlarged in large windows and a scroll bar when they do not fit. Use it instead of the Material one, with the height limit in [maxHeight]. */
 @Composable
 internal fun DropdownMenu(
     expanded: Boolean,
@@ -70,10 +72,14 @@ internal fun DropdownMenu(
 ) {
     // In pixels, because the menu may have another density than its caller.
     val maxHeightPx = if (maxHeight.isSpecified) with(LocalDensity.current) { maxHeight.roundToPx() } else null
+    val scrollState = rememberScrollState()
     MaterialDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = (if (maxHeightPx != null) modifier.maxHeightPx(maxHeightPx) else modifier).remoteWindow(isShown = expanded)
+        modifier = (if (maxHeightPx != null) modifier.maxHeightPx(maxHeightPx) else modifier)
+            .remoteWindow(isShown = expanded)
+            .verticalScrollIndicator(scrollState, LocalSudokuColors.current.uiTextSecondary, isInside = true),
+        scrollState = scrollState
     ) {
         ScaledContent { content() }
     }
