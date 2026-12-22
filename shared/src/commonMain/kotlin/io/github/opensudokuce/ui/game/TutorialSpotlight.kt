@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -94,6 +95,12 @@ import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.settings.TUTORIAL_COLOR_BUTTON_STEP
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.DimTvMargins
+import io.github.opensudokuce.ui.tv.LocalIsTv
+import io.github.opensudokuce.ui.tv.ReturnRemoteFocusWhenGone
+import io.github.opensudokuce.ui.tv.notFocusableByRemote
+import io.github.opensudokuce.ui.tv.remoteFocusTrap
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
 
 /** One step of the introductory tutorial shown on the play screen; [key] identifies it in the settings. */
 sealed class TutorialStep(val key: String) {
@@ -198,12 +205,22 @@ fun TutorialSpotlight(
     var overlayPositionInRoot by remember { mutableStateOf(Offset.Zero) }
     var overlaySize by remember { mutableStateOf(IntSize.Zero) }
     val density = LocalDensity.current
-    // The card goes on the side of the spotlight with more room, so it never covers the spotlighted area.
+    val isTv = LocalIsTv.current
+    val dimColor = Color.Black.copy(alpha = 0.68f)
+    // The card goes on the side of the spotlight with more room, so it never covers the spotlighted area. A TV is wide and low, so there it goes
+    // to the left or right.
     val cardPlacement: Pair<Alignment, PaddingValues> = with(density) {
         val gap = 16.dp.toPx()
         val bounds = spotlight?.translate(-overlayPositionInRoot)
         if (bounds == null || overlaySize == IntSize.Zero) {
             Alignment.Center to PaddingValues()
+        } else if (isTv) {
+            val spaceRight = overlaySize.width - bounds.right
+            if (bounds.left >= spaceRight) {
+                AbsoluteAlignment.CenterLeft to PaddingValues.Absolute(right = (overlaySize.width - bounds.left + gap).toDp())
+            } else {
+                AbsoluteAlignment.CenterRight to PaddingValues.Absolute(left = (bounds.right + gap).toDp())
+            }
         } else {
             val spaceAbove = bounds.top
             val spaceBelow = overlaySize.height - bounds.bottom
@@ -214,10 +231,14 @@ fun TutorialSpotlight(
             }
         }
     }
+    ReturnRemoteFocusWhenGone()
+    DimTvMargins(dimColor)
     Box(
         modifier = Modifier
             .fillMaxSize()
             .onSizeChanged { overlaySize = it }
+            .remoteFocusTrap()
+            .notFocusableByRemote()
             .clickable(onClick = onDismiss)
     ) {
         Canvas(
@@ -226,7 +247,7 @@ fun TutorialSpotlight(
                 .onGloballyPositioned { overlayPositionInRoot = it.positionInRoot() }
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         ) {
-            drawRect(Color.Black.copy(alpha = 0.68f))
+            drawRect(dimColor)
             spotlight?.let { bounds ->
                 val inset = 8.dp.toPx()
                 drawRoundRect(
@@ -249,6 +270,7 @@ fun TutorialSpotlight(
                 .fillMaxWidth()
                 .widthIn(max = 560.dp)
                 .padding(horizontal = 24.dp)
+                .notFocusableByRemote()
                 .clickable {},
             shape = RoundedCornerShape(28.dp),
             color = colors.background,
@@ -286,7 +308,7 @@ fun TutorialSpotlight(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = onDismiss) {
+                    TextButton(onClick = onDismiss, modifier = Modifier.remoteInitialFocus()) {
                         Text(stringResource(Res.string.got_it), color = colors.activeModeBackground)
                     }
                 }

@@ -31,6 +31,7 @@ import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
 import io.github.opensudokuce.settings.THEME_CUSTOM_DARK
 import io.github.opensudokuce.settings.THEME_CUSTOM_LIGHT
+import io.github.opensudokuce.ui.tv.TvWindow
 
 fun resolveSudokuColors(
     darkTheme: Boolean,
@@ -127,7 +128,7 @@ fun OpenSudokuTheme(
         MaterialTheme(
             colorScheme = materialColors,
             typography = proportionalTypography,
-            content = { ProvideWindowSizing(content) }
+            content = { ProvideWindowSizing { TvWindow(sudokuColors.background, content) } }
         )
     }
 }

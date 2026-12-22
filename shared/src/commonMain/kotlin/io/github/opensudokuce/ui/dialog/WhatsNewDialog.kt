@@ -55,6 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
+import io.github.opensudokuce.ui.tv.remoteReadable
 
 @Composable
 fun WhatsNewDialog(
@@ -187,7 +188,7 @@ private fun ReleaseNotesSection(
         .map { it.trim().removePrefix("- ").removePrefix("• ") }
         .filter { it.isNotEmpty() }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth().remoteReadable()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)

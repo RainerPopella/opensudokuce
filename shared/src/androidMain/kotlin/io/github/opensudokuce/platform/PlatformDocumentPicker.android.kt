@@ -11,9 +11,11 @@
 
 package io.github.opensudokuce.platform
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -27,6 +29,9 @@ import io.github.opensudokuce.game.io.ImportFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.no_file_picker
+import org.jetbrains.compose.resources.getString
 
 /** Display name of the document at [uri], or null if the provider does not report one. */
 fun queryDisplayName(context: Context, uri: Uri): String? {
@@ -71,8 +76,18 @@ actual fun rememberDocumentPicker(): PlatformDocumentPicker {
         object : PlatformDocumentPicker {
             override fun pickDocument(onCopying: () -> Unit, onFilePicked: (ImportFile?) -> Unit) {
                 activeCallbacks = PickerCallbacks(onCopying, onFilePicked)
-                launcher.launch(arrayOf("*/*"))
+                try {
+                    launcher.launch(arrayOf("*/*"))
+                } catch (_: ActivityNotFoundException) {
+                    activeCallbacks = null
+                    coroutineScope.launch { showNoFilePickerMessage(context) }
+                }
             }
         }
     }
+}
+
+/** Some devices, mostly TVs, have no system app for choosing files. */
+internal suspend fun showNoFilePickerMessage(context: Context) {
+    Toast.makeText(context, getString(Res.string.no_file_picker), Toast.LENGTH_LONG).show()
 }

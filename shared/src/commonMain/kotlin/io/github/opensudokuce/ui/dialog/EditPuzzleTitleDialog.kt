@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.edit_title
@@ -80,7 +81,7 @@ fun PuzzleTitleField(title: String, onTitleChanged: (String) -> Unit, modifier: 
         onValueChange = { if (it.length <= maxOf(MAX_TITLE_LENGTH, title.length)) onTitleChanged(it) },
         label = { Text(stringResource(Res.string.title_optional)) },
         singleLine = true,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().remoteTextField(),
         shape = RoundedCornerShape(8.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = colors.activeModeBackground,

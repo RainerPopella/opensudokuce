@@ -81,6 +81,11 @@ import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.rememberRemoteRow
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteRow
+import io.github.opensudokuce.ui.tv.remoteRowButton
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.classic_archives_and_advanced_solving_techniques
 import opensudoku.shared.generated.resources.community_puzzle_sources
 import opensudoku.shared.generated.resources.download_puzzles_or_generate_custom_boards
@@ -107,6 +112,8 @@ fun FolderListScreen(
     initialSortOption: FolderSortOption = FolderSortOption.NAME_ASC,
     onSortOptionChanged: (FolderSortOption) -> Unit = {},
     onFolderClicked: (Long, String) -> Unit,
+    /** The folder opened last from this list. On a TV it has the focus after going back. */
+    openedFolderId: Long? = null,
     onAddFolder: (String) -> Unit = {},
     onRenameFolder: (Long, String) -> Unit = { _, _ -> },
     onDeleteFolder: (Long) -> Unit = {},
@@ -325,13 +332,15 @@ fun FolderListScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues),
+                    .padding(paddingValues)
+                    .remoteInitialFocus(),
                 contentPadding = listContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(sortedFolders, key = { it.id }) { folder ->
                     FolderCard(
                         folder = folder,
+                        modifier = if (folder.id == openedFolderId) Modifier.remoteInitialFocus() else Modifier,
                         onClick = { onFolderClicked(folder.id, folder.name) },
                         onRename = { renamingFolder = folder },
                         onReset = { resettingFolder = folder },
@@ -414,7 +423,7 @@ fun FolderListScreen(
                         placeholder = { Text(stringResource(Res.string.e_g_expert)) },
                         isError = isNameTaken,
                         supportingText = folderNameError(isNameTaken),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().remoteTextField()
                     )
                 }
             },
@@ -457,7 +466,7 @@ fun FolderListScreen(
                         singleLine = true,
                         isError = isNameTaken,
                         supportingText = folderNameError(isNameTaken),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().remoteTextField()
                     )
                 }
             },
@@ -539,6 +548,7 @@ fun FolderListScreen(
 @Composable
 private fun FolderCard(
     folder: FolderInfo,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
     onRename: () -> Unit,
     onReset: () -> Unit,
@@ -548,6 +558,7 @@ private fun FolderCard(
 ) {
     val colors = LocalSudokuColors.current
     var showMenu by remember { mutableStateOf(false) }
+    val remoteRow = rememberRemoteRow()
 
     val total = folder.puzzleCount
     val solved = folder.solvedCount
@@ -556,10 +567,11 @@ private fun FolderCard(
     val percentText = "${(progress * 100).toInt()}%"
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(colors.keypadButtonBackground)
+            .remoteRow(remoteRow)
             .clickable(onClick = onClick)
             .padding(16.dp)
     ) {
@@ -605,6 +617,7 @@ private fun FolderCard(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(8.dp))
+                            .remoteRowButton(remoteRow)
                             .clickable { showMenu = true },
                         contentAlignment = Alignment.Center
                     ) {

@@ -72,6 +72,7 @@ import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
 import io.github.opensudokuce.ui.dialog.ColorPickerDialog
 import io.github.opensudokuce.ui.dialog.ThemePickerDialog
 import io.github.opensudokuce.ui.dialog.ThemeSwatchChip
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.fix_automatically
 import opensudoku.shared.generated.resources.low_contrast_title
@@ -325,7 +326,8 @@ fun CustomThemeScreen(
                         LazyColumn(
                             modifier = Modifier
                                 .weight(1f)
-                                .fillMaxHeight(),
+                                .fillMaxHeight()
+                                .remoteInitialFocus(),
                             contentPadding = PaddingValues(bottom = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
@@ -396,7 +398,7 @@ fun CustomThemeScreen(
 
                         // Bottom: Scrollable Categories
                         LazyColumn(
-                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                            modifier = Modifier.weight(1f).fillMaxWidth().remoteInitialFocus(),
                             contentPadding = PaddingValues(
                                 start = LocalWindowSizing.current.listSidePadding() - 16.dp,
                                 end = LocalWindowSizing.current.listSidePadding() - 16.dp,

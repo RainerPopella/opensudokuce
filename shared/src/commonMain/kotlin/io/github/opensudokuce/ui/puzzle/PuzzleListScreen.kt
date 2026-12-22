@@ -106,6 +106,10 @@ import io.github.opensudokuce.game.nextstep.StringResolver
 import io.github.opensudokuce.ui.common.rememberLocalizedSolverStringResolver
 import io.github.opensudokuce.ui.common.localizedUiMessageText
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.rememberRemoteRow
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteRow
+import io.github.opensudokuce.ui.tv.remoteRowButton
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -195,6 +199,8 @@ fun PuzzleListScreen(
     visibleItems: Set<PuzzleListItem> = PuzzleListItem.entries.toSet(),
     onItemVisibilityChanged: (PuzzleListItem, Boolean) -> Unit = { _, _ -> },
     onPuzzleClicked: (Long) -> Unit,
+    /** The puzzle opened last from this list. On a TV it has the focus after going back. */
+    openedPuzzleId: Long? = null,
     onCreatePuzzle: () -> Unit = {},
     onEditPuzzle: (Long) -> Unit = {},
     onResetPuzzle: (Long) -> Unit = {},
@@ -605,7 +611,7 @@ fun PuzzleListScreen(
 
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().remoteInitialFocus(),
                     contentPadding = listContentPadding(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
@@ -615,6 +621,7 @@ fun PuzzleListScreen(
                             stringResolver = stringResolver,
                             visibleItems = visibleItems,
                             onSuidCalculated = { suid -> onUpdatePuzzleSuid?.invoke(game.id, suid) },
+                            modifier = if (game.id == openedPuzzleId) Modifier.remoteInitialFocus() else Modifier,
                             onClick = { onPuzzleClicked(game.id) },
                             onShowDetails = { detailsPuzzle = game },
                             onEdit = { onEditPuzzle(game.id) },
@@ -954,6 +961,7 @@ private fun PuzzleRow(
     game: SudokuGame,
     stringResolver: StringResolver,
     visibleItems: Set<PuzzleListItem>,
+    modifier: Modifier = Modifier,
     onSuidCalculated: (String) -> Unit = {},
     onClick: () -> Unit,
     onShowDetails: () -> Unit = {},
@@ -968,6 +976,7 @@ private fun PuzzleRow(
 ) {
     val colors = LocalSudokuColors.current
     var showMenu by remember { mutableStateOf(false) }
+    val remoteRow = rememberRemoteRow()
 
     val totalSeconds = game.playingDuration / 1000L
     val minutes = totalSeconds / 60
@@ -1002,10 +1011,11 @@ private fun PuzzleRow(
     }
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(colors.keypadButtonBackground)
+            .remoteRow(remoteRow)
             .clickable(onClick = onClick)
             .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp)
     ) {
@@ -1059,6 +1069,7 @@ private fun PuzzleRow(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(6.dp))
+                                .remoteRowButton(remoteRow)
                                 .clickable { showMenu = true },
                             contentAlignment = Alignment.Center
                         ) {

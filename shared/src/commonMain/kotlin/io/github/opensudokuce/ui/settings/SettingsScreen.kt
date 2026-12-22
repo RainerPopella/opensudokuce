@@ -75,6 +75,10 @@ import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.SudokuColorScheme
 import io.github.opensudokuce.ui.theme.getAvailableThemes
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.rememberRemoteRow
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteRow
+import io.github.opensudokuce.ui.tv.remoteRowButton
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.abc
@@ -332,7 +336,8 @@ fun SettingsScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .remoteInitialFocus(),
             contentPadding = listContentPadding(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -1318,10 +1323,12 @@ private fun SettingThemePickerRow(
     onEditClick: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
+    val remoteRow = rememberRemoteRow()
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .remoteRow(remoteRow)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
@@ -1356,6 +1363,7 @@ private fun SettingThemePickerRow(
                             .clip(RoundedCornerShape(6.dp))
                             .background(colors.surface)
                             .border(1.dp, colors.activeModeBackground, RoundedCornerShape(6.dp))
+                            .remoteRowButton(remoteRow)
                             .clickable(onClick = onEditClick)
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         contentAlignment = Alignment.Center

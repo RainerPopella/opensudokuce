@@ -60,6 +60,11 @@ import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.edit
 import androidx.compose.foundation.lazy.rememberLazyListState
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
+import io.github.opensudokuce.ui.tv.LocalIsTv
+import io.github.opensudokuce.ui.tv.rememberRemoteRow
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteRow
+import io.github.opensudokuce.ui.tv.remoteRowButton
 
 @Composable
 fun ThemeSwatchChip(
@@ -159,24 +164,28 @@ fun ThemePickerDialog(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            val listState = rememberLazyListState()
+            val selectedIndex = themes.indexOfFirst { it.code == currentThemeCode }.coerceAtLeast(0)
+            val listState = rememberLazyListState(if (LocalIsTv.current) selectedIndex else 0)
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .verticalScrollIndicator(listState, colors.uiTextSecondary)
                     .fillMaxWidth()
+                    .weight(1f, fill = false)
                     .heightIn(max = 420.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 items(themes, key = { it.code }) { theme ->
                     val isCustom = theme.code == "custom_light" || theme.code == "custom_dark"
                     val isSelected = theme.code == currentThemeCode
+                    val remoteRow = rememberRemoteRow()
 
                     Row(
-                        modifier = Modifier
+                        modifier = (if (isSelected) Modifier.remoteInitialFocus() else Modifier)
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (isSelected) colors.cellTouchedBackground else colors.surface)
+                            .remoteRow(remoteRow)
                             .clickable {
                                 onThemeSelected(theme.code)
                                 onDismiss()
@@ -216,6 +225,7 @@ fun ThemePickerDialog(
                                         .clip(RoundedCornerShape(6.dp))
                                         .background(colors.surface)
                                         .border(1.dp, colors.activeModeBackground, RoundedCornerShape(6.dp))
+                                        .remoteRowButton(remoteRow)
                                         .clickable {
                                             onThemeSelected(theme.code)
                                             onDismiss()

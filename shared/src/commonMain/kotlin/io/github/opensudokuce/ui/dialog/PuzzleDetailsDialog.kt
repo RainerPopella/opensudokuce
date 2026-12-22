@@ -91,6 +91,7 @@ import opensudoku.shared.generated.resources.edit
 import opensudoku.shared.generated.resources.completed_progress_value
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.game.definition.PuzzleAttribution
+import io.github.opensudokuce.ui.tv.remoteScroll
 import opensudoku.shared.generated.resources.puzzle_authors
 import opensudoku.shared.generated.resources.puzzle_source
 import opensudoku.shared.generated.resources.puzzle_licence
@@ -187,6 +188,7 @@ fun PuzzleDetailsDialog(
                     .fillMaxWidth()
                     .padding(top = 4.dp)
                     .verticalScrollIndicator(detailsScroll, colors.uiTextSecondary)
+                    .remoteScroll(detailsScroll)
                     .verticalScroll(detailsScroll),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {

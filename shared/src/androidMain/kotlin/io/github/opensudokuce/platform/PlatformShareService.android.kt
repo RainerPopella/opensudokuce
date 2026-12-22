@@ -12,6 +12,7 @@
 package io.github.opensudokuce.platform
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ContentUris
 import android.content.ContentValues
@@ -456,7 +457,12 @@ actual fun rememberShareService(): PlatformShareService {
                         onClick = {
                             pendingSaveAsTarget = target
                             exportTarget = null
-                            createDocLauncher.launch(target.fileName)
+                            try {
+                                createDocLauncher.launch(target.fileName)
+                            } catch (_: ActivityNotFoundException) {
+                                pendingSaveAsTarget = null
+                                coroutineScope.launch { showNoFilePickerMessage(context) }
+                            }
                         }
                     )
 

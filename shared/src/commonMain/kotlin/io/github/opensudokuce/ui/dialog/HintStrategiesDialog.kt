@@ -116,7 +116,7 @@ fun HintStrategiesDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f, fill = false)
-                        .verticalScrollWithIndicator(),
+                        .verticalScrollWithIndicator(isTextOnly = true),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     rawItems.forEach { rawItem ->

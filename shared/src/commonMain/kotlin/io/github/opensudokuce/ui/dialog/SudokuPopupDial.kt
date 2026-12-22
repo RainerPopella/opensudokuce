@@ -52,6 +52,7 @@ import io.github.opensudokuce.ui.board.getCellTintColor
 import io.github.opensudokuce.ui.control.SudokuEditMode
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
@@ -208,6 +209,7 @@ fun SudokuPopupDial(
                                 isCompleted = isCompleted,
                                 digitCount = if (editMode != SudokuEditMode.COLOR) digitCountMode.countFor(placed) else null,
                                 colorTint = colorTint,
+                                modifier = if (digit == 5) Modifier.remoteInitialFocus() else Modifier,
                                 onClick = { onDigitSelected(digit) }
                             )
                         }
@@ -314,6 +316,7 @@ private fun DialButton(
     isDimmed: Boolean = false,
     digitCount: Int?,
     colorTint: Color? = null,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -349,7 +352,7 @@ private fun DialButton(
     val clickModifier = if (isDimmed) Modifier else Modifier.clickable(onClick = onClick)
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .size(62.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(bg)

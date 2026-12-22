@@ -26,6 +26,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.remoteReadable
+import io.github.opensudokuce.ui.tv.remoteScroll
 
 /**
  * Draws a thin scroll bar just outside the right edge while the content is taller than the space it has,
@@ -68,7 +70,10 @@ fun Modifier.verticalScrollIndicator(state: LazyListState, color: Color): Modifi
     )
 }
 
-/** Vertical scrolling with the scroll bar, for dialog content that may not fit. */
+/** Vertical scrolling with the scroll bar, for dialog content that may not fit. [isTextOnly] when there is no button or field in it. */
 @Composable
-fun Modifier.verticalScrollWithIndicator(state: ScrollState = rememberScrollState()): Modifier =
-    verticalScrollIndicator(state, LocalSudokuColors.current.uiTextSecondary).verticalScroll(state)
+fun Modifier.verticalScrollWithIndicator(state: ScrollState = rememberScrollState(), isTextOnly: Boolean = false): Modifier =
+    verticalScrollIndicator(state, LocalSudokuColors.current.uiTextSecondary)
+        .remoteScroll(state)
+        .then(if (isTextOnly) Modifier.remoteReadable() else Modifier)
+        .verticalScroll(state)

@@ -52,6 +52,9 @@ class PuzzleListSession(val folderId: Long) {
     var listState by mutableStateOf(LazyListState())
         private set
 
+    /** The puzzle opened last from this list. */
+    var openedPuzzleId: Long? = null
+
     private var loadedQuery: PuzzleListQuery? = null
     private var loadMoreJob: Job? = null
 

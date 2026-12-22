@@ -840,4 +840,6 @@
     <string name="keep_my_colors">Zachowaj moje kolory</string>
     <string name="tutorial_color_button">Dotknij tego przycisku, aby kolorować komórki zamiast wprowadzać cyfry, na przykład żeby śledzić łańcuch kandydatów. Kolorowanie komórek można wyłączyć w ustawieniach.</string>
     <string name="open_folder">Otwórz katalog</string>
+    <string name="open_address_on_another_device">Otwórz ten adres na innym urządzeniu, na przykład na telefonie lub komputerze:</string>
+    <string name="no_file_picker">Na tym urządzeniu nie ma aplikacji do wybierania plików.</string>
 </resources>

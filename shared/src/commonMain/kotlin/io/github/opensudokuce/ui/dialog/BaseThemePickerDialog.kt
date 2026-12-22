@@ -51,6 +51,8 @@ import opensudoku.shared.generated.resources.select_primary_base_theme
 import io.github.opensudokuce.ui.common.localizedThemeName
 import androidx.compose.foundation.lazy.rememberLazyListState
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
+import io.github.opensudokuce.ui.tv.LocalIsTv
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -89,12 +91,14 @@ fun BaseThemePickerDialog(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            val listState = rememberLazyListState()
+            val selectedIndex = themes.indexOfFirst { it.code.equals(currentBaseThemeCode, ignoreCase = true) }.coerceAtLeast(0)
+            val listState = rememberLazyListState(if (LocalIsTv.current) selectedIndex else 0)
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .verticalScrollIndicator(listState, colors.uiTextSecondary)
                     .fillMaxWidth()
+                    .weight(1f, fill = false)
                     .heightIn(max = 420.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -102,7 +106,7 @@ fun BaseThemePickerDialog(
                     val isSelected = currentBaseThemeCode.equals(theme.code, ignoreCase = true)
 
                     Row(
-                        modifier = Modifier
+                        modifier = (if (isSelected) Modifier.remoteInitialFocus() else Modifier)
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (isSelected) colors.cellTouchedBackground else colors.surface)

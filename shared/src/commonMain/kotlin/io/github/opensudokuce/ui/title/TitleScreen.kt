@@ -55,6 +55,11 @@ import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.RemoteRow
+import io.github.opensudokuce.ui.tv.rememberRemoteRow
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteRow
+import io.github.opensudokuce.ui.tv.remoteRowButton
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.about
 import opensudoku.shared.generated.resources.app_name
@@ -248,7 +253,8 @@ fun TitleScreen(
                                 onWhatsNewClicked = onWhatsNewClicked,
                                 onAboutClicked = onAboutClicked,
                                 onChallengeClicked = onChallengeClicked,
-                                isCompact = isCompact
+                                isCompact = isCompact,
+                                modifier = Modifier.remoteInitialFocus()
                             )
                         }
                     }
@@ -346,6 +352,7 @@ private fun TitleActionButtonsSection(
 ) {
     val colors = LocalSudokuColors.current
     val buttonSpacing = if (isCompact) 8.dp else 14.dp
+    val randomRow = rememberRemoteRow()
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -366,11 +373,13 @@ private fun TitleActionButtonsSection(
             subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
             isPrimary = !hasResumePuzzle,
             onClick = onRandomClicked,
+            remoteRow = randomRow,
             trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
                 {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
+                            .remoteRowButton(randomRow)
                             .clickable { onClickFilter() }
                             .padding(if (isCompact) 6.dp else 8.dp)
                     ) {
@@ -458,6 +467,7 @@ private fun TitleActionButton(
     subtitle: String?,
     isPrimary: Boolean,
     onClick: () -> Unit,
+    remoteRow: RemoteRow? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     isCompact: Boolean = false
 ) {
@@ -492,6 +502,7 @@ private fun TitleActionButton(
             .fillMaxWidth()
             .clip(RoundedCornerShape(if (isCompact) 12.dp else 14.dp))
             .background(bg)
+            .then(if (remoteRow != null) Modifier.remoteRow(remoteRow) else Modifier)
             .clickable(onClick = onClick)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding)
     ) {

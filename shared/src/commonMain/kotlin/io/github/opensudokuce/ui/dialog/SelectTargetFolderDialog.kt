@@ -26,6 +26,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -57,6 +58,7 @@ import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.create_new_folder_option
 import opensudoku.shared.generated.resources.target_folder
 import opensudoku.shared.generated.resources.folder_number
@@ -146,7 +148,7 @@ fun SelectTargetFolderDialog(
             Text(titleText, fontWeight = FontWeight.Bold)
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScrollWithIndicator()) {
                 Text(
                     text = subtitleText,
                     fontSize = 13.sp,
@@ -252,7 +254,7 @@ fun SelectTargetFolderDialog(
                         label = { Text(folderNameLabel) },
                         singleLine = true,
                         isError = isDuplicateName,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().remoteTextField()
                     )
                     if (isDuplicateName) {
                         Spacer(modifier = Modifier.height(2.dp))

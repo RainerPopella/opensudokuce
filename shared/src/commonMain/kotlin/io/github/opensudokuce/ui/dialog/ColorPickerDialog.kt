@@ -75,6 +75,9 @@ import opensudoku.shared.generated.resources.opacity_percent
 import opensudoku.shared.generated.resources.saturation_percent
 import opensudoku.shared.generated.resources.select_color
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteTextField
+import io.github.opensudokuce.ui.tv.remoteVerticalExit
 
 private val PRESET_COLORS = listOf(
     Color(0xFF000000), // Black
@@ -213,7 +216,7 @@ fun ColorPickerDialog(
                     focusedTextColor = sudokuColors.uiText,
                     unfocusedTextColor = sudokuColors.uiText
                 ),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().remoteTextField()
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -228,6 +231,7 @@ fun ColorPickerDialog(
                     isHexError = false
                 },
                 valueRange = 0f..360f,
+                modifier = Modifier.remoteInitialFocus(),
                 trackBrush = Brush.horizontalGradient(
                     listOf(
                         Color.Red, Color.Yellow, Color.Green,
@@ -375,7 +379,8 @@ private fun ColorSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
-    trackBrush: Brush
+    trackBrush: Brush,
+    modifier: Modifier = Modifier
 ) {
     val sudokuColors = LocalSudokuColors.current
 
@@ -402,9 +407,10 @@ private fun ColorSlider(
                 activeTrackColor = Color.Transparent,
                 inactiveTrackColor = Color.Transparent
             ),
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .height(28.dp)
+                .remoteVerticalExit()
         )
     }
 }

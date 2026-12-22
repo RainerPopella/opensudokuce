@@ -56,6 +56,8 @@ import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.game.rating.PuzzleRating
 import io.github.opensudokuce.game.rating.RatingResultState
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.remoteReadable
+import io.github.opensudokuce.ui.tv.remoteScroll
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import io.github.opensudokuce.ui.common.rememberLocalizedSolverStringResolver
@@ -220,7 +222,9 @@ fun PuzzleRatingDialog(
                         modifier = Modifier
                             .verticalScrollIndicator(listState, colors.uiTextSecondary)
                             .fillMaxWidth()
-                            .heightIn(max = 220.dp),
+                            .heightIn(max = 220.dp)
+                            .remoteScroll(listState)
+                            .remoteReadable(),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         items(strategyMap.entries.toList()) { (strategyId, count) ->

@@ -67,8 +67,10 @@ import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.platform.rememberDocumentPicker
 import io.github.opensudokuce.ui.common.localizedImportStrategySummary
 import io.github.opensudokuce.ui.common.localizedImportStrategyTitle
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.analyzing_puzzles
 import opensudoku.shared.generated.resources.backup_from_newer_version
 import opensudoku.shared.generated.resources.cancel
@@ -223,7 +225,7 @@ fun ImportPuzzlesDialog(
             Text(stringResource(Res.string.import_puzzles), fontWeight = FontWeight.Bold)
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScrollWithIndicator()) {
                 // Top Tab Selector (From Clipboard / From File)
                 Row(
                     modifier = Modifier
@@ -287,6 +289,7 @@ fun ImportPuzzlesDialog(
                         placeholder = { Text(stringResource(Res.string.paste_puzzle_data_here), fontSize = 13.sp) },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .remoteTextField()
                             .height(110.dp),
                         maxLines = 5
                     )
@@ -405,7 +408,7 @@ fun ImportPuzzlesDialog(
                             label = { Text(stringResource(Res.string.folder_name)) },
                             singleLine = true,
                             isError = isDuplicateName,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().remoteTextField()
                         )
                         if (isDuplicateName) {
                             Spacer(modifier = Modifier.height(2.dp))
@@ -556,7 +559,7 @@ fun ImportPuzzlesDialog(
                                 label = { Text(stringResource(Res.string.folder_name)) },
                                 singleLine = true,
                                 isError = isDuplicateName,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth().remoteTextField()
                             )
                             if (isDuplicateName) {
                                 Spacer(modifier = Modifier.height(2.dp))

@@ -102,6 +102,10 @@ import io.github.opensudokuce.ui.control.SudokuKeypad
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.LocalIsTv
+import io.github.opensudokuce.ui.tv.isRemoteNavigation
+import io.github.opensudokuce.ui.tv.rememberBoardRemote
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.are_you_sure_you_want_to_clear_all_clues_from_this_board
@@ -223,6 +227,8 @@ fun PuzzleEditScreen(
     val selectedFont = settingsRepository?.selectedFont ?: "123456789"
     var highlightedValue by session::highlightedValue
     val focusRequester = remember { FocusRequester() }
+    val isTv = LocalIsTv.current
+    val boardRemote = rememberBoardRemote()
     var showDiscardDialog by remember { mutableStateOf(false) }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
     var showSolvabilityDialog by remember { mutableStateOf<SolvabilityStatus?>(null) }
@@ -259,6 +265,9 @@ fun PuzzleEditScreen(
 
     BackHandler(enabled = true) {
         handleBack()
+    }
+    BackHandler(enabled = boardRemote.isBackToBoard) {
+        boardRemote.focusBoard()
     }
 
     fun checkSolvability(): SolvabilityStatus {
@@ -347,6 +356,16 @@ fun PuzzleEditScreen(
 
     fun redo() {
         if (game.hasSomethingToRedo()) onHistoryStep(game.redo())
+    }
+
+    /** Selects the next cell, or the first one when none is selected. Returns false at the edge of the board. */
+    fun moveSelectionByRemote(dx: Int, dy: Int): Boolean {
+        val isNothingSelected = selectedRow !in 0..8 || selectedCol !in 0..8
+        val row = if (isNothingSelected) 0 else selectedRow + dy
+        val col = if (isNothingSelected) 0 else selectedCol + dx
+        if (row !in 0..8 || col !in 0..8) return false
+        selectCell(row, col)
+        return true
     }
 
     fun handleKeyEvent(event: KeyEvent): Boolean {
@@ -519,12 +538,17 @@ fun PuzzleEditScreen(
                 .padding(innerPadding)
                 .background(colors.background)
                 .padding(horizontal = 8.dp)
-                .focusRequester(focusRequester)
-                .focusable()
-                .onKeyEvent(::handleKeyEvent)
+                .then(
+                    if (isTv) {
+                        // The board itself has the focus, so that the arrows can also move it to the keypad and the top bar.
+                        Modifier.onKeyEvent { !it.isRemoteNavigation && handleKeyEvent(it) }
+                    } else {
+                        Modifier.focusRequester(focusRequester).focusable().onKeyEvent(::handleKeyEvent)
+                    }
+                )
         ) {
             // Requested here, because the Scaffold composes its content only during layout, after the effects of the screen itself.
-            LaunchedEffect(Unit) { focusRequester.requestFocus() }
+            LaunchedEffect(Unit) { if (!isTv) focusRequester.requestFocus() }
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
             val isLandscape = screenMaxWidth > screenMaxHeight
@@ -543,7 +567,13 @@ fun PuzzleEditScreen(
                         highlightedValue = highlightedValue,
                         sameValueHighlightMode = highlightStyle,
                         selectedFont = selectedFont,
-                        modifier = Modifier.size(boardSize),
+                        modifier = Modifier.size(boardSize).then(
+                            boardRemote.boardModifier(
+                                isEnabled = true,
+                                moveSelection = ::moveSelectionByRemote,
+                                onCenterPressed = { if (currentSelectedCell == null) selectCell(0, 0) else boardRemote.focusKeypad() }
+                            )
+                        ),
                         onCellClicked = ::selectCell
                     )
                 }
@@ -551,6 +581,7 @@ fun PuzzleEditScreen(
 
             val keypadSection = @Composable { buttonSize: Dp, isNarrow: Boolean ->
                     SudokuKeypad(
+                        modifier = boardRemote.keypadAreaModifier().then(boardRemote.keypadModifier()),
                         digitsPlacedCount = digitsCount,
                         digitCountMode = DigitCountMode.OFF,
                         selectedCell = currentSelectedCell,
@@ -561,9 +592,15 @@ fun PuzzleEditScreen(
                         highlightedDigit = highlightedValue,
                         selectedFont = selectedFont,
                         isHighlightingEnabled = isKeypadHighlighting,
-                        onDigitClicked = ::enterDigit,
+                        onDigitClicked = { digit ->
+                            enterDigit(digit)
+                            if (isTv) boardRemote.focusBoard()
+                        },
                         onDigitLongClicked = { digit -> highlightedValue = if (highlightedValue == digit) 0 else digit },
-                        onEraseClicked = ::clearSelectedCell
+                        onEraseClicked = {
+                            clearSelectedCell()
+                            if (isTv) boardRemote.focusBoard()
+                        }
                     )
             }
 
@@ -880,7 +917,7 @@ fun PuzzleEditScreen(
                     OutlinedTextField(
                         value = pasteInputText,
                         onValueChange = { pasteInputText = it },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().remoteTextField(),
                         maxLines = 4
                     )
                 }

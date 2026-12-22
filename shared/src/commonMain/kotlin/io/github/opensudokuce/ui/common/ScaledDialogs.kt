@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.BasicAlertDialog as MaterialBasicAlertDialog
 import androidx.compose.material3.DropdownMenu as MaterialDropdownMenu
+import io.github.opensudokuce.ui.tv.remoteWindow
 
 /** Material dialog with its content enlarged in large windows. Use it instead of the Material one. */
 @Composable
@@ -42,7 +43,7 @@ internal fun AlertDialog(
     MaterialAlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = { ScaledContent(confirmButton) },
-        modifier = modifier,
+        modifier = modifier.remoteWindow(),
         dismissButton = dismissButton?.let { { ScaledContent(it) } },
         icon = icon?.let { { ScaledContent(it) } },
         title = title?.let { { ScaledContent(it) } },
@@ -55,7 +56,7 @@ internal fun AlertDialog(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BasicAlertDialog(onDismissRequest: () -> Unit, content: @Composable () -> Unit) {
-    MaterialBasicAlertDialog(onDismissRequest = onDismissRequest) { ScaledContent(content) }
+    MaterialBasicAlertDialog(onDismissRequest = onDismissRequest, modifier = Modifier.remoteWindow()) { ScaledContent(content) }
 }
 
 /** Material menu with its items enlarged in large windows. Use it instead of the Material one, with the height limit in [maxHeight]. */
@@ -72,7 +73,7 @@ internal fun DropdownMenu(
     MaterialDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = if (maxHeightPx != null) modifier.maxHeightPx(maxHeightPx) else modifier
+        modifier = (if (maxHeightPx != null) modifier.maxHeightPx(maxHeightPx) else modifier).remoteWindow(isShown = expanded)
     ) {
         ScaledContent { content() }
     }

@@ -204,6 +204,7 @@ fun OpenSudokuApp(
     // A random puzzle that was just chosen: the play screen tells which folder it is from.
     var announcedPuzzleId by remember { mutableStateOf<Long?>(null) }
     var activeEditSession by remember { mutableStateOf<Pair<Screen.Edit, PuzzleEditSession>?>(null) }
+    var openedFolderId by remember { mutableStateOf<Long?>(null) }
     var activeListSession by remember { mutableStateOf<PuzzleListSession?>(null) }
 
     LaunchedEffect(navController.backStack.toList()) {
@@ -464,7 +465,9 @@ fun OpenSudokuApp(
                     onSortOptionChanged = { option ->
                         settingsRepository?.folderSortOption = option
                     },
+                    openedFolderId = openedFolderId,
                     onFolderClicked = { folderId, folderName ->
+                        openedFolderId = folderId
                         navController.navigateTo(Screen.PuzzleList(folderId, folderName))
                     },
                     onAddFolder = { name ->
@@ -553,6 +556,7 @@ fun OpenSudokuApp(
                     hasMorePuzzles = listSession.puzzles.size < listSession.totalCount,
                     onLoadMore = { if (repository != null) listSession.loadMore(coroutineScope, repository) },
                     listState = listSession.listState,
+                    openedPuzzleId = listSession.openedPuzzleId,
                     initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
                         sortOption = option
@@ -579,6 +583,7 @@ fun OpenSudokuApp(
                         settingsRepository?.setPuzzleListItemVisible(item, isVisible)
                     },
                     onPuzzleClicked = { puzzleId ->
+                        listSession.openedPuzzleId = puzzleId
                         openIfPlayable(Screen.Play(puzzleId), puzzleId)
                     },
                     onCreatePuzzle = {

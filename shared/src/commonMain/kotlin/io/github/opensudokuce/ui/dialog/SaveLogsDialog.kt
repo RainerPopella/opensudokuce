@@ -134,7 +134,7 @@ fun SaveLogsDialog(
                         color = colors.keypadButtonContent,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .verticalScrollWithIndicator(),
+                            .verticalScrollWithIndicator(isTextOnly = true),
                         lineHeight = 15.sp
                     )
                 }

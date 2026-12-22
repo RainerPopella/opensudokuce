@@ -916,4 +916,6 @@ zatrit
     <string name="low_contrast_fix_question">Do you want the text colors to be fixed automatically?</string>
     <string name="fix_automatically">Fix Automatically</string>
     <string name="keep_my_colors">Keep My Colors</string>
+    <string name="open_address_on_another_device">Open this address on another device, such as a phone or a computer:</string>
+    <string name="no_file_picker">No app for choosing files was found on this device.</string>
 </resources>

@@ -899,6 +899,25 @@ class SudokuGameState(
         return false
     }
 
+    /** Selects the next cell, or the first one when none is selected. Returns false at the edge of the board. */
+    fun moveSelectionByRemote(dx: Int, dy: Int): Boolean = when {
+        isInputBlocked -> false
+        selectedCell == null -> moveCellSelection(0, 0)
+        else -> moveCellSelection(dx, dy)
+    }
+
+    /** The centre key of a remote control. Works like a tap on the selected cell; returns true when the next step is on the keypad. */
+    fun pressSelectedCell(): Boolean {
+        if (isInputBlocked) return false
+        if (selectedCell == null) {
+            moveCellSelection(0, 0)
+            return false
+        }
+        if (inputMethod == InputMethodMode.CONTROL_PANEL) return true
+        onCellClicked(selectedRow, selectedCol)
+        return false
+    }
+
     fun handleKeyEvent(keyEvent: KeyEvent): Boolean {
         if (keyEvent.type != KeyEventType.KeyDown || isInputBlocked) return false
         when (keyEvent.historyShortcut) {

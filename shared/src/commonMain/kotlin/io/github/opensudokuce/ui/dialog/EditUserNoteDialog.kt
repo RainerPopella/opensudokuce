@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle
@@ -94,6 +95,7 @@ fun EditUserNoteDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
+                        .remoteTextField()
                         .height(130.dp),
                     shape = RoundedCornerShape(8.dp),
                     colors = OutlinedTextFieldDefaults.colors(

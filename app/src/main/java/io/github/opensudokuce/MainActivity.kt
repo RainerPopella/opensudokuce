@@ -14,7 +14,10 @@
 package io.github.opensudokuce
 
 import android.app.Activity
+import android.app.UiModeManager
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -22,6 +25,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +45,7 @@ import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.ui.OpenSudokuApp
 import io.github.opensudokuce.ui.startup.DatabaseStartup
 import io.github.opensudokuce.ui.startup.DatabaseStartupGate
+import io.github.opensudokuce.ui.tv.LocalIsTv
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -77,25 +82,34 @@ class MainActivity : ComponentActivity() {
                 externalFile = withContext(Dispatchers.IO) { copyImportIntentToCache(intent) }
             }
 
-            DatabaseStartupGate(startup, settingsRepository) { repository ->
-                OpenSudokuApp(
-                    repository = repository,
-                    settingsRepository = settingsRepository,
-                    onScanPuzzle = { folderId, onScanned ->
-                        pendingScanCallback = onScanned
-                        val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
-                            putExtra(Tag.FOLDER_ID, folderId)
+            val isTv = remember { isTelevision() }
+            val canScan = remember { !isTv || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+
+            CompositionLocalProvider(LocalIsTv provides isTv) {
+                DatabaseStartupGate(startup, settingsRepository) { repository ->
+                    OpenSudokuApp(
+                        repository = repository,
+                        settingsRepository = settingsRepository,
+                        onScanPuzzle = if (!canScan) null else { folderId, onScanned ->
+                            pendingScanCallback = onScanned
+                            val scanIntent = Intent(this@MainActivity, SudokuScanActivity::class.java).apply {
+                                putExtra(Tag.FOLDER_ID, folderId)
+                            }
+                            scanLauncher.launch(scanIntent)
+                        },
+                        externalFile = externalFile,
+                        onExternalFileImported = {
+                            externalFile = null
                         }
-                        scanLauncher.launch(scanIntent)
-                    },
-                    externalFile = externalFile,
-                    onExternalFileImported = {
-                        externalFile = null
-                    }
-                )
+                    )
+                }
             }
         }
     }
+
+    private fun isTelevision(): Boolean =
+        getSystemService(UiModeManager::class.java)?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
 
     private fun databaseStartup(settingsRepository: GameSettingsRepository): DatabaseStartup =
         processDatabaseStartup ?: DatabaseStartup(

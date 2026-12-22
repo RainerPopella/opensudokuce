@@ -46,6 +46,9 @@ import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.OpenSudokuVersion
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.remoteReadable
+import io.github.opensudokuce.ui.tv.remoteScroll
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -96,11 +99,14 @@ fun AboutScreen(
             )
         }
     ) { paddingValues ->
+        val scrollState = rememberScrollState()
         AboutContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
+                .remoteInitialFocus()
+                .remoteScroll(scrollState)
+                .verticalScroll(scrollState)
                 .padding(horizontal = maxOf(20.dp, LocalWindowSizing.current.listSidePadding()), vertical = 16.dp)
         )
     }
@@ -161,7 +167,7 @@ fun AboutContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Features Section
-        AboutSectionCard(title = stringResource(Res.string.features)) {
+        AboutSectionCard(title = stringResource(Res.string.features), modifier = Modifier.remoteReadable()) {
             val features = listOf(
                 stringResource(Res.string.about_feature_no_ads),
                 stringResource(Res.string.about_feature_puzzle_sources),
@@ -283,12 +289,13 @@ fun AboutContent(
 @Composable
 private fun AboutSectionCard(
     title: String,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val colors = LocalSudokuColors.current
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(colors.keypadButtonBackground.copy(alpha = 0.6f))

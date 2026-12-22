@@ -23,7 +23,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -120,7 +119,7 @@ import io.github.opensudokuce.ui.dialog.SudokuPopupDial
 import io.github.opensudokuce.ui.common.DialogButton
 import io.github.opensudokuce.ui.common.DialogButtons
 import io.github.opensudokuce.ui.common.LocalizedUiMessage
-import io.github.opensudokuce.ui.common.verticalScrollIndicator
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.localizedUiMessageText
 import io.github.opensudokuce.ui.common.rememberLocalizedSolverStringResolver
 import io.github.opensudokuce.ui.common.replaceDigitsInBraces
@@ -135,6 +134,14 @@ import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.used_solver
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
+import io.github.opensudokuce.ui.tv.BoardRemote
+import io.github.opensudokuce.ui.tv.LocalIsTv
+import io.github.opensudokuce.ui.tv.ReturnRemoteFocusWhenGone
+import io.github.opensudokuce.ui.tv.isRemoteNavigation
+import io.github.opensudokuce.ui.tv.notFocusableByRemote
+import io.github.opensudokuce.ui.tv.rememberBoardRemote
+import io.github.opensudokuce.ui.tv.remoteInitialFocus
+import io.github.opensudokuce.ui.tv.returnsToBoardAfterKeypad
 import opensudoku.shared.generated.resources.apply_step
 import opensudoku.shared.generated.resources.are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game
 import opensudoku.shared.generated.resources.are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared
@@ -281,6 +288,8 @@ fun OpenSudokuPlayScreen(
     val platformFeedback = remember { getPlatformFeedback() }
     val coroutineScope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
+    val isTv = LocalIsTv.current
+    val boardRemote = rememberBoardRemote()
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
@@ -350,6 +359,9 @@ fun OpenSudokuPlayScreen(
 
     BackHandler(enabled = true) {
         onNavigateBack()
+    }
+    BackHandler(enabled = boardRemote.isBackToBoard) {
+        boardRemote.focusBoard()
     }
 
     // Audio & blink listeners for completed digits and invalid entries
@@ -455,13 +467,18 @@ fun OpenSudokuPlayScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .padding(horizontal = (8 + screenBorderSize).dp)
-                .focusRequester(focusRequester)
-                .focusable()
-                .onKeyEvent { gameState.handleKeyEvent(it) }
+                .then(
+                    if (isTv) {
+                        // The board itself has the focus, so that the arrows can also move it to the keypad and the top bar.
+                        Modifier.onKeyEvent { !it.isRemoteNavigation && gameState.handleKeyEvent(it) }
+                    } else {
+                        Modifier.focusRequester(focusRequester).focusable().onKeyEvent { gameState.handleKeyEvent(it) }
+                    }
+                )
         ) {
             // Requested here, because the Scaffold composes its content only during layout, after the effects of the screen itself.
             LaunchedEffect(Unit) {
-                focusRequester.requestFocus()
+                if (!isTv) focusRequester.requestFocus()
             }
             val screenMaxWidth = maxWidth
             val screenMaxHeight = maxHeight
@@ -738,9 +755,13 @@ fun OpenSudokuPlayScreen(
                 }
             }
 
+            fun focusBoardAfterKeypad() {
+                if (isTv && returnsToBoardAfterKeypad(gameState.inputMethod, gameState.editMode)) boardRemote.focusBoard()
+            }
+
             val keypadSection = @Composable { buttonHeight: Dp, showHintAbove: Boolean, isNarrow: Boolean ->
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().then(boardRemote.keypadAreaModifier()),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     if (showHints && showHintAbove) {
@@ -754,6 +775,7 @@ fun OpenSudokuPlayScreen(
                     }
 
                     SudokuKeypad(
+                        modifier = boardRemote.keypadModifier(),
                         digitsPlacedCount = gameState.digitsPlacedCount,
                         digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
@@ -787,6 +809,7 @@ fun OpenSudokuPlayScreen(
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
                                 }
                                 gameState.onKeypadDigitClicked(digit)
+                                focusBoardAfterKeypad()
                             }
                         },
                         onDigitLongClicked = { digit ->
@@ -815,6 +838,7 @@ fun OpenSudokuPlayScreen(
                                 } else {
                                     gameState.eraseSelectedCell()
                                 }
+                                focusBoardAfterKeypad()
                             }
                         },
                         onEraseLongClicked = {
@@ -899,6 +923,7 @@ fun OpenSudokuPlayScreen(
                     ) {
                         PlayBoardView(
                             gameState = gameState,
+                            boardRemote = boardRemote,
                             isCellColoringEnabled = isCellColoringEnabled,
                             isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                             platformFeedback = platformFeedback,
@@ -944,6 +969,7 @@ fun OpenSudokuPlayScreen(
 
                     PlayBoardView(
                         gameState = gameState,
+                        boardRemote = boardRemote,
                         isCellColoringEnabled = isCellColoringEnabled,
                         isHapticFeedbackEnabled = isHapticFeedbackEnabled,
                         platformFeedback = platformFeedback,
@@ -1270,8 +1296,7 @@ fun OpenSudokuPlayScreen(
                     val helpScroll = rememberScrollState()
                     Column(
                         modifier = Modifier
-                            .verticalScrollIndicator(helpScroll, colors.uiTextSecondary)
-                            .verticalScroll(helpScroll),
+                            .verticalScrollWithIndicator(helpScroll, isTextOnly = true),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         stringResource(Res.string.help_text).lines().filter { it.isNotBlank() }.forEach { paragraph ->
@@ -1583,6 +1608,7 @@ fun OpenSudokuPlayScreen(
 @Composable
 private fun PlayBoardView(
     gameState: SudokuGameState,
+    boardRemote: BoardRemote,
     isCellColoringEnabled: Boolean,
     isHapticFeedbackEnabled: Boolean,
     platformFeedback: io.github.opensudokuce.platform.PlatformFeedback,
@@ -1630,7 +1656,13 @@ private fun PlayBoardView(
                 activeHintCandidates = gameState.activeHintCandidates,
                 activeHintChainLinks = gameState.activeHintChainLinks,
                 activeHintErrorCells = gameState.activeHintErrorCells,
-                modifier = Modifier.size(boardSize),
+                modifier = Modifier.size(boardSize).then(
+                    boardRemote.boardModifier(
+                        isEnabled = !gameState.isPaused,
+                        moveSelection = gameState::moveSelectionByRemote,
+                        onCenterPressed = { if (gameState.pressSelectedCell()) boardRemote.focusKeypad() }
+                    )
+                ),
                 onCellTapped = { row, col, xInCell, yInCell ->
                     if (!gameState.isPaused) {
                         val isHandled = gameState.onCellTapped(row, col, xInCell, yInCell)
@@ -1643,11 +1675,13 @@ private fun PlayBoardView(
 
             // Frosted Pause Overlay when game is paused
             if (gameState.isPaused) {
+                ReturnRemoteFocusWhenGone()
                 Box(
                     modifier = Modifier
                         .matchParentSize()
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.background.copy(alpha = 0.94f))
+                        .notFocusableByRemote()
                         .clickable { gameState.isPaused = false },
                     contentAlignment = Alignment.Center
                 ) {
@@ -1674,6 +1708,7 @@ private fun PlayBoardView(
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
                             onClick = { gameState.isPaused = false },
+                            modifier = Modifier.remoteInitialFocus(),
                             shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colors.activeModeBackground,
