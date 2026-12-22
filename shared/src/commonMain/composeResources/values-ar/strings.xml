@@ -864,4 +864,6 @@
     <string name="keep_my_colors">الاحتفاظ بألواني</string>
     <string name="tutorial_color_button">انقر هذا الزر لتلوين الخلايا بدلًا من إدخال الأرقام، مثلًا لتتبع سلسلة من المرشحين. يمكنك إيقاف تلوين الخلايا من الإعدادات.</string>
     <string name="open_folder">فتح المجلد</string>
+    <string name="open_address_on_another_device">افتح هذا العنوان على جهاز آخر، مثل هاتف أو حاسوب:</string>
+    <string name="no_file_picker">لم يُعثر على هذا الجهاز على تطبيق لاختيار الملفات.</string>
 </resources>

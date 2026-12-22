@@ -821,4 +821,6 @@
     <string name="keep_my_colors">Conserva els meus colors</string>
     <string name="tutorial_color_button">Toqueu aquest botó per acolorir cel·les en lloc d'introduir nombres, per exemple per seguir una cadena de candidats. Podeu desactivar l'acoloriment de cel·les a la configuració.</string>
     <string name="open_folder">Obre la carpeta</string>
+    <string name="open_address_on_another_device">Obriu aquesta adreça en un altre dispositiu, com ara un telèfon o un ordinador:</string>
+    <string name="no_file_picker">No s'ha trobat cap aplicació per triar fitxers en aquest dispositiu.</string>
 </resources>

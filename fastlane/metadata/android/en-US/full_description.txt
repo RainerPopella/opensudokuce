@@ -10,6 +10,7 @@ Features:
 	• Visual themes including custom theme editor
 	• Several input modes (finger-friendly numpad, popup, keyboard etc.)
 	• Primary and secondary pencil marks
+	• Plays on phones, tablets and Android TV (with a remote control)
 …and much more.
 
 More information (including how to report ideas and issues) can be found on the project's home page: https://opensudokuce.github.io.

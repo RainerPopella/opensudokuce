@@ -807,4 +807,6 @@
     <string name="clear_filters">Hapus Filter</string>
     <string name="tutorial_color_button">Ketuk tombol ini untuk mewarnai sel alih-alih memasukkan angka, misalnya untuk mengikuti rantai kandidat. Anda dapat menonaktifkan pewarnaan sel di Pengaturan.</string>
     <string name="open_folder">Buka folder</string>
+    <string name="open_address_on_another_device">Buka alamat ini di perangkat lain, seperti ponsel atau komputer:</string>
+    <string name="no_file_picker">Tidak ditemukan aplikasi untuk memilih fail di perangkat ini.</string>
 </resources>

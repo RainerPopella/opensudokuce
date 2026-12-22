@@ -824,4 +824,6 @@
     <string name="backup_from_newer_version">Denna säkerhetskopia skapades av en nyare version av Open Sudoku. Uppdatera appen för att kunna importera den.</string>
     <string name="file_is_not_a_backup">Denna fil är inte en säkerhetskopia från Open Sudoku, eller så är den skadad.</string>
     <string name="no_puzzles_in_file">Inga pussel hittades i den här filen.</string>
+    <string name="open_address_on_another_device">Öppna den här adressen på en annan enhet, till exempel en telefon eller dator:</string>
+    <string name="no_file_picker">Ingen app för att välja filer hittades på den här enheten.</string>
 </resources>

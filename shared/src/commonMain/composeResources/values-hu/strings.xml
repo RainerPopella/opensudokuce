@@ -823,4 +823,6 @@
     <string name="keep_my_colors">Saját színek megtartása</string>
     <string name="tutorial_color_button">Koppintson erre a gombra, ha számok beírása helyett cellákat szeretne színezni, például egy jelöltlánc követéséhez. A cellaszínezés a beállításokban kikapcsolható.</string>
     <string name="open_folder">Mappa megnyitása</string>
+    <string name="open_address_on_another_device">Nyissa meg ezt a címet egy másik eszközön, például telefonon vagy számítógépen:</string>
+    <string name="no_file_picker">Ezen az eszközön nem található fájlok kiválasztására szolgáló alkalmazás.</string>
 </resources>

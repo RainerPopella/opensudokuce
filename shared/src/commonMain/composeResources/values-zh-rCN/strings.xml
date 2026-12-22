@@ -814,4 +814,6 @@
     <string name="keep_my_colors">保留我的颜色</string>
     <string name="tutorial_color_button">轻按此按钮给格子添加颜色而不是输入数字以追踪候选数字链。可以在设置中关闭。</string>
     <string name="open_folder">打开文件夹</string>
+    <string name="open_address_on_another_device">请在其他设备（例如手机或电脑）上打开此网址：</string>
+    <string name="no_file_picker">此设备上未找到用于选择文件的应用。</string>
 </resources>

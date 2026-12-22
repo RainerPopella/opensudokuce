@@ -832,4 +832,6 @@
     <string name="keep_my_colors">Păstrează culorile mele</string>
     <string name="tutorial_color_button">Atinge acest buton pentru a colora celule în loc să introduci numere, de exemplu pentru a urmări un lanț de candidați. Poți dezactiva colorarea celulelor din setări.</string>
     <string name="open_folder">Deschide folderul</string>
+    <string name="open_address_on_another_device">Deschide această adresă pe alt dispozitiv, de exemplu pe un telefon sau un calculator:</string>
+    <string name="no_file_picker">Pe acest dispozitiv nu a fost găsită nicio aplicație pentru alegerea fișierelor.</string>
 </resources>

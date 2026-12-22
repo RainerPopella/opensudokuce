@@ -842,4 +842,6 @@
     <string name="keep_my_colors">Ponechat mé barvy</string>
     <string name="tutorial_color_button">Klepnutím na toto tlačítko můžete buňky barvit místo zadávání čísel, například při sledování řetězce kandidátů. Barvení buněk lze vypnout v nastavení.</string>
     <string name="open_folder">Otevřít složku</string>
+    <string name="open_address_on_another_device">Otevřete tuto adresu na jiném zařízení, například na telefonu nebo počítači:</string>
+    <string name="no_file_picker">V tomto zařízení nebyla nalezena žádná aplikace pro výběr souborů.</string>
 </resources>

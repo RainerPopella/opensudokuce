@@ -814,4 +814,6 @@
     <string name="keep_my_colors">保留我的顏色</string>
     <string name="tutorial_color_button">點按此按鈕可為格子著色而不是輸入數字，例如用來追蹤候選數鏈。您可以在設定中關閉格子著色。</string>
     <string name="open_folder">開啟資料夾</string>
+    <string name="open_address_on_another_device">請在其他裝置（例如手機或電腦）上開啟此網址：</string>
+    <string name="no_file_picker">此裝置上找不到用於選擇檔案的應用程式。</string>
 </resources>

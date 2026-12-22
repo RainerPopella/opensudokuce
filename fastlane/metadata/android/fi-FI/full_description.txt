@@ -10,6 +10,7 @@ Ominaisuudet:
 	• Ulkoasuteemoja sekä oman teeman muokkausmahdollisuus
 	• Useita syöttötiloja (sormiystävällinen näyttönäppäimistö, ikkuna, fyysinen näppäimistö, yms.)
 	• Ensisijaiset ja toissijaiset apumerkinnät
+	• Toimii puhelimissa, tableteissa ja Android TV:ssä (kaukosäätimellä)
 ... ja paljon muuta.
 
 Lisätietoja (mm. miten raportoida ideoita ja ongelmia) löydät projektin kotisivuilta (englanniksi): https://opensudokuce.github.io

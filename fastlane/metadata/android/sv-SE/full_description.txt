@@ -10,6 +10,7 @@ Funktioner:
 • Visuella teman, inklusive en redigerare för egna teman
 • Flera inmatningslägen (fingervänlig sifferknappsats, popup-meny, tangentbord, etc.)
 • Primära och sekundära blyertsmarkeringar
+• Fungerar på telefoner, surfplattor och Android TV (med fjärrkontroll)
 …och mycket mer.
 
 Mer information (inklusive hur du kan lämna förslag eller rapportera problem) finns på projektets webbplats: https://opensudokuce.github.io.

@@ -823,4 +823,6 @@
     <string name="fix_automatically">தானாகச் சரிசெய்</string>
     <string name="keep_my_colors">என் வண்ணங்களை வைத்திரு</string>
     <string name="open_folder">கோப்புறையைத் திற</string>
+    <string name="open_address_on_another_device">இந்த முகவரியைத் தொலைபேசி அல்லது கணினி போன்ற வேறொரு சாதனத்தில் திறக்கவும்:</string>
+    <string name="no_file_picker">இந்தச் சாதனத்தில் கோப்புகளைத் தேர்ந்தெடுக்கும் செயலி எதுவும் இல்லை.</string>
 </resources>

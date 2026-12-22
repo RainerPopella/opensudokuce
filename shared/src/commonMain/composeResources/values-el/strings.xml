@@ -812,4 +812,6 @@
     <string name="keep_my_colors">Διατήρηση των χρωμάτων μου</string>
     <string name="tutorial_color_button">Πατήστε αυτό το κουμπί για να χρωματίζετε κελιά αντί να εισάγετε αριθμούς, για παράδειγμα για να ακολουθήσετε μια αλυσίδα υποψηφίων. Μπορείτε να απενεργοποιήσετε τον χρωματισμό κελιών στις ρυθμίσεις.</string>
     <string name="open_folder">Άνοιγμα φακέλου</string>
+    <string name="open_address_on_another_device">Ανοίξτε αυτή τη διεύθυνση σε άλλη συσκευή, όπως κινητό ή υπολογιστή:</string>
+    <string name="no_file_picker">Δεν βρέθηκε εφαρμογή επιλογής αρχείων σε αυτή τη συσκευή.</string>
 </resources>

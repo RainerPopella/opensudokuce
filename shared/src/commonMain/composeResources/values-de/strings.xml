@@ -823,4 +823,6 @@
     <string name="keep_my_colors">Meine Farben behalten</string>
     <string name="tutorial_color_button">Tippe auf diese Taste, um Zellen einzufärben, statt Zahlen einzugeben, zum Beispiel um einer Kette von Kandidaten zu folgen. Das Einfärben von Zellen kann in den Einstellungen ausgeschaltet werden.</string>
     <string name="open_folder">Ordner öffnen</string>
+    <string name="open_address_on_another_device">Öffne diese Adresse auf einem anderen Gerät, zum Beispiel auf einem Handy oder Computer:</string>
+    <string name="no_file_picker">Auf diesem Gerät wurde keine App zum Auswählen von Dateien gefunden.</string>
 </resources>

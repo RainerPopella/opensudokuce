@@ -833,4 +833,6 @@
     <string name="keep_my_colors">Garder mes couleurs</string>
     <string name="tutorial_color_button">Touchez ce bouton pour colorier des cases au lieu de saisir des chiffres, par exemple pour suivre une chaîne de candidats. Vous pouvez désactiver le coloriage des cellules dans les paramètres.</string>
     <string name="open_folder">Ouvrir le dossier</string>
+    <string name="open_address_on_another_device">Ouvrez cette adresse sur un autre appareil, comme un téléphone ou un ordinateur :</string>
+    <string name="no_file_picker">Aucune application permettant de choisir des fichiers n'a été trouvée sur cet appareil.</string>
 </resources>

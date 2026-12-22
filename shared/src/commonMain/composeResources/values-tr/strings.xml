@@ -824,4 +824,6 @@
     <string name="keep_my_colors">Renklerimi Koru</string>
     <string name="tutorial_color_button">Rakam girmek yerine hücreleri renklendirmek için bu düğmeye dokunun; örneğin bir aday zincirini takip etmek için. Hücre renklendirmeyi Seçenekler'den kapatabilirsiniz.</string>
     <string name="open_folder">Klasörü aç</string>
+    <string name="open_address_on_another_device">Bu adresi telefon veya bilgisayar gibi başka bir cihazda açın:</string>
+    <string name="no_file_picker">Bu cihazda dosya seçmek için bir uygulama bulunamadı.</string>
 </resources>

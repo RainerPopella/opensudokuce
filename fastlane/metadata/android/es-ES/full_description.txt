@@ -10,6 +10,7 @@ Características:
 	• Temas visuales, incluido un editor de temas personalizado
 	• Varios modos de entrada (teclado numérico fácil de usar con los dedos, emergente, teclado físico, etc.)
 	• Anotaciones primarias y secundarias
+	• Funciona en teléfonos, tabletas y Android TV (con mando a distancia)
 ...y mucho más.
 
 Encontrarás más información (incluido cómo dar ideas e informar de problemas) en la página de inicio del proyecto: https://opensudokuce.github.io.

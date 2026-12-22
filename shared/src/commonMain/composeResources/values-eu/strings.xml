@@ -823,4 +823,6 @@
     <string name="keep_my_colors">Mantendu nire koloreak</string>
     <string name="tutorial_color_button">Ukitu botoi hau zenbakiak sartu ordez gelaxkak koloreztatzeko, adibidez hautagaien kate bati jarraitzeko. Gelaxken koloreztatzea ezarpenetan desaktiba dezakezu.</string>
     <string name="open_folder">Ireki karpeta</string>
+    <string name="open_address_on_another_device">Ireki helbide hau beste gailu batean, hala nola telefonoan edo ordenagailuan:</string>
+    <string name="no_file_picker">Ez da fitxategiak aukeratzeko aplikaziorik aurkitu gailu honetan.</string>
 </resources>

@@ -823,4 +823,6 @@
     <string name="keep_my_colors">Mijn kleuren behouden</string>
     <string name="tutorial_color_button">Tik op deze knop om vakjes te kleuren in plaats van cijfers in te voeren, bijvoorbeeld om een keten van kandidaten te volgen. Je kunt het kleuren van vakjes uitschakelen in de instellingen.</string>
     <string name="open_folder">Map openen</string>
+    <string name="open_address_on_another_device">Open dit adres op een ander apparaat, zoals een telefoon of computer:</string>
+    <string name="no_file_picker">Op dit apparaat is geen app gevonden om bestanden te kiezen.</string>
 </resources>

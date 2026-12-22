@@ -10,6 +10,7 @@ Cechy:
 	• Tematy wizualne z możliwością stworzenia własnego
 	• Różne tryby wprowadzania (klawiatura ekranowa w trzech różnych trybach, klawiatura fizyczna)
 	• Adnotacje główne i dodatkowe
+	• Działa na telefonach, tabletach i Android TV (z pilotem)
 …i wiele innych.
 
 Więcej informacji (włączając jak zgłosić nowe pomysły lub uwagi) można znaleźć na stronie domowej projektu: https://opensudokuce.github.io.

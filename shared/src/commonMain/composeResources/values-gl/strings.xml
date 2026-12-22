@@ -812,4 +812,6 @@
     <string name="keep_my_colors">Conservar as miñas cores</string>
     <string name="tutorial_color_button">Toca este botón para colorear celas en lugar de introducir números, por exemplo para seguir unha cadea de candidatos. Podes desactivar a coloración de celas na configuración.</string>
     <string name="open_folder">Abrir o cartafol</string>
+    <string name="open_address_on_another_device">Abre este enderezo noutro dispositivo, como un teléfono ou un ordenador:</string>
+    <string name="no_file_picker">Non se atopou ningunha aplicación para escoller ficheiros neste dispositivo.</string>
 </resources>

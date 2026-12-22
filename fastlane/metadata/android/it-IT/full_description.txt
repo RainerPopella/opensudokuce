@@ -10,6 +10,7 @@ Caratteristiche:
 • Temi visivi, incluso un editor di temi personalizzati
 • Diverse modalità di input (tastierino numerico intuitivo, popup, tastiera, ecc.)
 • Segni a matita primari e secondari
+• Funziona su telefoni, tablet e Android TV (con il telecomando)
 …e molto altro.
 
 Ulteriori informazioni (incluse le modalità per segnalare idee e problemi) sono disponibili sulla homepage del progetto: https://opensudokuce.github.io.

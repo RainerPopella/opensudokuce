@@ -10,6 +10,7 @@ Fitur:
 	• Tema visual termasuk editor tema kustom
 	• Moda masukan yang beragam (numpad, popup, kibor dll.)
 	• Tanda pensil primer dan sekunder
+	• Berjalan di ponsel, tablet, dan Android TV (dengan remote control)
 …dan masih banyak yang lain.
 
 Informasi selengkapnya (termasuk cara melaporkan saran dan kendala) bisa dilihat di halaman utama proyek: https://opensudokuce.github.io.

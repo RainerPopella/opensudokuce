@@ -823,4 +823,6 @@
     <string name="keep_my_colors">Säilytä omat värini</string>
     <string name="tutorial_color_button">Napauta tätä painiketta, kun haluat värittää ruutuja numeroiden syöttämisen sijaan, esimerkiksi seurataksesi ehdokkaiden ketjua. Voit poistaa värityksen käytöstä asetuksissa.</string>
     <string name="open_folder">Avaa kansio</string>
+    <string name="open_address_on_another_device">Avaa tämä osoite toisella laitteella, kuten puhelimella tai tietokoneella:</string>
+    <string name="no_file_picker">Tästä laitteesta ei löytynyt sovellusta tiedostojen valitsemiseen.</string>
 </resources>

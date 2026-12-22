@@ -10,6 +10,7 @@ Features:
 	• Visuelle Themen, einschließlich benutzerdefiniertem Themeneditor
 	• Verschiedene Eingabemöglichkeiten (Nummernblock, Popup, Tastatur usw.)
 	• Haupt- und Zusatz-Kandidaten
+	• Läuft auf Handys, Tablets und Android TV (mit Fernbedienung)
 …und vieles mehr.
 
 Weitere Informationen zum Spiel oder wie Ideen oder Fehler gemeldet werden können, finden sie auf der Projekt-Homepage: https://opensudokuce.github.io.

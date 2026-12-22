@@ -841,4 +841,6 @@
     <string name="keep_my_colors">Оставить мои цвета</string>
     <string name="tutorial_color_button">Нажмите эту кнопку, чтобы раскрашивать ячейки вместо ввода цифр, например чтобы проследить цепочку кандидатов. Раскраску ячеек можно отключить в настройках.</string>
     <string name="open_folder">Открыть папку</string>
+    <string name="open_address_on_another_device">Откройте этот адрес на другом устройстве, например на телефоне или компьютере:</string>
+    <string name="no_file_picker">На этом устройстве не найдено приложение для выбора файлов.</string>
 </resources>

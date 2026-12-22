@@ -830,4 +830,6 @@
     <string name="keep_my_colors">Залишити мої кольори</string>
     <string name="tutorial_color_button">Торкніться цієї кнопки, щоб розфарбовувати клітинки замість введення цифр, наприклад щоб простежити ланцюжок кандидатів. Розфарбовування клітинок можна вимкнути в налаштуваннях.</string>
     <string name="open_folder">Відкрити папку</string>
+    <string name="open_address_on_another_device">Відкрийте цю адресу на іншому пристрої, наприклад на телефоні чи комп'ютері:</string>
+    <string name="no_file_picker">На цьому пристрої не знайдено застосунку для вибору файлів.</string>
 </resources>

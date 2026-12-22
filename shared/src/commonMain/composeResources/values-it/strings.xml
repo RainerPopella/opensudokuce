@@ -834,4 +834,6 @@
     <string name="fix_automatically">Correggi automaticamente</string>
     <string name="keep_my_colors">Mantieni i miei colori</string>
     <string name="open_folder">Apri cartella</string>
+    <string name="open_address_on_another_device">Apri questo indirizzo su un altro dispositivo, ad esempio un telefono o un computer:</string>
+    <string name="no_file_picker">Su questo dispositivo non è stata trovata alcuna app per scegliere i file.</string>
 </resources>

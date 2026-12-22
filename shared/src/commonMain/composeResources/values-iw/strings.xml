@@ -821,4 +821,6 @@
     <string name="keep_my_colors">שמירת הצבעים שלי</string>
     <string name="tutorial_color_button">יש להקיש על לחצן זה כדי לצבוע משבצות במקום להזין מספרים, למשל כדי לעקוב אחר שרשרת מועמדים. אפשר לכבות את צביעת המשבצות בהגדרות.</string>
     <string name="open_folder">פתיחת התיקייה</string>
+    <string name="open_address_on_another_device">יש לפתוח את הכתובת הזאת במכשיר אחר, כמו טלפון או מחשב:</string>
+    <string name="no_file_picker">לא נמצאה במכשיר הזה אפליקציה לבחירת קבצים.</string>
 </resources>

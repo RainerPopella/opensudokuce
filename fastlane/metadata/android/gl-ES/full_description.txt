@@ -10,6 +10,7 @@ Características:
 	• Varios decorados, incluíndo un editor dos mesmos
 	• Varios modo de escritura (amplo teclado numérico, xanela emerxente, teclado etc.)
 	• Marcas do lapis primarias e secundarias
+	• Funciona en teléfonos, tabletas e Android TV (co mando a distancia)
 …e moito máis.
 
 Máis información na páxina web do proxecto, onde podes informar de fallos e facer suxestións: https://opensudokuce.github.io.

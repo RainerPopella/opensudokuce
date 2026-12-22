@@ -832,4 +832,6 @@
     <string name="keep_my_colors">Manter minhas cores</string>
     <string name="tutorial_color_button">Toque neste botão para colorir células em vez de inserir números, por exemplo para seguir uma cadeia de candidatos. Você pode desativar a coloração de células nas configurações.</string>
     <string name="open_folder">Abrir pasta</string>
+    <string name="open_address_on_another_device">Abra este endereço em outro dispositivo, como um celular ou computador:</string>
+    <string name="no_file_picker">Nenhum aplicativo para escolher arquivos foi encontrado neste dispositivo.</string>
 </resources>

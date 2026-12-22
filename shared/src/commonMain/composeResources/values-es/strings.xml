@@ -833,4 +833,6 @@
     <string name="keep_my_colors">Conservar mis colores</string>
     <string name="tutorial_color_button">Toca este botón para colorear celdas en lugar de introducir números, por ejemplo para seguir una cadena de candidatos. Puedes desactivar el coloreado de celdas en los ajustes.</string>
     <string name="open_folder">Abrir carpeta</string>
+    <string name="open_address_on_another_device">Abre esta dirección en otro dispositivo, como un teléfono o un ordenador:</string>
+    <string name="no_file_picker">No se ha encontrado ninguna aplicación para elegir archivos en este dispositivo.</string>
 </resources>
