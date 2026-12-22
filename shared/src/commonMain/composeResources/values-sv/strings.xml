@@ -330,7 +330,7 @@
     <string name="resume_puzzle">Återuppta</string>
     <string name="board_symbols_2">Brädsymboler</string>
     <string name="cell_border_2">Cellkant</string>
-    <string name="cell_coordinates">⊞ Cell ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Cell [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Ta bort alla blyertsmarkeringar</string>
     <string name="copy_to_clipboard">Kopiera till urklipp</string>
     <string name="delete_puzzle_2">Ta bort pussel</string>

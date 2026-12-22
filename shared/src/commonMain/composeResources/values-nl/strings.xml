@@ -270,7 +270,7 @@
     <string name="resume_puzzle">Doogaan</string>
 
     <string name="cell_border_2">Vakjes rand</string>
-    <string name="cell_coordinates">⊞ Vakje ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Vakje [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Alle kandidaten wissen</string>
     <string name="copy_to_clipboard">Kopieër naar klembord</string>
     <string name="delete_puzzle_2">Puzzel verwijderen</string>

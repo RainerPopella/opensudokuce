@@ -274,7 +274,7 @@
     <string name="resume_puzzle">Συνέχιση</string>
 
     <string name="cell_border_2">Περίγραμμα κελιού</string>
-    <string name="cell_coordinates">⊞ Κελί ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Κελί [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Διαγραφή όλων των σημαδιών μολυβιού</string>
     <string name="copy_to_clipboard">Αντιγραφή στο πρόχειρο</string>
     <string name="delete_puzzle_2">Διαγραφή παζλ</string>

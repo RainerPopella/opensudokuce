@@ -264,7 +264,7 @@
     <string name="edit">Редактировать</string>
 
     <string name="cell_border_2">Граница ячейки</string>
-    <string name="cell_coordinates">⊞ Ячейка ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Ячейка [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Очистить все пометки</string>
     <string name="copy_to_clipboard">Скопировать в буфер обмена</string>
     <string name="delete_puzzle_2">Удалить пазл</string>

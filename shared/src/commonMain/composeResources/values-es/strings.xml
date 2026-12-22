@@ -27,7 +27,7 @@
     <string name="rename_folder">Renombrar carpeta</string>
     <string name="delete_folder">Borrar carpeta</string>
     <string name="solved">Resuelto</string>
-    <string name="last_played_at">Jugado por útima vez %1$s</string>
+    <string name="last_played_at">Jugado por última vez %1$s</string>
     <string name="undo">Deshacer</string>
     <string name="redo">Rehacer</string>
     <string name="restart">Reiniciar</string>
@@ -46,10 +46,10 @@
     <string name="popup_abbr">Ventana emergente</string>
     <string name="insert_on_tap_abbr">Toque para insertar</string>
     <string name="welcome">Bienvenido</string>
-    <string name="hint">Sugerencias</string>
+    <string name="hint">Pista</string>
     <string name="help">Ayuda</string>
     <string name="that_is_all">Eso es todo</string>
-    <string name="first_run_hint">Hay varios modos de entrada que puedes utilizar para completar los puzles. Para ayudarte a familiarizarte con estos modos, se mostrarán varias consejos a medida que vayas avanzando por ellos. Puedes desactivar estas sugerencias en la configuración del juego.</string>
+    <string name="first_run_hint">Hay varios modos de entrada que puedes utilizar para completar los puzles. Para ayudarte a familiarizarte con estos modos, se mostrarán varios consejos a medida que vayas avanzando por ellos. Puedes desactivar estas sugerencias en la configuración del juego.</string>
     <string name="im_select_on_tap_tutorial">Ahora te encuentras en el modo de entrada &lt;i&gt;seleccionar al tocar la celda&lt;/i&gt;. Los botones actúan como un teclado estándar. Primero debes seleccionar la celda tocándola y, a continuación, pulsar el botón para modificar la celda seleccionada.</string>
     <string name="im_insert_on_tap_tutorial">Ahora te encuentras en el modo de entrada &lt;i&gt;insertar en el toque de celda&lt;/i&gt;. En primer lugar, selecciona cualquier botón pulsándolo. A continuación, sólo tienes que pulsar sobre las celdas en las que quieres que se aplique la clave seleccionada.</string>
     <string name="im_popup_tutorial">Ahora te encuentras en el modo de entrada &lt;i&gt;ventana emergente&lt;/i&gt;. Elige cualquier celda con un toque para editar su contenido.</string>
@@ -58,7 +58,7 @@
     <string name="im_disable_modes_hint">Por favor, recuerda que no tienes que utilizar todos los modos de entrada. Puedes desactivar cualquiera de ellos en la configuración del juego. También puedes usar el teclado y el trackball para controlar el juego. Si quieres introducir anotaciones usando un teclado, presiona el número junto con la tecla alt (anotaciones primarias) o mayúsculas (anotaciones secundarias, si están activadas).</string>
     <string name="help_text">&lt;b&gt;Controles del teclado&lt;/b&gt; Usa las teclas de flecha para ir a una celda y después pulsa un número para introducir el valor. Para editar las anotaciones de la celda, pulsa el número junto con Alt (anotaciones primarias) o Mayús (anotaciones secundarias, si están activadas). Supr, Retroceso, Espacio o 0 borra el valor; junto con Alt o Mayús borra las anotaciones. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Puedes cambiar entre varios modos de entrada con el botón de la esquina inferior derecha de la pantalla. Puedes desactivar en los ajustes los modos de entrada que no uses. \n&lt;b&gt;Modo de entrada de ventana emergente&lt;/b&gt; Al tocar la celda aparece una ventana emergente. Úsala para introducir el valor, las anotaciones o el color de la celda. \n&lt;b&gt;Modo insertar en el toque de celda&lt;/b&gt; Selecciona un número en el teclado y después toca las celdas en las que quieras introducirlo. \n&lt;b&gt;Modo seleccionar al tocar la celda&lt;/b&gt; Selecciona una celda y después toca un número en el teclado para introducirlo. \n&lt;b&gt;Valores, anotaciones y colores&lt;/b&gt; Los botones junto a los números eligen qué introduces: valores, anotaciones o colores de celda.</string>
     <string name="show_hints">Mostrar sugerencias</string>
-    <string name="show_hints_summary">Mostar sugerencias que te guían con los controles de la aplicación.</string>
+    <string name="show_hints_summary">Mostrar sugerencias que te guían con los controles de la aplicación.</string>
     <string name="show_time">Mostrar tiempo</string>
     <string name="unknown_import_error">Error desconocido importando puzles, la importación se ha cancelado.</string>
     <string name="backup_from_newer_version">Esta copia de seguridad se hizo con una versión más reciente de Open Sudoku. Actualiza la aplicación para importarla.</string>
@@ -317,7 +317,7 @@
     <string name="whats_new">Novedades</string>
 
     <string name="cell_border_2">Línea</string>
-    <string name="cell_coordinates">⊞ Celda ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Celda [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Eliminar todas las anotaciones</string>
     <string name="copy_to_clipboard">Copiar al portapapeles</string>
     <string name="delete_puzzle_2">Eliminar puzle</string>

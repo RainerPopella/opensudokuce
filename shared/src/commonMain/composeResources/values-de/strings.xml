@@ -363,7 +363,7 @@
     <string name="target_folder_defined_in_file">Ordner aus der Datei</string>
     <string name="board_symbols_2">Spielsymbole</string>
     <string name="cell_border_2">Zellrahmen</string>
-    <string name="cell_coordinates">⊞ Zelle ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Zelle [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Alle Kandidaten löschen</string>
     <string name="copy_to_clipboard">Kopiere in Zwischenablage</string>
     <string name="delete_puzzle_2">Rätsel löschen</string>

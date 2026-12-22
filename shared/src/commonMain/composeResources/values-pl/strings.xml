@@ -377,7 +377,7 @@
     <string name="ok">OK</string>
     <string name="board_symbols_2">Symbole do gry</string>
     <string name="cell_border_2">Brzegi pól</string>
-    <string name="cell_coordinates">⊞ Komórka ➠ %1$d ➠ %2$d</string>
+    <string name="cell_coordinates">Komórka [%1$d, %2$d]</string>
     <string name="clear_all_pencil_marks">Wyczyść wszystkie adnotacje</string>
     <string name="copy_to_clipboard">Kopiuj do schowka</string>
     <string name="delete_puzzle_2">Usuń łamigłówkę</string>
