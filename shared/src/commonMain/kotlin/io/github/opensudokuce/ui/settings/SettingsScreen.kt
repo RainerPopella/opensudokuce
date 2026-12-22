@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.rememberLazyListState
+import io.github.opensudokuce.ui.common.localizedThemeName
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.game.nextstep.HintLevels
@@ -376,7 +377,7 @@ fun SettingsScreen(
                         SettingsDivider()
                         SettingThemePickerRow(
                             title = stringResource(Res.string.light_theme_palette),
-                            selectedThemeName = currentLightThemeDef.name,
+                            selectedThemeName = localizedThemeName(currentLightThemeDef.code, currentLightThemeDef.name),
                             colorsForTheme = currentLightThemeDef.colors,
                             onClick = { showLightThemePicker = true },
                             onEditClick = if (isCustomLight && onNavigateToCustomTheme != null) {
@@ -391,7 +392,7 @@ fun SettingsScreen(
                         SettingsDivider()
                         SettingThemePickerRow(
                             title = stringResource(Res.string.dark_theme_palette),
-                            selectedThemeName = currentDarkThemeDef.name,
+                            selectedThemeName = localizedThemeName(currentDarkThemeDef.code, currentDarkThemeDef.name),
                             colorsForTheme = currentDarkThemeDef.colors,
                             onClick = { showDarkThemePicker = true },
                             onEditClick = if (isCustomDark && onNavigateToCustomTheme != null) {
