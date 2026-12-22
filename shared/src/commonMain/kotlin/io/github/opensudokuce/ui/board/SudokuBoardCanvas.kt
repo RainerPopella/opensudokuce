@@ -220,6 +220,13 @@ fun SudokuBoardCanvas(
             val cellHeight = size.height / 9f
             val mainTextSizeSp = (cellHeight * 0.72f / density.density).sp
             val markTextSizeSp = (cellHeight * 0.22f / density.density).sp
+            val primaryMarkMaxTextSize = markTextSizeSp * 1.6f
+            val primaryMarkWidth = if (doubleMarksMode == DoubleMarksMode.SINGLE) 0f else (1..9).maxOf { digit ->
+                textMeasurer.measure(
+                    text = formatSudokuDigit(digit, selectedFont),
+                    style = TextStyle(fontSize = primaryMarkMaxTextSize, fontWeight = FontWeight.Bold)
+                ).size.width
+            }.toFloat()
 
         // 1. Draw cell backgrounds
         for (row in 0..8) {
@@ -314,6 +321,8 @@ fun SudokuBoardCanvas(
                         candidateMarks = activeHintCandidates[row to col],
                         isStrategyHighlightActive = isStrategyHighlightActive,
                         markTextSizeSp = markTextSizeSp,
+                        primaryMarkMaxTextSize = primaryMarkMaxTextSize,
+                        primaryMarkWidth = primaryMarkWidth,
                         colors = colors,
                         markTextColor = cellColors.markText,
                         textMeasurer = textMeasurer
@@ -529,45 +538,31 @@ internal fun getSecondaryMarkPosition(values: List<Int>, index: Int, doubleMarks
     return 9 - corner4Count + atCornerIndex
 }
 
-internal fun getPrimaryMarkScale(numberOfMarks: Int): Float = when {
-    numberOfMarks <= 5 -> 1.0f
-    numberOfMarks == 6 -> 0.96f
-    numberOfMarks == 7 -> 0.88f
-    numberOfMarks == 8 -> 0.80f
-    else -> 0.72f
-}
+/** Widest part of the cell that a row of primary marks may take. */
+private const val PRIMARY_MARKS_MAX_ROW_WIDTH = 0.96f
+
+/** Distance between neighbouring marks, as a part of the digit width. Digits have empty space on both sides, so they do not touch. */
+private const val PRIMARY_MARK_PITCH = 0.92f
+
+/** Font scale at which [numberOfMarks] primary marks fit side by side. [markWidth] is the width of the widest mark at full size. */
+internal fun getPrimaryMarkScale(numberOfMarks: Int, markWidth: Float, cellWidth: Float): Float =
+    minOf(1f, cellWidth * PRIMARY_MARKS_MAX_ROW_WIDTH / (numberOfMarks * markWidth * PRIMARY_MARK_PITCH))
 
 internal fun getPrimaryMarkLayout(
     numberOfMarks: Int,
     index: Int,
+    markWidth: Float,
     cellLeft: Float,
     cellTop: Float,
     cellWidth: Float,
     cellHeight: Float
 ): Pair<Offset, Float> {
     val circleRadius = minOf(cellWidth / 7f, cellHeight / 7f) * 1.3f
-    if (numberOfMarks < 4) {
-        val positionShift = 1
-        val totalCols = numberOfMarks + 2 * positionShift
-        val position = index + positionShift
-        val offset = getCellMarkXY(0, totalCols, position, cellLeft, cellTop, cellWidth, cellHeight)
-        return offset to circleRadius
-    }
-
-    val spanFraction = when (numberOfMarks) {
-        4 -> 0.62f
-        5 -> 0.72f
-        6 -> 0.80f
-        7 -> 0.86f
-        8 -> 0.90f
-        else -> 0.94f
-    }
-    val span = cellWidth * spanFraction
-    val spacing = span / (numberOfMarks - 1)
-    val centerX = cellLeft + cellWidth * 0.5f
-    val centerY = cellTop + cellHeight * 0.5f
-    val posX = centerX + (index - (numberOfMarks - 1) / 2f) * spacing
-    return Offset(posX, centerY) to circleRadius
+    val closestSpacing = markWidth * PRIMARY_MARK_PITCH * getPrimaryMarkScale(numberOfMarks, markWidth, cellWidth)
+    // A few marks are spread wider than needed.
+    val spacing = if (numberOfMarks < 4) maxOf(closestSpacing, cellWidth / (numberOfMarks + 2)) else closestSpacing
+    val posX = cellLeft + cellWidth * 0.5f + (index - (numberOfMarks - 1) / 2f) * spacing
+    return Offset(posX, cellTop + cellHeight * 0.5f) to circleRadius
 }
 
 internal fun getCellMarkXY(
@@ -689,6 +684,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     candidateMarks: Set<Int>?,
     isStrategyHighlightActive: Boolean,
     markTextSizeSp: androidx.compose.ui.unit.TextUnit,
+    primaryMarkMaxTextSize: androidx.compose.ui.unit.TextUnit,
+    primaryMarkWidth: Float,
     colors: SudokuColorScheme,
     markTextColor: Color,
     textMeasurer: androidx.compose.ui.text.TextMeasurer
@@ -774,13 +771,13 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         val primaryValues = cell.primaryMarks.marksValues
         if (primaryValues.isNotEmpty()) {
             val numberOfCols = primaryValues.size
-            val primaryMaxTextSize = markTextSizeSp.value * 1.60f
-            val primaryTextSize = (primaryMaxTextSize * getPrimaryMarkScale(numberOfCols)).sp
+            val primaryTextSize = primaryMarkMaxTextSize * getPrimaryMarkScale(numberOfCols, primaryMarkWidth, cellWidth)
 
             val markLayouts = primaryValues.indices.map { index ->
                 getPrimaryMarkLayout(
                     numberOfMarks = numberOfCols,
                     index = index,
+                    markWidth = primaryMarkWidth,
                     cellLeft = cellLeft,
                     cellTop = cellTop,
                     cellWidth = cellWidth,
