@@ -373,6 +373,7 @@
     <string name="xmas_challenge">🎄🎅Desafio de Natal🎅🎄</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">O Open Sudoku é um jogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_3_0">- O jogo funciona no Android TV com o telecomando\n- A disposição adapta-se a tablets e outros ecrãs grandes, e o tabuleiro é maior em ecrãs quadrados\n- As anotações já não se sobrepõem\n- Voltar de um puzzle retomado abre a respetiva pasta</string>
     <string name="changes_in_v1_2_0">- Os movimentos desfeitos podem ser refeitos, no ecrã de jogo, no editor e com o teclado\n- Os detalhes do puzzle mostram o autor, a fonte e a licença dos puzzles importados\n- O puzzle pode ser partilhado como JSON durante o jogo, com a solução completa\n- "Desfaz até o checkpoint" já não desfaz o jogo inteiro</string>
     <string name="changes_in_v1_1_0">- Os puzzles podem ter um título\n- Os puzzles podem ser partilhados e copiados como JSON, e importados de f-puzzles.com\n- É possível importar e guardar puzzles com regras adicionais (killer, termómetros, setas e outras) e de outros tamanhos; poderão ser jogados mais tarde\n- As cópias de segurança são mais rápidas e pequenas, com um novo tipo de ficheiro, .opensudokuce, que o Open Sudoku original não consegue abrir</string>
     <string name="changes_in_v1_0_1">- A aplicação chama-se OpenSudokuCE no ecrã principal, para ser fácil distingui-la do Open Sudoku original\n- As mensagens do leitor da câmara estão traduzidas para todas as línguas</string>

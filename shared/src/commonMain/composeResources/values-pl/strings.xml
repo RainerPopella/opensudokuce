@@ -316,6 +316,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
+    <string name="changes_in_v1_3_0">- Gra działa na Android TV i można nią sterować pilotem\n- Układ dopasowuje się do tabletów i innych dużych ekranów, a na kwadratowych ekranach plansza jest większa\n- Adnotacje nie nachodzą już na siebie\n- Powrót ze wznowionej łamigłówki otwiera jej katalog</string>
     <string name="changes_in_v1_2_0">- Cofnięte ruchy można ponowić, podczas gry, w edytorze i z klawiatury\n- Szczegóły łamigłówki pokazują autora, źródło i licencję zaimportowanych łamigłówek\n- Łamigłówkę można udostępnić jako JSON podczas gry, z pełnym rozwiązaniem\n- „Cofnij do punktu kontrolnego” nie cofa już całej gry</string>
     <string name="changes_in_v1_1_0">- Łamigłówki mogą mieć tytuł\n- Łamigłówki można udostępniać i kopiować jako JSON oraz importować z f-puzzles.com\n- Można importować i przechowywać łamigłówki z dodatkowymi zasadami (killer, termometry, strzałki i inne) oraz innymi rozmiarami plansz; granie w nie pojawi się później\n- Kopie zapasowe są szybsze i mniejsze oraz mają nowy typ pliku, .opensudokuce, którego oryginalne Open Sudoku nie otworzy</string>
     <string name="changes_in_v1_0_1">- Aplikacja nazywa się na ekranie głównym OpenSudokuCE, aby łatwo było ją odróżnić od oryginalnego Open Sudoku\n- Komunikaty skanera aparatu są przetłumaczone na wszystkie języki</string>

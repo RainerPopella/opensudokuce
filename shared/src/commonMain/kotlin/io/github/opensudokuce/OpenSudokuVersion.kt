@@ -17,8 +17,8 @@ package io.github.opensudokuce
  * Global application version definition synchronized across Android and iOS.
  */
 object OpenSudokuVersion {
-    const val VERSION_NAME = "1.2.0"
-    const val VERSION_CODE = 20261223L
+    const val VERSION_NAME = "1.3.0"
+    const val VERSION_CODE = 20261224L
 
     /** Beta releases have ordinary version numbers, because Apple accepts only digits; this only adds a label to them. */
     const val IS_BETA = true

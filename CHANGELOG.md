@@ -1,3 +1,12 @@
+**1.3.0**
+- The app works on Android TV and is controlled with a remote control \[Bart Uliasz\]
+- The layout fits tablets and other large windows, and the board is bigger on square and nearly square screens \[Bart Uliasz\]
+- Primary pencil marks no longer overlap in cells with many of them \[Bart Uliasz\]
+- Going back from a resumed puzzle opens its folder \[Bart Uliasz\]
+- The whole hint counter is shown on narrow screens \[Bart Uliasz\]
+- Long lists of themes keep the Cancel button visible \[Bart Uliasz\]
+- Translations updates \[Bart Uliasz\]
+
 **1.2.0**
 - Undone moves can be redone: on the play screen, in the puzzle editor and with the keyboard (Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y) \[Bart Uliasz\]
 - Puzzle Details shows the author, source and licence of imported puzzles \[Bart Uliasz\]

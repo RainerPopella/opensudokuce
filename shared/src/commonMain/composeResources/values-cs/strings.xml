@@ -371,6 +371,7 @@
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
+    <string name="changes_in_v1_3_0">- Hra funguje na Android TV s dálkovým ovladačem\n- Rozvržení se přizpůsobí tabletům a jiným velkým obrazovkám a na čtvercových obrazovkách je deska větší\n- Poznámky se už nepřekrývají\n- Návrat z obnoveného sudoku otevře jeho složku</string>
     <string name="changes_in_v1_2_0">- Vrácené tahy lze provést znovu, při hře, v editoru i z klávesnice\n- Podrobnosti sudoku zobrazují autora, zdroj a licenci importovaných sudoku\n- Sudoku lze sdílet jako JSON i při hře, včetně úplného řešení\n- „Obnovit do záchytného bodu“ už nevrátí celou hru</string>
     <string name="changes_in_v1_1_0">- Sudoku mohou mít název\n- Sudoku lze sdílet a kopírovat jako JSON a importovat z f-puzzles.com\n- Lze importovat a uchovat sudoku s dalšími pravidly (killer, teploměry, šipky a další) a jinými rozměry; hrát je půjde později\n- Zálohy jsou rychlejší a menší a mají nový typ souboru .opensudokuce, který původní Open Sudoku neotevře</string>
     <string name="changes_in_v1_0_1">- Aplikace se na domovské obrazovce jmenuje OpenSudokuCE, aby se snadno odlišila od původního Open Sudoku\n- Zprávy skeneru fotoaparátu jsou přeloženy do všech jazyků</string>

@@ -313,6 +313,7 @@
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
+    <string name="changes_in_v1_3_0">- 游戏可在 Android TV 上使用遥控器游玩\n- 布局适应平板电脑和其他大屏幕，方形屏幕上的棋盘更大\n- 铅笔记号不再重叠\n- 从继续的谜题返回时会打开其所在文件夹</string>
     <string name="changes_in_v1_2_0">- 可以重做已撤销的操作：在游戏界面、编辑器中以及使用键盘\n- 谜题详情会显示导入谜题的作者、来源和许可证\n- 游戏时可以将谜题以 JSON 分享，并包含完整答案\n- “撤销到检查点”不再撤销整局游戏</string>
     <string name="changes_in_v1_1_0">- 谜题可以有标题\n- 谜题可以以 JSON 分享和复制，也可以导入 f-puzzles.com 的谜题\n- 可以导入并保留带有附加规则（杀手、温度计、箭头等）和其他尺寸的谜题；以后将可以游玩\n- 备份更快、更小，并使用新的文件类型 .opensudokuce，原版 Open Sudoku 无法打开</string>
     <string name="changes_in_v1_0_1">- 应用在主屏幕上的名称为 OpenSudokuCE，便于与原版 Open Sudoku 区分\n- 相机扫描器的消息已翻译成所有语言</string>
