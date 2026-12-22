@@ -13,7 +13,14 @@
 
 package io.github.opensudokuce.ui.game
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -29,12 +36,19 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import io.kotest.matchers.comparables.shouldBeGreaterThan
+import io.kotest.matchers.comparables.shouldBeGreaterThanOrEqualTo
+import io.kotest.matchers.comparables.shouldBeLessThan
+import io.kotest.matchers.comparables.shouldBeLessThanOrEqualTo
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.gui.settings.DoubleMarksMode
+import io.github.opensudokuce.ui.common.LocalWindowSizing
+import io.github.opensudokuce.ui.common.WindowSizing
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
+import kotlin.math.abs
 import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
@@ -166,5 +180,51 @@ class PlayScreenTest {
         waitForIdle()
         onAllNodesWithText("New name").fetchSemanticsNodes().size shouldBe 2
         onNodeWithContentDescription("Edit Title").assertExists()
+    }
+
+    @Test
+    fun `on a nearly square screen all keypad buttons fit beside the board`() = runComposeUiTest {
+        val gameState = SudokuGameState(newGame())
+        gameState.selectCell(0, 2)
+        setContent {
+            OpenSudokuTheme {
+                CompositionLocalProvider(LocalWindowSizing provides WindowSizing(width = 360.dp, isNearlySquare = true)) {
+                    Box(Modifier.requiredSize(360.dp, 330.dp)) {
+                        OpenSudokuPlayScreen(gameState = gameState, doubleMarksMode = DoubleMarksMode.WITH_CORNER)
+                    }
+                }
+            }
+        }
+        waitForIdle()
+        fun bounds(name: String) = onNodeWithContentDescription(name).getBoundsInRoot()
+        val value = bounds("Value Mode")
+        val erase = bounds("Erase")
+        erase.top shouldBeGreaterThan value.top
+        bounds("Secondary Pencil Marks").top shouldBe value.top
+        (erase.right - erase.left) shouldBeGreaterThanOrEqualTo 32.dp
+        abs((erase.bottom - erase.top - (erase.right - erase.left)).value) shouldBeLessThan 1f
+        erase.bottom shouldBeLessThanOrEqualTo onRoot().getBoundsInRoot().bottom
+        onNodeWithText("4").performClick()
+        waitForIdle()
+        gameState.selectedCell!!.value shouldBe 4
+    }
+
+    @Test
+    fun `buttons of the hint window have equal sizes in each row`() = runComposeUiTest {
+        val gameState = SudokuGameState(newGame())
+        gameState.fillInValidMarks()
+        showPlayScreen(gameState)
+        waitForIdle()
+        onNodeWithText("Hint").performClick()
+        waitForIdle()
+        fun bounds(name: String) = onNode(hasText(name, substring = true) and hasClickAction()).getBoundsInRoot()
+        val close = bounds("Close")
+        val apply = bounds("Apply Step")
+        apply.top shouldBe close.top
+        apply.bottom shouldBe close.bottom
+        abs((apply.right - apply.left - (close.right - close.left)).value) shouldBeLessThan 1f
+        val reveal = bounds("Reveal More Detail")
+        reveal.left shouldBe close.left
+        reveal.right shouldBe apply.right
     }
 }

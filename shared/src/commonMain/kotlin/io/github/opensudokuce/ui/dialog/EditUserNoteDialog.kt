@@ -11,7 +11,6 @@
 
 package io.github.opensudokuce.ui.dialog
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,12 +18,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import io.github.opensudokuce.ui.common.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import io.github.opensudokuce.ui.common.DialogButton
+import io.github.opensudokuce.ui.common.DialogButtons
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
-import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle
@@ -76,7 +74,7 @@ fun EditUserNoteDialog(
             }
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScrollWithIndicator()) {
                 Text(
                     text = stringResource(Res.string.add_custom_hints_personal_strategy_memos_or_remarks_for_this_puzzle),
                     fontSize = 13.sp,
@@ -109,31 +107,12 @@ fun EditUserNoteDialog(
             }
         },
         confirmButton = {
-            Button(
-                onClick = { onSave(noteText.trim()) },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.activeModeBackground,
-                    contentColor = getContrastingContentColor(colors.activeModeBackground)
-                ),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Text(stringResource(Res.string.save), fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (noteText.isNotBlank()) {
-                    TextButton(onClick = { noteText = "" }) {
-                        Text(stringResource(Res.string.clear), color = Color(0xFFD32F2F))
-                    }
-                }
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(Res.string.cancel))
-                }
-            }
+            val clear = DialogButton(stringResource(Res.string.clear), contentColor = Color(0xFFD32F2F)) { noteText = "" }
+            val cancel = DialogButton(stringResource(Res.string.cancel), onClick = onDismiss)
+            DialogButtons(
+                listOf(DialogButton(stringResource(Res.string.save), isPrimary = true) { onSave(noteText.trim()) }),
+                if (noteText.isNotBlank()) listOf(clear, cancel) else listOf(cancel)
+            )
         }
     )
 }

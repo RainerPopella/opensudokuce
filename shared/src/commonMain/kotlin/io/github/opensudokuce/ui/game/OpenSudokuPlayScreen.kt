@@ -15,8 +15,10 @@ package io.github.opensudokuce.ui.game
 
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.puzzleTitle
+import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
 import opensudoku.shared.generated.resources.title_updated
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -115,6 +117,8 @@ import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.dialog.EditUserNoteDialog
 import io.github.opensudokuce.ui.dialog.PuzzleRatingDialog
 import io.github.opensudokuce.ui.dialog.SudokuPopupDial
+import io.github.opensudokuce.ui.common.DialogButton
+import io.github.opensudokuce.ui.common.DialogButtons
 import io.github.opensudokuce.ui.common.LocalizedUiMessage
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.localizedUiMessageText
@@ -776,11 +780,11 @@ fun OpenSudokuPlayScreen(
                         selectedFont = selectedFont,
                         canCycleInputMode = enabledInputMethods.size > 1,
                         buttonHeight = buttonHeight,
+                        isNarrow = isNarrow,
                         onDigitClicked = { digit ->
                             if (!gameState.isPaused) {
                                 if (isHapticFeedbackEnabled) {
                                     platformFeedback.playHaptic(HapticFeedbackType.LIGHT)
-                        isNarrow = isNarrow,
                                 }
                                 gameState.onKeypadDigitClicked(digit)
                             }
@@ -1092,7 +1096,10 @@ fun OpenSudokuPlayScreen(
                     }
                 },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(
+                        modifier = Modifier.verticalScrollWithIndicator(remember(currentHintLevel) { ScrollState(0) }),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         Text(explanation, fontSize = 14.sp)
                         if (isStepFound && currentHintLevel != HintLevels.LEVEL4) {
                             Text(
@@ -1104,61 +1111,29 @@ fun OpenSudokuPlayScreen(
                     }
                 },
                 confirmButton = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (isStepFound && currentHintLevel != HintLevels.LEVEL4) {
-                            TextButton(
-                                onClick = {
-                                    val nextLevel = when (currentHintLevel) {
-                                        HintLevels.LEVEL1 -> HintLevels.LEVEL2
-                                        HintLevels.LEVEL2 -> HintLevels.LEVEL3
-                                        HintLevels.LEVEL3 -> HintLevels.LEVEL4
-                                        HintLevels.LEVEL4 -> HintLevels.LEVEL4
-                                    }
-                                    currentHintLevel = nextLevel
-                                    activeHint = gameState.findNextStepHint(nextLevel)
-                                }
-                            ) {
-                                Text("🔍 " + stringResource(Res.string.reveal_more_detail))
-                            }
+                    val revealMore = DialogButton("🔍 " + stringResource(Res.string.reveal_more_detail), isPrimary = true) {
+                        val nextLevel = when (currentHintLevel) {
+                            HintLevels.LEVEL1 -> HintLevels.LEVEL2
+                            HintLevels.LEVEL2 -> HintLevels.LEVEL3
+                            HintLevels.LEVEL3, HintLevels.LEVEL4 -> HintLevels.LEVEL4
                         }
-
-                        if (isStepFound) {
-                            TextButton(
-                                onClick = {
-                                    gameState.applyNextStep(hint)
-                                    activeHint = null
-                                }
-                            ) {
-                                Text(stringResource(Res.string.apply_step), fontWeight = FontWeight.Bold)
-                            }
-                        } else if (!isProblemFound) {
-                            TextButton(
-                                onClick = {
-                                    gameState.solveSelectedCell()
-                                    activeHint = null
-                                }
-                            ) {
-                                Text(stringResource(Res.string.solve_cell_2), fontWeight = FontWeight.Bold)
-                            }
-                        } else {
-                            TextButton(
-                                onClick = {
-                                    activeHint = null
-                                }
-                            ) {
-                                Text(stringResource(Res.string.ok))
-                            }
-                        }
+                        currentHintLevel = nextLevel
+                        activeHint = gameState.findNextStepHint(nextLevel)
                     }
-                },
-                dismissButton = {
-                    TextButton(
-                        onClick = {
+                    val close = DialogButton(stringResource(Res.string.close)) { activeHint = null }
+                    val canRevealMore = isStepFound && currentHintLevel != HintLevels.LEVEL4
+                    val action = when {
+                        isStepFound -> DialogButton(stringResource(Res.string.apply_step), isPrimary = !canRevealMore) {
+                            gameState.applyNextStep(hint)
                             activeHint = null
                         }
-                    ) {
-                        Text(stringResource(Res.string.close))
+                        isProblemFound -> DialogButton(stringResource(Res.string.ok), isPrimary = true) { activeHint = null }
+                        else -> DialogButton(stringResource(Res.string.solve_cell_2), isPrimary = true) {
+                            gameState.solveSelectedCell()
+                            activeHint = null
+                        }
                     }
+                    DialogButtons(if (canRevealMore) listOf(revealMore) else emptyList(), listOf(close, action))
                 }
             )
         }

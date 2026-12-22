@@ -25,10 +25,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import io.github.opensudokuce.ui.common.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import io.github.opensudokuce.ui.common.DialogButton
+import io.github.opensudokuce.ui.common.DialogButtons
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,7 +53,6 @@ import io.github.opensudokuce.platform.rememberShareService
 import io.github.opensudokuce.repository.SudokuRepository
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
-import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.close
@@ -143,47 +141,20 @@ fun SaveLogsDialog(
             }
         },
         confirmButton = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                TextButton(
-                    onClick = {
+            DialogButtons(
+                listOf(
+                    DialogButton(stringResource(Res.string.save_share), isPrimary = true) {
+                        shareService.shareFile("opensudoku-log-${currentTimeMillis()}.txt", logText)
+                    }
+                ),
+                listOf(
+                    DialogButton(stringResource(if (isCopied) Res.string.copied else Res.string.copy)) {
                         clipboardManager.setText(AnnotatedString(logText))
                         isCopied = true
-                    }
-                ) {
-                    Text(
-                        text = if (isCopied) stringResource(Res.string.copied) else stringResource(Res.string.copy),
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.activeModeBackground
-                    )
-                }
-
-                Button(
-                    onClick = {
-                        val fileName = "opensudoku-log-${currentTimeMillis()}.txt"
-                        shareService.shareFile(fileName, logText)
                     },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.activeModeBackground,
-                        contentColor = getContrastingContentColor(colors.activeModeBackground)
-                    )
-                ) {
-                    Text(
-                        text = stringResource(Res.string.save_share),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                TextButton(onClick = onDismiss) {
-                    Text(
-                        text = stringResource(Res.string.close),
-                        fontWeight = FontWeight.Normal,
-                        color = colors.keypadButtonContent
-                    )
-                }
-            }
+                    DialogButton(stringResource(Res.string.close), onClick = onDismiss)
+                )
+            )
         }
     )
 }
