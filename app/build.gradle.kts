@@ -19,6 +19,11 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// The app icon shows the kind of build: "9" for a public release, "B" for a beta and "D" for debug and demo builds.
+val versionSource = providers.fileContents(rootProject.layout.projectDirectory.file("shared/src/commonMain/kotlin/io/github/opensudokuce/OpenSudokuVersion.kt"))
+val isBeta = Regex("""const val IS_BETA = (true|false)\b""").find(versionSource.asText.get())?.groupValues?.get(1)?.toBooleanStrict()
+    ?: error("IS_BETA not found in OpenSudokuVersion.kt")
+
 android {
     namespace = "io.github.opensudokuce"
     compileSdk {
@@ -59,6 +64,14 @@ android {
             versionNameSuffix = "-DMO"
             applicationIdSuffix = ".demo"
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    sourceSets {
+        getByName("debug").res.directories.add("src/iconDebug/res")
+        getByName("demo").res.directories.add("src/iconDebug/res")
+        if (isBeta) {
+            getByName("release").res.directories.add("src/iconBeta/res")
         }
     }
 

@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		A10000012C12345600000001 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012C12345600000001 /* iOSApp.swift */; };
 		A10000022C12345600000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022C12345600000002 /* ContentView.swift */; };
-		A10000032C12345600000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000032C12345600000003 /* Assets.xcassets */; };
+		A10000032C12345600000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000062C12345600000006 /* Assets.xcassets */; };
 		A10000042C12345600000004 /* ComposeApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B10000052C12345600000005 /* ComposeApp.framework */; };
 /* End PBXBuildFile section */
 
@@ -18,6 +18,7 @@
 		B10000012C12345600000001 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		B10000022C12345600000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B10000032C12345600000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000062C12345600000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = GeneratedAssets/Assets.xcassets; sourceTree = DERIVED_FILE_DIR; };
 		B10000042C12345600000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B10000052C12345600000005 /* ComposeApp.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ComposeApp.framework; path = ../shared/build/bin/iosSimulatorArm64/debugFramework/ComposeApp.framework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -78,6 +79,7 @@
 			buildConfigurationList = F10000012C12345600000001 /* Build configuration list for PBXNativeTarget "iosApp" */;
 			buildPhases = (
 				C10000002C12345600000000 /* Compile Kotlin Framework */,
+				C10000002C12345600000002 /* Choose App Icon */,
 				C10000022C12345600000002 /* Sources */,
 				C10000012C12345600000001 /* Frameworks */,
 				C10000032C12345600000003 /* Resources */,
@@ -173,7 +175,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cp \"$SRCROOT/iosApp/Assets.xcassets/AppIcon.appiconset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\ncp \"$SRCROOT/iosApp/Assets.xcassets/LaunchLogo.imageset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\n";
+			shellScript = "cp \"$DERIVED_FILE_DIR/GeneratedAssets/Assets.xcassets/AppIcon.appiconset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\ncp \"$DERIVED_FILE_DIR/GeneratedAssets/Assets.xcassets/LaunchLogo.imageset/\"*.png \"$TARGET_BUILD_DIR/$PRODUCT_NAME.app/\" 2>/dev/null || true\n";
+			showEnvVarsInLog = 0;
+		};
+		C10000002C12345600000002 /* Choose App Icon */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Choose App Icon";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/GeneratedAssets/Assets.xcassets",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/choose-app-icon.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
