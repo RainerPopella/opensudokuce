@@ -10,4 +10,6 @@
 - [ ] All commits [are
   signed](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
 - [ ] I agree to release my code and all other changes of this PR under the
-  [GNU GPLv3](../blob/develop/LICENSE) license.
+  [GNU GPLv3](../blob/develop/LICENSE) license or later,
+  with the [App Store
+  permission](../blob/develop/CONTRIBUTING.md#app-store-permission).

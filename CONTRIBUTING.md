@@ -22,8 +22,9 @@ for critical bug fixes.
 ### Here are a few guidelines you should follow before submitting:
 
 1. **License Acceptance:** All contributions must be licensed as [GNU
-   GPLv3](LICENSE) to be accepted. Use `git commit --signoff` to acknowledge
-   this.
+   GPLv3](LICENSE) or later, with the [App Store
+   permission](#app-store-permission) below, to be accepted. By opening a pull
+   request you agree to both. Use `git commit --signoff` to acknowledge this.
 2. **No Breakage**: New features or changes to existing ones must not
    degrade the user experience.
 3. **Coding standards**: best-practices should be followed, comment
@@ -33,6 +34,23 @@ for critical bug fixes.
    so it will be easier to review and test.
 5. **Make your own branch**: When you send us a pull request, please do it
    from your own branch. Avoid using the `develop` branch.
+
+### App Store permission
+
+The app is also meant for Apple's App Store, whose terms may add restrictions
+that the GPL does not allow. That's why every contribution comes with this
+permission:
+
+> As an additional permission under section 7 of the GNU General Public License,
+> version 3 or later, I allow my contributions to Open Sudoku to be distributed
+> in compiled form through the Apple App Store, including TestFlight, even if
+> the store's terms add restrictions that the GPL does not allow. The complete
+> source code of the distributed version must be publicly available under the
+> GPL.
+
+You keep the copyright to your work. If your contribution includes code written
+by someone else, say so in the pull request: only its author can give this
+permission.
 
 ### Pull request process
 
