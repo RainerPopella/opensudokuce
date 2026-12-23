@@ -17,8 +17,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,8 +29,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
@@ -69,89 +72,79 @@ fun SudokuHeader(
     val colors = LocalSudokuColors.current
     val displayTitle = title ?: stringResource(Res.string.sudoku_title)
 
-    Row(
+    HeaderLayout(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 4.dp, vertical = 2.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .padding(end = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            if (onNavigateBack != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { onNavigateBack() }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "←",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.keypadButtonContent
-                    )
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f, fill = false)
+        if (onNavigateBack != null) {
+            Box(
+                modifier = Modifier
+                    .layoutId(HeaderPart.BACK)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onNavigateBack() }
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = displayTitle,
+                    text = "←",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = colors.uiText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    color = colors.keypadButtonContent
                 )
-                if (showMistakes) {
-                    val count = mistakesCount ?: 0
-                    val hints = hintsCount ?: 0
-                    // on narrow screens and in longer languages the second counter goes to its own line
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(Res.string.mistakes_counter, count),
-                                fontSize = 11.sp,
-                                color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
-                                fontWeight = FontWeight.Medium,
-                                maxLines = 1
-                            )
-                            Text(
-                                text = "•",
-                                fontSize = 11.sp,
-                                color = colors.uiTextSecondary.copy(alpha = 0.7f)
-                            )
-                        }
-                        Text(
-                            text = stringResource(Res.string.hints_counter, hints),
-                            fontSize = 11.sp,
-                            color = colors.uiTextSecondary,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1
-                        )
-                    }
-                }
             }
         }
 
+        Text(
+            text = displayTitle,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.uiText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.layoutId(HeaderPart.TITLE)
+        )
+        if (showMistakes) {
+            val count = mistakesCount ?: 0
+            val hints = hintsCount ?: 0
+            Row(
+                modifier = Modifier.layoutId(HeaderPart.MISTAKES),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(Res.string.mistakes_counter, count),
+                    fontSize = 11.sp,
+                    color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1
+                )
+                Text(
+                    text = "•",
+                    fontSize = 11.sp,
+                    color = colors.uiTextSecondary.copy(alpha = 0.7f)
+                )
+            }
+            Text(
+                text = stringResource(Res.string.hints_counter, hints),
+                fontSize = 11.sp,
+                color = colors.uiTextSecondary,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                modifier = Modifier.layoutId(HeaderPart.HINTS)
+            )
+        }
+
         Row(
+            modifier = Modifier.layoutId(HeaderPart.CONTROLS),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            // a long text in the first control must not push the buttons after it off the screen
             if (isSolverUsed) {
                 Box(
                     modifier = Modifier
+                        .weight(1f, fill = false)
                         .clip(RoundedCornerShape(8.dp))
                         .background(colors.keypadButtonBackground)
                         .padding(horizontal = 10.dp, vertical = 6.dp),
@@ -167,6 +160,7 @@ fun SudokuHeader(
             } else if (showTime) {
                 Box(
                     modifier = Modifier
+                        .weight(1f, fill = false)
                         .clip(RoundedCornerShape(8.dp))
                         .background(colors.keypadButtonBackground)
                         .clickable { onPauseToggleClicked() }
@@ -229,6 +223,52 @@ fun SudokuHeader(
                         fontSize = 16.sp
                     )
                 }
+            }
+        }
+    }
+}
+
+private enum class HeaderPart { BACK, TITLE, MISTAKES, HINTS, CONTROLS }
+
+/**
+ * The title and the counters at the start, the controls at the end. The title gets only the space that the controls leave.
+ * The counters are below the title, in one line or in two. When one of them is wider than the space beside the controls, both go below
+ * the controls, where they can use the whole width.
+ */
+@Composable
+private fun HeaderLayout(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, constraints ->
+        fun part(part: HeaderPart) = measurables.find { it.layoutId == part }
+        val gap = 6.dp.roundToPx()
+        val whole = constraints.copy(minWidth = 0, minHeight = 0)
+
+        val back = part(HeaderPart.BACK)?.measure(whole)
+        val start = if (back == null) 0 else back.width + gap
+        val afterBack = whole.offset(horizontal = -start)
+        val controls = part(HeaderPart.CONTROLS)!!.measure(afterBack)
+        val besideControls = afterBack.offset(horizontal = -controls.width - 12.dp.roundToPx())
+        val title = part(HeaderPart.TITLE)!!.measure(besideControls)
+
+        val counters = listOfNotNull(part(HeaderPart.MISTAKES), part(HeaderPart.HINTS))
+        val areBeside = counters.all { it.maxIntrinsicWidth(Constraints.Infinity) <= besideControls.maxWidth }
+        val counterSpace = if (areBeside) besideControls else afterBack
+        val counterLines = counters.map { it.measure(counterSpace) }
+        val inOneLine = counterLines.sumOf { it.width } + gap <= counterSpace.maxWidth
+        val countersHeight = if (inOneLine) counterLines.maxOfOrNull { it.height } ?: 0 else counterLines.sumOf { it.height }
+
+        val titleHeight = title.height + if (areBeside) countersHeight else 0
+        val rowHeight = maxOf(titleHeight, controls.height, back?.height ?: 0)
+        val titleTop = (rowHeight - titleHeight) / 2
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else start + title.width + controls.width
+        layout(width, constraints.constrainHeight(rowHeight + if (areBeside) 0 else countersHeight)) {
+            back?.placeRelative(0, (rowHeight - back.height) / 2)
+            title.placeRelative(start, titleTop)
+            controls.placeRelative(width - controls.width, (rowHeight - controls.height) / 2)
+            var x = start
+            var y = if (areBeside) titleTop + title.height else rowHeight
+            for (counter in counterLines) {
+                counter.placeRelative(x, y)
+                if (inOneLine) x += counter.width + gap else y += counter.height
             }
         }
     }
