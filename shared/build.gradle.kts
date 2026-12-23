@@ -91,6 +91,24 @@ kotlin {
     }
 }
 
+/**
+ * Indonesian and Hebrew have an old language code, which Weblate and Android use for the folder names, and a new one, which iOS and newer
+ * Android versions report. Compose compares the reported code with the folder name literally, so it gets each translation under both codes.
+ */
+val composeResourcesWithNewLanguageCodes = tasks.register<Sync>("composeResourcesWithNewLanguageCodes") {
+    val newLanguageCodes = mapOf("in" to "id", "iw" to "he")
+    val translations = layout.projectDirectory.dir("src/commonMain/composeResources")
+    from(translations)
+    for ((oldCode, newCode) in newLanguageCodes) {
+        from(translations.dir("values-$oldCode")) { into("values-$newCode") }
+    }
+    into(layout.buildDirectory.dir("composeResourcesWithNewLanguageCodes"))
+}
+
 compose.resources {
     packageOfResClass = "opensudoku.shared.generated.resources"
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = layout.dir(composeResourcesWithNewLanguageCodes.map { it.destinationDir })
+    )
 }
