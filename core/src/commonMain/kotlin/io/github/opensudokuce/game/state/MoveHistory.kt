@@ -37,17 +37,80 @@ class MoveHistory(private val board: SudokuBoard, data: HistoryData = HistoryDat
 
     /**
      * Runs [change] and records everything it changed on the board as one action. Undone actions can no longer be redone
-     * after it, unless nothing changed.
+     * after it, unless nothing changed. With [isUnsettled] the action waits for [settle].
      */
-    fun record(focusCell: Cell? = null, change: () -> Unit) {
+    fun record(focusCell: Cell? = null, isUnsettled: Boolean = false, change: () -> Unit) {
         val before = snapshot(board)
         inBatch(change)
         val changes = changesBetween(before, snapshot(board))
         if (changes.isEmpty()) return
 
         records.subList(position, records.size).clear()
-        records.add(HistoryAction.of(focusCell?.let(::indexOf), changes))
+        records.add(HistoryAction.of(focusCell?.let(::indexOf), changes, isUnsettled))
         position = records.size
+    }
+
+    /** Unsettled actions whose value is on the board now, the oldest first. Those undone or overwritten may come back. */
+    internal val unsettledActions: List<HistoryAction>
+        get() {
+            val overwrittenCells = mutableSetOf<Int>()
+            val actions = mutableListOf<HistoryAction>()
+            for (i in position - 1 downTo 0) {
+                val action = records[i] as? HistoryAction ?: continue
+                if (action.isUnsettled && action.focusCell !in overwrittenCells) actions.add(action)
+                action.changes.forEach { if (it.field == CellField.VALUE) overwrittenCells.add(it.cell) }
+            }
+            return actions.reversed()
+        }
+
+    internal fun focusCellOf(action: HistoryAction): Cell = cellAt(action.focusCell!!)
+
+    /**
+     * Ends the wait of an unsettled [action]. The history becomes the same as if the action had removed [removedMarks]
+     * (bits of the digits for each cell) at once, so marks added or removed by the player since then stay as they are.
+     */
+    internal fun settle(action: HistoryAction, removedMarks: Map<Cell, Int> = emptyMap()) {
+        val index = records.indexOfFirst { it === action }
+        if (index < 0) return
+        records[index] = HistoryAction.of(action.focusCell, action.changes)
+        inBatch {
+            for ((cell, digits) in removedMarks) {
+                removeMarksSince(index, cell, CellField.PRIMARY_MARKS, digits)
+                removeMarksSince(index, cell, CellField.SECONDARY_MARKS, digits)
+            }
+        }
+        // Later actions that only removed the same marks are left without any change.
+        for (i in records.indices.reversed()) {
+            if ((records[i] as? HistoryAction)?.changes?.isEmpty() == true) {
+                records.removeAt(i)
+                if (i < position) position--
+            }
+        }
+    }
+
+    private fun removeMarksSince(index: Int, cell: Cell, field: CellField, digits: Int) {
+        val cellIndex = indexOf(cell)
+        fun changeIn(record: HistoryRecord) = (record as? HistoryAction)?.changes?.find { it.field == field && it.cell == cellIndex }
+        fun replaceChange(i: Int, old: Int, new: Int) {
+            val action = records[i] as HistoryAction
+            val others = action.changes.filterNot { it.field == field && it.cell == cellIndex }
+            val changes = if (old == new) others else others + CellChange(field, cellIndex, old, new)
+            records[i] = HistoryAction.of(action.focusCell, changes, action.isUnsettled)
+        }
+
+        var content = field.read(cell)
+        for (i in position - 1 downTo index + 1) changeIn(records[i])?.let { content = it.old }
+        // Marks that were there when the action was made and that no later action has removed yet.
+        var remaining = content and digits
+        if (remaining == 0) return
+        replaceChange(index, changeIn(records[index])?.old ?: content, content - remaining)
+        for (i in index + 1..records.size) {
+            if (i == position) field.write(cell, field.read(cell) - remaining)
+            val change = records.getOrNull(i)?.let(::changeIn) ?: continue
+            val old = change.old - remaining
+            remaining = remaining and change.new
+            replaceChange(i, old, change.new - remaining)
+        }
     }
 
     /** Takes back the last action. Returns the cell it was made in, if there is one. */

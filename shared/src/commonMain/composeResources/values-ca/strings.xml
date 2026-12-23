@@ -211,7 +211,6 @@
     <string name="puzzle_solved_status">Resolt</string>
     <string name="reset_all">Reinicialitza-ho tot</string>
     <string name="reset_all_puzzles_2">Reinicialitza-ho tot</string>
-    <string name="reset_puzzle_2">Reinicia el puzle</string>
     <string name="scan_puzzle_2">Escaneja un puzle</string>
     <string name="set_checkpoint_2">Estableix un punt de control</string>
     <string name="show_mistake_counter_2">Motra els comptadors d'errors i suggeriments</string>
@@ -388,7 +387,6 @@
         <item quantity="many">Esteu segur que voleu suprimir «%1$s» i els %2$d puzles que conté? Aquesta acció no es pot desfer.</item>
         <item quantity="other">Esteu segur que voleu suprimir «%1$s» i els %2$d puzles que conté? Aquesta acció no es pot desfer.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Esteu segur que voleu reiniciar aquest puzle? S'esborraran tots els valors introduïts, les anotacions i el temps de joc transcorregut.</string>
     <string name="secondary_pencil_marks">Anotacions secundàries</string>
     <string name="secondary_marks_off">Desactivat</string>
     <string name="secondary_marks_positional">Posicional</string>
@@ -525,7 +523,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Consell: necessiteu més ajuda? Toqueu «Mostra més detall» per a veure el pas següent de la pista.</string>
     <string name="reveal_more_detail">Mostra més detall</string>
     <string name="apply_step">Aplica el pas</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Esteu segur que voleu reiniciar aquest puzle? S'esborraran tots els valors introduïts, les anotacions i el temps transcorregut.</string>
+    <string name="restart_confirm">Esteu segur de voler reinciar aquest joc?</string>
     <string name="clear_pencil_marks">Neteja les anotacions</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Esteu segur que voleu resoldre automàticament tot el puzle? Això completarà la partida.</string>
     <string name="solve_entire_board">Resol tot el tauler</string>
@@ -552,7 +550,6 @@
     <string name="light_theme_palette">Paleta del tema clar</string>
     <string name="dark_theme_palette">Paleta del tema fosc</string>
     <string name="highlight_incorrect_values">Ressalta els valors incorrectes</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Ressalta la fila, la columna i el requadre 3x3 de la cel·la activa</string>
     <string name="board_symbols_2">Símbols del tauler</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Trieu el conjunt de símbols per a representar les xifres de l'1 al 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Ressalta les anotacions en conflicte a la fila, la columna o el requadre</string>
@@ -703,7 +700,6 @@
     <string name="puzzle_solved_with_time">Resolt (%1$s)</string>
     <string name="puzzle_playing_solver">En joc (solucionador)</string>
     <string name="mistakes_and_hints_count">Errors: %1$d • Pistes: %2$d</string>
-    <string name="reset_puzzle_number_title">Reinicia el puzle núm. %1$d</string>
     <string name="delete_puzzle_number_title">Suprimeix el puzle núm. %1$d</string>
     <string name="puzzle_solved_status_solver">Resolt (solucionador) ⚡</string>
     <string name="puzzle_in_progress_solver">En curs (solucionador) ⚡</string>

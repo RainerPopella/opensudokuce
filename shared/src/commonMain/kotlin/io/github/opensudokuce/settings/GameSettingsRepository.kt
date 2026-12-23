@@ -37,6 +37,8 @@ import io.github.opensudokuce.ui.theme.resolveSudokuColors
 import io.github.opensudokuce.ui.theme.toArgbInt
 import io.github.opensudokuce.gui.settings.TapSafetyZone
 import io.github.opensudokuce.gui.settings.TapSafetyZoneMode
+import io.github.opensudokuce.gui.settings.MistakeDelay
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 
 val LocalGameSettingsRepository = staticCompositionLocalOf<GameSettingsRepository?> { null }
@@ -53,6 +55,9 @@ const val EVEN_BOX_COLORING_ENABLED_LIGHT = "pref_enable_even_box_coloring_light
 const val EVEN_BOX_COLORING_ENABLED_DARK = "pref_enable_even_box_coloring_dark"
 const val HIGHLIGHT_WRONG_VALUES = "highlight_wrong_values_mode"
 const val HIGHLIGHT_TOUCHED_CELL = "highlight_touched_cell"
+const val TOUCH_HIGHLIGHT = "touch_highlight"
+const val KEEP_TOUCH_HIGHLIGHT = "keep_touch_highlight"
+const val MISTAKE_DELAY = "mistake_delay"
 const val HIGHLIGHT_COMPLETED_VALUES = "highlight_completed_values"
 const val DIGIT_COUNT_MODE = "digit_count_mode"
 const val FILTER_STATE_WITH_MISTAKES = "filter_with_mistakes"
@@ -159,9 +164,16 @@ class GameSettingsRepository(val settings: Settings) {
         get() = WrongValueHighlightMode.fromString(settings.getString(HIGHLIGHT_WRONG_VALUES, ""))
         set(value) = settings.putString(HIGHLIGHT_WRONG_VALUES, value.toPreferenceValue())
 
-    var highlightTouchedCell: Boolean
-        get() = settings.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)
-        set(value) = settings.putBoolean(HIGHLIGHT_TOUCHED_CELL, value)
+    /** Until it is chosen, follows the stored on/off value of [HIGHLIGHT_TOUCHED_CELL]. */
+    var touchHighlight: TouchHighlight
+        get() = TouchHighlight.fromString(settings.getString(TOUCH_HIGHLIGHT, ""))
+            ?: if (settings.getBoolean(HIGHLIGHT_TOUCHED_CELL, true)) TouchHighlight.ROW_COLUMN else TouchHighlight.OFF
+        set(value) = settings.putString(TOUCH_HIGHLIGHT, value.toPreferenceValue())
+
+    /** The touch highlight stays after the finger is lifted. */
+    var isTouchHighlightKept: Boolean
+        get() = settings.getBoolean(KEEP_TOUCH_HIGHLIGHT, false)
+        set(value) = settings.putBoolean(KEEP_TOUCH_HIGHLIGHT, value)
 
     var isRemoveMarksOnInput: Boolean
         get() = settings.getBoolean(REMOVE_MARKS_ON_INPUT, true)
@@ -178,6 +190,11 @@ class GameSettingsRepository(val settings: Settings) {
     var isShowTime: Boolean
         get() = settings.getBoolean(SHOW_TIME, true)
         set(value) = settings.putBoolean(SHOW_TIME, value)
+
+    /** Mistakes are shown and counted this long after they are made, so that slips can be corrected. */
+    var mistakeDelay: MistakeDelay
+        get() = MistakeDelay.fromString(settings.getString(MISTAKE_DELAY, ""))
+        set(value) = settings.putString(MISTAKE_DELAY, value.toPreferenceValue())
 
     var isShowMistakeCounter: Boolean
         get() = settings.getBoolean(SHOW_MISTAKE_COUNTER, true)

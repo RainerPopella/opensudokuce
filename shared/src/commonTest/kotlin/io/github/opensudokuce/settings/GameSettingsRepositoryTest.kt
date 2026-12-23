@@ -25,6 +25,8 @@ import io.github.opensudokuce.gui.settings.PuzzleSortField
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
+import io.github.opensudokuce.gui.settings.MistakeDelay
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -52,7 +54,9 @@ class GameSettingsRepositoryTest {
         repository.isValidatePencilMarks shouldBe false
         repository.bellEnabled shouldBe false
         repository.highlightWrongValues shouldBe WrongValueHighlightMode.INDIRECT
-        repository.highlightTouchedCell shouldBe true
+        repository.touchHighlight shouldBe TouchHighlight.ROW_COLUMN
+        repository.isTouchHighlightKept shouldBe false
+        repository.mistakeDelay shouldBe MistakeDelay.OFF
         repository.isRemoveMarksOnInput shouldBe true
         repository.isShowTime shouldBe true
         repository.isShowMistakeCounter shouldBe true
@@ -79,6 +83,22 @@ class GameSettingsRepositoryTest {
         repository.selectedFont shouldBe "123456789"
         repository.sameValueHighlightMode shouldBe SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
         repository.importStrategy shouldBe ImportStrategy.NO_DUPLICATES
+    }
+
+    @Test
+    fun `the touch highlight follows the older on and off setting until it is chosen`() {
+        mapSettings.putBoolean(HIGHLIGHT_TOUCHED_CELL, false)
+        repository.touchHighlight shouldBe TouchHighlight.OFF
+        mapSettings.putBoolean(HIGHLIGHT_TOUCHED_CELL, true)
+        repository.touchHighlight shouldBe TouchHighlight.ROW_COLUMN
+
+        mapSettings.putBoolean(HIGHLIGHT_TOUCHED_CELL, false)
+        for (highlight in TouchHighlight.entries) {
+            repository.touchHighlight = highlight
+            GameSettingsRepository(mapSettings).touchHighlight shouldBe highlight
+        }
+        repository.isTouchHighlightKept = true
+        GameSettingsRepository(mapSettings).isTouchHighlightKept shouldBe true
     }
 
     @Test

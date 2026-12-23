@@ -156,7 +156,6 @@
     <string name="puzzle_solved_status">Resolvido</string>
     <string name="reset_all">Reiniciar tudo</string>
     <string name="reset_all_puzzles_2">Reiniciar tudo</string>
-    <string name="reset_puzzle_2">Resetar jogo</string>
     <string name="scan_puzzle_2">Quebra-cabeça de varredura</string>
     <string name="set_checkpoint_2">Definir checkpoint</string>
     <string name="show_mistake_counter_2">Mostrar contador de erros</string>
@@ -395,7 +394,6 @@
         <item quantity="many">Tem certeza de que deseja excluir '%1$s' e todos os %2$d quebra-cabeças que ela contém? Esta ação não pode ser desfeita.</item>
         <item quantity="other">Tem certeza de que deseja excluir '%1$s' e todos os %2$d quebra-cabeças que ela contém? Esta ação não pode ser desfeita.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Tem certeza de que deseja redefinir este quebra-cabeça? Todos os valores inseridos, marcas de lápis e o tempo de jogo decorrido serão apagados.</string>
     <string name="secondary_pencil_marks">Marcas de lápis secundárias</string>
     <string name="secondary_marks_off">Desativado</string>
     <string name="secondary_marks_positional">Posicional</string>
@@ -532,7 +530,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Dica: precisa de mais ajuda? Toque em 'Revelar mais detalhes' para ver a próxima etapa da dica.</string>
     <string name="reveal_more_detail">Revelar mais detalhes</string>
     <string name="apply_step">Aplicar passo</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Tem certeza de que deseja redefinir este quebra-cabeça? Todos os valores inseridos, marcas de lápis e o tempo decorrido serão apagados.</string>
+    <string name="restart_confirm">Quer realmente reiniciar este jogo?</string>
     <string name="clear_pencil_marks">Limpar marcas de lápis</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Tem certeza de que deseja resolver automaticamente o quebra-cabeça inteiro? Isso concluirá o jogo.</string>
     <string name="solve_entire_board">Resolver tabuleiro inteiro</string>
@@ -559,7 +557,6 @@
     <string name="light_theme_palette">Paleta do tema claro</string>
     <string name="dark_theme_palette">Paleta do tema escuro</string>
     <string name="highlight_incorrect_values">Destacar valores incorretos</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Destaca a linha, a coluna e a caixa 3x3 da célula ativa</string>
     <string name="board_symbols_2">Símbolos do tabuleiro</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecione o conjunto de símbolos usado para representar os dígitos de 1 a 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Destaca marcas de lápis conflitantes na linha, coluna ou caixa</string>
@@ -711,7 +708,6 @@
     <string name="puzzle_solved_with_time">Resolvido (%1$s)</string>
     <string name="puzzle_playing_solver">Jogando (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Dicas: %2$d</string>
-    <string name="reset_puzzle_number_title">Redefinir quebra-cabeça nº %1$d</string>
     <string name="delete_puzzle_number_title">Excluir quebra-cabeça nº %1$d</string>
     <string name="puzzle_solved_status_solver">Resolvido (solucionador) ⚡</string>
     <string name="puzzle_in_progress_solver">Em andamento (solucionador) ⚡</string>

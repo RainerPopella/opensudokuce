@@ -58,6 +58,13 @@ class HistoryCodecTest {
     }
 
     @Test
+    fun `an unsettled action is stored`() {
+        val unsettled = HistoryAction.of(2, listOf(CellChange(CellField.VALUE, 2, 0, 4)), isUnsettled = true)
+        val history = HistoryData(listOf(entry, unsettled), 2)
+        HistoryCodec.decode(HistoryCodec.encode(history), 81, 9) shouldBe history
+    }
+
+    @Test
     fun `history of a 16x16 puzzle is stored`() {
         val random = Random(16)
         val records = List(200) { i ->
@@ -91,7 +98,8 @@ class HistoryCodecTest {
         for (size in good.indices) refuse("cut to $size bytes", good.copyOf(size))
         refuse("newer version", list(2, 0).encode())
         refuse("position after the end", list(1, 1).encode())
-        refuse("unknown record", list(1, 1, list(3)).encode())
+        refuse("unknown record", list(1, 1, list(4)).encode())
+        refuse("unsettled action without a cell", list(1, 1, list(3, null, list(0, 0, 0, 1))).encode())
         refuse("unknown field", list(1, 1, list(1, 0, list(4, 0, 0, 1))).encode())
         refuse("cell outside the board", list(1, 1, list(1, 0, list(0, 81, 0, 1))).encode())
         refuse("focus outside the board", list(1, 1, list(1, 81, list(0, 0, 0, 1))).encode())

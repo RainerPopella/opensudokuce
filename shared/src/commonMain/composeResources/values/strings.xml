@@ -58,6 +58,8 @@
     <string name="highlight_wrong_values_conflicts_summary">Only values that repeat a digit in the same row, column or box</string>
     <string name="highlight_wrong_values_mistakes_summary">Any value that doesn't match the puzzle's solution, even with no visible conflict</string>
     <string name="secondary_pencil_marks_summary">Extra pencil marks along cell edges</string>
+    <string name="mistake_delay_summary">Delay before mistakes are shown and counted. A value corrected in that time does not count as a mistake. Pencil marks are also removed only after the delay.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
     <string name="highlight_wrong_values_summary">Highlight cells with incorrect value entries</string>
     <string name="popup">Pop-up</string>
     <string name="insert_on_tap">Insert on cell tap</string>
@@ -386,7 +388,6 @@
         <item quantity="one">Are you sure you want to delete '%1$s' and the 1 puzzle inside it? This cannot be undone.</item>
         <item quantity="other">Are you sure you want to delete '%1$s' and all %2$d puzzles inside it? This cannot be undone.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed play time will be cleared.</string>
     <string name="secondary_pencil_marks">Secondary Pencil Marks</string>
     <string name="secondary_marks_off">Off</string>
     <string name="secondary_marks_positional">Positional</string>
@@ -530,8 +531,9 @@
     <string name="reveal_more_detail">Reveal More Detail</string>
     <string name="apply_step">Apply Step</string>
     <string name="solve_cell_2">Solve Cell</string>
-    <string name="reset_puzzle_2">Reset Puzzle</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Are you sure you want to reset this puzzle? All entered values, pencil marks, and elapsed time will be cleared.</string>
+    <string name="restart_confirm">Are you sure you want to restart this game?</string>
+    <string name="restart_and_keep_time">Restart and Keep Time</string>
+    <string name="restart_and_clear_time">Restart and Clear Time</string>
     <string name="clear_pencil_marks">Clear Pencil Marks</string>
     <string name="solve_puzzle_2">Solve Puzzle</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Are you sure you want to automatically solve the entire puzzle? This will complete the game.</string>
@@ -646,7 +648,10 @@ zatrit
     <string name="dark_theme_palette">Dark Theme Palette</string>
     <string name="highlight_incorrect_values">Highlight Incorrect Values</string>
     <string name="highlight_touched_cell_2">Highlight Touched Cell</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Highlight row, column, and 3x3 block of active cell</string>
+    <string name="touched_highlight_summary">Highlights the cells around the one you touch on the board</string>
+    <string name="touched_highlight_row_column">Row and Column</string>
+    <string name="touched_highlight_row_column_box">Row, Column and Box</string>
+    <string name="keep_touched_highlight">Keep the highlight after lifting the finger</string>
     <string name="board_symbols_2">Board Symbols</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Select symbol set used to represent digits 1 through 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Highlight conflicting pencil marks in row, column, or block</string>
@@ -812,7 +817,6 @@ zatrit
     <string name="puzzle_playing">Playing</string>
     <string name="puzzle_not_started">Not Started</string>
     <string name="mistakes_and_hints_count">Mistakes: %1$d • Hints: %2$d</string>
-    <string name="reset_puzzle_number_title">Reset Puzzle #%1$d</string>
     <string name="delete_puzzle_number_title">Delete Puzzle #%1$d</string>
     <string name="puzzle_solved_status_solver">Solved (Solver) ⚡</string>
     <string name="puzzle_solved_status">Solved 🎉</string>

@@ -91,6 +91,7 @@ import io.github.opensudokuce.game.suid.SuidGenerator3F
 import io.github.opensudokuce.platform.BackHandler
 import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.common.HistoryShortcut
@@ -566,6 +567,8 @@ fun PuzzleEditScreen(
                         highlightWrongValues = WrongValueHighlightMode.DIRECT,
                         highlightedValue = highlightedValue,
                         sameValueHighlightMode = highlightStyle,
+                        touchHighlight = settingsRepository?.touchHighlight ?: TouchHighlight.ROW_COLUMN,
+                        isTouchHighlightKept = settingsRepository?.isTouchHighlightKept ?: false,
                         selectedFont = selectedFont,
                         modifier = Modifier.size(boardSize).then(
                             boardRemote.boardModifier(

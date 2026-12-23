@@ -56,6 +56,8 @@ import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.gui.settings.TapSafetyZone
 import io.github.opensudokuce.gui.settings.TapSafetyZoneMode
+import io.github.opensudokuce.gui.settings.MistakeDelay
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.FolderSortOption
@@ -592,8 +594,8 @@ fun OpenSudokuApp(
                     onEditPuzzle = { puzzleId ->
                         openIfPlayable(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId), puzzleId)
                     },
-                    onResetPuzzle = { puzzleId ->
-                        repository?.resetPuzzle(puzzleId)
+                    onResetPuzzle = { puzzleId, isTimeKept ->
+                        repository?.resetPuzzle(puzzleId, isTimeKept)
                         settingsRepository?.clearLastHintState(puzzleId)
                         refreshTrigger++
                     },
@@ -1089,6 +1091,7 @@ private fun PlayScreenContainer(
             val initialHighlightWrongValues = settingsRepository?.highlightWrongValues ?: WrongValueHighlightMode.INDIRECT
             game.isCheckDirectErrors = initialHighlightWrongValues != WrongValueHighlightMode.OFF
             game.isCheckIndirectErrors = initialHighlightWrongValues == WrongValueHighlightMode.INDIRECT
+            game.mistakeDelay = (settingsRepository?.mistakeDelay ?: MistakeDelay.OFF).duration
             game.isRemoveMarksOnEntry = settingsRepository?.isRemoveMarksOnInput ?: true
             val persistedHintLevel = settingsRepository?.getLastHintLevel(game.id)
             val persistedHintSignature = settingsRepository?.getLastHintSignature(game.id)
@@ -1211,6 +1214,11 @@ private fun PlayScreenContainer(
         gameState.game.isCheckIndirectErrors = highlightWrongValues == WrongValueHighlightMode.INDIRECT
     }
 
+    val mistakeDelay = settingsRepository?.mistakeDelay ?: MistakeDelay.OFF
+    LaunchedEffect(gameState, mistakeDelay) {
+        gameState.game.mistakeDelay = mistakeDelay.duration
+    }
+
     // Apply "remove pencil marks on number entry" when it changes in settings
     val removeMarksOnInput = settingsRepository?.isRemoveMarksOnInput ?: true
     LaunchedEffect(gameState, removeMarksOnInput) {
@@ -1275,7 +1283,8 @@ private fun PlayScreenContainer(
     val sameValueHighlightMode = settingsRepository?.sameValueHighlightMode ?: io.github.opensudokuce.gui.settings.SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
     gameState.sameValueHighlightMode = sameValueHighlightMode
     val highlightInvalidPencilMarks = settingsRepository?.isValidatePencilMarks ?: false
-    val highlightTouchedCell = settingsRepository?.highlightTouchedCell ?: true
+    val touchHighlight = settingsRepository?.touchHighlight ?: TouchHighlight.ROW_COLUMN
+    val isTouchHighlightKept = settingsRepository?.isTouchHighlightKept ?: false
     val enabledInputMethods = settingsRepository?.getEnabledInputMethods() ?: io.github.opensudokuce.gui.settings.InputMethodMode.entries
     val showHints = settingsRepository?.isShowHints ?: true
     var isLowContrastNoticeOpen by remember { mutableStateOf(false) }
@@ -1299,7 +1308,8 @@ private fun PlayScreenContainer(
         highlightWrongValues = highlightWrongValues,
         showHints = showHints,
         enabledInputMethods = enabledInputMethods,
-        highlightTouchedCell = highlightTouchedCell,
+        touchHighlight = touchHighlight,
+        isTouchHighlightKept = isTouchHighlightKept,
         isClockStopped = isLowContrastNoticeOpen,
         openingMessage = if (isFolderAnnounced) {
             LocalizedUiMessage(

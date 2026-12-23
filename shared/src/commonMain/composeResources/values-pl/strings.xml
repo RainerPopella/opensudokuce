@@ -346,7 +346,6 @@
         <item quantity="many">Czy na pewno chcesz usunąć '%1$s' i wszystkie %2$d łamigłówek w środku? Tej operacji nie można cofnąć.</item>
         <item quantity="other">Czy na pewno chcesz usunąć '%1$s' i wszystkie %2$d łamigłówki w środku? Tej operacji nie można cofnąć.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Czy na pewno chcesz zresetować tę łamigłówkę? Wszystkie wprowadzone wartości, adnotacje i liczniki zostaną wyczyszczone.</string>
     <string name="secondary_pencil_marks">Adnotacje dodatkowe</string>
     <string name="secondary_marks_off">Wyłączone</string>
     <string name="secondary_marks_positional">Pozycyjne</string>
@@ -403,7 +402,6 @@
     <string name="puzzle_solved_status">Rozwiązane</string>
     <string name="reset_all">Zresetuj wszystkie</string>
     <string name="reset_all_puzzles_2">Zresetuj wszystkie</string>
-    <string name="reset_puzzle_2">Zresetuj łamigłówkę</string>
     <string name="scan_puzzle_2">Skanuj sudoku</string>
     <string name="set_checkpoint_2">Zapisz punkt kontrolny</string>
     <string name="show_mistake_counter_2">Pokaż licznik pomyłek</string>
@@ -540,7 +538,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Wskazówka: Potrzebujesz więcej pomocy? Dotknij 'Pokaż więcej szczegółów', aby zobaczyć kolejny etap podpowiedzi.</string>
     <string name="reveal_more_detail">Pokaż więcej szczegółów</string>
     <string name="apply_step">Zastosuj krok</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Czy na pewno chcesz zresetować tę łamigłówkę? Wszystkie wprowadzone wartości, adnotacje i zmierzony czas zostaną wyczyszczone.</string>
+    <string name="restart_confirm">Czy na pewno chcesz zrestartować tę grę?</string>
     <string name="clear_pencil_marks">Wyczyść adnotacje</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Czy na pewno chcesz automatycznie rozwiązać całą łamigłówkę? To zakończy grę.</string>
     <string name="solve_entire_board">Rozwiąż całą planszę</string>
@@ -567,7 +565,6 @@
     <string name="light_theme_palette">Paleta motywu jasnego</string>
     <string name="dark_theme_palette">Paleta motywu ciemnego</string>
     <string name="highlight_incorrect_values">Podświetlaj błędne wartości</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Podświetlaj wiersz, kolumnę i blok 3x3 aktywnej komórki</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Wybierz zestaw symboli zastępujących cyfry od 1 do 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Podświetlaj adnotacje sprzeczne z wartościami w wierszu, kolumnie lub bloku</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Przyciemniaj cyfry na klawiaturze, gdy wszystkie 9 zostały wpisane</string>
@@ -716,7 +713,6 @@
     <string name="puzzle_solved_with_time">Rozwiązane (%1$s)</string>
     <string name="puzzle_playing_solver">W trakcie (solver)</string>
     <string name="mistakes_and_hints_count">Pomyłki: %1$d • Podpowiedzi: %2$d</string>
-    <string name="reset_puzzle_number_title">Zresetuj łamigłówkę nr %1$d</string>
     <string name="delete_puzzle_number_title">Usuń łamigłówkę nr %1$d</string>
     <string name="puzzle_solved_status_solver">Rozwiązane (solver) ⚡</string>
     <string name="puzzle_in_progress_solver">W trakcie (solver) ⚡</string>

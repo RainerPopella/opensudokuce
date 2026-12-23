@@ -29,12 +29,14 @@ data class HistoryData(val records: List<HistoryRecord>, val position: Int) {
  * - An action is `[1, focusCell or null, group...]`. A group is `[field, cell, old, new, cell, old, new...]`, where each
  *   cell is the distance from the previous one.
  * - A checkpoint is `[2]`.
+ * - An unsettled action is like an action, but starts with 3.
  */
 object HistoryCodec {
     const val FORMAT_VERSION = 1
 
     private const val RECORD_ACTION = 1
     private const val RECORD_CHECKPOINT = 2
+    private const val RECORD_UNSETTLED_ACTION = 3
 
     /** Returns null for an empty history. */
     fun encode(history: HistoryData): ByteArray? {
@@ -58,7 +60,7 @@ object HistoryCodec {
     private fun writeAction(writer: CborWriter, action: HistoryAction) {
         val groups = action.changes.groupBy { it.field }
         writer.writeArrayHeader(2 + groups.size)
-        writer.writeInt(RECORD_ACTION)
+        writer.writeInt(if (action.isUnsettled) RECORD_UNSETTLED_ACTION else RECORD_ACTION)
         if (action.focusCell == null) writer.writeNull() else writer.writeInt(action.focusCell)
         for ((field, changes) in groups) {
             writer.writeArrayHeader(1 + 3 * changes.size)
@@ -90,12 +92,13 @@ object HistoryCodec {
         val length = reader.readArrayHeader()
         val type = reader.readInt()
         if (type == RECORD_CHECKPOINT && length == 1) return HistoryCheckpoint
-        if (type != RECORD_ACTION || length < 2) throw CborException("Wrong record in the history")
+        val isUnsettled = type == RECORD_UNSETTLED_ACTION
+        if (type != RECORD_ACTION && !isUnsettled || length < 2) throw CborException("Wrong record in the history")
         val focusCell = if (reader.readNull()) null else reader.readInt()
         if (focusCell != null && focusCell !in 0..<cellCount) throw CborException("Wrong cell in the history")
         val changes = ArrayList<CellChange>()
         repeat(length - 2) { readGroup(reader, cellCount, digitCount, changes) }
-        return HistoryAction.of(focusCell, changes)
+        return HistoryAction.of(focusCell, changes, isUnsettled)
     }
 
     private fun readGroup(reader: CborReader, cellCount: Int, digitCount: Int, changes: MutableList<CellChange>) {

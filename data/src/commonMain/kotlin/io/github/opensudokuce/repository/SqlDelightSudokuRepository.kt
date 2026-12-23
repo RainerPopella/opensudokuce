@@ -333,9 +333,9 @@ class SqlDelightSudokuRepository(
         puzzleQueries.resetPuzzlesInFolder(folderId)
     }
 
-    override fun resetPuzzle(puzzleId: Long) {
+    override fun resetPuzzle(puzzleId: Long, isTimeKept: Boolean) {
         val game = getPuzzle(puzzleId) ?: return
-        game.reset()
+        game.reset(isTimeKept)
         updatePuzzle(game)
     }
 

@@ -291,7 +291,6 @@
     <string name="puzzle_solved_status">تم الحل</string>
     <string name="reset_all">إعادة تعيين الكل</string>
     <string name="reset_all_puzzles_2">إعادة تعيين الكل</string>
-    <string name="reset_puzzle_2">إعادة تعيين اللغز</string>
     <string name="scan_puzzle_2">مسح اللغز</string>
     <string name="set_checkpoint_2">تعيين نقطة فحص</string>
     <string name="show_mistake_counter_2">إظهار عدادات الأخطاء والتلميحات</string>
@@ -410,7 +409,6 @@
         <item quantity="many">هل أنت متأكد من أنك تريد حذف '%1$s' وجميع الألغاز الموجودة فيه (%2$d لغزًا)؟ لا يمكن التراجع عن هذا.</item>
         <item quantity="other">هل أنت متأكد من أنك تريد حذف '%1$s' وجميع الألغاز الموجودة فيه (%2$d لغز)؟ لا يمكن التراجع عن هذا.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">هل أنت متأكد من أنك تريد إعادة تعيين هذا اللغز؟ سيتم مسح جميع القيم المُدخلة وعلامات القلم الرصاص ووقت اللعب المنقضي.</string>
     <string name="secondary_pencil_marks">علامات القلم الرصاص الثانوية</string>
     <string name="secondary_marks_off">معطل</string>
     <string name="secondary_marks_positional">موضعية</string>
@@ -552,7 +550,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">نصيحة: تحتاج إلى مزيد من المساعدة؟ انقر على 'إظهار المزيد من التفاصيل' لعرض الخطوة التالية من التلميح.</string>
     <string name="reveal_more_detail">إظهار المزيد من التفاصيل</string>
     <string name="apply_step">تطبيق الخطوة</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">هل أنت متأكد من أنك تريد إعادة تعيين هذا اللغز؟ سيتم مسح جميع القيم المُدخلة وعلامات القلم الرصاص والوقت المنقضي.</string>
+    <string name="restart_confirm">هل أنت متأكد من أنك تريد إعادة بدء هذه اللعبة؟</string>
     <string name="clear_pencil_marks">مسح علامات القلم الرصاص</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">هل أنت متأكد من أنك تريد حل اللغز بالكامل تلقائيًا؟ سيؤدي هذا إلى إكمال اللعبة.</string>
     <string name="solve_entire_board">حل اللوحة بالكامل</string>
@@ -579,7 +577,6 @@
     <string name="light_theme_palette">لوحة ألوان المظهر الفاتح</string>
     <string name="dark_theme_palette">لوحة ألوان المظهر الداكن</string>
     <string name="highlight_incorrect_values">تمييز القيم غير الصحيحة</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">تمييز الصف والعمود والمربع 3x3 للخلية النشطة</string>
     <string name="board_symbols_2">رموز اللوحة</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">اختر مجموعة الرموز المستخدمة لتمثيل الأرقام من 1 إلى 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">تمييز علامات القلم الرصاص المتعارضة في الصف أو العمود أو المربع</string>
@@ -731,7 +728,6 @@
     <string name="puzzle_solved_with_time">تم الحل (%1$s)</string>
     <string name="puzzle_playing_solver">قيد اللعب (أداة الحل)</string>
     <string name="mistakes_and_hints_count">الأخطاء: %1$d • التلميحات: %2$d</string>
-    <string name="reset_puzzle_number_title">إعادة تعيين اللغز رقم %1$d</string>
     <string name="delete_puzzle_number_title">حذف اللغز رقم %1$d</string>
     <string name="puzzle_solved_status_solver">تم الحل (أداة الحل) ⚡</string>
     <string name="puzzle_in_progress_solver">قيد التقدم (أداة الحل) ⚡</string>

@@ -72,7 +72,6 @@
     <string name="puzzle_playing">Incepute</string>
     <string name="puzzle_solved">Rezolvate</string>
     <string name="puzzle_solved_status">Rezolvate</string>
-    <string name="reset_puzzle_2">Reseteaza puzzle</string>
     <string name="with_hints_2">Cu indicii</string>
     <string name="with_mistakes_2">Cu erori</string>
     <string name="clear_inputted_values_title">Șterge valorile introduse</string>
@@ -376,7 +375,6 @@
         <item quantity="few">Ești sigur că vrei să ștergi '%1$s' și toate cele %2$d puzzle-uri din el? Acțiunea nu poate fi anulată.</item>
         <item quantity="other">Ești sigur că vrei să ștergi '%1$s' și toate cele %2$d de puzzle-uri din el? Acțiunea nu poate fi anulată.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Ești sigur că vrei să resetezi acest puzzle? Toate valorile introduse, notițele și timpul de joc scurs vor fi șterse.</string>
     <string name="secondary_pencil_marks">Notițe secundare</string>
     <string name="secondary_marks_off">Dezactivat</string>
     <string name="secondary_marks_positional">Pozițional</string>
@@ -520,7 +518,7 @@
     <string name="reveal_more_detail">Arată mai multe detalii</string>
     <string name="apply_step">Aplică pasul</string>
     <string name="solve_cell_2">Rezolvă celula</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Ești sigur că vrei să resetezi acest puzzle? Toate valorile introduse, notițele și timpul scurs vor fi șterse.</string>
+    <string name="restart_confirm">Esti sigur ca vrei sa restartezi acest puzzle?</string>
     <string name="clear_pencil_marks">Șterge notițele</string>
     <string name="solve_puzzle_2">Rezolvă puzzle-ul</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Ești sigur că vrei să rezolvi automat tot puzzle-ul? Astfel jocul se va încheia.</string>
@@ -552,7 +550,6 @@
     <string name="dark_theme_palette">Paleta temei întunecate</string>
     <string name="highlight_incorrect_values">Evidențiază valorile incorecte</string>
     <string name="highlight_touched_cell_2">Evidențiază celula atinsă</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Evidențiază rândul, coloana și careul 3x3 al celulei active</string>
     <string name="board_symbols_2">Simbolurile tablei</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Alege setul de simboluri pentru cifrele de la 1 la 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Evidențiază notițele aflate în conflict în rând, coloană sau careu</string>
@@ -711,7 +708,6 @@
     <string name="puzzle_solved_with_time">Rezolvat (%1$s)</string>
     <string name="puzzle_playing_solver">Început (automat)</string>
     <string name="mistakes_and_hints_count">Greșeli: %1$d • Indicii: %2$d</string>
-    <string name="reset_puzzle_number_title">Resetează puzzle-ul nr. %1$d</string>
     <string name="delete_puzzle_number_title">Șterge puzzle-ul nr. %1$d</string>
     <string name="puzzle_solved_status_solver">Rezolvat (automat) ⚡</string>
     <string name="puzzle_in_progress_solver">În curs (automat) ⚡</string>

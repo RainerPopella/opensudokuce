@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.gui.settings
 
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+
 enum class WrongValueHighlightMode {
     OFF,
     DIRECT,
@@ -62,6 +65,42 @@ enum class DoubleMarksMode {
                 else -> SINGLE
             }
         }
+    }
+}
+
+/** How long the player has to correct an entered value before it is checked for a mistake. */
+enum class MistakeDelay(val seconds: Int) {
+    OFF(0),
+    ONE_SECOND(1),
+    TWO_SECONDS(2),
+    THREE_SECONDS(3);
+
+    val duration: Duration get() = seconds.seconds
+
+    fun toPreferenceValue(): String = name.lowercase()
+
+    companion object {
+        fun fromString(string: String?): MistakeDelay = entries.firstOrNull { it.toPreferenceValue() == string } ?: OFF
+    }
+}
+
+/** Which cells are highlighted around the touched one. */
+enum class TouchHighlight {
+    OFF,
+    ROW_COLUMN,
+    ROW_COLUMN_BOX;
+
+    fun toPreferenceValue(): String = name.lowercase()
+
+    /** Whether the cell at [row] and [col] is highlighted when the other one is touched. No cell is touched when its row or column is negative. */
+    fun includes(row: Int, col: Int, touchedRow: Int, touchedCol: Int): Boolean {
+        if (this == OFF || touchedRow < 0 || touchedCol < 0) return false
+        return row == touchedRow || col == touchedCol ||
+            this == ROW_COLUMN_BOX && row / 3 == touchedRow / 3 && col / 3 == touchedCol / 3
+    }
+
+    companion object {
+        fun fromString(string: String?): TouchHighlight? = entries.firstOrNull { it.toPreferenceValue() == string }
     }
 }
 

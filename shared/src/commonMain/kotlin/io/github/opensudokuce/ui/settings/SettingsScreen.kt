@@ -61,6 +61,8 @@ import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.TapSafetyZone
 import io.github.opensudokuce.gui.settings.TapSafetyZoneMode
+import io.github.opensudokuce.gui.settings.MistakeDelay
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.settings.THEME_AMOLED
@@ -132,7 +134,12 @@ import opensudoku.shared.generated.resources.highlight_wrong_values_summary
 import opensudoku.shared.generated.resources.mistakes
 import opensudoku.shared.generated.resources.secondary_pencil_marks_summary
 import opensudoku.shared.generated.resources.highlight_wrong_values_off_summary
-import opensudoku.shared.generated.resources.highlight_row_column_and_3x3_block_of_active_cell
+import opensudoku.shared.generated.resources.mistake_delay_seconds
+import opensudoku.shared.generated.resources.mistake_delay_summary
+import opensudoku.shared.generated.resources.keep_touched_highlight
+import opensudoku.shared.generated.resources.touched_highlight_row_column
+import opensudoku.shared.generated.resources.touched_highlight_row_column_box
+import opensudoku.shared.generated.resources.touched_highlight_summary
 import opensudoku.shared.generated.resources.same_value_highlighting
 import opensudoku.shared.generated.resources.board_value_selected_highlighting_summary
 import opensudoku.shared.generated.resources.highlight_touched_cell_2
@@ -246,8 +253,14 @@ fun SettingsScreen(
     var digitCountMode by remember {
         mutableStateOf(settingsRepository?.digitCountMode ?: DigitCountMode.OFF)
     }
-    var highlightTouched by remember {
-        mutableStateOf(settingsRepository?.highlightTouchedCell ?: true)
+    var mistakeDelay by remember {
+        mutableStateOf(settingsRepository?.mistakeDelay ?: MistakeDelay.OFF)
+    }
+    var touchHighlight by remember {
+        mutableStateOf(settingsRepository?.touchHighlight ?: TouchHighlight.ROW_COLUMN)
+    }
+    var isTouchHighlightKept by remember {
+        mutableStateOf(settingsRepository?.isTouchHighlightKept ?: false)
     }
     var boardValueHighlightingEnabled by remember {
         mutableStateOf(settingsRepository?.isHighlightSimilar ?: true)
@@ -456,6 +469,30 @@ fun SettingsScreen(
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
 
+                    if (highlightWrong != WrongValueHighlightMode.OFF) {
+                        HighlightCardDivider()
+
+                        Text(
+                            text = stringResource(Res.string.mistake_delay_summary),
+                            fontSize = 12.sp,
+                            lineHeight = 15.sp,
+                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        HighlightOptionRow(
+                            options = MistakeDelay.entries.map { delay ->
+                                delay to if (delay == MistakeDelay.OFF) stringResource(Res.string.secondary_marks_off)
+                                else stringResource(Res.string.mistake_delay_seconds, delay.seconds)
+                            },
+                            selected = mistakeDelay,
+                            onSelect = { newDelay ->
+                                mistakeDelay = newDelay
+                                settingsRepository?.mistakeDelay = newDelay
+                                onSettingsChanged()
+                            }
+                        )
+                    }
+
                     HighlightCardDivider()
 
                     HighlightToggleRow(
@@ -471,16 +508,56 @@ fun SettingsScreen(
             }
 
             item {
-                SettingSwitchRow(
-                    title = stringResource(Res.string.highlight_touched_cell_2),
-                    subtitle = stringResource(Res.string.highlight_row_column_and_3x3_block_of_active_cell),
-                    checked = highlightTouched,
-                    onCheckedChange = { checked ->
-                        highlightTouched = checked
-                        settingsRepository?.highlightTouchedCell = checked
-                        onSettingsChanged()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.keypadButtonBackground)
+                        .padding(14.dp)
+                ) {
+                    Text(
+                        text = stringResource(Res.string.highlight_touched_cell_2),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.uiText
+                    )
+
+                    HighlightCardDivider()
+
+                    Text(
+                        text = stringResource(Res.string.touched_highlight_summary),
+                        fontSize = 12.sp,
+                        lineHeight = 15.sp,
+                        color = colors.keypadButtonContent.copy(alpha = 0.7f)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HighlightOptionRow(
+                        options = listOf(
+                            TouchHighlight.OFF to stringResource(Res.string.secondary_marks_off),
+                            TouchHighlight.ROW_COLUMN to stringResource(Res.string.touched_highlight_row_column),
+                            TouchHighlight.ROW_COLUMN_BOX to stringResource(Res.string.touched_highlight_row_column_box)
+                        ),
+                        selected = touchHighlight,
+                        onSelect = { newHighlight ->
+                            touchHighlight = newHighlight
+                            settingsRepository?.touchHighlight = newHighlight
+                            onSettingsChanged()
+                        }
+                    )
+
+                    if (touchHighlight != TouchHighlight.OFF) {
+                        HighlightCardDivider()
+                        HighlightToggleRow(
+                            text = stringResource(Res.string.keep_touched_highlight),
+                            checked = isTouchHighlightKept,
+                            onToggle = {
+                                isTouchHighlightKept = !isTouchHighlightKept
+                                settingsRepository?.isTouchHighlightKept = isTouchHighlightKept
+                                onSettingsChanged()
+                            }
+                        )
                     }
-                )
+                }
             }
 
             item {

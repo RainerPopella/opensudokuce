@@ -130,7 +130,6 @@
     <string name="puzzle_solved_status">Vyřešeno</string>
     <string name="reset_all">Resetovat vše</string>
     <string name="reset_all_puzzles_2">Resetovat vše</string>
-    <string name="reset_puzzle_2">Reset sudoku</string>
     <string name="scan_puzzle_2">Skenovat puzzle</string>
     <string name="set_checkpoint_2">Nastavit záchytný bod</string>
     <string name="solve_puzzle_2">Ukázat řešení</string>
@@ -392,7 +391,6 @@
         <item quantity="many">Opravdu chcete smazat složku '%1$s' a všech %2$d sudoku v ní? Tuto akci nelze vrátit zpět.</item>
         <item quantity="other">Opravdu chcete smazat složku '%1$s' a všech %2$d sudoku v ní? Tuto akci nelze vrátit zpět.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Opravdu chcete resetovat toto sudoku? Všechny zadané hodnoty, značky i uplynulý čas hry budou smazány.</string>
     <string name="secondary_pencil_marks">Vedlejší značky</string>
     <string name="secondary_marks_off">Vypnuto</string>
     <string name="secondary_marks_positional">Podle pozice</string>
@@ -533,7 +531,7 @@
     <string name="reveal_more_detail">Odhalit více podrobností</string>
     <string name="apply_step">Použít krok</string>
     <string name="solve_cell_2">Vyřešit buňku</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Opravdu chcete resetovat toto sudoku? Všechny zadané hodnoty, značky i uplynulý čas budou smazány.</string>
+    <string name="restart_confirm">Opravdu chcete restartovat vybrané sudoku?</string>
     <string name="clear_pencil_marks">Smazat značky</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Opravdu chcete automaticky vyřešit celé sudoku? Tím se hra dokončí.</string>
     <string name="solve_entire_board">Vyřešit celou desku</string>
@@ -562,7 +560,6 @@
     <string name="light_theme_palette">Paleta světlého motivu</string>
     <string name="dark_theme_palette">Paleta tmavého motivu</string>
     <string name="highlight_incorrect_values">Zvýraznit chybné hodnoty</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Zvýrazní řádek, sloupec a blok 3x3 aktivní buňky</string>
     <string name="board_symbols_2">Symboly na desce</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Vyberte sadu symbolů pro zobrazení číslic 1 až 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Zvýrazní značky v rozporu s řádkem, sloupcem nebo blokem</string>
@@ -718,7 +715,6 @@
     <string name="puzzle_solved_with_time">Vyřešeno (%1$s)</string>
     <string name="puzzle_playing_solver">Rozehráno (řešitel)</string>
     <string name="mistakes_and_hints_count">Chyby: %1$d • Tipy: %2$d</string>
-    <string name="reset_puzzle_number_title">Resetovat sudoku č. %1$d</string>
     <string name="delete_puzzle_number_title">Smazat sudoku č. %1$d</string>
     <string name="puzzle_solved_status_solver">Vyřešeno (řešitel) ⚡</string>
     <string name="puzzle_in_progress_solver">Rozehráno (řešitel) ⚡</string>

@@ -354,7 +354,6 @@
     <string name="changes_in_v1_0_1">- Die App heißt auf dem Startbildschirm OpenSudokuCE, damit sie leicht vom ursprünglichen Open Sudoku zu unterscheiden ist\n- Die Meldungen des Kamerascanners sind in alle Sprachen übersetzt</string>
     <string name="changes_in_v1_0_0">- Erste Version von Open Sudoku: Community Edition, der Fortsetzung von Open Sudoku 5\n- Für Android, iPhone und iPad\n- Um Rätsel und Fortschritt aus der früheren App zu übernehmen, dort „Exportiere alle Ordner“ verwenden und die Datei hier importieren\n- Keine Werbung, keine Konten und kein Tracking</string>
     <string name="play_random_puzzle_subtitle">Spiele ein Rätsel, welches zu deinen Filtern passt</string>
-    <string name="reset_puzzle_confirm_detailed">Möchten Sie dieses Rätsel wirklich zurücksetzen? Alle eingegebenen Werte, Kandidaten und die Spielinformationen werden gelöscht.</string>
     <string name="secondary_pencil_marks">Zusatz-Kandidaten</string>
     <string name="secondary_marks_positional">Positionell</string>
     <string name="secondary_marks_corners_first">Ecken zuerst</string>
@@ -389,7 +388,6 @@
     <string name="puzzle_solved_status">Gelöst</string>
     <string name="reset_all">Alle zurücksetzen</string>
     <string name="reset_all_puzzles_2">Alle zurücksetzen</string>
-    <string name="reset_puzzle_2">Rätsel zurücksetzen</string>
     <string name="scan_puzzle_2">Rätsel scannen</string>
     <string name="set_checkpoint_2">Setze Sicherungspunkt</string>
     <string name="show_mistake_counter_2">Anzeigen von Fehler- und Hinweiszähler</string>
@@ -535,7 +533,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Tipp: Brauchen Sie mehr Hilfe? Tippen Sie auf "Mehr Details zeigen", um die nächste Hinweisstufe anzuzeigen.</string>
     <string name="reveal_more_detail">Mehr Details zeigen</string>
     <string name="apply_step">Schritt anwenden</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Möchten Sie dieses Rätsel wirklich zurücksetzen? Alle eingegebenen Werte, Kandidaten und die bisherige Spielzeit werden gelöscht.</string>
+    <string name="restart_confirm">Möchten Sie dieses Spiel wirklich neu starten?</string>
     <string name="clear_pencil_marks">Kandidaten löschen</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Möchten Sie das ganze Rätsel wirklich automatisch lösen? Dadurch wird das Spiel beendet.</string>
     <string name="solve_entire_board">Ganzes Spielfeld lösen</string>
@@ -562,7 +560,6 @@
     <string name="light_theme_palette">Helles Design</string>
     <string name="dark_theme_palette">Dunkles Design</string>
     <string name="highlight_incorrect_values">Falsche Werte hervorheben</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Zeile, Spalte und 3x3-Block der aktiven Zelle hervorheben</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Symbolsatz für die Ziffern 1 bis 9 auswählen</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Widersprüchliche Kandidaten in Zeile, Spalte oder Block hervorheben</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Zahlen im Tastenfeld abdunkeln, sobald alle 9 gesetzt sind</string>
@@ -711,7 +708,6 @@
     <string name="puzzle_solved_with_time">Gelöst (%1$s)</string>
     <string name="puzzle_playing_solver">In Bearbeitung (Solver)</string>
     <string name="mistakes_and_hints_count">Fehler: %1$d • Hinweise: %2$d</string>
-    <string name="reset_puzzle_number_title">Rätsel Nr. %1$d zurücksetzen</string>
     <string name="delete_puzzle_number_title">Rätsel Nr. %1$d löschen</string>
     <string name="puzzle_solved_status_solver">Gelöst (Solver) ⚡</string>
     <string name="puzzle_in_progress_solver">In Bearbeitung (Solver) ⚡</string>

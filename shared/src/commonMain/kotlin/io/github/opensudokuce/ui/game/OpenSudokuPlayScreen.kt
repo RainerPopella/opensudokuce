@@ -61,6 +61,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +98,7 @@ import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.DoubleMarksMode
 import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
+import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.game.nextstep.HintLevels
 import io.github.opensudokuce.game.nextstep.NextStep
@@ -115,6 +117,7 @@ import io.github.opensudokuce.ui.control.SudokuKeypad
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.dialog.EditUserNoteDialog
 import io.github.opensudokuce.ui.dialog.PuzzleRatingDialog
+import io.github.opensudokuce.ui.dialog.RestartPuzzleDialog
 import io.github.opensudokuce.ui.dialog.SudokuPopupDial
 import io.github.opensudokuce.ui.common.DialogButton
 import io.github.opensudokuce.ui.common.DialogButtons
@@ -144,7 +147,6 @@ import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.tv.returnsToBoardAfterKeypad
 import opensudoku.shared.generated.resources.apply_step
 import opensudoku.shared.generated.resources.are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game
-import opensudoku.shared.generated.resources.are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared
 import opensudoku.shared.generated.resources.are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake
 import opensudoku.shared.generated.resources.board_hidden_while_clock_is_stopped
 import opensudoku.shared.generated.resources.cancel
@@ -174,8 +176,6 @@ import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.overwrite_confirmation
 import opensudoku.shared.generated.resources.play_again
 import opensudoku.shared.generated.resources.puzzle_notice
-import opensudoku.shared.generated.resources.reset
-import opensudoku.shared.generated.resources.reset_puzzle_2
 import opensudoku.shared.generated.resources.restart
 import opensudoku.shared.generated.resources.resume
 import opensudoku.shared.generated.resources.reveal_more_detail
@@ -250,7 +250,8 @@ fun OpenSudokuPlayScreen(
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
     showHints: Boolean = true,
     enabledInputMethods: List<InputMethodMode> = InputMethodMode.entries,
-    highlightTouchedCell: Boolean = true,
+    touchHighlight: TouchHighlight = TouchHighlight.ROW_COLUMN,
+    isTouchHighlightKept: Boolean = false,
     /** Stops the clock without the pause screen, e.g. while a question covers the board. */
     isClockStopped: Boolean = false,
     /** Shown for a moment when the puzzle opens. */
@@ -387,6 +388,15 @@ fun OpenSudokuPlayScreen(
         onDispose {
             gameState.game.onDigitFinishedManuallyListener = null
             gameState.game.onInvalidDigitEnteredListener = null
+        }
+    }
+
+    for (entry in gameState.pendingEntries) {
+        key(entry) {
+            LaunchedEffect(entry) {
+                delay(gameState.game.mistakeDelay)
+                gameState.settleEntry(entry)
+            }
         }
     }
 
@@ -932,7 +942,8 @@ fun OpenSudokuPlayScreen(
                             sameValueHighlightMode = sameValueHighlightStyle,
                             highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                             highlightWrongValues = highlightWrongValues,
-                            highlightTouchedCell = highlightTouchedCell,
+                            touchHighlight = touchHighlight,
+                            isTouchHighlightKept = isTouchHighlightKept,
                             modifier = (if (fixedLayout != null) Modifier.width(fixedLayout.boardSize) else Modifier.weight(1f).padding(end = 6.dp))
                                 .fillMaxHeight()
                         )
@@ -978,7 +989,8 @@ fun OpenSudokuPlayScreen(
                         sameValueHighlightMode = sameValueHighlightStyle,
                         highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                         highlightWrongValues = highlightWrongValues,
-                        highlightTouchedCell = highlightTouchedCell,
+                        touchHighlight = touchHighlight,
+                        isTouchHighlightKept = isTouchHighlightKept,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
@@ -1164,29 +1176,15 @@ fun OpenSudokuPlayScreen(
             )
         }
 
-        // Reset Puzzle Dialog
+        // Restart Puzzle Dialog
         if (showResetDialog) {
-            AlertDialog(
-                onDismissRequest = { showResetDialog = false },
-                title = { Text(stringResource(Res.string.reset_puzzle_2)) },
-                text = {
-                    Text(stringResource(Res.string.are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared))
+            RestartPuzzleDialog(
+                puzzleTitle = puzzleTitle(gameState.game),
+                onRestart = { isTimeKept ->
+                    gameState.reset(isTimeKept)
+                    showResetDialog = false
                 },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            gameState.reset()
-                            showResetDialog = false
-                        }
-                    ) {
-                        Text(stringResource(Res.string.reset), color = Color(0xFFD32F2F))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showResetDialog = false }) {
-                        Text(stringResource(Res.string.cancel))
-                    }
-                }
+                onDismiss = { showResetDialog = false }
             )
         }
 
@@ -1617,7 +1615,8 @@ private fun PlayBoardView(
     sameValueHighlightMode: SameValueHighlightMode = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES,
     highlightInvalidPencilMarks: Boolean = false,
     highlightWrongValues: WrongValueHighlightMode = WrongValueHighlightMode.INDIRECT,
-    highlightTouchedCell: Boolean = true,
+    touchHighlight: TouchHighlight = TouchHighlight.ROW_COLUMN,
+    isTouchHighlightKept: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -1650,7 +1649,8 @@ private fun PlayBoardView(
                 selectedFont = selectedFont,
                 highlightInvalidPencilMarks = highlightInvalidPencilMarks,
                 highlightWrongValues = highlightWrongValues,
-                highlightTouchedCell = highlightTouchedCell,
+                touchHighlight = touchHighlight,
+                isTouchHighlightKept = isTouchHighlightKept,
                 blinkingDigit = gameState.blinkingDigit,
                 isStrategyHighlightActive = gameState.isStrategyHighlightActive,
                 activeHintCandidates = gameState.activeHintCandidates,

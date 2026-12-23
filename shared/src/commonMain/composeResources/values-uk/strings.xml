@@ -353,7 +353,6 @@
         <item quantity="many">Ви впевнені, що хочете видалити «%1$s» і всі %2$d пазлів у ній? Цю дію не можна скасувати.</item>
         <item quantity="other">Ви впевнені, що хочете видалити «%1$s» і всі %2$d пазла в ній? Цю дію не можна скасувати.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Ви впевнені, що хочете скинути цей пазл? Усі введені значення, позначки та витрачений час гри буде очищено.</string>
     <string name="secondary_pencil_marks">Додаткові позначки</string>
     <string name="secondary_marks_off">Вимкнено</string>
     <string name="secondary_marks_positional">Позиційні</string>
@@ -500,8 +499,7 @@
     <string name="reveal_more_detail">Показати більше</string>
     <string name="apply_step">Застосувати крок</string>
     <string name="solve_cell_2">Розв'язати клітинку</string>
-    <string name="reset_puzzle_2">Скинути пазл</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Ви впевнені, що хочете скинути цей пазл? Усі введені значення, позначки та витрачений час буде очищено.</string>
+    <string name="restart_confirm">Ви впевнені, що хочете почати цю гру заново?</string>
     <string name="clear_pencil_marks">Очистити позначки</string>
     <string name="solve_puzzle_2">Розв'язати пазл</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Ви впевнені, що хочете автоматично розв'язати весь пазл? Це завершить гру.</string>
@@ -537,7 +535,6 @@
     <string name="dark_theme_palette">Палітра темної теми</string>
     <string name="highlight_incorrect_values">Підсвічувати неправильні значення</string>
     <string name="highlight_touched_cell_2">Підсвічувати клітинку під дотиком</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Підсвічувати рядок, стовпець і блок 3x3 активної клітинки</string>
     <string name="board_symbols_2">Символи поля</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Виберіть набір символів для цифр від 1 до 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Підсвічувати суперечливі позначки в рядку, стовпці або блоці</string>
@@ -701,7 +698,6 @@
     <string name="puzzle_playing">У процесі</string>
     <string name="puzzle_not_started">Не розпочато</string>
     <string name="mistakes_and_hints_count">Помилки: %1$d • Підказки: %2$d</string>
-    <string name="reset_puzzle_number_title">Скинути пазл №%1$d</string>
     <string name="delete_puzzle_number_title">Видалити пазл №%1$d</string>
     <string name="puzzle_solved_status_solver">Розв'язано (автоматично) ⚡</string>
     <string name="puzzle_solved_status">Розв'язано 🎉</string>

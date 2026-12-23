@@ -300,7 +300,6 @@
     <string name="puzzle_solved_status">Résolu</string>
     <string name="reset_all">Tout réinitialiser</string>
     <string name="reset_all_puzzles_2">Tout réinitialiser</string>
-    <string name="reset_puzzle_2">Réinitialiser la grille</string>
     <string name="scan_puzzle_2">Scanner une grille</string>
     <string name="set_checkpoint_2">Établir un point de contrôle</string>
     <string name="show_mistake_counter_2">Afficher le compteur d'erreurs</string>
@@ -402,7 +401,6 @@
         <item quantity="many">Voulez-vous vraiment supprimer « %1$s » et les %2$d grilles qu'il contient ? Cette action est irréversible.</item>
         <item quantity="other">Voulez-vous vraiment supprimer « %1$s » et les %2$d grilles qu'il contient ? Cette action est irréversible.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Voulez-vous vraiment réinitialiser cette grille ? Toutes les valeurs saisies, les notes et le temps de jeu écoulé seront effacés.</string>
     <string name="secondary_pencil_marks">Notes secondaires</string>
     <string name="secondary_marks_off">Désactivées</string>
     <string name="secondary_marks_positional">Positionnelles</string>
@@ -538,7 +536,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Astuce : besoin de plus d'aide ? Touchez « Plus de détails » pour afficher l'étape suivante de l'indice.</string>
     <string name="reveal_more_detail">Plus de détails</string>
     <string name="apply_step">Appliquer l'étape</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Voulez-vous vraiment réinitialiser cette grille ? Toutes les valeurs saisies, les notes et le temps écoulé seront effacés.</string>
+    <string name="restart_confirm">Voulez-vous vraiment recommencer cette partie ?</string>
     <string name="clear_pencil_marks">Effacer les notes</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Voulez-vous vraiment résoudre automatiquement toute la grille ? Cela terminera la partie.</string>
     <string name="solve_entire_board">Résoudre toute la grille</string>
@@ -565,7 +563,6 @@
     <string name="light_theme_palette">Palette du thème clair</string>
     <string name="dark_theme_palette">Palette du thème sombre</string>
     <string name="highlight_incorrect_values">Surligner les valeurs incorrectes</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Surligner la ligne, la colonne et le bloc 3x3 de la cellule active</string>
     <string name="board_symbols_2">Symboles de la grille</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Choisir le jeu de symboles représentant les chiffres de 1 à 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Surligner les notes en conflit dans la ligne, la colonne ou le bloc</string>
@@ -716,7 +713,6 @@
     <string name="puzzle_solved_with_time">Résolue (%1$s)</string>
     <string name="puzzle_playing_solver">En cours (solveur)</string>
     <string name="mistakes_and_hints_count">Erreurs : %1$d • Indices : %2$d</string>
-    <string name="reset_puzzle_number_title">Réinitialiser la grille n° %1$d</string>
     <string name="delete_puzzle_number_title">Supprimer la grille n° %1$d</string>
     <string name="puzzle_solved_status_solver">Résolue (solveur) ⚡</string>
     <string name="puzzle_in_progress_solver">En cours (solveur) ⚡</string>

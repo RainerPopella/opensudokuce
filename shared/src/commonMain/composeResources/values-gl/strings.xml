@@ -35,7 +35,6 @@
     <string name="puzzle_playing">Xogando</string>
     <string name="puzzle_solved">Solucionada</string>
     <string name="puzzle_solved_status">Solucionada</string>
-    <string name="reset_puzzle_2">Restablecer partida</string>
     <string name="with_hints_2">Con axudas</string>
     <string name="with_mistakes_2">Con erros</string>
     <string name="edit">Editar</string>
@@ -359,7 +358,6 @@
         <item quantity="one">Tes certeza de querer eliminar "%1$s" e a partida que contén? Isto non se pode desfacer.</item>
         <item quantity="other">Tes certeza de querer eliminar "%1$s" e as %2$d partidas que contén? Isto non se pode desfacer.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Tes certeza de querer restablecer esta partida? Borraranse todos os valores introducidos, as marcas do lapis e o tempo de xogo transcorrido.</string>
     <string name="secondary_pencil_marks">Marcas do lapis secundarias</string>
     <string name="secondary_marks_off">Desactivadas</string>
     <string name="secondary_marks_positional">Posicionais</string>
@@ -501,7 +499,7 @@
     <string name="reveal_more_detail">Mostrar máis detalle</string>
     <string name="apply_step">Aplicar o paso</string>
     <string name="solve_cell_2">Resolver a cela</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Tes certeza de querer restablecer esta partida? Borraranse todos os valores introducidos, as marcas do lapis e o tempo transcorrido.</string>
+    <string name="restart_confirm">Tes certeza de querer restablecer este taboleiro?</string>
     <string name="clear_pencil_marks">Limpar as marcas do lapis</string>
     <string name="solve_puzzle_2">Resolver a partida</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Tes certeza de querer resolver automaticamente toda a partida? Isto completará o xogo.</string>
@@ -533,7 +531,6 @@
     <string name="dark_theme_palette">Paleta do tema escuro</string>
     <string name="highlight_incorrect_values">Destacar os valores incorrectos</string>
     <string name="highlight_touched_cell_2">Destacar a cela tocada</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Destacar a fila, a columna e a caixa 3x3 da cela activa</string>
     <string name="board_symbols_2">Símbolos do taboleiro</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecciona o conxunto de símbolos que representa os díxitos do 1 ao 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Destacar as marcas do lapis en conflito na fila, columna ou caixa</string>
@@ -694,7 +691,6 @@
     <string name="puzzle_solved_with_time">Solucionada (%1$s)</string>
     <string name="puzzle_playing_solver">Xogando (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Axudas: %2$d</string>
-    <string name="reset_puzzle_number_title">Restablecer a partida n.º %1$d</string>
     <string name="delete_puzzle_number_title">Eliminar a partida n.º %1$d</string>
     <string name="puzzle_solved_status_solver">Solucionada (solucionador) ⚡</string>
     <string name="puzzle_in_progress_solver">En curso (solucionador) ⚡</string>

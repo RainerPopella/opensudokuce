@@ -113,6 +113,16 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
             return true
         }
 
+    /** Cells with a value entered a moment ago, when the player is not told yet whether it is right, see [SudokuGame.pendingEntries]. */
+    var unsettledCells: Set<Cell> = emptySet()
+        internal set
+
+    /** Whether [value] repeats in the row, column or box of [cell], leaving out the [unsettledCells]. */
+    fun hasVisibleConflict(cell: Cell, value: Int): Boolean =
+        listOfNotNull(cell.row, cell.column, cell.sector).any { group ->
+            group.cells.any { it !== cell && it.value == value && it !in unsettledCells }
+        }
+
     val hasMistakes: Boolean
         get() {
             for (row in 0..<SUDOKU_SIZE) {

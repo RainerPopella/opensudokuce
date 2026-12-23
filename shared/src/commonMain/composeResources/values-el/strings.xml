@@ -299,7 +299,6 @@
     <string name="puzzle_solved_status">Λυμένα</string>
     <string name="reset_all">Επαναφορά όλων</string>
     <string name="reset_all_puzzles_2">Επαναφορά όλων</string>
-    <string name="reset_puzzle_2">Επαναφορά παζλ</string>
     <string name="scan_puzzle_2">Σάρωση παζλ</string>
     <string name="set_checkpoint_2">Ορισμός σημείου ελέγχου</string>
     <string name="show_mistake_counter_2">Εμφάνιση μετρητή λαθών και υποδείξεων</string>
@@ -388,7 +387,6 @@
         <item quantity="one">Είστε σίγουροι ότι θέλετε να διαγράψετε τον φάκελο '%1$s' και το 1 παζλ που περιέχει; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</item>
         <item quantity="other">Είστε σίγουροι ότι θέλετε να διαγράψετε τον φάκελο '%1$s' και όλα τα %2$d παζλ που περιέχει; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Είστε σίγουροι ότι θέλετε να επαναφέρετε αυτό το παζλ; Όλες οι καταχωρημένες τιμές, τα σημάδια μολυβιού και ο χρόνος παιχνιδιού θα διαγραφούν.</string>
     <string name="secondary_pencil_marks">Δευτερεύοντα σημάδια μολυβιού</string>
     <string name="secondary_marks_off">Απενεργοποιημένα</string>
     <string name="secondary_marks_positional">Κατά θέση</string>
@@ -522,7 +520,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Συμβουλή: Χρειάζεστε περισσότερη βοήθεια; Πατήστε «Περισσότερες λεπτομέρειες» για να δείτε το επόμενο στάδιο της υπόδειξης.</string>
     <string name="reveal_more_detail">Περισσότερες λεπτομέρειες</string>
     <string name="apply_step">Εφαρμογή βήματος</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Είστε σίγουροι ότι θέλετε να επαναφέρετε αυτό το παζλ; Όλες οι καταχωρημένες τιμές, τα σημάδια μολυβιού και ο χρόνος που πέρασε θα διαγραφούν.</string>
+    <string name="restart_confirm">Είστε σίγουροι ότι θέλετε να επανεκκινήσετε αυτό το παιχνίδι;</string>
     <string name="clear_pencil_marks">Διαγραφή σημαδιών μολυβιού</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Είστε σίγουροι ότι θέλετε να λυθεί αυτόματα ολόκληρο το παζλ; Αυτό θα ολοκληρώσει το παιχνίδι.</string>
     <string name="solve_entire_board">Επίλυση ολόκληρου του πίνακα</string>
@@ -549,7 +547,6 @@
     <string name="light_theme_palette">Παλέτα ανοιχτόχρωμου θέματος</string>
     <string name="dark_theme_palette">Παλέτα σκούρου θέματος</string>
     <string name="highlight_incorrect_values">Επισήμανση λανθασμένων τιμών</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Επισήμανση σειράς, στήλης και κουτιού 3x3 του ενεργού κελιού</string>
     <string name="board_symbols_2">Σύμβολα πίνακα</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Επιλέξτε το σύνολο συμβόλων για την αναπαράσταση των ψηφίων 1 έως 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Επισήμανση αντικρουόμενων σημαδιών μολυβιού σε σειρά, στήλη ή κουτί</string>
@@ -700,7 +697,6 @@
     <string name="puzzle_solved_with_time">Λυμένο (%1$s)</string>
     <string name="puzzle_playing_solver">Σε εξέλιξη (επιλυτής)</string>
     <string name="mistakes_and_hints_count">Λάθη: %1$d • Υποδείξεις: %2$d</string>
-    <string name="reset_puzzle_number_title">Επαναφορά παζλ #%1$d</string>
     <string name="delete_puzzle_number_title">Διαγραφή παζλ #%1$d</string>
     <string name="puzzle_solved_status_solver">Λυμένο (επιλυτής) ⚡</string>
     <string name="puzzle_in_progress_solver">Σε εξέλιξη (επιλυτής) ⚡</string>

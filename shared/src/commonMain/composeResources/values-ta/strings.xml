@@ -327,7 +327,6 @@
     <string name="puzzle_solved_status">தீர்க்கப்பட்டது</string>
     <string name="reset_all">அனைத்தையும் மீட்டமை</string>
     <string name="reset_all_puzzles_2">அனைத்தையும் மீட்டமை</string>
-    <string name="reset_puzzle_2">புதிரை மீட்டமை</string>
     <string name="scan_puzzle_2">புதிர் வருடு</string>
     <string name="set_checkpoint_2">சோதனைச் சாவடியை அமை</string>
     <string name="show_mistake_counter_2">தவறு மற்றும் குறிப்பு கவுண்டர்களைக் காட்டு</string>
@@ -409,7 +408,6 @@
         <item quantity="one">'%1$s' கோப்புறையையும் அதிலுள்ள 1 புதிரையும் நீக்க விரும்புகிறீர்களா? இதைச் செயல்தவிர்க்க முடியாது.</item>
         <item quantity="other">'%1$s' கோப்புறையையும் அதிலுள்ள அனைத்து %2$d புதிர்களையும் நீக்க விரும்புகிறீர்களா? இதைச் செயல்தவிர்க்க முடியாது.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">இந்தப் புதிரை மீட்டமைக்க விரும்புகிறீர்களா? உள்ளிட்ட அனைத்து மதிப்புகள், எழுதுகோல் குறிப்புகள் மற்றும் கடந்த விளையாட்டு நேரம் அழிக்கப்படும்.</string>
     <string name="secondary_pencil_marks">இரண்டாம்நிலை எழுதுகோல் குறிப்புகள்</string>
     <string name="secondary_marks_off">முடக்கு</string>
     <string name="secondary_marks_positional">நிலைசார்</string>
@@ -543,7 +541,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">உதவிக்குறிப்பு: மேலும் உதவி வேண்டுமா? அடுத்த துப்புப் படியைக் காட்ட 'மேலும் விவரம் காட்டு' என்பதைத் தட்டவும்.</string>
     <string name="reveal_more_detail">மேலும் விவரம் காட்டு</string>
     <string name="apply_step">படியைப் பயன்படுத்து</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">இந்தப் புதிரை மீட்டமைக்க விரும்புகிறீர்களா? உள்ளிட்ட அனைத்து மதிப்புகள், எழுதுகோல் குறிப்புகள் மற்றும் கடந்த நேரம் அழிக்கப்படும்.</string>
+    <string name="restart_confirm">இந்த விளையாட்டை மறுதொடக்கம் செய்ய விரும்புகிறீர்களா?</string>
     <string name="clear_pencil_marks">எழுதுகோல் குறிப்புகளை அழி</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">முழுப் புதிரையும் தானாகத் தீர்க்க விரும்புகிறீர்களா? இது விளையாட்டை நிறைவு செய்யும்.</string>
     <string name="solve_entire_board">முழுப் பலகையையும் தீர்</string>
@@ -570,7 +568,6 @@
     <string name="light_theme_palette">ஒளிக் கருப்பொருள் வண்ணத் தட்டு</string>
     <string name="dark_theme_palette">இருள் கருப்பொருள் வண்ணத் தட்டு</string>
     <string name="highlight_incorrect_values">தவறான மதிப்புகளை முன்னிலைப்படுத்து</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">செயலில் உள்ள அறையின் வரிசை, நெடுவரிசை மற்றும் 3x3 பெட்டியை முன்னிலைப்படுத்து</string>
     <string name="board_symbols_2">பலகைக் குறியீடுகள்</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">1 முதல் 9 வரையிலான இலக்கங்களைக் குறிக்கப் பயன்படும் குறியீட்டுத் தொகுப்பைத் தேர்ந்தெடு</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">வரிசை, நெடுவரிசை அல்லது பெட்டியில் முரண்படும் எழுதுகோல் குறிப்புகளை முன்னிலைப்படுத்து</string>
@@ -721,7 +718,6 @@
     <string name="puzzle_solved_with_time">தீர்க்கப்பட்டது (%1$s)</string>
     <string name="puzzle_playing_solver">விளையாடுகிறது (தீர்வி)</string>
     <string name="mistakes_and_hints_count">தவறுகள்: %1$d • குறிப்புகள்: %2$d</string>
-    <string name="reset_puzzle_number_title">புதிர் #%1$d ஐ மீட்டமை</string>
     <string name="delete_puzzle_number_title">புதிர் #%1$d ஐ நீக்கு</string>
     <string name="puzzle_solved_status_solver">தீர்க்கப்பட்டது (தீர்வி) ⚡</string>
     <string name="puzzle_in_progress_solver">நடப்பில் உள்ளது (தீர்வி) ⚡</string>

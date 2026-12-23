@@ -572,6 +572,37 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun `a puzzle restarted with its time kept is stored and not overwritten by an older copy`() {
+        val folder = repository.insertFolder("Restarted", 1L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val oldCopy = ParsedPuzzle(originalValues = clues, state = SudokuGame.GAME_STATE_PLAYING, time = 90_000L, lastPlayed = 10_000L, created = 5L)
+        fun import(puzzle: ParsedPuzzle) = repository.batchInsertPuzzles(
+            targetFolderId = folder.id, puzzles = listOf(puzzle), importStrategy = ImportStrategy.NO_DUPLICATES
+        )
+        import(oldCopy)
+        val id = repository.getPuzzlesForFolder(folder.id).single().id
+
+        val game = repository.getPuzzle(id)!!
+        game.setCellValue(game.board.getCell(0, 2), 4, true)
+        repository.updatePuzzle(game)
+        repository.resetPuzzle(id, isTimeKept = true)
+
+        import(oldCopy).duplicatesCount shouldBe 1
+        val stored = repository.getPuzzle(id)!!
+        stored.playingDuration shouldBe 90_000L
+        stored.state shouldBe SudokuGame.GAME_STATE_PLAYING
+        stored.board.getCell(0, 2).value shouldBe 0
+        stored.hasSomethingToUndo() shouldBe false
+
+        import(oldCopy.copy(userNote = "", time = 120_000L, lastPlayed = stored.lastPlayed + 1)).updatedCount shouldBe 1
+        repository.getPuzzle(id)!!.playingDuration shouldBe 120_000L
+
+        // Restarted from the beginning, the puzzle takes the progress of any started copy.
+        repository.resetPuzzle(id)
+        import(oldCopy).updatedCount shouldBe 1
+    }
+
+    @Test
     fun testBatchImportCleanStrategyAllowsImportIntoEmptyFolder() {
         val folder1 = repository.insertFolder("Source Folder 2", 300L)
         val folder2 = repository.insertFolder("Target Folder 2", 400L)

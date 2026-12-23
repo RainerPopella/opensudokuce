@@ -388,7 +388,6 @@
     <string name="cell_coloring">Pewarnaan Sel</string>
     <string name="play_random_puzzle_subtitle">Mainkan puzzle yang sesuai dengan filter Anda</string>
     <string name="cancel">Batal</string>
-    <string name="reset_puzzle_confirm_detailed">Anda yakin ingin mereset puzzle ini? Semua nilai yang dimasukkan, tanda pensil, dan waktu bermain akan dihapus.</string>
     <string name="secondary_pencil_marks">Tanda Pensil Sekunder</string>
     <string name="secondary_marks_off">Nonaktif</string>
     <string name="secondary_marks_positional">Posisional</string>
@@ -519,8 +518,7 @@
     <string name="reveal_more_detail">Tampilkan Detail Lebih</string>
     <string name="apply_step">Terapkan Langkah</string>
     <string name="solve_cell_2">Pecahkan Sel</string>
-    <string name="reset_puzzle_2">Reset Puzzle</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Anda yakin ingin mereset puzzle ini? Semua nilai yang dimasukkan, tanda pensil, dan waktu yang telah berjalan akan dihapus.</string>
+    <string name="restart_confirm">Anda yakin ingin memulai ulang permainan ini?</string>
     <string name="clear_pencil_marks">Hapus Tanda Pensil</string>
     <string name="solve_puzzle_2">Pecahkan Puzzle</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Anda yakin ingin memecahkan seluruh puzzle secara otomatis? Tindakan ini akan menyelesaikan permainan.</string>
@@ -555,7 +553,6 @@
     <string name="dark_theme_palette">Palet Tema Gelap</string>
     <string name="highlight_incorrect_values">Sorot Nilai yang Salah</string>
     <string name="highlight_touched_cell_2">Sorot Sel yang Disentuh</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Sorot baris, kolom, dan kotak 3x3 dari sel aktif</string>
     <string name="board_symbols_2">Simbol Papan</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Pilih kumpulan simbol untuk menampilkan angka 1 sampai 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Sorot tanda pensil yang bertentangan di baris, kolom, atau kotak</string>
@@ -714,7 +711,6 @@
     <string name="puzzle_playing">Dimainkan</string>
     <string name="puzzle_not_started">Belum Dimulai</string>
     <string name="mistakes_and_hints_count">Kesalahan: %1$d • Petunjuk: %2$d</string>
-    <string name="reset_puzzle_number_title">Reset Puzzle #%1$d</string>
     <string name="delete_puzzle_number_title">Hapus Puzzle #%1$d</string>
     <string name="puzzle_solved_status_solver">Terpecahkan (Pemecah) ⚡</string>
     <string name="puzzle_solved_status">Terpecahkan 🎉</string>

@@ -61,6 +61,30 @@ class PuzzleListScreenTest {
     }
 
     @Test
+    fun `a restart from the list offers to keep the time`() = runComposeUiTest {
+        val restarts = mutableListOf<Pair<Long, Boolean>>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    onResetPuzzle = { id, isTimeKept -> restarts += id to isTimeKept },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        for (button in listOf("Cancel", "Restart and Keep Time", "Restart and Clear Time")) {
+            onAllNodesWithText("⋮")[0].performClick()
+            onNode(hasText("Restart Puzzle", substring = true)).performClick()
+            onNodeWithText(button).performClick()
+            waitForIdle()
+        }
+        restarts shouldBe listOf(7L to true, 7L to false)
+    }
+
+    @Test
     fun `row shows only the chosen details`() = runComposeUiTest {
         var visibleItems by mutableStateOf(emptySet<PuzzleListItem>())
         var storedSuid = ""

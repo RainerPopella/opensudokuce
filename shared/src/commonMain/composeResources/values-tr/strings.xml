@@ -238,7 +238,6 @@
     <string name="puzzle_solved_status">Çözüldü</string>
     <string name="reset_all">Tümünü sıfırla</string>
     <string name="reset_all_puzzles_2">Tümünü sıfırla</string>
-    <string name="reset_puzzle_2">Bulmacayı sıfırla</string>
     <string name="scan_puzzle_2">Bulmaca tara</string>
     <string name="set_checkpoint_2">Kontrol noktası belirle</string>
     <string name="show_mistake_counter_2">Hata ve ipucu sayaçlarını göster</string>
@@ -400,7 +399,6 @@
         <item quantity="one">'%1$s' klasörünü ve içindeki 1 bulmacayı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</item>
         <item quantity="other">'%1$s' klasörünü ve içindeki %2$d bulmacanın tümünü silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Bu bulmacayı sıfırlamak istediğinizden emin misiniz? Girilen tüm değerler, kalem işaretleri ve geçen oyun süresi silinecek.</string>
     <string name="secondary_pencil_marks">İkincil Kalem İşaretleri</string>
     <string name="secondary_marks_off">Kapalı</string>
     <string name="secondary_marks_positional">Konumsal</string>
@@ -534,7 +532,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">İpucu: Daha fazla yardım mı gerekiyor? Bir sonraki ipucu adımını görmek için 'Daha Fazla Ayrıntı Göster'e dokunun.</string>
     <string name="reveal_more_detail">Daha Fazla Ayrıntı Göster</string>
     <string name="apply_step">Adımı Uygula</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Bu bulmacayı sıfırlamak istediğinizden emin misiniz? Girilen tüm değerler, kalem işaretleri ve geçen süre silinecek.</string>
+    <string name="restart_confirm">Bu oyunu yeniden başlatmak istediğinizden emin misiniz?</string>
     <string name="clear_pencil_marks">Kalem İşaretlerini Temizle</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Tüm bulmacayı otomatik olarak çözmek istediğinizden emin misiniz? Bu, oyunu tamamlayacak.</string>
     <string name="solve_entire_board">Tüm Tahtayı Çöz</string>
@@ -561,7 +559,6 @@
     <string name="light_theme_palette">Aydınlık Tema Paleti</string>
     <string name="dark_theme_palette">Koyu Tema Paleti</string>
     <string name="highlight_incorrect_values">Yanlış Değerleri Vurgula</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Etkin hücrenin satırını, sütununu ve 3x3 kutusunu vurgula</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">1'den 9'a kadar rakamları göstermek için kullanılacak sembol setini seçin</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Satır, sütun veya kutuda çakışan kalem işaretlerini vurgula</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">9'u da yerleştirilen rakamları tuş takımında soluklaştır</string>
@@ -710,7 +707,6 @@
     <string name="puzzle_solved_with_time">Çözüldü (%1$s)</string>
     <string name="puzzle_playing_solver">Oynanıyor (Çözücü)</string>
     <string name="mistakes_and_hints_count">Hatalar: %1$d • İpuçları: %2$d</string>
-    <string name="reset_puzzle_number_title">Bulmaca #%1$d Sıfırla</string>
     <string name="delete_puzzle_number_title">Bulmaca #%1$d Sil</string>
     <string name="puzzle_solved_status_solver">Çözüldü (Çözücü) ⚡</string>
     <string name="puzzle_in_progress_solver">Devam Ediyor (Çözücü) ⚡</string>

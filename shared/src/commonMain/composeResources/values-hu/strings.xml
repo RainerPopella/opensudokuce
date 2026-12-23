@@ -167,7 +167,6 @@
     <string name="puzzle_solved_status">Megoldott</string>
     <string name="reset_all">Az összes visszaállítása</string>
     <string name="reset_all_puzzles_2">Az összes visszaállítása</string>
-    <string name="reset_puzzle_2">Visszaállítás</string>
     <string name="scan_puzzle_2">Rejtvény beolvasása</string>
     <string name="set_checkpoint_2">Állapot mentése</string>
     <string name="show_mistake_counter_2">Hiba számláló mutatása</string>
@@ -392,7 +391,6 @@
         <item quantity="one">Biztosan törölni akarod a(z) „%1$s” mappát és a benne lévő 1 feladványt? Ez nem vonható vissza.</item>
         <item quantity="other">Biztosan törölni akarod a(z) „%1$s” mappát és a benne lévő mind a %2$d feladványt? Ez nem vonható vissza.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Biztosan visszaállítod ezt a feladványt? Minden beírt érték, ceruzajel és az eltelt játékidő törlődik.</string>
     <string name="secondary_pencil_marks">Másodlagos ceruzajelek</string>
     <string name="secondary_marks_off">Ki</string>
     <string name="secondary_marks_positional">Pozíció szerint</string>
@@ -526,7 +524,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Tipp: Több segítség kell? Koppints a „Több részlet” gombra a következő lépés megjelenítéséhez.</string>
     <string name="reveal_more_detail">Több részlet</string>
     <string name="apply_step">Lépés alkalmazása</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Biztosan visszaállítod ezt a feladványt? Minden beírt érték, ceruzajel és az eltelt idő törlődik.</string>
+    <string name="restart_confirm">Biztosan újra akarod kezdeni a kiválaszott feladványt?</string>
     <string name="clear_pencil_marks">Ceruzajelek törlése</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Biztosan automatikusan megoldod a teljes feladványt? Ezzel a játék befejeződik.</string>
     <string name="solve_entire_board">Teljes tábla megoldása</string>
@@ -555,7 +553,6 @@
     <string name="light_theme_palette">Világos téma palettája</string>
     <string name="dark_theme_palette">Sötét téma palettája</string>
     <string name="highlight_incorrect_values">Hibás értékek kiemelése</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Az aktív cella sorának, oszlopának és 3x3-as szektorának kiemelése</string>
     <string name="board_symbols_2">Tábla szimbólumai</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Válaszd ki az 1–9 számjegyeket jelölő szimbólumkészletet</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Ütköző ceruzajelek kiemelése a sorban, oszlopban vagy szektorban</string>
@@ -707,7 +704,6 @@
     <string name="puzzle_solved_with_time">Megoldott (%1$s)</string>
     <string name="puzzle_playing_solver">Folyamatban (megoldó)</string>
     <string name="mistakes_and_hints_count">Hibák: %1$d • Segítség: %2$d</string>
-    <string name="reset_puzzle_number_title">%1$d. feladvány visszaállítása</string>
     <string name="delete_puzzle_number_title">%1$d. feladvány törlése</string>
     <string name="puzzle_solved_status_solver">Megoldott (megoldó) ⚡</string>
     <string name="puzzle_in_progress_solver">Folyamatban (megoldó) ⚡</string>

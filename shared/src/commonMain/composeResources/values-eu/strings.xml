@@ -132,7 +132,6 @@
     <string name="puzzle_solved_status">Ebatzita</string>
     <string name="reset_all">Berrezarri guztiak</string>
     <string name="reset_all_puzzles_2">Berrezarri guztiak</string>
-    <string name="reset_puzzle_2">Berrezarri sudokua</string>
     <string name="scan_puzzle_2">Eskaneatzeko buru-hauskagarriak</string>
     <string name="set_checkpoint_2">Ezarri kontrol-puntua</string>
     <string name="solve_puzzle_2">Ebatzi sudokua</string>
@@ -387,7 +386,6 @@
         <item quantity="one">Ziur '%1$s' eta barruko sudoku 1 ezabatu nahi dituzula? Ezin da desegin.</item>
         <item quantity="other">Ziur '%1$s' eta barruko %2$d sudoku guztiak ezabatu nahi dituzula? Ezin da desegin.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Ziur sudoku hau berrezarri nahi duzula? Sartutako balio guztiak, arkatz-markak eta jolasten emandako denbora garbituko dira.</string>
     <string name="secondary_pencil_marks">Bigarren mailako arkatz-markak</string>
     <string name="secondary_marks_off">Desaktibatuta</string>
     <string name="secondary_marks_positional">Posizionala</string>
@@ -524,7 +522,6 @@
     <string name="reveal_more_detail">Erakutsi xehetasun gehiago</string>
     <string name="apply_step">Aplikatu urratsa</string>
     <string name="solve_cell_2">Ebatzi gelaxka</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Ziur sudoku hau berrezarri nahi duzula? Sartutako balio guztiak, arkatz-markak eta igarotako denbora garbituko dira.</string>
     <string name="clear_pencil_marks">Garbitu arkatz-markak</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Ziur sudoku osoa automatikoki ebatzi nahi duzula? Honek partida amaituko du.</string>
     <string name="solve_entire_board">Ebatzi taula osoa</string>
@@ -553,7 +550,6 @@
     <string name="light_theme_palette">Itxura argiaren paleta</string>
     <string name="dark_theme_palette">Itxura ilunaren paleta</string>
     <string name="highlight_incorrect_values">Nabarmendu balio okerrak</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Nabarmendu gelaxka aktiboaren errenkada, zutabea eta 3x3 blokea</string>
     <string name="board_symbols_2">Taulako ikurrak</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Hautatu 1etik 9rako zifrak adierazteko ikur-multzoa</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Nabarmendu errenkadan, zutabean edo blokean gatazkan dauden arkatz-markak</string>
@@ -709,7 +705,6 @@
     <string name="puzzle_solved_with_time">Ebatzita (%1$s)</string>
     <string name="puzzle_playing_solver">Jolasten (ebaztailea)</string>
     <string name="mistakes_and_hints_count">Akatsak: %1$d • Pistak: %2$d</string>
-    <string name="reset_puzzle_number_title">Berrezarri %1$d. sudokua</string>
     <string name="delete_puzzle_number_title">Ezabatu %1$d. sudokua</string>
     <string name="puzzle_solved_status_solver">Ebatzita (ebaztailea) ⚡</string>
     <string name="puzzle_in_progress_solver">Martxan (ebaztailea) ⚡</string>

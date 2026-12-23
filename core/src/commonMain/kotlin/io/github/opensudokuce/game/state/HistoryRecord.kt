@@ -27,15 +27,22 @@ data object HistoryCheckpoint : HistoryRecord
  *
  * @property focusCell the cell the action was made in, or null for an action on the whole board
  * @property changes sorted by field and cell, at most one for each field of a cell
+ * @property isUnsettled a value was entered in [focusCell], but it was not checked for a mistake yet and removed no pencil marks,
+ * see [MoveHistory.settle]
  */
 @ConsistentCopyVisibility
-data class HistoryAction private constructor(val focusCell: Int?, val changes: List<CellChange>) : HistoryRecord {
+data class HistoryAction private constructor(
+    val focusCell: Int?,
+    val changes: List<CellChange>,
+    val isUnsettled: Boolean
+) : HistoryRecord {
 
     companion object {
-        fun of(focusCell: Int?, changes: List<CellChange>): HistoryAction {
+        fun of(focusCell: Int?, changes: List<CellChange>, isUnsettled: Boolean = false): HistoryAction {
+            require(!isUnsettled || focusCell != null) { "An unsettled action without a cell" }
             val sorted = changes.sortedWith(compareBy({ it.field.id }, { it.cell }))
             require(sorted.zipWithNext().none { (a, b) -> a.field == b.field && a.cell == b.cell }) { "Repeated change of a cell" }
-            return HistoryAction(focusCell, sorted)
+            return HistoryAction(focusCell, sorted, isUnsettled)
         }
     }
 }

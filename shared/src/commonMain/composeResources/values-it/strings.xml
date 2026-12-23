@@ -229,7 +229,6 @@
     <string name="puzzle_solved_status">Risolti</string>
     <string name="reset_all">Azzera tutto</string>
     <string name="reset_all_puzzles_2">Azzera tutto</string>
-    <string name="reset_puzzle_2">Reimposta rompicapo</string>
     <string name="scan_puzzle_2">Scansiona puzzle</string>
     <string name="set_checkpoint_2">Imposta punto di controllo</string>
     <string name="show_mistake_counter_2">Mostra il contatore errori e aiuti</string>
@@ -405,7 +404,6 @@
         <item quantity="many">Sei sicuro di voler eliminare '%1$s' e tutti i %2$d puzzle che contiene? L'operazione non può essere annullata.</item>
         <item quantity="other">Sei sicuro di voler eliminare '%1$s' e tutti i %2$d puzzle che contiene? L'operazione non può essere annullata.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Sei sicuro di voler reimpostare questo puzzle? Tutti i valori inseriti, i segni a matita e il tempo di gioco trascorso verranno cancellati.</string>
     <string name="secondary_pencil_marks">Segni a matita secondari</string>
     <string name="secondary_marks_off">Disattivati</string>
     <string name="secondary_marks_positional">Posizionali</string>
@@ -541,7 +539,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Consiglio: ti serve altro aiuto? Tocca 'Mostra più dettagli' per vedere il livello di suggerimento successivo.</string>
     <string name="reveal_more_detail">Mostra più dettagli</string>
     <string name="apply_step">Applica passo</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Sei sicuro di voler reimpostare questo puzzle? Tutti i valori inseriti, i segni a matita e il tempo trascorso verranno cancellati.</string>
+    <string name="restart_confirm">Sei sicuro di voler riavviare questo gioco?</string>
     <string name="clear_pencil_marks">Cancella segni a matita</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Sei sicuro di voler risolvere automaticamente l'intero puzzle? La partita verrà completata.</string>
     <string name="solve_entire_board">Risolvi l'intera griglia</string>
@@ -568,7 +566,6 @@
     <string name="light_theme_palette">Tavolozza tema chiaro</string>
     <string name="dark_theme_palette">Tavolozza tema scuro</string>
     <string name="highlight_incorrect_values">Evidenzia valori errati</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Evidenzia riga, colonna e riquadro 3x3 della cella attiva</string>
     <string name="board_symbols_2">Simboli della griglia</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Seleziona i simboli usati per rappresentare le cifre da 1 a 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Evidenzia i segni a matita in conflitto nella riga, colonna o riquadro</string>
@@ -721,7 +718,6 @@
     <string name="puzzle_solved_with_time">Risolto (%1$s)</string>
     <string name="puzzle_playing_solver">In corso (risolutore)</string>
     <string name="mistakes_and_hints_count">Errori: %1$d • Suggerimenti: %2$d</string>
-    <string name="reset_puzzle_number_title">Reimposta puzzle n. %1$d</string>
     <string name="delete_puzzle_number_title">Elimina puzzle n. %1$d</string>
     <string name="puzzle_solved_status_solver">Risolto (risolutore) ⚡</string>
     <string name="puzzle_in_progress_solver">In corso (risolutore) ⚡</string>

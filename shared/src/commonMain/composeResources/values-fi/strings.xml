@@ -290,7 +290,6 @@
     <string name="puzzle_solved_status">Ratkaistu</string>
     <string name="reset_all">Nollaa kaikki</string>
     <string name="reset_all_puzzles_2">Nollaa kaikki</string>
-    <string name="reset_puzzle_2">Nollaa pulma</string>
     <string name="scan_puzzle_2">Skannaa pulma</string>
     <string name="set_checkpoint_2">Aseta paluupiste</string>
     <string name="show_mistake_counter_2">Näytä virhe- ja vinkkilaskurit</string>
@@ -397,7 +396,6 @@
         <item quantity="one">Haluatko varmasti poistaa kansion '%1$s' ja sen sisältämän pulman? Tätä ei voi kumota.</item>
         <item quantity="other">Haluatko varmasti poistaa kansion '%1$s' ja kaikki sen sisältämät %2$d pulmaa? Tätä ei voi kumota.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Haluatko varmasti nollata tämän pulman? Kaikki syötetyt numerot, apumerkinnät ja kulunut peliaika tyhjennetään.</string>
     <string name="secondary_pencil_marks">Toissijaiset apumerkinnät</string>
     <string name="secondary_marks_off">Pois päältä</string>
     <string name="secondary_marks_positional">Sijainnin mukaan</string>
@@ -531,7 +529,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Vihje: Tarvitsetko lisää apua? Napauta 'Näytä lisää yksityiskohtia' nähdäksesi vinkin seuraavan vaiheen.</string>
     <string name="reveal_more_detail">Näytä lisää yksityiskohtia</string>
     <string name="apply_step">Toteuta askel</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Haluatko varmasti nollata tämän pulman? Kaikki syötetyt numerot, apumerkinnät ja kulunut aika tyhjennetään.</string>
+    <string name="restart_confirm">Haluatko varmasti aloittaa tämän pulman alusta?</string>
     <string name="clear_pencil_marks">Poista apumerkinnät</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Haluatko varmasti ratkaista koko pulman automaattisesti? Tämä päättää pelin.</string>
     <string name="solve_entire_board">Ratkaise koko lauta</string>
@@ -558,7 +556,6 @@
     <string name="light_theme_palette">Vaalean teeman paletti</string>
     <string name="dark_theme_palette">Tumman teeman paletti</string>
     <string name="highlight_incorrect_values">Korosta väärät numerot</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Korosta aktiivisen solun rivi, pylväs ja 3x3-laatikko</string>
     <string name="board_symbols_2">Laudan symbolit</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Valitse symbolit, joilla numerot 1–9 esitetään</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Korosta ristiriitaiset apumerkinnät rivillä, pylväässä tai laatikossa</string>
@@ -710,7 +707,6 @@
     <string name="puzzle_solved_with_time">Ratkaistu (%1$s)</string>
     <string name="puzzle_playing_solver">Kesken (ratkaisija)</string>
     <string name="mistakes_and_hints_count">Virheet: %1$d • Vinkit: %2$d</string>
-    <string name="reset_puzzle_number_title">Nollaa pulma #%1$d</string>
     <string name="delete_puzzle_number_title">Poista pulma #%1$d</string>
     <string name="puzzle_solved_status_solver">Ratkaistu (ratkaisija) ⚡</string>
     <string name="puzzle_in_progress_solver">Kesken (ratkaisija) ⚡</string>

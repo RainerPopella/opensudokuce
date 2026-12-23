@@ -287,7 +287,6 @@
     <string name="puzzle_solved_status">Решено</string>
     <string name="reset_all">Сбросить все</string>
     <string name="reset_all_puzzles_2">Сбросить все</string>
-    <string name="reset_puzzle_2">Сбросить пазл</string>
     <string name="scan_puzzle_2">Сканировать пазл</string>
     <string name="set_checkpoint_2">Установить чекпоинт</string>
     <string name="show_mistake_counter_2">Показывать счетчик ошибок</string>
@@ -401,7 +400,6 @@
         <item quantity="many">Вы уверены, что хотите удалить «%1$s» и все %2$d пазлов в ней? Это действие нельзя отменить.</item>
         <item quantity="other">Вы уверены, что хотите удалить «%1$s» и все %2$d пазла в ней? Это действие нельзя отменить.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Вы уверены, что хотите сбросить этот пазл? Все введённые значения, пометки и затраченное время будут удалены.</string>
     <string name="secondary_pencil_marks">Дополнительные пометки</string>
     <string name="secondary_marks_off">Выкл.</string>
     <string name="secondary_marks_positional">Позиционно</string>
@@ -539,7 +537,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Совет: нужна дополнительная помощь? Нажмите «Показать подробнее», чтобы открыть следующий уровень подсказки.</string>
     <string name="reveal_more_detail">Показать подробнее</string>
     <string name="apply_step">Применить шаг</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Вы уверены, что хотите сбросить этот пазл? Все введённые значения, пометки и затраченное время будут удалены.</string>
+    <string name="restart_confirm">Вы точно хотите начать эту игру заново?</string>
     <string name="clear_pencil_marks">Очистить пометки</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Вы уверены, что хотите автоматически решить весь пазл? Это завершит игру.</string>
     <string name="solve_entire_board">Решить всё поле</string>
@@ -566,7 +564,6 @@
     <string name="light_theme_palette">Палитра светлой темы</string>
     <string name="dark_theme_palette">Палитра тёмной темы</string>
     <string name="highlight_incorrect_values">Подсвечивать неверные значения</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Подсвечивать строку, столбец и блок 3x3 активной ячейки</string>
     <string name="board_symbols_2">Символы на поле</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Выберите набор символов для отображения цифр от 1 до 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Подсвечивать конфликтующие пометки в строке, столбце или блоке</string>
@@ -718,7 +715,6 @@
     <string name="puzzle_solved_with_time">Решено (%1$s)</string>
     <string name="puzzle_playing_solver">В процессе (авторешение)</string>
     <string name="mistakes_and_hints_count">Ошибки: %1$d • Подсказки: %2$d</string>
-    <string name="reset_puzzle_number_title">Сбросить пазл №%1$d</string>
     <string name="delete_puzzle_number_title">Удалить пазл №%1$d</string>
     <string name="puzzle_solved_status_solver">Решено (авторешение) ⚡</string>
     <string name="puzzle_in_progress_solver">В процессе (авторешение) ⚡</string>

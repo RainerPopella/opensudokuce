@@ -22,6 +22,8 @@ import io.github.opensudokuce.game.nextstep.HintLevels
 import io.github.opensudokuce.game.nextstep.NextStepStates
 import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
+import io.github.opensudokuce.ui.board.shouldHighlightAsInvalid
+import kotlin.time.Duration.Companion.seconds
 import io.github.opensudokuce.ui.control.SudokuEditMode
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -1343,6 +1345,67 @@ class SudokuGameStateTest {
 
         gameState.reset()
         gameState.elapsedSeconds shouldBe 0L
+    }
+
+    @Test
+    fun `a restart can keep the time and a paused game stays paused`() {
+        game.playingDuration = 5000L
+        gameState.reset(isTimeKept = true)
+        gameState.elapsedSeconds shouldBe 5L
+        game.state shouldBe SudokuGame.GAME_STATE_PLAYING
+
+        gameState.isPaused = true
+        gameState.pause()
+        val duration = game.playingDuration
+        gameState.reset(isTimeKept = true)
+        val end = kotlin.time.TimeSource.Monotonic.markNow() + kotlin.time.Duration.parse("20ms")
+        while (end.hasNotPassedNow()) { /* the clock would move on */ }
+        (game.playingDuration - duration < 20L) shouldBe true
+    }
+
+    @Test
+    fun `a delayed mistake is highlighted counted and saved together`() {
+        game.mistakeDelay = 3.seconds
+        val cell = game.board.run { solutionCount; getCell(0, 0) }
+        val wrongDigit = if (cell.solution == 1) 2 else 1
+        val saved = mutableListOf<Int?>()
+        gameState.onStateChanged = { saved += game.mistakeCounter }
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(wrongDigit)
+        gameState.mistakesCount shouldBe 0
+        shouldHighlightAsInvalid(cell, game.board, WrongValueHighlightMode.INDIRECT) shouldBe false
+
+        gameState.settleEntry(gameState.pendingEntries.single())
+        gameState.mistakesCount shouldBe 1
+        shouldHighlightAsInvalid(cell, game.board, WrongValueHighlightMode.INDIRECT) shouldBe true
+        saved shouldBe listOf(0, 1)
+    }
+
+    @Test
+    fun `a value can be replaced without a question until it is settled`() {
+        game.mistakeDelay = 3.seconds
+        val cell = game.board.run { solutionCount; getCell(0, 0) }
+        val wrongDigit = if (cell.solution == 1) 2 else 1
+        gameState.selectCell(0, 0)
+        for (digit in listOf(wrongDigit, cell.solution)) {
+            gameState.inputDigit(digit)
+            gameState.pendingOverwrite shouldBe null
+            cell.value shouldBe digit
+        }
+        gameState.settleEntry(gameState.pendingEntries.single())
+        gameState.mistakesCount shouldBe 0
+        gameState.inputDigit(wrongDigit)
+        (gameState.pendingOverwrite != null) shouldBe true
+    }
+
+    @Test
+    fun `a hint settles the entered values first`() {
+        game.mistakeDelay = 3.seconds
+        val cell = game.board.run { solutionCount; getCell(0, 0) }
+        gameState.selectCell(0, 0)
+        gameState.inputDigit(cell.solution)
+        gameState.findNextStepHint()
+        gameState.pendingEntries.size shouldBe 0
     }
 
     @Test

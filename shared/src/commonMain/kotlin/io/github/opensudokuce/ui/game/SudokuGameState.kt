@@ -179,6 +179,8 @@ class SudokuGameState(
         if (value == 0 || cell.value == 0 || cell.value == value || game.board.isEditMode || !cell.isEditable) {
             return false
         }
+        // A value entered a moment ago can be corrected without a question, which would take longer than the time left for it.
+        if (cell in game.board.unsettledCells) return false
         val isInvalid = shouldHighlightAsInvalid(cell, game.board, highlightWrongValues)
         return !isInvalid
     }
@@ -296,6 +298,19 @@ class SudokuGameState(
             return game.mistakeCounter
         }
 
+    /** Values entered a moment ago; each one is passed to [settleEntry] after [SudokuGame.mistakeDelay]. */
+    val pendingEntries: List<SudokuGame.PendingEntry>
+        get() {
+            boardVersion
+            return game.pendingEntries
+        }
+
+    fun settleEntry(entry: SudokuGame.PendingEntry) {
+        game.settleEntry(entry)
+        boardVersion++
+        onStateChanged?.invoke()
+    }
+
     val hintUsageCount: Int?
         get() {
             boardVersion
@@ -316,7 +331,9 @@ class SudokuGameState(
         // Viewing a solved puzzle must not change when it was last played.
         if (isViewingSolved) return
         pendingOverwrite = null
+        val hasPendingEntries = game.pendingEntries.isNotEmpty()
         game.pause()
+        if (hasPendingEntries) boardVersion++
         elapsedSeconds = game.playingDuration / 1000L
         onStateChanged?.invoke()
     }
@@ -579,6 +596,8 @@ class SudokuGameState(
     }
 
     fun findNextStepHint(hintLevel: HintLevels = HintLevels.LEVEL1): NextStep {
+        // The hint works with the pencil marks as they are once the entered values have removed theirs.
+        game.settlePendingEntries()
         val nextStep = NextStepHint(hintStringResolver, game.board, hintLevel).getNextStepHint()
         if (nextStep.nextStepState == NextStepStates.STEP_FOUND) {
             val signature = nextStep.getNextStepSignature()
@@ -853,12 +872,14 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
-    fun reset() {
+    fun reset(isTimeKept: Boolean = false) {
         pendingOverwrite = null
         clearHintHighlights()
-        game.reset()
+        game.reset(isTimeKept)
         game.start()
-        elapsedSeconds = 0L
+        // Restarting does not end a pause, so the clock must not run yet.
+        if (isPaused) game.pause()
+        elapsedSeconds = game.playingDuration / 1000L
         boardVersion++
         isCompleted = false
         isViewingSolved = false

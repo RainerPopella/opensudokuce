@@ -293,7 +293,6 @@
     <string name="puzzle_solved_status">Opgelost</string>
     <string name="reset_all">Alles resetten</string>
     <string name="reset_all_puzzles_2">Alles resetten</string>
-    <string name="reset_puzzle_2">Puzzel resetten</string>
     <string name="scan_puzzle_2">Scan puzzel</string>
     <string name="set_checkpoint_2">Checkpoint instellen</string>
     <string name="show_mistake_counter_2">Foutenteller weergeven</string>
@@ -397,7 +396,6 @@
         <item quantity="one">Weet je zeker dat je '%1$s' en de ene puzzel erin wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</item>
         <item quantity="other">Weet je zeker dat je '%1$s' en alle %2$d puzzels erin wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Weet je zeker dat je deze puzzel wilt resetten? Alle ingevoerde nummers, kandidaten en de verstreken speeltijd worden gewist.</string>
     <string name="secondary_pencil_marks">Secundaire kandidaten</string>
     <string name="secondary_marks_off">Uit</string>
     <string name="secondary_marks_positional">Positioneel</string>
@@ -531,7 +529,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Tip: meer hulp nodig? Tik op 'Meer details tonen' om de volgende stap van de hint te zien.</string>
     <string name="reveal_more_detail">Meer details tonen</string>
     <string name="apply_step">Stap toepassen</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Weet je zeker dat je deze puzzel wilt resetten? Alle ingevoerde nummers, kandidaten en de verstreken tijd worden gewist.</string>
+    <string name="restart_confirm">Weet je zeker dat je deze puzzel opnieuw wilt starten ?</string>
     <string name="clear_pencil_marks">Kandidaten wissen</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Weet je zeker dat je de hele puzzel automatisch wilt oplossen? Hiermee wordt het spel voltooid.</string>
     <string name="solve_entire_board">Hele bord oplossen</string>
@@ -558,7 +556,6 @@
     <string name="light_theme_palette">Palet licht thema</string>
     <string name="dark_theme_palette">Palet donker thema</string>
     <string name="highlight_incorrect_values">Foute nummers accentueren</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Rij, kolom en 3x3-vierkant van het actieve vakje accentueren</string>
     <string name="board_symbols_2">Bordsymbolen</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Kies de symbolen die de cijfers 1 tot en met 9 weergeven</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Tegenstrijdige kandidaten in rij, kolom of vierkant accentueren</string>
@@ -710,7 +707,6 @@
     <string name="puzzle_solved_with_time">Opgelost (%1$s)</string>
     <string name="puzzle_playing_solver">Aan het spelen (oplosser)</string>
     <string name="mistakes_and_hints_count">Fouten: %1$d • Hints: %2$d</string>
-    <string name="reset_puzzle_number_title">Puzzel #%1$d resetten</string>
     <string name="delete_puzzle_number_title">Puzzel #%1$d verwijderen</string>
     <string name="puzzle_solved_status_solver">Opgelost (oplosser) ⚡</string>
     <string name="puzzle_in_progress_solver">Bezig (oplosser) ⚡</string>

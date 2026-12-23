@@ -350,7 +350,6 @@
         <item quantity="two">למחוק את '%1$s' ואת %2$d החידות שבתוכה? אי אפשר לבטל פעולה זו.</item>
         <item quantity="other">למחוק את '%1$s' ואת כל %2$d החידות שבתוכה? אי אפשר לבטל פעולה זו.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">לאפס את החידה הזו? כל הערכים שהוזנו, סימוני העיפרון וזמן המשחק שחלף יימחקו.</string>
     <string name="secondary_pencil_marks">סימוני עיפרון משניים</string>
     <string name="secondary_marks_off">כבוי</string>
     <string name="secondary_marks_positional">לפי מיקום</string>
@@ -495,8 +494,7 @@
     <string name="reveal_more_detail">חשיפת פרטים נוספים</string>
     <string name="apply_step">החלת הצעד</string>
     <string name="solve_cell_2">פתרון משבצת</string>
-    <string name="reset_puzzle_2">איפוס החידה</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">לאפס את החידה הזו? כל הערכים שהוזנו, סימוני העיפרון והזמן שחלף יימחקו.</string>
+    <string name="restart_confirm">להתחיל את המשחק הזה מחדש?</string>
     <string name="clear_pencil_marks">ניקוי סימוני עיפרון</string>
     <string name="solve_puzzle_2">פתרון החידה</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">לפתור אוטומטית את החידה כולה? פעולה זו תסיים את המשחק.</string>
@@ -533,7 +531,6 @@
     <string name="dark_theme_palette">פלטת ערכת הנושא הכהה</string>
     <string name="highlight_incorrect_values">הדגשת ערכים שגויים</string>
     <string name="highlight_touched_cell_2">הדגשת המשבצת שנגעו בה</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">הדגשת השורה, העמודה והריבוע 3x3 של המשבצת הפעילה</string>
     <string name="board_symbols_2">סמלי הלוח</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">בחירת ערכת הסמלים שמייצגת את הספרות 1 עד 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">הדגשת סימוני עיפרון סותרים בשורה, בעמודה או בריבוע</string>
@@ -697,7 +694,6 @@
     <string name="puzzle_playing">במשחק</string>
     <string name="puzzle_not_started">לא התחילה</string>
     <string name="mistakes_and_hints_count">טעויות: %1$d • רמזים: %2$d</string>
-    <string name="reset_puzzle_number_title">איפוס חידה מס' %1$d</string>
     <string name="delete_puzzle_number_title">מחיקת חידה מס' %1$d</string>
     <string name="puzzle_solved_status_solver">פתורה (פותר) ⚡</string>
     <string name="puzzle_solved_status">פתורה 🎉</string>

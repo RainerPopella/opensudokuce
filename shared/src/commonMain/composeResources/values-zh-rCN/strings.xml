@@ -340,7 +340,6 @@
     <plurals name="delete_folder_confirm_detailed">
         <item quantity="other">确定要删除“%1$s”及其中的 %2$d 个谜题吗？此操作无法撤销。</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">确定要重置这个谜题吗？所有输入的值、铅笔记号和已经过去的游戏时间都将被清除。</string>
     <string name="secondary_pencil_marks">辅助铅笔记号</string>
     <string name="secondary_marks_off">关</string>
     <string name="secondary_marks_positional">位置</string>
@@ -394,7 +393,6 @@
     <string name="puzzle_solved_status">已解决</string>
     <string name="reset_all">全部重置</string>
     <string name="reset_all_puzzles_2">全部重置</string>
-    <string name="reset_puzzle_2">重置谜题</string>
     <string name="scan_puzzle_2">扫描谜题</string>
     <string name="set_checkpoint_2">设置检查点</string>
     <string name="show_mistake_counter_2">显示错误数和提示数</string>
@@ -527,7 +525,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">小贴士：需要更多帮助？点击“显示更多细节”查看下一步线索。</string>
     <string name="reveal_more_detail">显示更多细节</string>
     <string name="apply_step">应用此步</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">确定要重置这个谜题吗？所有输入的数值、铅笔记号和已用时间都将被清除。</string>
+    <string name="restart_confirm">你确定要重新开始此游戏吗？</string>
     <string name="clear_pencil_marks">清除铅笔记号</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">确定要自动解出整个谜题吗？这将直接完成本局游戏。</string>
     <string name="solve_entire_board">解出整个盘面</string>
@@ -554,7 +552,6 @@
     <string name="light_theme_palette">浅色主题配色</string>
     <string name="dark_theme_palette">深色主题配色</string>
     <string name="highlight_incorrect_values">高亮错误数值</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">高亮当前单元格所在的行、列和 3x3 宫</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">选择用于表示数字 1 到 9 的字符集</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">高亮与行、列或宫冲突的铅笔记号</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">某个数字 9 个都填好后，在键盘上变暗显示</string>
@@ -703,7 +700,6 @@
     <string name="puzzle_solved_with_time">已解决（%1$s）</string>
     <string name="puzzle_playing_solver">游戏中（求解器）</string>
     <string name="mistakes_and_hints_count">错误：%1$d • 提示：%2$d</string>
-    <string name="reset_puzzle_number_title">重置谜题 #%1$d</string>
     <string name="delete_puzzle_number_title">删除谜题 #%1$d</string>
     <string name="puzzle_solved_status_solver">已解决（求解器）⚡</string>
     <string name="puzzle_in_progress_solver">进行中（求解器）⚡</string>

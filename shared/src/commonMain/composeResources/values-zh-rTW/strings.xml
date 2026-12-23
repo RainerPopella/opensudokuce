@@ -162,7 +162,6 @@
     <string name="puzzle_solved_status">已解決</string>
     <string name="reset_all">全部重置</string>
     <string name="reset_all_puzzles_2">全部重置</string>
-    <string name="reset_puzzle_2">重置謎題</string>
     <string name="scan_puzzle_2">掃描謎題</string>
     <string name="set_checkpoint_2">設定檢查點</string>
     <string name="show_mistake_counter_2">顯示錯誤計數</string>
@@ -385,7 +384,6 @@
     <plurals name="delete_folder_confirm_detailed">
         <item quantity="other">你確定要刪除「%1$s」及其中的全部 %2$d 個謎題嗎？此操作無法復原。</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">你確定要重置此謎題嗎？所有輸入的值、鉛筆標記與已遊玩時間都會被清除。</string>
     <string name="secondary_pencil_marks">邊角鉛筆標記</string>
     <string name="secondary_marks_off">關閉</string>
     <string name="secondary_marks_positional">依位置</string>
@@ -518,7 +516,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">小提示：需要更多幫助嗎？點按「顯示更多細節」以顯示下一個提示步驟。</string>
     <string name="reveal_more_detail">顯示更多細節</string>
     <string name="apply_step">套用步驟</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">你確定要重置此謎題嗎？所有輸入的值、鉛筆標記與經過時間都會被清除。</string>
+    <string name="restart_confirm">你確定要重新開始遊戲嗎？</string>
     <string name="clear_pencil_marks">清除鉛筆標記</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">你確定要自動解決整個謎題嗎？這將會完成遊戲。</string>
     <string name="solve_entire_board">解決整個盤面</string>
@@ -547,7 +545,6 @@
     <string name="light_theme_palette">淺色佈景主題配色</string>
     <string name="dark_theme_palette">深色佈景主題配色</string>
     <string name="highlight_incorrect_values">突顯錯誤的值</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">突顯目前格子所在的列、行與 3x3 九宮格</string>
     <string name="board_symbols_2">盤面符號</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">選擇用來表示數字 1 到 9 的符號集</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">突顯在列、行或九宮格中衝突的鉛筆標記</string>
@@ -699,7 +696,6 @@
     <string name="puzzle_solved_with_time">已解決（%1$s）</string>
     <string name="puzzle_playing_solver">遊玩中（求解器）</string>
     <string name="mistakes_and_hints_count">錯誤：%1$d • 提示：%2$d</string>
-    <string name="reset_puzzle_number_title">重置謎題 #%1$d</string>
     <string name="delete_puzzle_number_title">刪除謎題 #%1$d</string>
     <string name="puzzle_solved_status_solver">已解決（求解器）⚡</string>
     <string name="puzzle_in_progress_solver">進行中（求解器）⚡</string>

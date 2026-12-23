@@ -102,6 +102,7 @@ import io.github.opensudokuce.ui.common.SortMenuItem
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.dialog.EditUserNoteDialog
 import io.github.opensudokuce.ui.dialog.PuzzleRatingDialog
+import io.github.opensudokuce.ui.dialog.RestartPuzzleDialog
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.common.LocalizedUiMessage
 import io.github.opensudokuce.game.nextstep.StringResolver
@@ -136,12 +137,10 @@ import opensudoku.shared.generated.resources.add_copy
 import opensudoku.shared.generated.resources.do_you_want_to_add_copies
 import opensudoku.shared.generated.resources.do_you_want_to_add_a_copy
 import opensudoku.shared.generated.resources.puzzle_already_exists
-import opensudoku.shared.generated.resources.reset
+import opensudoku.shared.generated.resources.restart
 import opensudoku.shared.generated.resources.reset_all
 import opensudoku.shared.generated.resources.reset_all_puzzles_2
 import opensudoku.shared.generated.resources.reset_folder_progress
-import opensudoku.shared.generated.resources.reset_puzzle_2
-import opensudoku.shared.generated.resources.reset_puzzle_confirm_detailed
 import opensudoku.shared.generated.resources.scan_puzzle_2
 import opensudoku.shared.generated.resources.with_hints_2
 import opensudoku.shared.generated.resources.with_mistakes_2
@@ -175,7 +174,6 @@ import opensudoku.shared.generated.resources.puzzle_solved_solver
 import opensudoku.shared.generated.resources.puzzle_solved_with_time
 import opensudoku.shared.generated.resources.rating_level_value
 import opensudoku.shared.generated.resources.reset_all_puzzles_in_folder_confirmation
-import opensudoku.shared.generated.resources.reset_puzzle_number_title
 import opensudoku.shared.generated.resources.solved_items_count
 import opensudoku.shared.generated.resources.clipboard_empty_puzzle_hint
 import opensudoku.shared.generated.resources.clipboard_unrecognized_puzzle_hint
@@ -205,7 +203,7 @@ fun PuzzleListScreen(
     openedPuzzleId: Long? = null,
     onCreatePuzzle: () -> Unit = {},
     onEditPuzzle: (Long) -> Unit = {},
-    onResetPuzzle: (Long) -> Unit = {},
+    onResetPuzzle: (puzzleId: Long, isTimeKept: Boolean) -> Unit = { _, _ -> },
     onDeletePuzzle: (Long) -> Unit = {},
     onExportFolder: () -> Unit = {},
     onExportPuzzle: (SudokuGame) -> Unit = {},
@@ -802,29 +800,14 @@ fun PuzzleListScreen(
         )
     }
 
-    // Reset Puzzle Confirmation Dialog
     resettingPuzzle?.let { game ->
-        AlertDialog(
-            onDismissRequest = { resettingPuzzle = null },
-            title = { Text(stringResource(Res.string.reset_puzzle_number_title, game.id)) },
-            text = {
-                Text(stringResource(Res.string.reset_puzzle_confirm_detailed))
+        RestartPuzzleDialog(
+            puzzleTitle = puzzleTitle(game),
+            onRestart = { isTimeKept ->
+                onResetPuzzle(game.id, isTimeKept)
+                resettingPuzzle = null
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onResetPuzzle(game.id)
-                        resettingPuzzle = null
-                    }
-                ) {
-                    Text(stringResource(Res.string.reset), color = Color(0xFFD32F2F))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { resettingPuzzle = null }) {
-                    Text(stringResource(Res.string.cancel))
-                }
-            }
+            onDismiss = { resettingPuzzle = null }
         )
     }
 
@@ -1145,7 +1128,7 @@ private fun PuzzleRow(
                             )
                             if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
                                 DropdownMenuItem(
-                                    text = { Text("🔄  " + stringResource(Res.string.reset_puzzle_2)) },
+                                    text = { Text("🔄  " + stringResource(Res.string.restart)) },
                                     onClick = {
                                         showMenu = false
                                         onReset()

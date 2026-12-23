@@ -342,7 +342,6 @@
     <string name="puzzle_solved_status">Resuelto</string>
     <string name="reset_all">Reiniciar todo</string>
     <string name="reset_all_puzzles_2">Reiniciar todo</string>
-    <string name="reset_puzzle_2">Reiniciar puzle</string>
     <string name="scan_puzzle_2">Escanear rompecabezas</string>
     <string name="set_checkpoint_2">Crear punto de control</string>
     <string name="show_mistake_counter_2">Mostrar contadores de errores y sugerencias</string>
@@ -402,7 +401,6 @@
         <item quantity="many">¿Seguro que quieres borrar «%1$s» y los %2$d de puzles que contiene? Esta acción no se puede deshacer.</item>
         <item quantity="other">¿Seguro que quieres borrar «%1$s» y los %2$d puzles que contiene? Esta acción no se puede deshacer.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">¿Seguro que quieres reiniciar este puzle? Se borrarán todos los valores introducidos, las anotaciones y el tiempo de juego.</string>
     <string name="secondary_pencil_marks">Anotaciones secundarias</string>
     <string name="secondary_marks_off">Desactivadas</string>
     <string name="secondary_marks_positional">Posicionales</string>
@@ -538,7 +536,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Consejo: ¿necesitas más ayuda? Toca «Mostrar más detalles» para ver el siguiente nivel de la pista.</string>
     <string name="reveal_more_detail">Mostrar más detalles</string>
     <string name="apply_step">Aplicar paso</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">¿Seguro que quieres reiniciar este puzle? Se borrarán todos los valores introducidos, las anotaciones y el tiempo transcurrido.</string>
+    <string name="restart_confirm">¿Estas seguro de querer reiniciar el juego?</string>
     <string name="clear_pencil_marks">Borrar anotaciones</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">¿Seguro que quieres resolver automáticamente todo el puzle? Esto completará la partida.</string>
     <string name="solve_entire_board">Resolver todo el tablero</string>
@@ -565,7 +563,6 @@
     <string name="light_theme_palette">Paleta del tema claro</string>
     <string name="dark_theme_palette">Paleta del tema oscuro</string>
     <string name="highlight_incorrect_values">Resaltar valores incorrectos</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Resalta la fila, la columna y el bloque 3x3 de la celda activa</string>
     <string name="board_symbols_2">Símbolos del tablero</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Selecciona el conjunto de símbolos que representa los dígitos del 1 al 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Resalta las anotaciones que entran en conflicto en la fila, la columna o el bloque</string>
@@ -716,7 +713,6 @@
     <string name="puzzle_solved_with_time">Resuelto (%1$s)</string>
     <string name="puzzle_playing_solver">Jugando (solucionador)</string>
     <string name="mistakes_and_hints_count">Errores: %1$d • Pistas: %2$d</string>
-    <string name="reset_puzzle_number_title">Reiniciar puzle n.º %1$d</string>
     <string name="delete_puzzle_number_title">Borrar puzle n.º %1$d</string>
     <string name="puzzle_solved_status_solver">Resuelto (solucionador) ⚡</string>
     <string name="puzzle_in_progress_solver">En curso (solucionador) ⚡</string>

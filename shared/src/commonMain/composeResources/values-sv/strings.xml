@@ -356,7 +356,6 @@
     <string name="puzzle_solved_status">Löst</string>
     <string name="reset_all">Återställ allt</string>
     <string name="reset_all_puzzles_2">Återställ allt</string>
-    <string name="reset_puzzle_2">Återställ pussel</string>
     <string name="scan_puzzle_2">Skanna pussel</string>
     <string name="set_checkpoint_2">Ställ in kontrollpunkt</string>
     <string name="show_mistake_counter_2">Visa misstags- och ledtrådsräknare</string>
@@ -399,7 +398,6 @@
         <item quantity="one">Är du säker på att du vill ta bort '%1$s' och pusslet i den? Detta kan inte ångras.</item>
         <item quantity="other">Är du säker på att du vill ta bort '%1$s' och alla %2$d pussel i den? Detta kan inte ångras.</item>
     </plurals>
-    <string name="reset_puzzle_confirm_detailed">Är du säker på att du vill återställa det här pusslet? Alla inmatade värden, blyertsmarkeringar och förfluten speltid rensas.</string>
     <string name="secondary_pencil_marks">Sekundära blyertsmarkeringar</string>
     <string name="secondary_marks_off">Av</string>
     <string name="secondary_marks_positional">Positionell</string>
@@ -533,7 +531,7 @@
     <string name="tip_need_more_help_tap_reveal_more_detail_to_show_the_next_clue_step">Tips: Behöver du mer hjälp? Tryck på 'Visa fler detaljer' för att se nästa steg.</string>
     <string name="reveal_more_detail">Visa fler detaljer</string>
     <string name="apply_step">Tillämpa steg</string>
-    <string name="are_you_sure_you_want_to_reset_this_puzzle_all_entered_values_pencil_marks_and_elapsed_time_will_be_cleared">Är du säker på att du vill återställa det här pusslet? Alla inmatade värden, blyertsmarkeringar och förfluten tid rensas.</string>
+    <string name="restart_confirm">Är du säker på att du vill starta om det här spelet?</string>
     <string name="clear_pencil_marks">Rensa blyertsmarkeringar</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Är du säker på att du vill lösa hela pusslet automatiskt? Detta avslutar spelet.</string>
     <string name="solve_entire_board">Lös hela brädet</string>
@@ -560,7 +558,6 @@
     <string name="light_theme_palette">Ljus temapalett</string>
     <string name="dark_theme_palette">Mörk temapalett</string>
     <string name="highlight_incorrect_values">Markera felaktiga värden</string>
-    <string name="highlight_row_column_and_3x3_block_of_active_cell">Markera rad, kolumn och 3x3-ruta för den aktiva cellen</string>
     <string name="select_symbol_set_used_to_represent_digits_1_through_9">Välj symboluppsättning för siffrorna 1 till 9</string>
     <string name="highlight_conflicting_pencil_marks_in_row_column_or_block">Markera motstridiga blyertsmarkeringar i rad, kolumn eller ruta</string>
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Tona ned siffror på knappsatsen när alla 9 har placerats</string>
@@ -709,7 +706,6 @@
     <string name="puzzle_solved_with_time">Löst (%1$s)</string>
     <string name="puzzle_playing_solver">Påbörjad (lösaren)</string>
     <string name="mistakes_and_hints_count">Misstag: %1$d • Tips: %2$d</string>
-    <string name="reset_puzzle_number_title">Återställ pussel #%1$d</string>
     <string name="delete_puzzle_number_title">Ta bort pussel #%1$d</string>
     <string name="puzzle_solved_status_solver">Löst (lösaren) ⚡</string>
     <string name="puzzle_in_progress_solver">Pågår (lösaren) ⚡</string>

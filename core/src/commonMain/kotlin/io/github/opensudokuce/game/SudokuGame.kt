@@ -26,9 +26,11 @@ import io.github.opensudokuce.game.command.SetCellColorCommand
 import io.github.opensudokuce.game.command.SetCellValueAndRemoveMarksCommand
 import io.github.opensudokuce.game.command.SetCellValueCommand
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.state.HistoryAction
 import io.github.opensudokuce.game.state.HistoryData
 import io.github.opensudokuce.game.state.MoveHistory
 import io.github.opensudokuce.game.state.SavedProgress
+import kotlin.time.Duration
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
@@ -87,6 +89,12 @@ class SudokuGame {
     var isRemoveMarksOnEntry = true
     var isCheckIndirectErrors: Boolean = true
     var isCheckDirectErrors: Boolean = true
+
+    /**
+     * An entered value is settled only after this time: a mistake is shown and counted, and any other value removes pencil marks.
+     * Until then nothing tells whether it is right, and nothing happens if it is gone by then.
+     */
+    var mistakeDelay: Duration = Duration.ZERO
     var onPuzzleSolvedListener: (() -> Unit)? = null
     var onDigitFinishedManuallyListener: ((Int) -> Unit)? = null
     var onInvalidDigitEnteredListener: (() -> Unit)? = null
@@ -134,6 +142,49 @@ class SudokuGame {
             val loadedBoard = _board ?: return storedProgress
             return if (loadedBoard.isEditMode) SavedProgress.EMPTY else SavedProgress.of(loadedBoard, history.data)
         }
+
+    /** An entered value that is not settled yet. */
+    class PendingEntry internal constructor(internal val action: HistoryAction, internal val cell: Cell)
+
+    /** Whoever shows the game calls [settleEntry] for each of them after [mistakeDelay]. */
+    var pendingEntries: List<PendingEntry> = emptyList()
+        private set
+
+    /** Must run after every change of the history. A value brought back by undo or redo starts to wait again. */
+    private fun updatePendingEntries() {
+        pendingEntries = history.unsettledActions.map { action ->
+            pendingEntries.find { it.action === action } ?: PendingEntry(action, history.focusCellOf(action))
+        }
+        board.unsettledCells = pendingEntries.map { it.cell }.toSet()
+    }
+
+    /** Shows and counts the entered value if it is a mistake, otherwise removes the pencil marks it makes obsolete. */
+    fun settleEntry(entry: PendingEntry) = settle(entry, isSilent = false)
+
+    fun settlePendingEntries() = pendingEntries.forEach { settle(it, isSilent = true) }
+
+    private fun settle(entry: PendingEntry, isSilent: Boolean) {
+        if (entry !in pendingEntries) return
+        val cell = entry.cell
+        val value = cell.value
+        val isMistake = isShownAsMistake(cell, value)
+        history.settle(entry.action, if (isMistake) emptyMap() else marksRemovedBy(cell, value))
+        updatePendingEntries()
+        if (isMistake) {
+            mistakeCounter = (mistakeCounter ?: 0) + 1
+            if (!isSilent) onInvalidDigitEnteredListener?.invoke()
+        } else if (!isSilent && board.valuesUseCount[value] == 9) {
+            onDigitFinishedManuallyListener?.invoke(value)
+        }
+    }
+
+    /** Pencil marks, as bits of digits, that disappear when [value] is entered in [cell]. */
+    private fun marksRemovedBy(cell: Cell, value: Int): Map<Cell, Int> = buildMap {
+        if (isRemoveMarksOnEntry) {
+            listOfNotNull(cell.row, cell.column, cell.sector).forEach { group -> group.cells.forEach { put(it, 1 shl (value - 1)) } }
+        }
+        put(cell, ALL_MARKS)
+    }
 
     private var activeTimeMark: TimeMark? = null
 
@@ -186,6 +237,14 @@ class SudokuGame {
     fun setCellValue(cell: Cell, value: Int, isManual: Boolean) {
         if (cell.value == value || (!cell.isEditable && !board.isEditMode)) return
         require(!(value < 0 || value > 9)) { @Suppress("HardCodedStringLiteral") "Value must be between 0-9." }
+
+        val isDelayed = mistakeDelay > Duration.ZERO && (isCheckDirectErrors || isCheckIndirectErrors) && !isSolverUsed
+        if (isDelayed && isManual && value > 0 && !board.isEditMode) {
+            execute(SetCellValueCommand(cell, value, isKeepingMarks = true), isUnsettled = true)
+            board.validateAllCells()
+            completeIfSolved()
+            return
+        }
 
         if (isManual && value > 0 && !board.isEditMode && isShownAsMistake(cell, value)) {
             execute(SetCellValueCommand(cell, value, isKeepingMarks = true))
@@ -262,22 +321,24 @@ class SudokuGame {
         return false
     }
 
-    private fun execute(command: AbstractCellCommand) {
+    private fun execute(command: AbstractCellCommand, isUnsettled: Boolean = false) {
         command.cells = board
-        history.record(command.focusCell) { command.execute() }
+        history.record(command.focusCell, isUnsettled) { command.execute() }
+        updatePendingEntries()
     }
 
     /**
      * Undo last command.
      */
-    fun undo(): Cell? = history.undo()
+    fun undo(): Cell? = history.undo().also { updatePendingEntries() }
 
     fun hasSomethingToUndo(): Boolean = history.canUndo
 
-    /** Makes the last undone move again. Like an entered value, it can solve the puzzle, but it never counts as a new mistake. */
+    /** Makes the last undone move again. Like an entered value, it can solve the puzzle, but a mistake counted before is not counted again. */
     fun redo(): Cell? {
         if (!history.canRedo) return null
         val cell = history.redo()
+        updatePendingEntries()
         completeIfSolved()
         return cell
     }
@@ -286,11 +347,17 @@ class SudokuGame {
 
     fun setUndoCheckpoint() = history.setCheckpoint()
 
-    fun undoToCheckpoint() = history.undoToCheckpoint()
+    fun undoToCheckpoint() {
+        history.undoToCheckpoint()
+        updatePendingEntries()
+    }
 
     fun hasUndoCheckpoint(): Boolean = history.hasCheckpoint
 
-    fun undoToBeforeMistake() = history.undoToSolvableState()
+    fun undoToBeforeMistake() {
+        history.undoToSolvableState()
+        updatePendingEntries()
+    }
 
     val lastCommandCell: Cell?
         get() = history.lastFocusCell
@@ -306,6 +373,7 @@ class SudokuGame {
     }
 
     fun resume() {
+        updatePendingEntries()
         // reset time we have spent playing so far, so time when activity was not active
         // will not be part of the game play time
         if (!isSolverUsed) {
@@ -314,9 +382,10 @@ class SudokuGame {
     }
 
     /**
-     * Pauses game-play (for example if activity pauses).
+     * Pauses game-play (for example if activity pauses). Settles the entered values at once, so a pause gives no extra time to take them back.
      */
     fun pause() {
+        settlePendingEntries()
         // save time, we have spent playing so far - it will be reset after resuming
         val lastPlayingDuration = playingDuration // getter calculated value
         activeTimeMark = null
@@ -376,9 +445,11 @@ class SudokuGame {
     }
 
     /**
-     * Resets game.
+     * Clears everything the player entered. With [isTimeKept] the time played so far stays, and the puzzle still counts
+     * as started and played just now: an older copy of it in an import must not bring the cleared progress back.
      */
-    fun reset() {
+    fun reset(isTimeKept: Boolean = false) {
+        val keptDuration = if (isTimeKept) playingDuration else 0L
         board.cells.forEach { row ->
             row.forEach { cell ->
                 if (cell.isEditable) {
@@ -391,10 +462,11 @@ class SudokuGame {
         history.clear()
         board.validateAllCells()
         mistakeCounter = 0
+        updatePendingEntries()
         hintUsage = 0
-        playingDuration = 0
-        lastPlayed = 0
-        state = GAME_STATE_NOT_STARTED
+        playingDuration = keptDuration
+        lastPlayed = if (keptDuration > 0L) currentTimeMillis() else 0L
+        state = if (keptDuration > 0L) GAME_STATE_PLAYING else GAME_STATE_NOT_STARTED
         isSolverUsed = false
         //ratingVersion = 0  ... do not reset
         //ratingLevel = 0  ... do not reset
@@ -432,6 +504,8 @@ class SudokuGame {
         const val GAME_STATE_PLAYING = 0
         const val GAME_STATE_NOT_STARTED = 1
         const val GAME_STATE_COMPLETED = 2
+        private const val ALL_MARKS = 0b111_111_111
+
         fun createEmptyGame(isEditMode: Boolean): SudokuGame {
             val game = SudokuGame(SudokuBoard.createEmpty(isEditMode))
             game.created = currentTimeMillis() // set creation time

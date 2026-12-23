@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -42,6 +46,7 @@ import io.kotest.matchers.comparables.shouldBeGreaterThanOrEqualTo
 import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.comparables.shouldBeLessThanOrEqualTo
 import io.kotest.matchers.shouldBe
+import kotlin.time.Duration.Companion.seconds
 import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
@@ -87,6 +92,54 @@ class PlayScreenTest {
         gameState.solvePuzzle()
         waitForIdle()
         onNode(hasText("Play Again", ignoreCase = true)).assertExists()
+    }
+
+    @Test
+    fun `a restart can keep the time played so far`() = runComposeUiTest {
+        var shownGameState by mutableStateOf(SudokuGameState(newGame()))
+        setContent { OpenSudokuTheme { key(shownGameState) { OpenSudokuPlayScreen(gameState = shownGameState) } } }
+        for ((button, seconds) in listOf("Cancel" to 90L, "Restart and Keep Time" to 90L, "Restart and Clear Time" to 0L)) {
+            val gameState = SudokuGameState(newGame())
+            gameState.selectCell(0, 2)
+            gameState.inputDigit(4)
+            gameState.isPaused = true
+            gameState.game.pause()
+            gameState.game.playingDuration = 90_000L
+            shownGameState = gameState
+            waitForIdle()
+            onNodeWithText("⋮").performClick()
+            onNode(hasText("Restart Puzzle", substring = true)).performClick()
+            onNodeWithText(button).performClick()
+            waitForIdle()
+            onNodeWithText(button).assertDoesNotExist()
+            gameState.game.playingDuration shouldBe seconds * 1000
+            gameState.elapsedSeconds shouldBe seconds
+            gameState.game.board.getCell(0, 2).value shouldBe if (button == "Cancel") 4 else 0
+        }
+    }
+
+    @Test
+    fun `a delayed mistake is counted after the chosen time unless it is corrected`() = runComposeUiTest {
+        val gameState = SudokuGameState(newGame().apply { mistakeDelay = 2.seconds })
+        gameState.selectCell(0, 2)
+        showPlayScreen(gameState)
+        waitForIdle()
+        mainClock.autoAdvance = false
+        fun enterWrong() {
+            gameState.inputDigit(5)
+            mainClock.advanceTimeByFrame()
+            mainClock.advanceTimeByFrame()
+            mainClock.advanceTimeBy(1_800)
+            gameState.mistakesCount shouldBe 0
+        }
+        enterWrong()
+        gameState.undo()
+        mainClock.advanceTimeBy(4_000)
+        gameState.mistakesCount shouldBe 0
+
+        enterWrong()
+        mainClock.advanceTimeBy(400)
+        gameState.mistakesCount shouldBe 1
     }
 
     @Test
