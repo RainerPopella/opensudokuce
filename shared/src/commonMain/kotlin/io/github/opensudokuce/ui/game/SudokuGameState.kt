@@ -87,6 +87,10 @@ class SudokuGameState(
     var tapSafetyZone = TapSafetyZone.OFF
     var tapSafetyZoneMode = TapSafetyZoneMode.DEAD_ZONE
 
+    /** "Insert on tap": a digit that clashes with its row, column or box, or would replace another one, is not entered. */
+    var isClashingDigitRejected = false
+    var onDigitRejected: (() -> Unit)? = null
+
     /** With secondary pencil marks off, Shift + digit enters the digit as a value. */
     var areSecondaryMarksEnabled = true
 
@@ -368,8 +372,22 @@ class SudokuGameState(
             game.board, row, col, xInCell, yInCell, inputMethod, editMode, selectedKeypadDigit, isEraseArmed,
             tapSafetyZone, tapSafetyZoneMode
         )
-        if (target !is TapTarget.Cell) return false
+        if (target !is TapTarget.Cell || rejectClashingDigit(target.row, target.col)) return false
         onCellClicked(target.row, target.col)
+        return true
+    }
+
+    /**
+     * Refuses the armed digit in this cell if it clashes, leaving the board and the selection as they are. Values that still wait for
+     * the mistake delay clash too: a repeated digit does not tell which of the two is right.
+     */
+    private fun rejectClashingDigit(row: Int, col: Int): Boolean {
+        val cell = game.board.getCell(row, col)
+        val digit = selectedKeypadDigit
+        if (!isClashingDigitRejected || inputMethod != InputMethodMode.INSERT_ON_TAP || editMode != SudokuEditMode.VALUE) return false
+        if (digit == 0 || digit == cell.value || !cell.isEditable || game.board.isEditMode) return false
+        if (!game.board.hasConflict(cell, digit) && !shouldConfirmOverwrite(cell, digit)) return false
+        onDigitRejected?.invoke()
         return true
     }
 
@@ -935,7 +953,7 @@ class SudokuGameState(
             return false
         }
         if (inputMethod == InputMethodMode.CONTROL_PANEL) return true
-        onCellClicked(selectedRow, selectedCol)
+        if (!rejectClashingDigit(selectedRow, selectedCol)) onCellClicked(selectedRow, selectedCol)
         return false
     }
 

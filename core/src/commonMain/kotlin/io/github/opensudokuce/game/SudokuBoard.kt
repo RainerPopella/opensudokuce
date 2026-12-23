@@ -117,6 +117,10 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
     var unsettledCells: Set<Cell> = emptySet()
         internal set
 
+    /** Whether another cell in the row, column or box of [cell] has [value]. */
+    fun hasConflict(cell: Cell, value: Int): Boolean =
+        listOfNotNull(cell.row, cell.column, cell.sector).any { group -> group.cells.any { it !== cell && it.value == value } }
+
     /** Whether [value] repeats in the row, column or box of [cell], leaving out the [unsettledCells]. */
     fun hasVisibleConflict(cell: Cell, value: Int): Boolean =
         listOfNotNull(cell.row, cell.column, cell.sector).any { group ->

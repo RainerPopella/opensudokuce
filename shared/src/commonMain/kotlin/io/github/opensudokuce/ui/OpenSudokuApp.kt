@@ -1232,6 +1232,11 @@ private fun PlayScreenContainer(
         gameState.tapSafetyZoneMode = tapSafetyZoneMode
     }
 
+    val isClashingDigitRejected = settingsRepository?.isClashingDigitRejected ?: false
+    LaunchedEffect(gameState, isClashingDigitRejected) {
+        gameState.isClashingDigitRejected = isClashingDigitRejected
+    }
+
     // Persist input method changes
     LaunchedEffect(gameState.inputMethod) {
         settingsRepository?.activeInputMethod = gameState.inputMethod

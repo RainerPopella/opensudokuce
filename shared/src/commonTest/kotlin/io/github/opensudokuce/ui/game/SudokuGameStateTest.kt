@@ -1398,6 +1398,90 @@ class SudokuGameStateTest {
         (gameState.pendingOverwrite != null) shouldBe true
     }
 
+    private fun insertOnTap(digit: Int): MutableList<Int> {
+        val rejected = mutableListOf<Int>()
+        gameState.onDigitRejected = { rejected += gameState.selectedKeypadDigit }
+        gameState.isClashingDigitRejected = true
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.selectedKeypadDigit = digit
+        return rejected
+    }
+
+    private fun tap(row: Int, col: Int) = gameState.onCellTapped(row, col, 0.5f, 0.5f)
+
+    @Test
+    fun `a digit clashing with another one is rejected and changes nothing`() {
+        val rejected = insertOnTap(5) // (0, 1) has the clue 5
+        gameState.selectCell(8, 8)
+        tap(0, 0) shouldBe false
+        rejected shouldBe listOf(5)
+        game.board.getCell(0, 0).value shouldBe 0
+        gameState.mistakesCount shouldBe 0
+        gameState.canUndo shouldBe false
+        gameState.selectedRow shouldBe 8
+
+        gameState.isClashingDigitRejected = false
+        tap(0, 0) shouldBe true
+        game.board.getCell(0, 0).value shouldBe 5
+    }
+
+    @Test
+    fun `a digit is not replaced but can be taken back`() {
+        val cell = game.board.run { solutionCount; getCell(0, 0) }
+        val rejected = insertOnTap(cell.solution)
+        tap(0, 0) shouldBe true
+        val other = (1..9).first { it != cell.solution && !game.board.hasConflict(cell, it) }
+        gameState.selectedKeypadDigit = other
+        tap(0, 0) shouldBe false
+        gameState.pendingOverwrite shouldBe null
+        cell.value shouldBe cell.solution
+        rejected shouldBe listOf(other)
+
+        gameState.selectedKeypadDigit = cell.solution
+        tap(0, 0) shouldBe true
+        cell.value shouldBe 0
+    }
+
+    @Test
+    fun `clashes are rejected during the mistake delay and a slip can still be corrected`() {
+        game.mistakeDelay = 3.seconds
+        val cell = game.board.run { solutionCount; getCell(0, 0) }
+        val slip = (1..9).first { it != cell.solution && !game.board.hasConflict(cell, it) }
+        val neighbour = game.board.cells[0].first { it !== cell && it.value == 0 && !game.board.hasConflict(it, slip) }
+        val rejected = insertOnTap(slip)
+        tap(0, 0) shouldBe true
+        tap(0, neighbour.columnIndex) shouldBe false
+        rejected shouldBe listOf(slip)
+
+        gameState.selectedKeypadDigit = cell.solution
+        tap(0, 0) shouldBe true
+        cell.value shouldBe cell.solution
+    }
+
+    @Test
+    fun `clashes are rejected only for values in Insert on tap`() {
+        val rejected = insertOnTap(5)
+        gameState.editMode = SudokuEditMode.CORNER_NOTE
+        tap(0, 0) shouldBe true
+        game.board.getCell(0, 0).primaryMarks.hasNumber(5) shouldBe true
+
+        gameState.editMode = SudokuEditMode.VALUE
+        gameState.inputMethod = InputMethodMode.CONTROL_PANEL
+        tap(0, 0) shouldBe true
+        gameState.inputDigit(5)
+        game.board.getCell(0, 0).value shouldBe 5
+        rejected shouldBe emptyList()
+    }
+
+    @Test
+    fun `the centre key of a remote control rejects clashes too`() {
+        val rejected = insertOnTap(5)
+        gameState.selectCell(0, 0)
+        gameState.pressSelectedCell() shouldBe false
+        game.board.getCell(0, 0).value shouldBe 0
+        rejected shouldBe listOf(5)
+    }
+
     @Test
     fun `a hint settles the entered values first`() {
         game.mistakeDelay = 3.seconds
@@ -1423,9 +1507,12 @@ class SudokuGameStateTest {
         gameState.game.isSolverUsed shouldBe true
         gameState.selectedCell?.value shouldBe 3 // expected correct digit for (0, 0)
 
+        val frozenDuration = game.playingDuration
+        (frozenDuration >= durationBefore) shouldBe true
+
         // Resuming or ticking should not advance playingDuration because solver was used
         gameState.resume()
-        gameState.game.playingDuration shouldBe durationBefore
+        gameState.game.playingDuration shouldBe frozenDuration
     }
 
     @Test

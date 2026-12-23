@@ -223,8 +223,7 @@ class SudokuGame {
 
     /** Whether [value] entered in [cell] would be highlighted as wrong with the current error checking. */
     private fun isShownAsMistake(cell: Cell, value: Int): Boolean {
-        val conflicts = listOfNotNull(cell.row, cell.column, cell.sector).any { group -> group.cells.any { it !== cell && it.value == value } }
-        if (isCheckDirectErrors && conflicts) return true
+        if (isCheckDirectErrors && board.hasConflict(cell, value)) return true
         if (!isCheckIndirectErrors) return false
         board.solutionCount // fills in the cells' solution
         return cell.solution != 0 && cell.solution != value
@@ -431,8 +430,8 @@ class SudokuGame {
             @Suppress("HardCodedStringLiteral")
             "This puzzle has " + board.solutionCount + " solutions"
         }
+        pause() // before the solver is marked as used, because from then on the time since the last resume is not added
         isSolverUsed = true
-        pause()
         setCellValue(cell, cell.solution, true)
     }
 

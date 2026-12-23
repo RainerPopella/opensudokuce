@@ -57,6 +57,7 @@ class GameSettingsRepositoryTest {
         repository.touchHighlight shouldBe TouchHighlight.ROW_COLUMN
         repository.isTouchHighlightKept shouldBe false
         repository.mistakeDelay shouldBe MistakeDelay.OFF
+        repository.isClashingDigitRejected shouldBe false
         repository.isRemoveMarksOnInput shouldBe true
         repository.isShowTime shouldBe true
         repository.isShowMistakeCounter shouldBe true

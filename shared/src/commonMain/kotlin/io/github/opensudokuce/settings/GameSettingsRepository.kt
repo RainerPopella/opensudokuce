@@ -77,6 +77,7 @@ const val BELL_ENABLED = "bell_enabled"
 const val REMOVE_MARKS_ON_INPUT = "remove_marks_on_input"
 const val TAP_SAFETY_ZONE = "tap_safety_zone"
 const val TAP_SAFETY_ZONE_MODE = "tap_safety_zone_mode"
+const val REJECT_CLASHING_DIGITS = "reject_clashing_digits"
 const val IM_POPUP_ENABLED = "im_popup"
 const val IM_INSERT_ON_TAP_ENABLED = "insert_on_tap"
 const val IM_SELECT_ON_TAP_ENABLED = "select_on_tap"
@@ -186,6 +187,11 @@ class GameSettingsRepository(val settings: Settings) {
     var tapSafetyZoneMode: TapSafetyZoneMode
         get() = TapSafetyZoneMode.fromString(settings.getString(TAP_SAFETY_ZONE_MODE, ""))
         set(value) = settings.putString(TAP_SAFETY_ZONE_MODE, value.toPreferenceValue())
+
+    /** "Insert on tap" refuses a digit that clashes with another one or would replace it. */
+    var isClashingDigitRejected: Boolean
+        get() = settings.getBoolean(REJECT_CLASHING_DIGITS, false)
+        set(value) = settings.putBoolean(REJECT_CLASHING_DIGITS, value)
 
     var isShowTime: Boolean
         get() = settings.getBoolean(SHOW_TIME, true)

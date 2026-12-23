@@ -385,7 +385,14 @@ fun OpenSudokuPlayScreen(
                 platformFeedback.playErrorSound()
             }
         }
+        // The tap on the board gives the vibration.
+        gameState.onDigitRejected = {
+            if (currentBellEnabled) {
+                platformFeedback.playErrorSound()
+            }
+        }
         onDispose {
+            gameState.onDigitRejected = null
             gameState.game.onDigitFinishedManuallyListener = null
             gameState.game.onInvalidDigitEnteredListener = null
         }

@@ -659,6 +659,8 @@ zatrit
     <string name="dim_numbers_on_keypad_once_all_9_are_placed">Dim numbers on keypad once all 9 are placed</string>
     <string name="auto_remove_pencil_marks">Auto-remove Pencil Marks</string>
     <string name="erase_pencil_marks_in_row_column_and_block_when_digit_is_placed">Erase pencil marks in row, column, and block when digit is placed</string>
+    <string name="reject_clashing_digits">Reject Clashing Digits</string>
+    <string name="reject_clashing_digits_summary">For Digit-First (Insert on tap): a digit that is already in the row, column or box, or that would replace another digit, is not entered. An error sound and a vibration tell you so.</string>
     <string name="tap_safety_zone">Cell Tap Safety Zone</string>
     <string name="tap_safety_zone_summary">For Digit-First (Insert on tap): a margin along cell borders that guards against imprecise taps.</string>
     <string name="tap_safety_zone_off">Off</string>

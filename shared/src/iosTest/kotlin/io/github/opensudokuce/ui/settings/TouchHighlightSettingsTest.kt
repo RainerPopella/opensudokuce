@@ -55,6 +55,19 @@ class TouchHighlightSettingsTest {
     }
 
     @Test
+    fun `clashing digits can be rejected`() = runComposeUiTest {
+        val settings = GameSettingsRepository(MapSettings())
+        var changes = 0
+        setContent {
+            OpenSudokuTheme { SettingsScreen(settingsRepository = settings, onSettingsChanged = { changes++ }, onNavigateBack = {}) }
+        }
+        onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Reject Clashing Digits"))
+        onNodeWithText("Reject Clashing Digits").performClick()
+        settings.isClashingDigitRejected shouldBe true
+        changes shouldBe 1
+    }
+
+    @Test
     fun `the touch highlight is chosen and kept only when it is on`() = runComposeUiTest {
         val settings = GameSettingsRepository(MapSettings())
         var changes = 0

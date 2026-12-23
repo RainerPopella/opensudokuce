@@ -89,6 +89,8 @@ import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.abc
 import opensudoku.shared.generated.resources.appearance_themes
 import opensudoku.shared.generated.resources.auto_remove_pencil_marks
+import opensudoku.shared.generated.resources.reject_clashing_digits
+import opensudoku.shared.generated.resources.reject_clashing_digits_summary
 import opensudoku.shared.generated.resources.tap_safety_zone
 import opensudoku.shared.generated.resources.tap_safety_zone_large
 import opensudoku.shared.generated.resources.tap_safety_zone_off
@@ -309,6 +311,9 @@ fun SettingsScreen(
     }
     var tapSafetyZoneMode by remember {
         mutableStateOf(settingsRepository?.tapSafetyZoneMode ?: TapSafetyZoneMode.DEAD_ZONE)
+    }
+    var isClashingDigitRejected by remember {
+        mutableStateOf(settingsRepository?.isClashingDigitRejected ?: false)
     }
 
     var skipTitleScreen by remember {
@@ -876,6 +881,19 @@ fun SettingsScreen(
                         )
                     }
                 }
+            }
+
+            item {
+                SettingSwitchRow(
+                    title = stringResource(Res.string.reject_clashing_digits),
+                    subtitle = stringResource(Res.string.reject_clashing_digits_summary),
+                    checked = isClashingDigitRejected,
+                    onCheckedChange = { checked ->
+                        isClashingDigitRejected = checked
+                        settingsRepository?.isClashingDigitRejected = checked
+                        onSettingsChanged()
+                    }
+                )
             }
 
             // --- DISPLAY & CONTROLS ---
