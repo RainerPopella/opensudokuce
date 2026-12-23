@@ -726,6 +726,9 @@
     <string name="no_valid_solution_resolved">Aucune solution valide n'a pu être trouvée.</string>
     <string name="new_folder">Nouveau dossier</string>
     <string name="folder_number">Dossier n° %1$d</string>
+    <string name="default_folder_easy">Facile</string>
+    <string name="default_folder_medium">Moyen</string>
+    <string name="default_folder_hard">Difficile</string>
     <string name="selected_file">Fichier sélectionné</string>
     <string name="file_size_label">Taille : %1$s</string>
     <plurals name="found_puzzles_count">

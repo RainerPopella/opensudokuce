@@ -721,6 +721,9 @@
     <string name="no_valid_solution_resolved">Nu s-a putut găsi nicio soluție validă.</string>
     <string name="new_folder">Folder nou</string>
     <string name="folder_number">Folder nr. %1$d</string>
+    <string name="default_folder_easy">Ușor</string>
+    <string name="default_folder_medium">Mediu</string>
+    <string name="default_folder_hard">Greu</string>
     <string name="selected_file">Fișier ales</string>
     <string name="file_size_label">Dimensiune: %1$s</string>
     <plurals name="found_puzzles_count">

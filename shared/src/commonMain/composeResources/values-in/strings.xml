@@ -725,6 +725,9 @@
     <string name="no_valid_solution_resolved">Tidak ada solusi valid yang dapat ditemukan.</string>
     <string name="new_folder">Folder Baru</string>
     <string name="folder_number">Folder #%1$d</string>
+    <string name="default_folder_easy">Mudah</string>
+    <string name="default_folder_medium">Sedang</string>
+    <string name="default_folder_hard">Sulit</string>
     <string name="selected_file">Fail yang dipilih</string>
     <string name="file_size_label">Ukuran: %1$s</string>
     <plurals name="found_puzzles_count">

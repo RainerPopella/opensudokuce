@@ -708,6 +708,9 @@
     <string name="no_valid_solution_resolved">לא נמצא פתרון תקין.</string>
     <string name="new_folder">תיקייה חדשה</string>
     <string name="folder_number">תיקייה מס' %1$d</string>
+    <string name="default_folder_easy">קל</string>
+    <string name="default_folder_medium">בינוני</string>
+    <string name="default_folder_hard">קשה</string>
     <string name="selected_file">הקובץ שנבחר</string>
     <string name="file_size_label">גודל: %1$s</string>
     <plurals name="found_puzzles_count">

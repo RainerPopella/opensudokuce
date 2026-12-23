@@ -731,6 +731,9 @@
     <string name="no_valid_solution_resolved">Impossibile trovare una soluzione valida.</string>
     <string name="new_folder">Nuova cartella</string>
     <string name="folder_number">Cartella n. %1$d</string>
+    <string name="default_folder_easy">Facile</string>
+    <string name="default_folder_medium">Medio</string>
+    <string name="default_folder_hard">Difficile</string>
     <string name="selected_file">File selezionato</string>
     <string name="file_size_label">Dimensione: %1$s</string>
     <plurals name="found_puzzles_count">

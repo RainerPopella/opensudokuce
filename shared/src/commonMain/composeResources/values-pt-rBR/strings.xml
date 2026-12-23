@@ -721,6 +721,9 @@
     <string name="no_valid_solution_resolved">Não foi possível encontrar uma solução válida.</string>
     <string name="new_folder">Nova pasta</string>
     <string name="folder_number">Pasta nº %1$d</string>
+    <string name="default_folder_easy">Fácil</string>
+    <string name="default_folder_medium">Médio</string>
+    <string name="default_folder_hard">Difícil</string>
     <string name="selected_file">Arquivo selecionado</string>
     <string name="file_size_label">Tamanho: %1$s</string>
     <plurals name="found_puzzles_count">

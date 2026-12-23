@@ -30,12 +30,15 @@ class DatabaseStartupTest {
     @AfterTest
     fun tearDown() = driver.close()
 
-    private fun start(createDriver: () -> SqlDriver = { driver }): DatabaseStartup {
+    private fun start(
+        folderNames: suspend () -> DefaultFolderNames = { DefaultFolderNames("Łatwe", "Średnie", "Trudne") },
+        createDriver: () -> SqlDriver = { driver }
+    ): DatabaseStartup {
         val factory = object : DatabaseDriverFactory {
             override fun createDriver() = createDriver()
             override fun openBackup(path: String) = error("not used")
         }
-        return DatabaseStartup(factory, { newInstallations++ })
+        return DatabaseStartup(factory, { newInstallations++ }, folderNames)
     }
 
     private fun DatabaseStartup.awaitEnd() = runBlocking {
@@ -51,6 +54,35 @@ class DatabaseStartupTest {
 
         start().awaitEnd()
         newInstallations shouldBe 1
+    }
+
+    private fun DatabaseStartup.folderNames() = repository!!.getFolderList().sortedBy { it.id }.map { it.name }
+
+    @Test
+    fun newFoldersGetTheGivenNames() {
+        val startup = start()
+        startup.awaitEnd()
+        startup.folderNames() shouldBe listOf("Łatwe", "Średnie", "Trudne")
+    }
+
+    @Test
+    fun newFoldersGetEnglishNamesWhenTheGivenOnesCannotBeRead() {
+        val startup = start(folderNames = { error("no resources") })
+        startup.awaitEnd()
+        startup.failure shouldBe null
+        startup.folderNames() shouldBe listOf("Easy", "Medium", "Hard")
+        newInstallations shouldBe 1
+    }
+
+    @Test
+    fun existingFoldersKeepTheirNames() {
+        start().awaitEnd()
+
+        var namesRead = false
+        val startup = start(folderNames = { namesRead = true; DefaultFolderNames("Easy", "Medium", "Hard") })
+        startup.awaitEnd()
+        startup.folderNames() shouldBe listOf("Łatwe", "Średnie", "Trudne")
+        namesRead shouldBe false
     }
 
     @Test

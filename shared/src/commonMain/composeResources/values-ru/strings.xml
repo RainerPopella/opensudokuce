@@ -728,6 +728,9 @@
     <string name="no_valid_solution_resolved">Не удалось найти корректное решение.</string>
     <string name="new_folder">Новая папка</string>
     <string name="folder_number">Папка №%1$d</string>
+    <string name="default_folder_easy">Легко</string>
+    <string name="default_folder_medium">Средне</string>
+    <string name="default_folder_hard">Сложно</string>
     <string name="selected_file">Выбранный файл</string>
     <string name="file_size_label">Размер: %1$s</string>
     <plurals name="found_puzzles_count">

@@ -26,15 +26,32 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.default_folder_easy
+import opensudoku.shared.generated.resources.default_folder_hard
+import opensudoku.shared.generated.resources.default_folder_medium
+import org.jetbrains.compose.resources.getString
+
+/** Names of the folders that a new installation starts with. */
+data class DefaultFolderNames(val easy: String, val medium: String, val hard: String)
+
+/** The names in the language of the app. */
+suspend fun localizedDefaultFolderNames() = DefaultFolderNames(
+    easy = getString(Res.string.default_folder_easy),
+    medium = getString(Res.string.default_folder_medium),
+    hard = getString(Res.string.default_folder_hard)
+)
 
 /**
  * Opens the puzzle database in the background and fills a new one with the first puzzles. Create one per process.
  *
  * @param onNewInstallation called before [repository] is set, when the first puzzles were added to an empty database
+ * @param defaultFolderNames called only for an empty database; if it fails, the folders get English names
  */
 class DatabaseStartup(
     driverFactory: DatabaseDriverFactory,
-    onNewInstallation: () -> Unit
+    onNewInstallation: () -> Unit,
+    defaultFolderNames: suspend () -> DefaultFolderNames = ::localizedDefaultFolderNames
 ) {
     /** Null until the database is ready. */
     var repository by mutableStateOf<SudokuRepository?>(null)
@@ -47,7 +64,15 @@ class DatabaseStartup(
     private val job = CoroutineScope(Dispatchers.Default).launch {
         try {
             val driver = driverFactory.createDriver()
-            if (DatabaseSeeder.seedIfEmpty(OpenSudokuDatabase(driver))) onNewInstallation()
+            val database = OpenSudokuDatabase(driver)
+            if (DatabaseSeeder.isEmpty(database)) {
+                val names = try {
+                    defaultFolderNames()
+                } catch (_: Throwable) {
+                    DefaultFolderNames("Easy", "Medium", "Hard")
+                }
+                if (DatabaseSeeder.seedIfEmpty(database, names.easy, names.medium, names.hard)) onNewInstallation()
+            }
             repository = SqlDelightSudokuRepository(driver, driverFactory::openBackup)
         } catch (e: Throwable) {
             failure = e

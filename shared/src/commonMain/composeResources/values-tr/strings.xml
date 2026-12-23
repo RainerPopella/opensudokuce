@@ -720,6 +720,9 @@
     <string name="no_valid_solution_resolved">Geçerli bir çözüm bulunamadı.</string>
     <string name="new_folder">Yeni Klasör</string>
     <string name="folder_number">Klasör #%1$d</string>
+    <string name="default_folder_easy">Kolay</string>
+    <string name="default_folder_medium">Orta</string>
+    <string name="default_folder_hard">Zor</string>
     <string name="selected_file">Seçilen dosya</string>
     <string name="file_size_label">Boyut: %1$s</string>
     <plurals name="found_puzzles_count">

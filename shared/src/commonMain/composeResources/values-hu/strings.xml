@@ -717,6 +717,9 @@
     <string name="no_valid_solution_resolved">Nem található érvényes megoldás.</string>
     <string name="new_folder">Új mappa</string>
     <string name="folder_number">%1$d. mappa</string>
+    <string name="default_folder_easy">Könnyű</string>
+    <string name="default_folder_medium">Közepes</string>
+    <string name="default_folder_hard">Nehéz</string>
     <string name="selected_file">Kiválasztott fájl</string>
     <string name="file_size_label">Méret: %1$s</string>
     <plurals name="found_puzzles_count">

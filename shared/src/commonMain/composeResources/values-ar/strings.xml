@@ -741,6 +741,9 @@
     <string name="no_valid_solution_resolved">تعذر إيجاد حل صالح.</string>
     <string name="new_folder">مجلد جديد</string>
     <string name="folder_number">المجلد رقم %1$d</string>
+    <string name="default_folder_easy">سهل</string>
+    <string name="default_folder_medium">متوسط</string>
+    <string name="default_folder_hard">صعب</string>
     <string name="selected_file">الملف المحدد</string>
     <string name="file_size_label">الحجم: %1$s</string>
     <plurals name="found_puzzles_count">

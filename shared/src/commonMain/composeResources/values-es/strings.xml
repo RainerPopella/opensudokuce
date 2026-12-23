@@ -726,6 +726,9 @@
     <string name="no_valid_solution_resolved">No se ha podido determinar ninguna solución válida.</string>
     <string name="new_folder">Nueva carpeta</string>
     <string name="folder_number">Carpeta n.º %1$d</string>
+    <string name="default_folder_easy">Fácil</string>
+    <string name="default_folder_medium">Medio</string>
+    <string name="default_folder_hard">Difícil</string>
     <string name="selected_file">Archivo seleccionado</string>
     <string name="file_size_label">Tamaño: %1$s</string>
     <plurals name="found_puzzles_count">

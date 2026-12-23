@@ -713,6 +713,9 @@
     <string name="no_valid_solution_resolved">No s'ha pogut trobar cap solució vàlida.</string>
     <string name="new_folder">Carpeta nova</string>
     <string name="folder_number">Carpeta núm. %1$d</string>
+    <string name="default_folder_easy">Fàcil</string>
+    <string name="default_folder_medium">Mitjà</string>
+    <string name="default_folder_hard">Difícil</string>
     <string name="selected_file">Fitxer seleccionat</string>
     <string name="file_size_label">Mida: %1$s</string>
     <plurals name="found_puzzles_count">

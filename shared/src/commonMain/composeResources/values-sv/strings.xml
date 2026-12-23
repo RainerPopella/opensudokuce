@@ -719,6 +719,9 @@
     <string name="no_valid_solution_resolved">Ingen giltig lösning kunde hittas.</string>
     <string name="new_folder">Ny mapp</string>
     <string name="folder_number">Mapp #%1$d</string>
+    <string name="default_folder_easy">Enkel</string>
+    <string name="default_folder_medium">Mellan</string>
+    <string name="default_folder_hard">Svår</string>
     <string name="selected_file">Vald fil</string>
     <string name="file_size_label">Storlek: %1$s</string>
     <plurals name="found_puzzles_count">

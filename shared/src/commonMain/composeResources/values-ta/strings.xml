@@ -731,6 +731,9 @@
     <string name="no_valid_solution_resolved">செல்லுபடியாகும் தீர்வைக் கண்டறிய முடியவில்லை.</string>
     <string name="new_folder">புதிய கோப்புறை</string>
     <string name="folder_number">கோப்புறை #%1$d</string>
+    <string name="default_folder_easy">எளிது</string>
+    <string name="default_folder_medium">சராசரி</string>
+    <string name="default_folder_hard">கடினம்</string>
     <string name="selected_file">தேர்ந்தெடுத்த கோப்பு</string>
     <string name="file_size_label">அளவு: %1$s</string>
     <plurals name="found_puzzles_count">

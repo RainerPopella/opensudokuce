@@ -704,6 +704,9 @@
     <string name="no_valid_solution_resolved">Non se puido obter ningunha solución válida.</string>
     <string name="new_folder">Cartafol novo</string>
     <string name="folder_number">Cartafol n.º %1$d</string>
+    <string name="default_folder_easy">Fácil</string>
+    <string name="default_folder_medium">Medio</string>
+    <string name="default_folder_hard">Difícil</string>
     <string name="selected_file">Ficheiro seleccionado</string>
     <string name="file_size_label">Tamaño: %1$s</string>
     <plurals name="found_puzzles_count">

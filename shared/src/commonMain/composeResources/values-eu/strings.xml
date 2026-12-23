@@ -719,6 +719,9 @@
     <string name="no_valid_solution_resolved">Ezin izan da soluzio baliodunik aurkitu.</string>
     <string name="new_folder">Karpeta berria</string>
     <string name="folder_number">%1$d. karpeta</string>
+    <string name="default_folder_easy">Errazak</string>
+    <string name="default_folder_medium">Bitartekoak</string>
+    <string name="default_folder_hard">Zailak</string>
     <string name="selected_file">Hautatutako fitxategia</string>
     <string name="file_size_label">Tamaina: %1$s</string>
     <plurals name="found_puzzles_count">

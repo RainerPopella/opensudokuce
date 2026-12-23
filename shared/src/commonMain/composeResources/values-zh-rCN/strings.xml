@@ -713,6 +713,9 @@
     <string name="no_valid_solution_resolved">无法求出有效解。</string>
     <string name="new_folder">新文件夹</string>
     <string name="folder_number">文件夹 #%1$d</string>
+    <string name="default_folder_easy">简单</string>
+    <string name="default_folder_medium">中等</string>
+    <string name="default_folder_hard">困难</string>
     <string name="selected_file">已选文件</string>
     <string name="file_size_label">大小：%1$s</string>
     <plurals name="found_puzzles_count">

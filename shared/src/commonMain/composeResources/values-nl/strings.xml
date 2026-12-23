@@ -720,6 +720,9 @@
     <string name="no_valid_solution_resolved">Er kon geen geldige oplossing worden gevonden.</string>
     <string name="new_folder">Nieuwe map</string>
     <string name="folder_number">Map #%1$d</string>
+    <string name="default_folder_easy">Makkelijk</string>
+    <string name="default_folder_medium">Gemiddeld</string>
+    <string name="default_folder_hard">Moeilijk</string>
     <string name="selected_file">Gekozen bestand</string>
     <string name="file_size_label">Grootte: %1$s</string>
     <plurals name="found_puzzles_count">

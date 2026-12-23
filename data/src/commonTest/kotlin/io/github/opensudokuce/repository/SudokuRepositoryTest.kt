@@ -288,18 +288,18 @@ class SudokuRepositoryTest {
 
     @Test
     fun testDatabaseSeeder() {
-        DatabaseSeeder.seedIfEmpty(database, "Easy", "Medium", "Hard")
+        DatabaseSeeder.seedIfEmpty(database, "Fácil", "Medio", "Difícil")
 
         val folders = repository.getFolderList(withCounts = true)
         folders shouldHaveSize 3
 
-        folders[0].name shouldBe "Easy"
+        folders[0].name shouldBe "Fácil"
         folders[0].puzzleCount shouldBe 30
 
-        folders[1].name shouldBe "Medium"
+        folders[1].name shouldBe "Medio"
         folders[1].puzzleCount shouldBe 30
 
-        folders[2].name shouldBe "Hard"
+        folders[2].name shouldBe "Difícil"
         folders[2].puzzleCount shouldBe 30
 
         val allPuzzles = repository.getPuzzlesForFolder(folders[0].id)

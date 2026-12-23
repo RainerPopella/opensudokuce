@@ -710,6 +710,9 @@
     <string name="no_valid_solution_resolved">Δεν βρέθηκε έγκυρη λύση.</string>
     <string name="new_folder">Νέος φάκελος</string>
     <string name="folder_number">Φάκελος #%1$d</string>
+    <string name="default_folder_easy">Εύκολα</string>
+    <string name="default_folder_medium">Μέτρια</string>
+    <string name="default_folder_hard">Δύσκολα</string>
     <string name="selected_file">Επιλεγμένο αρχείο</string>
     <string name="file_size_label">Μέγεθος: %1$s</string>
     <plurals name="found_puzzles_count">

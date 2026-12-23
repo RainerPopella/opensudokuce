@@ -728,6 +728,9 @@
     <string name="no_valid_solution_resolved">Nepodařilo se najít platné řešení.</string>
     <string name="new_folder">Nová složka</string>
     <string name="folder_number">Složka č. %1$d</string>
+    <string name="default_folder_easy">Snadné</string>
+    <string name="default_folder_medium">Střední obtížnost</string>
+    <string name="default_folder_hard">Obtížné</string>
     <string name="selected_file">Vybraný soubor</string>
     <string name="file_size_label">Velikost: %1$s</string>
     <plurals name="found_puzzles_count">

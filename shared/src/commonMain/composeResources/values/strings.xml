@@ -824,6 +824,9 @@ zatrit
     <string name="no_valid_solution_resolved">No valid solution could be resolved.</string>
     <string name="new_folder">New Folder</string>
     <string name="folder_number">Folder #%1$d</string>
+    <string name="default_folder_easy">Easy</string>
+    <string name="default_folder_medium">Medium</string>
+    <string name="default_folder_hard">Hard</string>
     <string name="selected_file">Selected file</string>
     <string name="file_size_label">Size: %1$s</string>
     <string name="file_size_megabytes" translatable="false">%1$d MB</string>

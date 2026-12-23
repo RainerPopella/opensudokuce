@@ -709,6 +709,9 @@
     <string name="no_valid_solution_resolved">無法求出有效解。</string>
     <string name="new_folder">新資料夾</string>
     <string name="folder_number">資料夾 #%1$d</string>
+    <string name="default_folder_easy">簡單</string>
+    <string name="default_folder_medium">中等</string>
+    <string name="default_folder_hard">困難</string>
     <string name="selected_file">選取的檔案</string>
     <string name="file_size_label">大小：%1$s</string>
     <plurals name="found_puzzles_count">
