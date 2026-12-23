@@ -827,4 +827,14 @@
     <string name="no_puzzles_in_file">Inga pussel hittades i den här filen.</string>
     <string name="open_address_on_another_device">Öppna den här adressen på en annan enhet, till exempel en telefon eller dator:</string>
     <string name="no_file_picker">Ingen app för att välja filer hittades på den här enheten.</string>
+    <string name="mistake_delay_summary">Fördröjning innan misstag visas och räknas. Om ett värde korrigeras under denna tid räknas det inte som ett fel. Även blyertsmarkeringar tas bort först efter att fördröjningen har löpt ut.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="restart_and_keep_time">Starta om och behåll tiden</string>
+    <string name="restart_and_clear_time">Starta om och rensa tiden</string>
+    <string name="touched_highlight_summary">Markerar cellerna runt den ruta du trycker på på spelplanen</string>
+    <string name="touched_highlight_row_column">Rad och kolumn</string>
+    <string name="touched_highlight_row_column_box">Rad, kolumn och ruta</string>
+    <string name="keep_touched_highlight">Behåll markeringen efter att du lyft fingret</string>
+    <string name="reject_clashing_digits">Avvisa motstridiga siffror</string>
+    <string name="reject_clashing_digits_summary">För Siffra först (Infoga vid tryck): en siffra som redan finns i raden, kolumnen eller rutan, eller som skulle ersätta en annan siffra, anges inte. En felsignal och en vibration indikerar detta.</string>
 </resources>
