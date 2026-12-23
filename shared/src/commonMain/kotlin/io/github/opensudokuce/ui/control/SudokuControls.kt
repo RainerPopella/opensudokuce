@@ -21,18 +21,23 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
@@ -80,14 +85,9 @@ fun SudokuControls(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = "💡", fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
+                HintButtonText(text = "💡", fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(Res.string.hint),
-                    fontSize = if (buttonHeight >= 42.dp) 15.sp else 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.keypadButtonContent
-                )
+                HintButtonText(text = stringResource(Res.string.hint), fontSize = if (buttonHeight >= 42.dp) 15.sp else 13.sp)
             }
         }
     }
@@ -111,17 +111,54 @@ fun SudokuVerticalHintButton(
             .clickable(onClick = onHintClicked),
         contentAlignment = Alignment.Center
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(text = "💡", fontSize = if (width >= 42.dp) 20.sp * keypadContentScale(width) else 16.sp)
+        Column(modifier = Modifier.padding(horizontal = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            HintButtonText(text = "💡", fontSize = if (width >= 42.dp) 20.sp * keypadContentScale(width) else 16.sp)
             Spacer(modifier = Modifier.height(4.dp))
-            Text(
+            HintButtonText(
                 text = stringResource(Res.string.hint),
-                fontSize = if (width >= 50.dp) 14.sp * keypadContentScale(width) else 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.keypadButtonContent,
-                maxLines = 1,
-                softWrap = false
+                fontSize = if (width >= 50.dp) 14.sp * keypadContentScale(width) else 12.sp
             )
         }
+    }
+}
+
+/** One line of text in a Hint button, smaller than [fontSize] when a long translation or a large system font would not fit. */
+@Composable
+private fun HintButtonText(text: String, fontSize: TextUnit) {
+    val style = LocalTextStyle.current
+    // Spacing relative to the font size gets smaller together with the text.
+    fun TextUnit.relativeToFont() = if (isSp) (value / fontSize.value).em else this
+    Text(
+        text = text,
+        color = LocalSudokuColors.current.keypadButtonContent,
+        autoSize = ShrinkToFit(fontSize),
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = style.letterSpacing.relativeToFont(),
+        lineHeight = style.lineHeight.relativeToFont(),
+        maxLines = 1
+    )
+}
+
+/** Uses exactly [fontSize] when the text fits, otherwise the largest size that fits. */
+private data class ShrinkToFit(private val fontSize: TextUnit) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        fun fits(size: TextUnit): Boolean {
+            val layout = performLayout(constraints, text, size)
+            // A single character wider than the button is not reported as an overflow.
+            return !layout.hasVisualOverflow && layout.multiParagraph.intrinsics.maxIntrinsicWidth <= constraints.maxWidth
+        }
+        if (fits(fontSize)) return fontSize
+        var fitting = 0f
+        var tooLarge = 1f
+        repeat(SEARCH_STEPS) {
+            val middle = (fitting + tooLarge) / 2f
+            if (fits(fontSize * middle)) fitting = middle else tooLarge = middle
+        }
+        return fontSize * fitting.coerceAtLeast(MIN_SHRINK)
+    }
+
+    private companion object {
+        const val SEARCH_STEPS = 7
+        const val MIN_SHRINK = 0.1f
     }
 }

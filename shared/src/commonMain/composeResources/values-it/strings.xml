@@ -42,7 +42,7 @@
     <string name="popup_abbr">Pop</string>
     <string name="insert_on_tap_abbr">Tocca per inserire</string>
     <string name="welcome">Benvenuto</string>
-    <string name="hint">Suggerimento</string>
+    <string name="hint">Aiutami</string>
     <string name="help">Aiuto</string>
     <string name="that_is_all">Questo è tutto</string>
     <string name="first_run_hint">Esistono diverse modalità di inserimento che puoi usare per riempire il rompicapo. Per aiutarti a rendere familiare queste modalità saranno mostrati diversi suggerimenti man mano che vai avanti. Puoi disabilitare questi suggerimenti nelle impostazioni di gioco.</string>
@@ -608,8 +608,8 @@
     <string name="haptic_feedback">Feedback aptico</string>
     <string name="tactile_feedback_on_button_presses_and_puzzle_completion">Vibrazione alla pressione dei pulsanti e al completamento del puzzle</string>
     <string name="play_audio_feedback_for_mistakes_completed_digits_and_puzzle_completion">Riproduci suoni per errori, cifre completate e completamento del puzzle</string>
-    <string name="enable_hints">Abilita pulsante Suggerimento</string>
-    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra il pulsante Suggerimento sotto la griglia. Se nascosto, i suggerimenti restano disponibili nel menu ⋮.</string>
+    <string name="enable_hints">Abilita pulsante Aiutami</string>
+    <string name="show_hint_recommendations_and_solving_guidance_during_gameplay">Mostra il pulsante Aiutami sotto la griglia. Se nascosto, i suggerimenti restano disponibili nel menu ⋮.</string>
     <string name="default_hint_detail">Dettaglio predefinito del suggerimento</string>
     <string name="default_import_strategy">Strategia di importazione predefinita</string>
     <string name="system">Sistema</string>
@@ -815,7 +815,7 @@
     <string name="highlight_wrong_values_conflicts">Conflitti</string>
     <string name="highlight_wrong_values_conflicts_summary">Solo i valori che ripetono una cifra nella stessa riga, colonna o riquadro</string>
     <string name="tutorial_explore_features">Ci sono molte altre funzioni da scoprire e gran parte del gioco può essere regolata a tuo piacimento nelle Impostazioni. Buon divertimento!</string>
-    <string name="tutorial_hint_button">Bloccato? Tocca il pulsante Suggerimento per sapere quale tecnica risolutiva puoi usare per il passo successivo.</string>
+    <string name="tutorial_hint_button">Bloccato? Tocca il pulsante Aiutami per sapere quale tecnica risolutiva puoi usare per il passo successivo.</string>
     <string name="move_right_on_insert_off">Sposta a destra dopo l'inserimento: Disattivo</string>
     <string name="move_right_on_insert_on">Sposta a destra dopo l'inserimento: Attivo</string>
     <string name="highlight_wrong_values_mistakes_summary">Qualsiasi valore che non corrisponde alla soluzione del puzzle, anche senza conflitti visibili</string>

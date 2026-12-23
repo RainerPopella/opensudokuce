@@ -33,7 +33,7 @@
     <string name="congrats_duration">\nДлительность: %1$s</string>
     <string name="congrats_mistakes">\nКоличество ошибок: %1$d</string>
     <string name="welcome">Добро пожаловать</string>
-    <string name="hint">Подсказка</string>
+    <string name="hint">Совет</string>
     <string name="help">Помощь</string>
     <string name="that_is_all">Это все</string>
     <string name="show_hints">Подсказки при первом запуске</string>

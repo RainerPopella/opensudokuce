@@ -45,7 +45,7 @@
     <string name="popup_abbr">Pokaż okno przy dotknięciu komórki</string>
     <string name="insert_on_tap_abbr">Wprowadź przy dotknięciu komórki</string>
     <string name="welcome">Witaj</string>
-    <string name="hint">Podpowiedź</string>
+    <string name="hint">Pomóż</string>
     <string name="help">Pomoc</string>
     <string name="that_is_all">To wszystko</string>
     <string name="first_run_hint">Jest kilka trybów wprowadzania, których możesz użyć aby rozwiązać łamigłówkę. W celu zapoznania cię z tymi trybami pojawią się wskazówki w trakcie gry. Możesz wyłączyć te wskazówki w ustawieniach gry.</string>
