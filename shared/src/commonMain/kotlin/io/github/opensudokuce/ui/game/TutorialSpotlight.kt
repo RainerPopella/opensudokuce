@@ -19,6 +19,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -83,6 +84,7 @@ import opensudoku.shared.generated.resources.new_badge
 import opensudoku.shared.generated.resources.pencil_marks_title
 import opensudoku.shared.generated.resources.popup
 import opensudoku.shared.generated.resources.select_on_tap
+import opensudoku.shared.generated.resources.skip_tutorial
 import opensudoku.shared.generated.resources.that_is_all
 import opensudoku.shared.generated.resources.tutorial_color_button
 import opensudoku.shared.generated.resources.tutorial_explore_features
@@ -132,8 +134,9 @@ fun TutorialStep.targets(): List<TutorialTarget> = when (this) {
     TutorialStep.HintButton -> listOf(TutorialTarget.HINT)
 }
 
+/** Shows the card of [step]. Only the first card, Welcome, offers [onSkipTutorial]. */
 @Composable
-fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Rect>, onDismiss: () -> Unit) {
+fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Rect>, onDismiss: () -> Unit, onSkipTutorial: () -> Unit) {
     val spotlight = step.targets()
         .mapNotNull { targetBounds[it] }
         .reduceOrNull { acc, rect ->
@@ -186,13 +189,14 @@ fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Re
         title = stringResource(title),
         showNewBadge = isNew,
         paragraphs = paragraphs.map(::styledTutorialText),
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        onSkipTutorial = onSkipTutorial.takeIf { step == TutorialStep.Welcome }
     )
 }
 
 /**
  * Dims the screen except for [spotlight] (given in root coordinates) and shows a message card on top.
- * Tapping anywhere dismisses it.
+ * Tapping anywhere dismisses it. With [onSkipTutorial] the card also has a button that skips the whole tutorial.
  */
 @Composable
 fun TutorialSpotlight(
@@ -200,7 +204,8 @@ fun TutorialSpotlight(
     title: String,
     paragraphs: List<AnnotatedString>,
     onDismiss: () -> Unit,
-    showNewBadge: Boolean = false
+    showNewBadge: Boolean = false,
+    onSkipTutorial: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
     var overlayPositionInRoot by remember { mutableStateOf(Offset.Zero) }
@@ -310,10 +315,16 @@ fun TutorialSpotlight(
                     paragraphs.forEach { Text(it) }
                 }
 
-                Row(
+                // Buttons that do not fit side by side go below each other, so long labels are never squeezed.
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
                 ) {
+                    if (onSkipTutorial != null) {
+                        TextButton(onClick = onSkipTutorial) {
+                            Text(stringResource(Res.string.skip_tutorial), color = colors.uiTextSecondary)
+                        }
+                    }
                     TextButton(onClick = onDismiss, modifier = Modifier.remoteInitialFocus()) {
                         Text(stringResource(Res.string.got_it), color = colors.activeModeBackground)
                     }

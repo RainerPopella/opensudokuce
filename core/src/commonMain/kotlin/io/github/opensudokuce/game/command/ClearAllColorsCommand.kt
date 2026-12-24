@@ -13,17 +13,13 @@
 
 package io.github.opensudokuce.game.command
 
-class ClearAllColorsCommand : AbstractMultiColorCommand() {
-    override fun execute() {
-        val cells = cells
-        colorsBeforeCommandEntries.clear()
-        cells.cells.forEachIndexed { rowIndex, row ->
-            row.forEachIndexed { columnIndex, cell ->
-                if (cell.color != 0) {
-                    colorsBeforeCommandEntries.add(ColorEntry(rowIndex, columnIndex, cell.color))
-                    cell.color = 0
-                }
-            }
-        }
+import io.github.opensudokuce.game.Cell
+
+/** Removes the background colors of all cells, clues included. */
+class ClearAllColorsCommand : ClearNumbersCommand() {
+    override fun getNumber(cell: Cell): Int = cell.color
+
+    override fun setNumber(cell: Cell, number: Int) {
+        cell.color = number
     }
 }

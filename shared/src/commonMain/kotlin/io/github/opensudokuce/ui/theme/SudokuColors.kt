@@ -54,6 +54,12 @@ data class SudokuColorScheme(
 ) {
     val uiText: Color get() = keypadButtonContent
     val uiTextSecondary: Color get() = keypadButtonContent.copy(alpha = 0.7f)
+
+    /** Marks the pencil marks modes on the keypad and in the pop-up dial. */
+    val marksMode: Color by lazy { marksModeColor(this) }
+
+    /** Frame around the digits while secondary pencil marks are entered; the frame for primary ones has the color [marksMode]. */
+    val secondaryMarksFrame: Color by lazy { secondaryMarksFrameColor(this, marksMode) }
 }
 
 val LightSudokuColors = SudokuColorScheme(

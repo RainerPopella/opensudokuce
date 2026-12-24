@@ -126,7 +126,7 @@
     <string name="hint_strategy_hidden_single">Dold singel</string>
     <string name="hint_strategy_locked_triple">Låst trippel</string>
     <string name="privacy_policy">Integritetspolicy</string>
-    <string name="xmas_challenge">🎄🎅Julutmaning🎅🎄</string>
+    <string name="xmas_challenge">Julutmaning</string>
     <string name="import_strategy_sync">Synkronisera: Använd för att spegla pussel, framsteg status och historia</string>
     <string name="hint_strategy_turbot_skyscraper">Skyskrapa</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Bas ➠ %1$s ➠ %2$s</string>
@@ -158,7 +158,7 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Kolumn ➠ %1$s ➠ %2$s</string>
     <string name="no_mistakes_found">Pusslet kan fortfarande lösas, inga misstag hittades.</string>
     <string name="puzzle_value_current">Nuvarande värden</string>
-    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier 😞</string>
+    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier</string>
     <string name="play_random_puzzle">Spela slumpmässigt pussel</string>
     <string name="save_logs">Spara felsökningsloggar</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Ruta ➠ %1$s ➠ %2$s</string>
@@ -315,6 +315,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
+    <string name="changes_in_v1_4_0">- Valfri fördröjning innan misstag visas och räknas\n- Möjlighet att avvisa motstridiga siffror\n- Starta om ett pussel och behåll speltiden\n- Tydligare lägen för blyertsmarkeringar, nya ikoner och en knapp som hoppar över introduktionen</string>
     <string name="changes_in_v1_3_0">- Spelet fungerar på Android TV med fjärrkontroll\n- Layouten anpassas till surfplattor och andra stora skärmar, och brädet är större på kvadratiska skärmar\n- Blyertsmarkeringar överlappar inte längre varandra\n- Att gå tillbaka från ett återupptaget pussel öppnar dess mapp</string>
     <string name="changes_in_v1_2_0">- Ångrade drag kan göras om, i spelet, i redigeraren och med tangentbordet\n- Pusseldetaljerna visar skapare, källa och licens för importerade pussel\n- Pusslet kan delas som JSON under spelet, med hela lösningen\n- ”Ångra till kontrollpunkt” ångrar inte längre hela spelet</string>
     <string name="changes_in_v1_1_0">- Pussel kan ha en titel\n- Pussel kan delas och kopieras som JSON, och pussel från f-puzzles.com kan importeras\n- Pussel med extra regler (killer, termometrar, pilar med mera) och andra storlekar kan importeras och sparas; de går att spela längre fram\n- Säkerhetskopior är snabbare och mindre och har en ny filtyp, .opensudokuce, som ursprungliga Open Sudoku inte kan öppna</string>
@@ -380,6 +381,7 @@
     <string name="long_tap_tutorial_intro">Håll in en siffra på knappsatsen för att markera matchande värden på brädet. Ett vanligt tryck fungerar som vanligt i det här inmatningsläget.</string>
     <string name="long_tap_tutorial_settings_hint">Du kan stänga av detta i Inställningar → Markering av samma värde.</string>
     <string name="got_it">Uppfattat</string>
+    <string name="skip_tutorial">Hoppa över introduktionen</string>
     <string name="new_badge">NYTT</string>
     <string name="view_full_changelog_online">Visa hela ändringsloggen online</string>
     <string name="ok">OK</string>
@@ -520,7 +522,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tusentals graderade pussel (från enkla till djävulskt svåra)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klassiska arkiv och avancerade lösningstekniker</string>
-    <string name="i_puzzle_details">ℹ️  Pusseldetaljer</string>
+    <string name="i_puzzle_details">Pusseldetaljer</string>
     <string name="export_to_file">Exportera till fil</string>
     <string name="hint_next_step">Tips / Nästa steg</string>
     <string name="fill_valid_pencil_marks">Fyll i giltiga blyertsmarkeringar</string>
@@ -707,9 +709,9 @@
     <string name="puzzle_playing_solver">Påbörjad (lösaren)</string>
     <string name="mistakes_and_hints_count">Misstag: %1$d • Tips: %2$d</string>
     <string name="delete_puzzle_number_title">Ta bort pussel #%1$d</string>
-    <string name="puzzle_solved_status_solver">Löst (lösaren) ⚡</string>
-    <string name="puzzle_in_progress_solver">Pågår (lösaren) ⚡</string>
-    <string name="puzzle_paused_status">Pausat ⏸</string>
+    <string name="puzzle_solved_status_solver">Löst (lösaren)</string>
+    <string name="puzzle_in_progress_solver">Pågår (lösaren)</string>
+    <string name="puzzle_paused_status">Pausat</string>
     <string name="puzzle_in_progress_status">Pågår</string>
     <string name="strategies_required_steps">Strategier som krävs (%1$d steg):</string>
     <string name="no_valid_solution_resolved">Ingen giltig lösning kunde hittas.</string>
@@ -826,4 +828,19 @@
     <string name="no_puzzles_in_file">Inga pussel hittades i den här filen.</string>
     <string name="open_address_on_another_device">Öppna den här adressen på en annan enhet, till exempel en telefon eller dator:</string>
     <string name="no_file_picker">Ingen app för att välja filer hittades på den här enheten.</string>
+    <string name="mistake_delay_summary">Fördröjning innan misstag visas och räknas. Om ett värde korrigeras under denna tid räknas det inte som ett fel. Även blyertsmarkeringar tas bort först efter att fördröjningen har löpt ut.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="restart_and_keep_time">Starta om och behåll tiden</string>
+    <string name="restart_and_clear_time">Starta om och rensa tiden</string>
+    <string name="touched_highlight_summary">Markerar cellerna runt den ruta du trycker på på spelplanen</string>
+    <string name="touched_highlight_row_column">Rad och kolumn</string>
+    <string name="touched_highlight_row_column_box">Rad, kolumn och ruta</string>
+    <string name="keep_touched_highlight">Behåll markeringen efter att du lyft fingret</string>
+    <string name="reject_clashing_digits">Avvisa motstridiga siffror</string>
+    <string name="reject_clashing_digits_summary">För Siffra först (Infoga vid tryck): en siffra som redan finns i raden, kolumnen eller rutan, eller som skulle ersätta en annan siffra, anges inte. En felsignal och en vibration indikerar detta.</string>
+    <string name="add_puzzle">Nytt pussel</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="navigate_back">Tillbaka</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Sortera</string>
 </resources>

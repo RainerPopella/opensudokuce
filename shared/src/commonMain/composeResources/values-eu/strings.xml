@@ -157,6 +157,7 @@
     <string name="long_tap_tutorial_intro">Sakatu eta eutsi zenbaki-teklatuko zifra bat taulako balio berdinak nabarmentzeko. Ukitu arruntak ohi bezala funtzionatzen du sarrera-modu honetan.</string>
     <string name="long_tap_tutorial_settings_hint">Hau desaktibatu dezakezu Ezarpenak → Balio berdinen nabarmentzea atalean.</string>
     <string name="got_it">Ulertuta</string>
+    <string name="skip_tutorial">Saltatu tutoriala</string>
     <string name="whats_new">Zer berri?</string>
     <string name="new_badge">BERRIA</string>
     <string name="view_full_changelog_online">Ikusi aldaketa-erregistro osoa linean</string>
@@ -177,7 +178,7 @@
     <string name="rating_puzzle_used_strategies">Erabilitako estrategiak ➠</string>
     <string name="sound">Soinu-efektuak</string>
     <string name="hint_strategies_menue_item">Pista - Estrategiak</string>
-    <string name="hint_no_step_found">Ez da hurrengo urratsik aurkitu inplementatutako estrategiekin 😞</string>
+    <string name="hint_no_step_found">Ez da hurrengo urratsik aurkitu inplementatutako estrategiekin</string>
     <string name="hint_apply_nextstep">Aplikatu</string>
     <string name="hint_strategy_no_step_found">Ez da hurrengo urratsik aurkitu</string>
     <string name="hint_strategy_wrong_value">Balio okerra</string>
@@ -363,10 +364,11 @@
     <string name="import_strategy_clean_name">Garbia</string>
     <string name="import_strategy_sync">Sinkronizatu: erabili sudokuak, aurrerapen-egoera eta historia islatzeko</string>
     <string name="import_strategy_sync_name">Sinkronizatu</string>
-    <string name="xmas_challenge">🎄🎅Gabonetako erronka🎅🎄</string>
+    <string name="xmas_challenge">Gabonetako erronka</string>
     <string name="challenge">Erronka</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
+    <string name="changes_in_v1_4_0">- Aukerako atzerapena akatsak erakutsi eta zenbatu aurretik\n- Gatazkan dauden zifrak baztertzeko aukera\n- Berrasi sudokua jokatutako denbora gordeta\n- Ohar-modu argiagoak, ikono berriak eta tutoriala saltatzeko botoia</string>
     <string name="changes_in_v1_3_0">- Jokoak Android TVn funtzionatzen du, urrutiko agintearekin\n- Diseinua tabletetara eta beste pantaila handietara egokitzen da, eta taula handiagoa da pantaila karratuetan\n- Oharrak ez dira gehiago gainjartzen\n- Berrekindako sudoku batetik atzera egitean haren karpeta irekitzen da</string>
     <string name="changes_in_v1_2_0">- Desegindako jokaldiak berregin daitezke, jokoaren pantailan, editorean eta teklatuarekin\n- Sudokuaren xehetasunek inportatutako sudokuen egilea, iturria eta lizentzia erakusten dituzte\n- Sudokua JSON gisa parteka daiteke jokatzen ari zarela, soluzio osoarekin\n- "Desegin kontrol-puntura" aukerak ez du jada joko osoa desegiten</string>
     <string name="changes_in_v1_1_0">- Sudokuek izenburua izan dezakete\n- Sudokuak JSON gisa parteka eta kopia daitezke, eta f-puzzles.com-ekoak inportatu\n- Arau gehigarriak (killer, termometroak, geziak eta gehiago) edo beste tamaina batzuk dituzten sudokuak inportatu eta gorde daitezke; aurrerago jokatu ahal izango dira\n- Babeskopiak azkarragoak eta txikiagoak dira, eta fitxategi mota berria dute, .opensudokuce, jatorrizko Open Sudokuk ireki ezin duena</string>
@@ -510,7 +512,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Baloratutako milaka sudoku (errazetik izugarri zailera)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Artxibo klasikoak eta ebazteko teknika aurreratuak</string>
-    <string name="i_puzzle_details">ℹ️  Sudokuaren xehetasunak</string>
+    <string name="i_puzzle_details">Sudokuaren xehetasunak</string>
     <string name="export_to_file">Esportatu fitxategira</string>
     <string name="hint_next_step">Pista / Hurrengo urratsa</string>
     <string name="fill_valid_pencil_marks">Bete arkatz-marka baliodunak</string>
@@ -706,9 +708,9 @@
     <string name="puzzle_playing_solver">Jolasten (ebaztailea)</string>
     <string name="mistakes_and_hints_count">Akatsak: %1$d • Pistak: %2$d</string>
     <string name="delete_puzzle_number_title">Ezabatu %1$d. sudokua</string>
-    <string name="puzzle_solved_status_solver">Ebatzita (ebaztailea) ⚡</string>
-    <string name="puzzle_in_progress_solver">Martxan (ebaztailea) ⚡</string>
-    <string name="puzzle_paused_status">Pausatuta ⏸</string>
+    <string name="puzzle_solved_status_solver">Ebatzita (ebaztailea)</string>
+    <string name="puzzle_in_progress_solver">Martxan (ebaztailea)</string>
+    <string name="puzzle_paused_status">Pausatuta</string>
     <string name="puzzle_in_progress_status">Martxan</string>
     <string name="strategies_required_steps">Beharrezko estrategiak (%1$d urrats):</string>
     <string name="no_valid_solution_resolved">Ezin izan da soluzio baliodunik aurkitu.</string>
@@ -824,4 +826,20 @@
     <string name="open_folder">Ireki karpeta</string>
     <string name="open_address_on_another_device">Ireki helbide hau beste gailu batean, hala nola telefonoan edo ordenagailuan:</string>
     <string name="no_file_picker">Ez da fitxategiak aukeratzeko aplikaziorik aurkitu gailu honetan.</string>
+    <string name="add_puzzle">Sudoku berria</string>
+    <string name="more_options">Aukera gehiago</string>
+    <string name="navigate_back">Atzera</string>
+    <string name="pause">Pausatu</string>
+    <string name="sort">Ordenatu</string>
+    <string name="mistake_delay_summary">Akatsak erakutsi eta zenbatu aurreko atzerapena. Denbora horretan zuzendutako balioa ez da akatstzat hartzen. Oharrak ere atzerapenaren ondoren bakarrik kentzen dira.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Taulan ukitzen duzunaren inguruko gelaxkak nabarmentzen ditu</string>
+    <string name="touched_highlight_row_column">Errenkada eta zutabea</string>
+    <string name="touched_highlight_row_column_box">Errenkada, zutabea eta blokea</string>
+    <string name="keep_touched_highlight">Mantendu nabarmentzea hatza altxatu ondoren</string>
+    <string name="reject_clashing_digits">Baztertu gatazkan dauden zifrak</string>
+    <string name="reject_clashing_digits_summary">Zifra lehenik (txertatu ukitzean) modurako: errenkadan, zutabean edo blokean dagoeneko badagoen zifra, edo beste bat ordeztuko lukeena, ez da sartzen. Errore-soinu batek eta bibrazio batek jakinarazten dizute.</string>
+    <string name="restart_and_keep_time">Berrasi eta gorde denbora</string>
+    <string name="restart_and_clear_time">Berrasi eta garbitu denbora</string>
+    <string name="restart_confirm">Ziur zaude joko hau berrasi nahi duzula?</string>
 </resources>

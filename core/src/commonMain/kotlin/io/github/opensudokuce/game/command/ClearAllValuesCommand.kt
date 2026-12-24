@@ -14,52 +14,19 @@
 package io.github.opensudokuce.game.command
 
 import io.github.opensudokuce.game.Cell
-import io.github.opensudokuce.game.StringTokenizer
 
-class ClearAllValuesCommand : AbstractCellCommand() {
-    private var valuesBeforeCommandEntries: MutableList<ValueEntry> = ArrayList()
+/** Removes all values entered by the player and keeps the clues. */
+class ClearAllValuesCommand : ClearNumbersCommand() {
+    override fun isClearable(cell: Cell): Boolean = cell.isEditable
 
-    override fun serialize(data: StringBuilder) {
-        super.serialize(data)
-        data.append(valuesBeforeCommandEntries.size).append("|")
-        for (entry in valuesBeforeCommandEntries) {
-            data.append(entry.rowIndex).append("|")
-            data.append(entry.colIndex).append("|")
-            data.append(entry.value).append("|")
-        }
-    }
+    override fun getNumber(cell: Cell): Int = cell.value
 
-    override fun deserialize(data: StringTokenizer, dataVersion: Int) {
-        super.deserialize(data, dataVersion)
-        val size = data.nextToken().toInt()
-        repeat(size) {
-            val row = data.nextToken().toInt()
-            val col = data.nextToken().toInt()
-            val value = data.nextToken().toInt()
-            valuesBeforeCommandEntries.add(ValueEntry(row, col, value))
-        }
-    }
-
-    override fun execute() {
-        val cells = cells
-        valuesBeforeCommandEntries.clear()
-        cells.cells.forEachIndexed { rowIndex, row ->
-            row.forEachIndexed { colIndex, cell ->
-                if (cell.isEditable && cell.value != 0) {
-                    valuesBeforeCommandEntries.add(ValueEntry(rowIndex, colIndex, cell.value))
-                    cell.value = 0
-                }
-            }
-        }
+    override fun setNumber(cell: Cell, number: Int) {
+        cell.value = number
     }
 
     override fun undo(): Cell? {
-        val cells = cells
-        for (entry in valuesBeforeCommandEntries) {
-            cells.getCell(entry.rowIndex, entry.colIndex).value = entry.value
-        }
-        return valuesBeforeCommandEntries.lastOrNull()?.let { cells.getCell(it.rowIndex, it.colIndex) }
+        super.undo()
+        return lastClearedCell
     }
-
-    private class ValueEntry(var rowIndex: Int, var colIndex: Int, var value: Int)
 }

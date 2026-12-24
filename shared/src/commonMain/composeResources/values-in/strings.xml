@@ -167,6 +167,7 @@
     <string name="long_tap_tutorial_title">Tekan lama sebuah angka</string>
     <string name="long_tap_tutorial_settings_hint">Anda dapat menonaktifkannya di Pengaturan → Sorot Nilai yang Sama.</string>
     <string name="got_it">Mengerti</string>
+    <string name="skip_tutorial">Lewati tutorial</string>
     <string name="im_disable_modes_hint">Ingat bahwa Anda tidak harus menggunakan semua mode masukan. Anda dapat menonaktifkan mode mana pun di pengaturan gim. Anda juga dapat menggunakan keyboard dan trackball untuk mengendalikan permainan. Untuk memasukkan tanda pensil dengan keyboard, tekan angka bersama Alt (primer) atau Shift (sekunder, jika diaktifkan).</string>
     <string name="help_text">&lt;b&gt;Kontrol keyboard&lt;/b&gt; Gunakan tombol panah untuk berpindah ke sel, lalu tekan angka untuk memasukkan nilai. Untuk menyunting tanda pensil sel, tekan angka bersama Alt (tanda pensil primer) atau Shift (tanda pensil sekunder, jika diaktifkan). Delete, Backspace, Spasi, atau 0 menghapus nilai; bersama Alt atau Shift menghapus tanda pensil. \n&lt;b&gt;Mode masukan&lt;/b&gt; Anda dapat beralih di antara beberapa mode masukan dengan tombol di pojok kanan bawah layar. Mode masukan yang tidak digunakan dapat dimatikan di pengaturan. \n&lt;b&gt;Mode masukan Pop-up&lt;/b&gt; Dialog pop-up muncul saat sel diketuk. Gunakan untuk memasukkan nilai, tanda pensil, atau warna sel. \n&lt;b&gt;Mode Masukkan saat sel diketuk&lt;/b&gt; Pilih angka di papan tombol, lalu ketuk sel tempat Anda ingin memasukkannya. \n&lt;b&gt;Mode Pilih saat sel diketuk&lt;/b&gt; Pilih sel, lalu ketuk angka di papan tombol untuk memasukkannya. \n&lt;b&gt;Nilai, tanda pensil, dan warna&lt;/b&gt; Tombol di samping angka menentukan apa yang Anda masukkan: nilai, tanda pensil, atau warna sel.</string>
     <string name="show_hints">Petunjuk peluncuran pertama</string>
@@ -196,7 +197,7 @@
     <string name="rating_puzzle_rating_value">Penilaian ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Strategi yang digunakan ➠</string>
     <string name="sound">Efek Suara</string>
-    <string name="hint_no_step_found">Tidak ditemukan langkah berikutnya dengan strategi yang diterapkan 😞</string>
+    <string name="hint_no_step_found">Tidak ditemukan langkah berikutnya dengan strategi yang diterapkan</string>
     <string name="hint_strategy_no_step_found">Langkah berikutnya tidak ditemukan</string>
     <string name="hint_strategy_wrong_value">Nilai salah</string>
     <string name="hint_strategy_wrong_value_cell"> ⊞ Sel ➠ %1$s</string>
@@ -375,10 +376,11 @@
     <string name="import_strategy_clean_name">Bersih</string>
     <string name="import_strategy_sync">Sinkronkan: gunakan untuk mencerminkan puzzle, status progres, dan riwayat</string>
     <string name="import_strategy_sync_name">Sinkronkan</string>
-    <string name="xmas_challenge">🎄🎅Tantangan Natal🎅🎄</string>
+    <string name="xmas_challenge">Tantangan Natal</string>
     <string name="challenge">Tantangan</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
+    <string name="changes_in_v1_4_0">- Jeda waktu opsional sebelum kesalahan ditampilkan dan dihitung\n- Opsi untuk menolak angka yang bentrok\n- Memulai ulang puzzle dengan waktu bermain tetap tersimpan\n- Mode tanda pensil yang lebih jelas, ikon baru, dan tombol untuk melewati tutorial</string>
     <string name="changes_in_v1_3_0">- Permainan berjalan di Android TV dengan remote control\n- Tata letak menyesuaikan dengan tablet dan layar besar lainnya, dan papan lebih besar di layar persegi\n- Tanda pensil tidak lagi bertumpuk\n- Kembali dari puzzle yang dilanjutkan membuka foldernya</string>
     <string name="changes_in_v1_2_0">- Langkah yang diurungkan dapat diulangi, di layar permainan, di editor, dan dengan papan ketik\n- Detail puzzle menampilkan pembuat, sumber, dan lisensi puzzle yang diimpor\n- Puzzle dapat dibagikan sebagai JSON saat bermain, dengan solusi lengkap\n- "Urungkan ke Titik Simpan" tidak lagi mengurungkan seluruh permainan</string>
     <string name="changes_in_v1_1_0">- Puzzle dapat memiliki judul\n- Puzzle dapat dibagikan dan disalin sebagai JSON, dan puzzle dari f-puzzles.com dapat diimpor\n- Puzzle dengan aturan tambahan (killer, termometer, panah, dan lainnya) dan ukuran lain dapat diimpor dan disimpan; nanti juga dapat dimainkan\n- Cadangan lebih cepat dan lebih kecil, dengan jenis berkas baru, .opensudokuce, yang tidak dapat dibuka Open Sudoku asli</string>
@@ -502,7 +504,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Ribuan puzzle yang telah dinilai (dari Mudah hingga Super Sulit)</string>
     <string name="sudocue_daily_practice_collections">Koleksi Harian &amp; Latihan SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arsip klasik dan teknik pemecahan tingkat lanjut</string>
-    <string name="i_puzzle_details">ℹ️  Detail Puzzle</string>
+    <string name="i_puzzle_details">Detail Puzzle</string>
     <string name="export_to_file">Ekspor ke Fail</string>
     <string name="hint_next_step">Petunjuk / Langkah Berikutnya</string>
     <string name="set_checkpoint_2">Tetapkan Titik Simpan</string>
@@ -712,10 +714,10 @@
     <string name="puzzle_not_started">Belum Dimulai</string>
     <string name="mistakes_and_hints_count">Kesalahan: %1$d • Petunjuk: %2$d</string>
     <string name="delete_puzzle_number_title">Hapus Puzzle #%1$d</string>
-    <string name="puzzle_solved_status_solver">Terpecahkan (Pemecah) ⚡</string>
-    <string name="puzzle_solved_status">Terpecahkan 🎉</string>
-    <string name="puzzle_in_progress_solver">Berlangsung (Pemecah) ⚡</string>
-    <string name="puzzle_paused_status">Dijeda ⏸</string>
+    <string name="puzzle_solved_status_solver">Terpecahkan (Pemecah)</string>
+    <string name="puzzle_solved_status">Terpecahkan</string>
+    <string name="puzzle_in_progress_solver">Berlangsung (Pemecah)</string>
+    <string name="puzzle_paused_status">Dijeda</string>
     <string name="puzzle_in_progress_status">Berlangsung</string>
     <string name="strategies_required_steps">Strategi yang Diperlukan (%1$d langkah):</string>
     <string name="no_valid_solution_resolved">Tidak ada solusi valid yang dapat ditemukan.</string>
@@ -809,4 +811,19 @@
     <string name="open_folder">Buka folder</string>
     <string name="open_address_on_another_device">Buka alamat ini di perangkat lain, seperti ponsel atau komputer:</string>
     <string name="no_file_picker">Tidak ditemukan aplikasi untuk memilih fail di perangkat ini.</string>
+    <string name="add_puzzle">Puzzle baru</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="navigate_back">Kembali</string>
+    <string name="pause">Jeda</string>
+    <string name="sort">Urutkan</string>
+    <string name="mistake_delay_summary">Jeda waktu sebelum kesalahan ditampilkan dan dihitung. Nilai yang diperbaiki dalam waktu itu tidak dihitung sebagai kesalahan. Tanda pensil juga baru dihapus setelah jeda itu.</string>
+    <string name="mistake_delay_seconds">%1$d dtk</string>
+    <string name="touched_highlight_summary">Menyorot sel-sel di sekitar sel yang Anda sentuh di papan</string>
+    <string name="touched_highlight_row_column">Baris dan Kolom</string>
+    <string name="touched_highlight_row_column_box">Baris, Kolom, dan Kotak</string>
+    <string name="keep_touched_highlight">Pertahankan sorotan setelah jari diangkat</string>
+    <string name="reject_clashing_digits">Tolak Angka yang Bentrok</string>
+    <string name="reject_clashing_digits_summary">Untuk Angka Dulu (Masukkan saat diketuk): angka yang sudah ada di baris, kolom, atau kotak, atau yang akan menggantikan angka lain, tidak dimasukkan. Suara kesalahan dan getaran memberi tahu Anda.</string>
+    <string name="restart_and_keep_time">Mulai Ulang dan Simpan Waktu</string>
+    <string name="restart_and_clear_time">Mulai Ulang dan Hapus Waktu</string>
 </resources>

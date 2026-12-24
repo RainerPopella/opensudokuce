@@ -13,10 +13,13 @@
 
 package io.github.opensudokuce.ui.game
 
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.puzzleTitle
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
+import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.title_updated
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -50,6 +53,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
@@ -126,6 +130,7 @@ import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.localizedUiMessageText
 import io.github.opensudokuce.ui.common.rememberLocalizedSolverStringResolver
 import io.github.opensudokuce.ui.common.replaceDigitsInBraces
+import io.github.opensudokuce.ui.control.SudokuIcons
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.well_done
@@ -268,7 +273,8 @@ fun OpenSudokuPlayScreen(
     onLongTapTutorialSeen: (() -> Unit)? = null,
     showTutorial: Boolean = false,
     isTutorialStepSeen: (String) -> Boolean = { true },
-    onTutorialStepSeen: (String) -> Unit = {}
+    onTutorialStepSeen: (String) -> Unit = {},
+    onTutorialSkipped: () -> Unit = {}
 ) {
     gameState.sameValueHighlightMode = sameValueHighlightMode
     gameState.isKeypadHighlightingEnabled = keypadHighlightingEnabled
@@ -294,6 +300,7 @@ fun OpenSudokuPlayScreen(
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
+    var isTutorialShown by remember(showTutorial) { mutableStateOf(showTutorial) }
     val tutorialQueue = remember { mutableStateListOf<TutorialStep>() }
     val currentTutorialStep = tutorialQueue.firstOrNull()
     var isColorButtonExplained by remember { mutableStateOf(isTutorialStepSeen(TutorialStep.ColorButton.key)) }
@@ -303,14 +310,14 @@ fun OpenSudokuPlayScreen(
         if (tutorialQueue.none { it.key == step.key }) tutorialQueue.add(step)
     }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints, isCellColoringEnabled, isViewingSolved) {
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, isTutorialShown, enabledInputMethods, showHints, isCellColoringEnabled, isViewingSolved) {
         // The tutorial explains the keypad, which a solved puzzle does not show.
         if (isViewingSolved) return@LaunchedEffect
         val method = gameState.inputMethod
         val longTapApplies = !longTapTutorialSeen && keypadHighlightingEnabled &&
             (method == InputMethodMode.CONTROL_PANEL || method == InputMethodMode.INSERT_ON_TAP)
         var longTapExplained = tutorialQueue.any { it is TutorialStep.InputMethod && it.withLongTap }
-        if (showTutorial) {
+        if (isTutorialShown) {
             if (!isTutorialStepSeen(TutorialStep.Welcome.key)) enqueueTutorialStep(TutorialStep.Welcome)
             if (!isTutorialStepSeen(method.name)) {
                 val withLongTap = longTapApplies && !longTapExplained
@@ -329,7 +336,7 @@ fun OpenSudokuPlayScreen(
             enqueueTutorialStep(TutorialStep.ColorButton)
         }
         if (longTapApplies && !longTapExplained) enqueueTutorialStep(TutorialStep.LongTap)
-        if (showTutorial && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
+        if (isTutorialShown && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
             val allMethodsCovered = enabledInputMethods.all { enabled ->
                 isTutorialStepSeen(enabled.name) || tutorialQueue.any { it is TutorialStep.InputMethod && it.method == enabled }
             }
@@ -356,6 +363,19 @@ fun OpenSudokuPlayScreen(
                 }
             }
         }
+    }
+
+    val skipTutorial: () -> Unit = {
+        isTutorialShown = false
+        onTutorialSkipped()
+        // These two cards do not depend on the tutorial setting, so they would appear right after skipping.
+        longTapTutorialSeen = true
+        onLongTapTutorialSeen?.invoke()
+        if (isCellColoringEnabled) {
+            isColorButtonExplained = true
+            onTutorialStepSeen(TutorialStep.ColorButton.key)
+        }
+        tutorialQueue.clear()
     }
 
     BackHandler(enabled = true) {
@@ -548,12 +568,7 @@ fun OpenSudokuPlayScreen(
                                     .padding(horizontal = 6.dp, vertical = 6.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "⋮",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.keypadButtonContent
-                                )
+                                EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 18.sp)
                             }
 
                             DropdownMenu(
@@ -562,21 +577,21 @@ fun OpenSudokuPlayScreen(
                                 maxHeight = (screenMaxHeight - 24.dp).coerceAtLeast(200.dp)
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text(stringResource(Res.string.i_puzzle_details)) },
+                                    text = { MenuItemLabel(SudokuIcons.Info, stringResource(Res.string.i_puzzle_details)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showInfoDialog = true
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
+                                    text = { MenuItemLabel(SudokuIcons.Star, stringResource(Res.string.difficulty_rating_details)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showRatingDialog = true
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("💡  " + stringResource(Res.string.hint_next_step)) },
+                                    text = { MenuItemLabel(SudokuIcons.Hint, stringResource(Res.string.hint_next_step)) },
                                     enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -593,7 +608,7 @@ fun OpenSudokuPlayScreen(
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("✏️  " + stringResource(Res.string.fill_valid_pencil_marks)) },
+                                    text = { MenuItemLabel(SudokuIcons.Pencil, stringResource(Res.string.fill_valid_pencil_marks)) },
                                     enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -602,7 +617,7 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("📝  " + stringResource(Res.string.fill_all_pencil_marks_19)) },
+                                    text = { MenuItemLabel(SudokuIcons.AllMarks, stringResource(Res.string.fill_all_pencil_marks_19)) },
                                     enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -611,7 +626,7 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("🧹  " + stringResource(Res.string.clear_all_pencil_marks)) },
+                                    text = { MenuItemLabel(SudokuIcons.Eraser, stringResource(Res.string.clear_all_pencil_marks)) },
                                     enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -622,7 +637,7 @@ fun OpenSudokuPlayScreen(
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("🔖  " + stringResource(Res.string.set_checkpoint_2)) },
+                                    text = { MenuItemLabel(SudokuIcons.Bookmark, stringResource(Res.string.set_checkpoint_2)) },
                                     enabled = !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -631,7 +646,7 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("↩️  " + stringResource(Res.string.undo_to_checkpoint_2)) },
+                                    text = { MenuItemLabel(SudokuIcons.BackToCheckpoint, stringResource(Res.string.undo_to_checkpoint_2)) },
                                     enabled = gameState.hasCheckpoint && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -645,7 +660,7 @@ fun OpenSudokuPlayScreen(
                                     gameState.canUndo
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("⏪  " + stringResource(Res.string.undo_to_before_mistake_2)) },
+                                    text = { MenuItemLabel(SudokuIcons.Rewind, stringResource(Res.string.undo_to_before_mistake_2)) },
                                     enabled = canUndoToMistake && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -661,7 +676,7 @@ fun OpenSudokuPlayScreen(
 
                                 val canSolveCell = gameState.selectedCell?.let { it.isEditable && it.value == 0 } == true
                                 DropdownMenuItem(
-                                    text = { Text("🎯  " + stringResource(Res.string.solve_selected_cell)) },
+                                    text = { MenuItemLabel(SudokuIcons.Target, stringResource(Res.string.solve_selected_cell)) },
                                     enabled = canSolveCell && !isViewingSolved,
                                     onClick = {
                                         showOptionsMenu = false
@@ -670,8 +685,9 @@ fun OpenSudokuPlayScreen(
                                 )
                                 DropdownMenuItem(
                                     text = {
-                                        Text(
-                                            text = "⚡  " + stringResource(Res.string.solve_entire_puzzle),
+                                        MenuItemLabel(
+                                            icon = SudokuIcons.Bolt,
+                                            text = stringResource(Res.string.solve_entire_puzzle),
                                             color = if (isViewingSolved) Color.Unspecified else Color(0xFFD32F2F)
                                         )
                                     },
@@ -685,7 +701,7 @@ fun OpenSudokuPlayScreen(
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("🔄  " + stringResource(Res.string.restart)) },
+                                    text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.restart)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showResetDialog = true
@@ -696,9 +712,9 @@ fun OpenSudokuPlayScreen(
 
                                 DropdownMenuItem(
                                     text = {
-                                        Text(
-                                            (if (currentBellEnabled) "🔊  " else "🔇  ") +
-                                                stringResource(if (currentBellEnabled) Res.string.sound_on else Res.string.sound_off)
+                                        MenuItemLabel(
+                                            icon = if (currentBellEnabled) SudokuIcons.SoundOn else SudokuIcons.SoundOff,
+                                            text = stringResource(if (currentBellEnabled) Res.string.sound_on else Res.string.sound_off)
                                         )
                                     },
                                     onClick = {
@@ -712,7 +728,7 @@ fun OpenSudokuPlayScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
+                                    text = { MenuItemLabel(SudokuIcons.Copy, stringResource(Res.string.copy_to_clipboard)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showCopyDialog = true
@@ -720,7 +736,7 @@ fun OpenSudokuPlayScreen(
                                 )
                                 if (onExportPuzzle != null) {
                                     DropdownMenuItem(
-                                        text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
+                                        text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_to_file)) },
                                         onClick = {
                                             showOptionsMenu = false
                                             onExportPuzzle(gameState.game)
@@ -729,7 +745,7 @@ fun OpenSudokuPlayScreen(
                                 }
                                 if (onSharePuzzleJson != null) {
                                     DropdownMenuItem(
-                                        text = { Text("🧩  " + stringResource(Res.string.share_as_json)) },
+                                        text = { MenuItemLabel(SudokuIcons.Json, stringResource(Res.string.share_as_json)) },
                                         onClick = {
                                             showOptionsMenu = false
                                             onSharePuzzleJson(gameState.game)
@@ -740,7 +756,7 @@ fun OpenSudokuPlayScreen(
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                                 DropdownMenuItem(
-                                    text = { Text("❓  " + stringResource(Res.string.help)) },
+                                    text = { MenuItemLabel(SudokuIcons.Help, stringResource(Res.string.help)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showHelpDialog = true
@@ -749,7 +765,7 @@ fun OpenSudokuPlayScreen(
 
                                 if (onSettingsClicked != null) {
                                     DropdownMenuItem(
-                                        text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                        text = { MenuItemLabel(SudokuIcons.Settings, stringResource(Res.string.settings)) },
                                         onClick = {
                                             showOptionsMenu = false
                                             onSettingsClicked()
@@ -1071,7 +1087,7 @@ fun OpenSudokuPlayScreen(
             } else {
                 tutorialTargetBounds
             }
-            TutorialStepOverlay(step = step, targetBounds = shownTargets, onDismiss = dismissTutorialStep)
+            TutorialStepOverlay(step = step, targetBounds = shownTargets, onDismiss = dismissTutorialStep, onSkipTutorial = skipTutorial)
         }
 
         // Puzzle Solvability Alert Dialog
@@ -1082,7 +1098,7 @@ fun OpenSudokuPlayScreen(
             }
             AlertDialog(
                 onDismissRequest = { gameState.solvabilityAlert = null },
-                title = { Text("⚠️ " + stringResource(Res.string.puzzle_notice)) },
+                title = { IconLabel(SudokuIcons.Warning, stringResource(Res.string.puzzle_notice)) },
                 text = { Text(alertMessage) },
                 confirmButton = {
                     TextButton(onClick = { gameState.solvabilityAlert = null }) {
@@ -1098,12 +1114,12 @@ fun OpenSudokuPlayScreen(
             val isProblemFound = hint.nextStepState == NextStepStates.PROBLEM_FOUND
 
             val titleText = when {
-                isProblemFound -> "⚠️ " + stringResource(Res.string.check_your_work)
-                isStepFound -> "💡 " + stringResource(
+                isProblemFound -> stringResource(Res.string.check_your_work)
+                isStepFound -> stringResource(
                     Res.string.hint_strategy_banner,
                     hint.nextStepStrategyName.ifBlank { stringResource(Res.string.next_step) }
                 )
-                else -> "💡 " + stringResource(Res.string.hint_guidance)
+                else -> stringResource(Res.string.hint_guidance)
             }
 
             val explanation = when {
@@ -1122,7 +1138,7 @@ fun OpenSudokuPlayScreen(
                 containerColor = colors.background.copy(alpha = 0.9f),
                 title = {
                     Column {
-                        Text(titleText, fontWeight = FontWeight.Bold)
+                        IconLabel(if (isProblemFound) SudokuIcons.Warning else SudokuIcons.Hint, titleText, fontWeight = FontWeight.Bold)
                         if (isStepFound) {
                             val levelLabel = when (currentHintLevel) {
                                 HintLevels.LEVEL1 -> stringResource(Res.string.hint_detail_level_strategy_nudge)
@@ -1156,7 +1172,7 @@ fun OpenSudokuPlayScreen(
                     }
                 },
                 confirmButton = {
-                    val revealMore = DialogButton("🔍 " + stringResource(Res.string.reveal_more_detail), isPrimary = true) {
+                    val revealMore = DialogButton(stringResource(Res.string.reveal_more_detail), icon = SudokuIcons.Search, isPrimary = true) {
                         val nextLevel = when (currentHintLevel) {
                             HintLevels.LEVEL1 -> HintLevels.LEVEL2
                             HintLevels.LEVEL2 -> HintLevels.LEVEL3
@@ -1403,7 +1419,7 @@ fun OpenSudokuPlayScreen(
                 AlertDialog(
                     // Tapping outside shows the solved board, as when a solved puzzle is opened.
                     onDismissRequest = { gameState.viewSolvedBoard() },
-                    title = { Text("⚡ " + stringResource(Res.string.solver_used)) },
+                    title = { IconLabel(SudokuIcons.Bolt, stringResource(Res.string.solver_used)) },
                     text = {
                         Text(stringResource(Res.string.used_solver))
                     },
@@ -1697,7 +1713,7 @@ private fun PlayBoardView(
                         verticalArrangement = Arrangement.Center,
                         modifier = Modifier.padding(16.dp)
                     ) {
-                        Text(text = "⏸", fontSize = if (boardSize < 260.dp) 32.sp else 44.sp)
+                        EmojiSizedIcon(SudokuIcons.Pause, null, colors.uiText, if (boardSize < 260.dp) 32.sp else 44.sp)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = stringResource(Res.string.game_paused),

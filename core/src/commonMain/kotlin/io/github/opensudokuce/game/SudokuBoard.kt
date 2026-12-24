@@ -463,11 +463,13 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
          */
         var DATA_VERSION_4 = 4
 
-        /**
-         * Custom background colors added
-         */
-        var DATA_VERSION_5 = 5
-        var CURRENT_DATA_VERSION = DATA_VERSION_5
+        /** The newest text form: version 4 with the color of each cell before its last field. */
+        const val DATA_VERSION_5 = 5
+        const val CURRENT_DATA_VERSION = DATA_VERSION_5
+
+        /** Tells whether the text form of the given version contains the colors of the cells. */
+        internal fun hasColors(dataVersion: Int): Boolean = dataVersion >= DATA_VERSION_5
+
         private val DATA_PATTERN_VERSION_PLAIN = Regex("""^\d{81}$""")
 
         // version: <version:1..4>
@@ -598,25 +600,15 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
                 .replace("&#x0d;", "\r")
                 .replace("\r\n", "\n")
                 .replace("\r", "\n")
-            if (DATA_PATTERN_VERSION_PLAIN.matches(normalizedData)) {
-                return DATA_VERSION_PLAIN
+            return when {
+                DATA_PATTERN_VERSION_PLAIN.matches(normalizedData) -> DATA_VERSION_PLAIN
+                DATA_PATTERN_VERSION_1.matches(normalizedData) -> DATA_VERSION_1
+                DATA_PATTERN_VERSION_2.matches(normalizedData) -> DATA_VERSION_2
+                DATA_PATTERN_VERSION_3.matches(normalizedData) -> DATA_VERSION_3
+                DATA_PATTERN_VERSION_4.matches(normalizedData) -> DATA_VERSION_4
+                DATA_PATTERN_VERSION_5.matches(normalizedData) -> DATA_VERSION_5
+                else -> -2
             }
-            if (DATA_PATTERN_VERSION_1.matches(normalizedData)) {
-                return DATA_VERSION_1
-            }
-            if (DATA_PATTERN_VERSION_2.matches(normalizedData)) {
-                return DATA_VERSION_2
-            }
-            if (DATA_PATTERN_VERSION_3.matches(normalizedData)) {
-                return DATA_VERSION_3
-            }
-            if (DATA_PATTERN_VERSION_4.matches(normalizedData)) {
-                return DATA_VERSION_4
-            }
-            if (DATA_PATTERN_VERSION_5.matches(normalizedData)) {
-                return DATA_VERSION_5
-            }
-            return -2
         }
 
         /**

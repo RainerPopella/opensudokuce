@@ -88,6 +88,7 @@
     <string name="long_tap_tutorial_intro">Press and hold a digit on the keypad to highlight matching values on the board. A regular tap still works as usual in this input mode.</string>
     <string name="long_tap_tutorial_settings_hint">You can turn this off in Settings → Same Value Highlighting.</string>
     <string name="got_it">Got it</string>
+    <string name="skip_tutorial">Skip tutorial</string>
     <string name="im_disable_modes_hint">Please remember that you don't have to use all input modes. You can disable any of them in the game settings. You can also use the keyboard and trackball to control the game. If you want to enter pencil marks using the keyboard, press number with alt (primary) or shift (secondary, if enabled).</string>
     <string name="help_text">&lt;b&gt;Keyboard controls&lt;/b&gt; Use the arrow keys to move to a cell and then press a number to enter the value. To edit the cell's pencil marks, press the number with Alt (primary pencil marks) or Shift (secondary pencil marks, if enabled). Delete, Backspace, Space or 0 clears the value; together with Alt or Shift it clears the pencil marks. \n&lt;b&gt;Input modes&lt;/b&gt; You can switch between several input modes using the button in the lower right corner of the screen. You can turn off the input modes you do not use in the settings. \n&lt;b&gt;Pop-up input mode&lt;/b&gt; A pop-up dialog is shown when you tap the cell. Use it to enter the value, pencil marks or color of the cell. \n&lt;b&gt;Insert on tap mode&lt;/b&gt; Select a number on the keypad, then tap the cells in which you want to enter it. \n&lt;b&gt;Select on cell tap mode&lt;/b&gt; Select a cell, then tap a number on the keypad to enter it. \n&lt;b&gt;Values, pencil marks and colors&lt;/b&gt; The buttons next to the numbers choose what you enter: values, pencil marks or cell colors.</string>
     <string name="show_hints">First launch hints</string>
@@ -149,6 +150,11 @@
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_ruby">Ruby</string>
     <string name="resume">Resume</string>
+    <string name="pause">Pause</string>
+    <string name="navigate_back">Back</string>
+    <string name="more_options">More options</string>
+    <string name="sort">Sort</string>
+    <string name="add_puzzle">New puzzle</string>
     <string name="no_mistakes_found">The puzzle is still solvable, no mistakes found.</string>
     <string name="create_from_single_color">Create from single color</string>
     <string name="sort_creation_date">Creation date</string>
@@ -174,7 +180,7 @@
     <string name="sound">Sound Effects</string>
     <!-- Start of resources for hint / next step -->
 	<string name="hint_strategies_menue_item">Hint - Strategies</string>
-    <string name="hint_no_step_found">No next step found using the implemented strategies 😞</string>
+    <string name="hint_no_step_found">No next step found using the implemented strategies</string>
     <string name="hint_apply_nextstep">Apply</string>
     <string name="hint_strategy_no_step_found">Next step not found</string>
     <string name="hint_strategy_wrong_value">Wrong value</string>
@@ -362,11 +368,12 @@
     <string name="import_strategy_clean_name">Clean</string>
     <string name="import_strategy_sync">Synchronize: use to mirror puzzles, progress state and history</string>
     <string name="import_strategy_sync_name">Synchronize</string>
-    <string name="xmas_challenge">🎄🎅Xmas Challenge🎅🎄</string>
+    <string name="xmas_challenge">Xmas Challenge</string>
     <string name="open_folder">Open folder</string>
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_4_0">- Optional delay before mistakes are shown and counted\n- Option to reject clashing digits\n- Restart a puzzle and keep the time played\n- Clearer pencil marks modes, new icons and a button that skips the tutorial</string>
     <string name="changes_in_v1_3_0">- The app works on Android TV with a remote control\n- The layout fits tablets and other large screens, and the board is bigger on square screens\n- Pencil marks no longer overlap\n- Going back from a resumed puzzle opens its folder</string>
     <string name="changes_in_v1_2_0">- Undone moves can be redone, on the play screen, in the editor and with the keyboard\n- Puzzle Details shows the author, source and licence of imported puzzles\n- A puzzle can be shared as JSON while playing, with its complete solution\n- "Undo to Checkpoint" no longer undoes the whole game</string>
     <string name="changes_in_v1_1_0">- Puzzles can have a title\n- Puzzles can be shared and copied as JSON, and puzzles from f-puzzles.com can be imported\n- Puzzles with additional rules (killer, thermometers, arrows and more) and other sizes can be imported and kept; playing them will come later\n- Backups are faster and smaller, with a new file type, .opensudokuce, which the original Open Sudoku cannot open</string>
@@ -515,7 +522,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Thousands of rated puzzles (Easy to Evil)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Classic archives and advanced solving techniques</string>
-    <string name="i_puzzle_details">ℹ️  Puzzle Details</string>
+    <string name="i_puzzle_details">Puzzle Details</string>
     <string name="export_to_file">Export to File</string>
     <string name="hint_next_step">Hint / Next Step</string>
     <string name="set_checkpoint_2">Set Checkpoint</string>
@@ -820,10 +827,10 @@ zatrit
     <string name="puzzle_not_started">Not Started</string>
     <string name="mistakes_and_hints_count">Mistakes: %1$d • Hints: %2$d</string>
     <string name="delete_puzzle_number_title">Delete Puzzle #%1$d</string>
-    <string name="puzzle_solved_status_solver">Solved (Solver) ⚡</string>
-    <string name="puzzle_solved_status">Solved 🎉</string>
-    <string name="puzzle_in_progress_solver">In Progress (Solver) ⚡</string>
-    <string name="puzzle_paused_status">Paused ⏸</string>
+    <string name="puzzle_solved_status_solver">Solved (Solver)</string>
+    <string name="puzzle_solved_status">Solved</string>
+    <string name="puzzle_in_progress_solver">In Progress (Solver)</string>
+    <string name="puzzle_paused_status">Paused</string>
     <string name="puzzle_in_progress_status">In Progress</string>
     <string name="rating_level_value" translatable="false">%1$s (%2$d)</string>
     <string name="strategies_required_steps">Strategies Required (%1$d steps):</string>

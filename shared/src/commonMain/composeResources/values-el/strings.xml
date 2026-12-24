@@ -96,7 +96,7 @@
     <string name="rating_puzzle_used_strategies">Χρησιμοποιούμενες στρατηγικές ➠</string>
     <string name="sound">Ήχος</string>
     <string name="hint_strategies_menue_item">Υπόδειξη - Στρατηγικές</string>
-    <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές 😞</string>
+    <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές</string>
     <string name="hint_strategy_no_step_found">Δεν βρέθηκε επόμενο βήμα</string>
     <string name="hint_strategy_wrong_value">Λάθος τιμή</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Κελί ➠ %1$s</string>
@@ -259,7 +259,7 @@
     <string name="hint_strategy_unique_rectangle_type_6">Μοναδικό ορθογώνιο Τύπου 6 (μοναδική γωνία)</string>
     <string name="hint_strategy_unique_rectangle_type_7">Μοναδικό ορθογώνιο Τύπου 7 (κρυφό ορθογώνιο)</string>
     <string name="challenge">Πρόκληση</string>
-    <string name="xmas_challenge">🎄🎅Χριστουγεννιάτικη πρόκληση🎅🎄</string>
+    <string name="xmas_challenge">Χριστουγεννιάτικη πρόκληση</string>
     <string name="home_page_label">Αρχική σελίδα</string>
     <string name="short_app_description">Το Open Sudoku είναι ένα παιχνίδι Sudoku ανοιχτού κώδικα.</string>
     <string name="full_change_log">Η πλήρης έκδοση του αρχείου καταγραφής αλλαγών για τις προηγούμενες εκδόσεις είναι διαθέσιμη στο αρχείο CHANGELOG.md στο διαδίκτυο:</string>
@@ -325,6 +325,7 @@
     <string name="long_tap_tutorial_intro">Πατήστε παρατεταμένα ένα ψηφίο στο πληκτρολόγιο για να επισημάνετε τις ίδιες τιμές στον πίνακα. Το απλό πάτημα λειτουργεί όπως πάντα σε αυτόν τον τρόπο εισαγωγής.</string>
     <string name="long_tap_tutorial_settings_hint">Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις → Επισήμανση ίδιας τιμής.</string>
     <string name="got_it">Κατάλαβα</string>
+    <string name="skip_tutorial">Παράλειψη εκμάθησης</string>
     <string name="help_text">&lt;b&gt;Έλεγχος με πληκτρολόγιο&lt;/b&gt; Χρησιμοποιήστε τα πλήκτρα βέλους για να μεταβείτε σε ένα κελί και πατήστε έναν αριθμό για να εισαγάγετε την τιμή. Για να επεξεργαστείτε τα σημάδια μολυβιού του κελιού, πατήστε τον αριθμό μαζί με το Alt (πρωτεύοντα σημάδια) ή το Shift (δευτερεύοντα σημάδια, αν είναι ενεργοποιημένα). Τα Delete, Backspace, διάστημα ή 0 διαγράφουν την τιμή· μαζί με το Alt ή το Shift διαγράφουν τα σημάδια μολυβιού. \n&lt;b&gt;Τρόποι εισαγωγής&lt;/b&gt; Μπορείτε να αλλάζετε τρόπο εισαγωγής με το κουμπί στην κάτω δεξιά γωνία της οθόνης. Μπορείτε να απενεργοποιήσετε στις ρυθμίσεις τους τρόπους εισαγωγής που δεν χρησιμοποιείτε. \n&lt;b&gt;Αναδυόμενο παράθυρο&lt;/b&gt; Όταν πατάτε ένα κελί, εμφανίζεται ένα αναδυόμενο παράθυρο. Χρησιμοποιήστε το για να εισαγάγετε την τιμή, τα σημάδια μολυβιού ή το χρώμα του κελιού. \n&lt;b&gt;Εισαγωγή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε έναν αριθμό στο πληκτρολόγιο και μετά πατήστε τα κελιά στα οποία θέλετε να τον εισαγάγετε. \n&lt;b&gt;Επιλογή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε ένα κελί και μετά πατήστε έναν αριθμό στο πληκτρολόγιο για να τον εισαγάγετε. \n&lt;b&gt;Τιμές, σημάδια μολυβιού και χρώματα&lt;/b&gt; Τα κουμπιά δίπλα στους αριθμούς καθορίζουν τι εισάγετε: τιμές, σημάδια μολυβιού ή χρώματα κελιών.</string>
     <string name="new_badge">ΝΕΟ</string>
     <string name="view_full_changelog_online">Προβολή πλήρους ιστορικού αλλαγών online</string>
@@ -371,6 +372,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Αναγκαστική κίνηση ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Αναγκαστικές κινήσεις ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Αδύνατο κελί ➠ το %1$s δεν έχει έγκυρους υποψηφίους</string>
+    <string name="changes_in_v1_4_0">- Προαιρετική καθυστέρηση πριν τα λάθη εμφανιστούν και μετρηθούν\n- Επιλογή απόρριψης ψηφίων που συγκρούονται\n- Επανεκκίνηση παζλ με διατήρηση του χρόνου παιχνιδιού\n- Πιο ευδιάκριτες λειτουργίες σημειώσεων, νέα εικονίδια και κουμπί παράλειψης της εκμάθησης</string>
     <string name="changes_in_v1_3_0">- Το παιχνίδι λειτουργεί σε Android TV με το τηλεχειριστήριο\n- Η διάταξη προσαρμόζεται σε tablet και άλλες μεγάλες οθόνες, και ο πίνακας είναι μεγαλύτερος σε τετράγωνες οθόνες\n- Τα σημάδια μολυβιού δεν επικαλύπτονται πλέον\n- Η επιστροφή από παζλ που συνεχίστηκε ανοίγει τον φάκελό του</string>
     <string name="changes_in_v1_2_0">- Οι κινήσεις που αναιρέθηκαν μπορούν να επαναληφθούν, στο παιχνίδι, στον επεξεργαστή και με το πληκτρολόγιο\n- Οι λεπτομέρειες του παζλ δείχνουν δημιουργό, πηγή και άδεια χρήσης για τα παζλ που έχουν εισαχθεί\n- Το παζλ μπορεί να κοινοποιηθεί ως JSON κατά το παιχνίδι, με την πλήρη λύση\n- Το «Επιστροφή στο σημείο ελέγχου» δεν αναιρεί πλέον ολόκληρο το παιχνίδι</string>
     <string name="changes_in_v1_1_0">- Τα παζλ μπορούν να έχουν τίτλο\n- Κοινοποίηση και αντιγραφή παζλ ως JSON και εισαγωγή από το f-puzzles.com\n- Παζλ με πρόσθετους κανόνες (killer, θερμόμετρα, βέλη κ.ά.) και άλλα μεγέθη μπορούν να εισαχθούν και να φυλαχθούν· θα παίζονται αργότερα\n- Τα αντίγραφα ασφαλείας είναι ταχύτερα και μικρότερα, με νέο τύπο αρχείου .opensudokuce, που το αρχικό Open Sudoku δεν ανοίγει</string>
@@ -509,7 +511,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Χιλιάδες αξιολογημένα παζλ (από εύκολα έως εξαιρετικά δύσκολα)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - Ημερήσιες συλλογές &amp; συλλογές εξάσκησης</string>
     <string name="classic_archives_and_advanced_solving_techniques">Κλασικά αρχεία και προχωρημένες τεχνικές επίλυσης</string>
-    <string name="i_puzzle_details">ℹ️  Λεπτομέρειες παζλ</string>
+    <string name="i_puzzle_details">Λεπτομέρειες παζλ</string>
     <string name="export_to_file">Εξαγωγή σε αρχείο</string>
     <string name="hint_next_step">Υπόδειξη / Επόμενο βήμα</string>
     <string name="fill_valid_pencil_marks">Συμπλήρωση έγκυρων σημαδιών μολυβιού</string>
@@ -698,9 +700,9 @@
     <string name="puzzle_playing_solver">Σε εξέλιξη (επιλυτής)</string>
     <string name="mistakes_and_hints_count">Λάθη: %1$d • Υποδείξεις: %2$d</string>
     <string name="delete_puzzle_number_title">Διαγραφή παζλ #%1$d</string>
-    <string name="puzzle_solved_status_solver">Λυμένο (επιλυτής) ⚡</string>
-    <string name="puzzle_in_progress_solver">Σε εξέλιξη (επιλυτής) ⚡</string>
-    <string name="puzzle_paused_status">Σε παύση ⏸</string>
+    <string name="puzzle_solved_status_solver">Λυμένο (επιλυτής)</string>
+    <string name="puzzle_in_progress_solver">Σε εξέλιξη (επιλυτής)</string>
+    <string name="puzzle_paused_status">Σε παύση</string>
     <string name="puzzle_in_progress_status">Σε εξέλιξη</string>
     <string name="strategies_required_steps">Απαιτούμενες στρατηγικές (%1$d βήματα):</string>
     <string name="no_valid_solution_resolved">Δεν βρέθηκε έγκυρη λύση.</string>
@@ -814,4 +816,19 @@
     <string name="open_folder">Άνοιγμα φακέλου</string>
     <string name="open_address_on_another_device">Ανοίξτε αυτή τη διεύθυνση σε άλλη συσκευή, όπως κινητό ή υπολογιστή:</string>
     <string name="no_file_picker">Δεν βρέθηκε εφαρμογή επιλογής αρχείων σε αυτή τη συσκευή.</string>
+    <string name="add_puzzle">Νέο παζλ</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="navigate_back">Πίσω</string>
+    <string name="pause">Παύση</string>
+    <string name="sort">Ταξινόμηση</string>
+    <string name="mistake_delay_summary">Καθυστέρηση πριν τα λάθη εμφανιστούν και μετρηθούν. Μια τιμή που διορθώνεται μέσα σε αυτόν τον χρόνο δεν μετράει ως λάθος. Και οι σημειώσεις μολυβιού αφαιρούνται μόνο μετά την καθυστέρηση.</string>
+    <string name="mistake_delay_seconds">%1$d δ</string>
+    <string name="touched_highlight_summary">Επισημαίνει τα κελιά γύρω από αυτό που αγγίζετε στον πίνακα</string>
+    <string name="touched_highlight_row_column">Σειρά και στήλη</string>
+    <string name="touched_highlight_row_column_box">Σειρά, στήλη και κουτί</string>
+    <string name="keep_touched_highlight">Διατήρηση της επισήμανσης αφού σηκώσετε το δάχτυλο</string>
+    <string name="reject_clashing_digits">Απόρριψη ψηφίων που συγκρούονται</string>
+    <string name="reject_clashing_digits_summary">Για τη λειτουργία Πρώτα ψηφίο (εισαγωγή με πάτημα): ένα ψηφίο που υπάρχει ήδη στη σειρά, στη στήλη ή στο κουτί, ή που θα αντικαθιστούσε άλλο ψηφίο, δεν εισάγεται. Σας ειδοποιούν ένας ήχος λάθους και μια δόνηση.</string>
+    <string name="restart_and_keep_time">Επανεκκίνηση με διατήρηση του χρόνου</string>
+    <string name="restart_and_clear_time">Επανεκκίνηση με μηδενισμό του χρόνου</string>
 </resources>

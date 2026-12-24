@@ -16,29 +16,26 @@ package io.github.opensudokuce.game.command
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.StringTokenizer
 
-class SetCellColorCommand(cell: Cell, private var newColor: Int) : AbstractSingleCellCommand(cell) {
+/** Gives [target] the background color [color]; 0 removes it. The text form does not contain the previous color. */
+class SetCellColorCommand(target: Cell, private var color: Int) : AbstractSingleCellCommand(target) {
+    private var previousColor = 0
 
-    private var oldColor: Int = 0
-
-    constructor() : this(Cell(), 0)
+    internal constructor() : this(target = Cell(), color = 0)
 
     override fun execute() {
-        oldColor = cell.color
-        cell.color = newColor
+        previousColor = cell.color
+        cell.color = color
     }
 
-    override fun undo(): Cell {
-        cell.color = oldColor
-        return cell
-    }
+    override fun undo(): Cell = cell.also { it.color = previousColor }
 
     override fun serialize(data: StringBuilder) {
         super.serialize(data)
-        data.append(newColor).append("|")
+        data.append("$color|")
     }
 
     override fun deserialize(data: StringTokenizer, dataVersion: Int) {
         super.deserialize(data, dataVersion)
-        newColor = data.nextToken().toInt()
+        color = data.nextToken().toInt()
     }
 }

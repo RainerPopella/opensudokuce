@@ -12,7 +12,6 @@
 package io.github.opensudokuce.ui.dialog
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import io.github.opensudokuce.ui.common.AlertDialog
 import io.github.opensudokuce.ui.common.DialogButton
 import io.github.opensudokuce.ui.common.DialogButtons
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -29,12 +29,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
@@ -60,10 +60,7 @@ fun EditUserNoteDialog(
         onDismissRequest = onDismiss,
         title = {
             Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "📝 ", fontSize = 20.sp)
-                    Text(text = stringResource(Res.string.edit_user_note), fontWeight = FontWeight.Bold)
-                }
+                IconLabel(SudokuIcons.Note, stringResource(Res.string.edit_user_note), fontWeight = FontWeight.Bold)
                 if (!puzzleTitle.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(

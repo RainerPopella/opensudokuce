@@ -18,6 +18,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -79,11 +80,11 @@ class ResumePuzzleTest {
         addLastPlayedPuzzle(repository.insertFolder("My folder").id)
         resume()
 
-        onNodeWithText("←").performClick()
+        onNodeWithContentDescription("Back").performClick()
         waitForText("My folder")
         waitForText("Almost done")
 
-        onNodeWithText("←").performClick()
+        onNodeWithContentDescription("Back").performClick()
         waitForText("Continue Game")
     }
 
@@ -101,7 +102,7 @@ class ResumePuzzleTest {
         waitForText("Solved (1)")
         repository.getPuzzle(puzzleId)!!.state shouldBe SudokuGame.GAME_STATE_COMPLETED
 
-        onNodeWithText("←").performClick()
+        onNodeWithContentDescription("Back").performClick()
         waitForText("Browse Puzzles")
         onNode(hasText("Continue Game", substring = true)).assertDoesNotExist()
     }
@@ -111,7 +112,7 @@ class ResumePuzzleTest {
         addLastPlayedPuzzle(folderId = 999L)
         resume()
 
-        onNodeWithText("←").performClick()
+        onNodeWithContentDescription("Back").performClick()
         waitForText("Continue Game")
     }
 }

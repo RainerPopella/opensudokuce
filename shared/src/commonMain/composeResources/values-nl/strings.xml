@@ -255,7 +255,7 @@
     <string name="import_strategy_clean_name">Schoon</string>
     <string name="import_strategy_sync">Synchroniseren: gebruiken om puzzels, voortgangsstatus en geschiedenis te spiegelen</string>
     <string name="import_strategy_sync_name">Synchroniseren</string>
-    <string name="xmas_challenge">🎄🎅Kerst Challenge🎅🎄</string>
+    <string name="xmas_challenge">Kerst Challenge</string>
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Startpagina</string>
     <string name="short_app_description">Open Sudoku is een Open Source Sudoku spel.</string>
@@ -322,6 +322,7 @@
     <string name="long_tap_tutorial_intro">Houd een cijfer op het toetsenbord ingedrukt om overeenkomende nummers op het bord te accentueren. Gewoon tikken werkt in deze invoermodus zoals altijd.</string>
     <string name="long_tap_tutorial_settings_hint">Je kunt dit uitschakelen in Instellingen → Gelijke nummers accentueren.</string>
     <string name="got_it">Begrepen</string>
+    <string name="skip_tutorial">Uitleg overslaan</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="new_badge">NIEUW</string>
     <string name="view_full_changelog_online">Volledig wijzigingslogboek online bekijken</string>
@@ -380,6 +381,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Gedwongen zet ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Gedwongen zetten ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Onmogelijk vakje ➠ %1$s heeft geen geldige kandidaten</string>
+    <string name="changes_in_v1_4_0">- Optionele vertraging voordat fouten worden getoond en geteld\n- Optie om botsende cijfers te weigeren\n- Een puzzel opnieuw starten met behoud van de speeltijd\n- Duidelijkere kandidaatmodi, nieuwe pictogrammen en een knop om de uitleg over te slaan</string>
     <string name="changes_in_v1_3_0">- Het spel werkt op Android TV met de afstandsbediening\n- De indeling past zich aan tablets en andere grote schermen aan, en op vierkante schermen is het bord groter\n- Kandidaten overlappen elkaar niet meer\n- Teruggaan vanuit een hervatte puzzel opent de map ervan</string>
     <string name="changes_in_v1_2_0">- Ongedaan gemaakte zetten kunnen opnieuw worden gedaan, tijdens het spelen, in de editor en met het toetsenbord\n- De puzzeldetails tonen de auteur, bron en licentie van geïmporteerde puzzels\n- De puzzel kan tijdens het spelen als JSON worden gedeeld, met de volledige oplossing\n- "Terug naar checkpoint" maakt niet langer het hele spel ongedaan</string>
     <string name="changes_in_v1_1_0">- Puzzels kunnen een titel hebben\n- Puzzels kunnen als JSON worden gedeeld en gekopieerd, en puzzels van f-puzzles.com kunnen worden geïmporteerd\n- Puzzels met extra regels (killer, thermometers, pijlen en meer) en andere formaten kunnen worden geïmporteerd en bewaard; spelen kan later\n- Back-ups zijn sneller en kleiner en hebben een nieuw bestandstype, .opensudokuce, dat de oorspronkelijke Open Sudoku niet kan openen</string>
@@ -518,7 +520,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Duizenden beoordeelde puzzels (van makkelijk tot duivels moeilijk)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - dagelijkse en oefenverzamelingen</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klassieke archieven en geavanceerde oplostechnieken</string>
-    <string name="i_puzzle_details">ℹ️  Puzzeldetails</string>
+    <string name="i_puzzle_details">Puzzeldetails</string>
     <string name="export_to_file">Exporteren naar bestand</string>
     <string name="hint_next_step">Hint / Volgende stap</string>
     <string name="fill_valid_pencil_marks">Geldige kandidaten invullen</string>
@@ -708,9 +710,9 @@
     <string name="puzzle_playing_solver">Aan het spelen (oplosser)</string>
     <string name="mistakes_and_hints_count">Fouten: %1$d • Hints: %2$d</string>
     <string name="delete_puzzle_number_title">Puzzel #%1$d verwijderen</string>
-    <string name="puzzle_solved_status_solver">Opgelost (oplosser) ⚡</string>
-    <string name="puzzle_in_progress_solver">Bezig (oplosser) ⚡</string>
-    <string name="puzzle_paused_status">Gepauzeerd ⏸</string>
+    <string name="puzzle_solved_status_solver">Opgelost (oplosser)</string>
+    <string name="puzzle_in_progress_solver">Bezig (oplosser)</string>
+    <string name="puzzle_paused_status">Gepauzeerd</string>
     <string name="puzzle_in_progress_status">Bezig</string>
     <string name="strategies_required_steps">Benodigde strategieën (%1$d stappen):</string>
     <string name="no_valid_solution_resolved">Er kon geen geldige oplossing worden gevonden.</string>
@@ -825,4 +827,19 @@
     <string name="open_folder">Map openen</string>
     <string name="open_address_on_another_device">Open dit adres op een ander apparaat, zoals een telefoon of computer:</string>
     <string name="no_file_picker">Op dit apparaat is geen app gevonden om bestanden te kiezen.</string>
+    <string name="add_puzzle">Nieuwe puzzel</string>
+    <string name="more_options">Meer opties</string>
+    <string name="navigate_back">Terug</string>
+    <string name="pause">Pauzeren</string>
+    <string name="sort">Sorteren</string>
+    <string name="mistake_delay_summary">Vertraging voordat fouten worden getoond en geteld. Een waarde die in die tijd wordt verbeterd, telt niet als fout. Ook kandidaten worden pas na de vertraging verwijderd.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Accentueert de cellen rond de cel die je op het bord aanraakt</string>
+    <string name="touched_highlight_row_column">Rij en kolom</string>
+    <string name="touched_highlight_row_column_box">Rij, kolom en vierkant</string>
+    <string name="keep_touched_highlight">Accentuering behouden na het optillen van de vinger</string>
+    <string name="reject_clashing_digits">Botsende cijfers weigeren</string>
+    <string name="reject_clashing_digits_summary">Voor Cijfer eerst (Invoegen op cel tikken): een cijfer dat al in de rij, de kolom of het vierkant staat, of dat een ander cijfer zou vervangen, wordt niet ingevoerd. Een foutgeluid en een trilling laten dat weten.</string>
+    <string name="restart_and_keep_time">Opnieuw starten en tijd behouden</string>
+    <string name="restart_and_clear_time">Opnieuw starten en tijd wissen</string>
 </resources>

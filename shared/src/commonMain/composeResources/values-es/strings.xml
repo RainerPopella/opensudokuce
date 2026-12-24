@@ -115,7 +115,7 @@
     <string name="copy_to_clp">Copiar al portapapeles</string>
     <string name="puzzle_value_initial">Valores iniciales</string>
     <string name="sound">Sonido</string>
-    <string name="hint_no_step_found">No se ha encontrado ningún paso siguiente utilizando las estrategias aplicadas 😞</string>
+    <string name="hint_no_step_found">No se ha encontrado ningún paso siguiente utilizando las estrategias aplicadas</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="import_strategy_no_duplicates">Sin duplicados: si el puzle ya existe en alguna carpeta no se importará</string>
     <string name="import_strategy_clean">Limpio: importar el puzle sin progreso ni historial</string>
@@ -151,7 +151,7 @@
     <string name="hint_strategy_fish_basic_4n">Medusa</string>
     <string name="hint_strategy_fish_basic_5n">Squirmbag o estrella de mar</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ Conjunto cubierta ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅 Desafío navideño 🎅🎄</string>
+    <string name="xmas_challenge">Desafío navideño</string>
     <string name="hint_strategy_turbot_skyscraper">Pez Turbot - Rascacielos</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Base ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_skyscraper_walls">⊞ Paredes ➠ %1$s</string>
@@ -366,6 +366,7 @@
     <string name="long_tap_tutorial_intro">Mantén pulsado un dígito del teclado para resaltar los valores iguales en el tablero. Un toque normal sigue funcionando como siempre en este modo de entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Puedes desactivarlo en Ajustes → Resaltado de valores iguales.</string>
     <string name="got_it">Entendido</string>
+    <string name="skip_tutorial">Omitir tutorial</string>
     <string name="new_badge">NUEVO</string>
     <string name="view_full_changelog_online">Ver el registro de cambios completo en línea</string>
     <string name="ok">Aceptar</string>
@@ -384,6 +385,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Movimiento forzado ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Movimientos forzados ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Celda imposible ➠ %1$s no tiene candidatos válidos</string>
+    <string name="changes_in_v1_4_0">- Tiempo de espera opcional antes de mostrar y contar los errores\n- Opción para rechazar dígitos en conflicto\n- Reiniciar un sudoku conservando el tiempo jugado\n- Modos de notas más claros, iconos nuevos y un botón para omitir el tutorial</string>
     <string name="changes_in_v1_3_0">- El juego funciona en Android TV con el mando a distancia\n- El diseño se adapta a tabletas y otras pantallas grandes, y el tablero es mayor en pantallas cuadradas\n- Las anotaciones ya no se superponen\n- Al volver de un puzle reanudado se abre su carpeta</string>
     <string name="changes_in_v1_2_0">- Los movimientos deshechos se pueden rehacer, en la pantalla de juego, en el editor y con el teclado\n- Los detalles del puzle muestran el autor, la fuente y la licencia de los puzles importados\n- El puzle se puede compartir como JSON durante el juego, con la solución completa\n- «Deshacer al punto de control» ya no deshace toda la partida</string>
     <string name="changes_in_v1_1_0">- Los puzles pueden tener título\n- Los puzles se pueden compartir y copiar como JSON, y se pueden importar puzles de f-puzzles.com\n- Se pueden importar y guardar puzles con reglas adicionales (killer, termómetros, flechas y más) y de otros tamaños; más adelante se podrán jugar\n- Las copias de seguridad son más rápidas y pequeñas, y tienen un nuevo tipo de archivo, .opensudokuce, que el Open Sudoku original no puede abrir</string>
@@ -525,7 +527,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Miles de puzles puntuados (de Fácil a Diabólico)</string>
     <string name="sudocue_daily_practice_collections">Colecciones diarias y de práctica de SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archivos clásicos y técnicas de resolución avanzadas</string>
-    <string name="i_puzzle_details">ℹ️  Detalles del puzle</string>
+    <string name="i_puzzle_details">Detalles del puzle</string>
     <string name="export_to_file">Exportar a archivo</string>
     <string name="hint_next_step">Pista / Siguiente paso</string>
     <string name="fill_valid_pencil_marks">Rellenar anotaciones válidas</string>
@@ -714,9 +716,9 @@
     <string name="puzzle_playing_solver">Jugando (solucionador)</string>
     <string name="mistakes_and_hints_count">Errores: %1$d • Pistas: %2$d</string>
     <string name="delete_puzzle_number_title">Borrar puzle n.º %1$d</string>
-    <string name="puzzle_solved_status_solver">Resuelto (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">En curso (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">En pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Resuelto (solucionador)</string>
+    <string name="puzzle_in_progress_solver">En curso (solucionador)</string>
+    <string name="puzzle_paused_status">En pausa</string>
     <string name="puzzle_in_progress_status">En curso</string>
     <string name="strategies_required_steps">Estrategias necesarias (%1$d pasos):</string>
     <string name="no_valid_solution_resolved">No se ha podido determinar ninguna solución válida.</string>
@@ -835,4 +837,19 @@
     <string name="open_folder">Abrir carpeta</string>
     <string name="open_address_on_another_device">Abre esta dirección en otro dispositivo, como un teléfono o un ordenador:</string>
     <string name="no_file_picker">No se ha encontrado ninguna aplicación para elegir archivos en este dispositivo.</string>
+    <string name="add_puzzle">Sudoku nuevo</string>
+    <string name="more_options">Más opciones</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Ordenar</string>
+    <string name="mistake_delay_summary">Tiempo de espera antes de mostrar y contar los errores. Un valor corregido en ese tiempo no cuenta como error. Las notas también se borran solo después de la espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Resalta las celdas alrededor de la que tocas en el tablero</string>
+    <string name="touched_highlight_row_column">Fila y columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna y bloque</string>
+    <string name="keep_touched_highlight">Mantener el resaltado al levantar el dedo</string>
+    <string name="reject_clashing_digits">Rechazar dígitos en conflicto</string>
+    <string name="reject_clashing_digits_summary">Para Dígito primero (insertar al tocar): un dígito que ya está en la fila, la columna o el bloque, o que sustituiría a otro, no se introduce. Un sonido de error y una vibración te avisan.</string>
+    <string name="restart_and_keep_time">Reiniciar y conservar el tiempo</string>
+    <string name="restart_and_clear_time">Reiniciar y borrar el tiempo</string>
 </resources>

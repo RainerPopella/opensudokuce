@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -57,6 +58,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -432,7 +435,7 @@ actual fun rememberShareService(): PlatformShareService {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     ExportOptionRow(
-                        icon = "💾",
+                        icon = SudokuIcons.Disk,
                         title = "Save to Downloads",
                         subtitle = "Save directly into device Downloads folder",
                         onClick = {
@@ -451,7 +454,7 @@ actual fun rememberShareService(): PlatformShareService {
                     )
 
                     ExportOptionRow(
-                        icon = "📁",
+                        icon = SudokuIcons.Folder,
                         title = "Save As...",
                         subtitle = "Choose folder via system document picker",
                         onClick = {
@@ -467,7 +470,7 @@ actual fun rememberShareService(): PlatformShareService {
                     )
 
                     ExportOptionRow(
-                        icon = "📤",
+                        icon = SudokuIcons.Export,
                         title = "Share with Apps",
                         subtitle = "Send via Mail, Drive, or Messaging",
                         onClick = {
@@ -483,7 +486,7 @@ actual fun rememberShareService(): PlatformShareService {
 
                     if (target.clipboardText != null) {
                         ExportOptionRow(
-                            icon = "📋",
+                            icon = SudokuIcons.Copy,
                             title = "Copy to Clipboard",
                             subtitle = "Copy the content to clipboard",
                             onClick = {
@@ -518,7 +521,7 @@ actual fun rememberShareService(): PlatformShareService {
 
 @Composable
 private fun ExportOptionRow(
-    icon: String,
+    icon: ImageVector,
     title: String,
     subtitle: String,
     onClick: () -> Unit
@@ -533,10 +536,7 @@ private fun ExportOptionRow(
             .padding(vertical = 8.dp, horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = icon,
-            fontSize = 20.sp
-        )
+        EmojiSizedIcon(icon, null, colors.uiText, 20.sp)
         Spacer(modifier = Modifier.width(12.dp))
         Column {
             Text(

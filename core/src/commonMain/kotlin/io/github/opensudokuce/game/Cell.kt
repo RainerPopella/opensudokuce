@@ -102,16 +102,14 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
             onChange()
         }
 
-    /**
-     * Custom background color index (0-9, 0 means no color).
-     */
-    var color: Int = 0
-        set(value) {
-            if (field == value) return
-            @Suppress("HardCodedStringLiteral")
-            require(value in 0..9) { "Color index must be between 0-9." }
-            field = value
-            onChange()
+    /** The background color given by the player, as a number from [COLORS]; 0 stands for none. */
+    var color = 0
+        set(newColor) {
+            require(newColor in COLORS) { "There is no cell color $newColor." }
+            if (newColor != field) {
+                field = newColor
+                onChange()
+            }
         }
 
     /**
@@ -222,9 +220,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
                         secondaryMarks.serialize(data)
                     }
                 }
-                if (dataVersion >= SudokuBoard.DATA_VERSION_5) {
-                    data.append(color).append("|")
-                }
+                if (SudokuBoard.hasColors(dataVersion)) data.append("$color|")
                 data.append(if (isEditable) "1" else "0").append("|")
             }
         }
@@ -240,6 +236,8 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
     }
 
     companion object {
+        private val COLORS = 0..9
+
         /**
          * Creates instance from given `StringTokenizer`.
          */
@@ -250,9 +248,7 @@ class Cell private constructor(value: Int, primaryMark: CellMarks, secondaryMark
             if (version >= SudokuBoard.DATA_VERSION_4) {
                 cell.secondaryMarks = CellMarks.deserialize(data.nextToken(), version)
             }
-            if (version >= SudokuBoard.DATA_VERSION_5) {
-                cell.color = data.nextToken().toInt()
-            }
+            if (SudokuBoard.hasColors(version)) cell.color = data.nextToken().toInt()
             cell.isEditable = data.nextToken() == "1"
             return cell
         }

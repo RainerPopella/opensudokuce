@@ -185,6 +185,7 @@
     <string name="long_tap_tutorial_message">新功能：在數字鍵盤上長按數字，即可突顯盤面上相同的值。在此輸入模式中，一般點按仍照常運作。</string>
     <string name="long_tap_tutorial_settings_hint">你可以在「設定 → 相同值突顯」中關閉此功能。</string>
     <string name="got_it">知道了</string>
+    <string name="skip_tutorial">略過教學</string>
     <string name="whats_new">新功能</string>
     <string name="new_badge">新</string>
     <string name="view_full_changelog_online">線上查看完整變更記錄</string>
@@ -200,7 +201,7 @@
     <string name="rating_puzzle_rating_value">評級 ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">使用的策略 ➠</string>
     <string name="hint_strategies_menue_item">提示 - 策略</string>
-    <string name="hint_no_step_found">使用已實作的策略找不到下一步 😞</string>
+    <string name="hint_no_step_found">使用已實作的策略找不到下一步</string>
     <string name="hint_apply_nextstep">套用</string>
     <string name="hint_strategy_no_step_found">找不到下一步</string>
     <string name="hint_strategy_wrong_value">錯誤的值</string>
@@ -362,10 +363,11 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ 強制步驟 ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ 強制步驟 ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ 矛盾格子 ➠ %1$s 沒有任何有效候選數</string>
-    <string name="xmas_challenge">🎄🎅聖誕挑戰🎅🎄</string>
+    <string name="xmas_challenge">聖誕挑戰</string>
     <string name="challenge">挑戰</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
+    <string name="changes_in_v1_4_0">- 可選擇在顯示並計入錯誤之前延遲一段時間\n- 可拒絕衝突的數字\n- 重新開始謎題時可保留已用時間\n- 鉛筆標記模式更清楚，圖示全新，並可一鍵略過教學</string>
     <string name="changes_in_v1_3_0">- 遊戲可在 Android TV 上使用遙控器遊玩\n- 版面會配合平板電腦和其他大螢幕，方形螢幕上的棋盤更大\n- 鉛筆標記不再重疊\n- 從繼續的謎題返回時會開啟其所在資料夾</string>
     <string name="changes_in_v1_2_0">- 可以重做已復原的操作：在遊戲畫面、編輯器中以及使用鍵盤\n- 謎題詳細資訊會顯示匯入謎題的作者、來源和授權條款\n- 遊戲時可以將謎題以 JSON 分享，並包含完整答案\n- 「復原到檢查點」不再復原整局遊戲</string>
     <string name="changes_in_v1_1_0">- 謎題可以有標題\n- 謎題可以以 JSON 分享和複製，也可以匯入 f-puzzles.com 的謎題\n- 可以匯入並保留帶有附加規則（殺手、溫度計、箭頭等）和其他尺寸的謎題；日後將可以遊玩\n- 備份更快、更小，並使用新的檔案類型 .opensudokuce，原版 Open Sudoku 無法開啟</string>
@@ -505,7 +507,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">數千個已評級的謎題（從簡單到極難）</string>
     <string name="sudocue_daily_practice_collections">SudoCue 每日與練習謎題集</string>
     <string name="classic_archives_and_advanced_solving_techniques">經典題庫與進階解題技巧</string>
-    <string name="i_puzzle_details">ℹ️  謎題詳細資訊</string>
+    <string name="i_puzzle_details">謎題詳細資訊</string>
     <string name="export_to_file">匯出到檔案</string>
     <string name="hint_next_step">提示 / 下一步</string>
     <string name="fill_valid_pencil_marks">填寫有效的鉛筆標記</string>
@@ -697,9 +699,9 @@
     <string name="puzzle_playing_solver">遊玩中（求解器）</string>
     <string name="mistakes_and_hints_count">錯誤：%1$d • 提示：%2$d</string>
     <string name="delete_puzzle_number_title">刪除謎題 #%1$d</string>
-    <string name="puzzle_solved_status_solver">已解決（求解器）⚡</string>
-    <string name="puzzle_in_progress_solver">進行中（求解器）⚡</string>
-    <string name="puzzle_paused_status">已暫停 ⏸</string>
+    <string name="puzzle_solved_status_solver">已解決（求解器）</string>
+    <string name="puzzle_in_progress_solver">進行中（求解器）</string>
+    <string name="puzzle_paused_status">已暫停</string>
     <string name="puzzle_in_progress_status">進行中</string>
     <string name="strategies_required_steps">所需策略（%1$d 步）：</string>
     <string name="no_valid_solution_resolved">無法求出有效解。</string>
@@ -816,4 +818,19 @@
     <string name="open_folder">開啟資料夾</string>
     <string name="open_address_on_another_device">請在其他裝置（例如手機或電腦）上開啟此網址：</string>
     <string name="no_file_picker">此裝置上找不到用於選擇檔案的應用程式。</string>
+    <string name="add_puzzle">新增謎題</string>
+    <string name="more_options">更多選項</string>
+    <string name="navigate_back">返回</string>
+    <string name="pause">暫停</string>
+    <string name="sort">排序</string>
+    <string name="mistake_delay_summary">顯示並計入錯誤之前的延遲。在此時間內更正的數值不計為錯誤。鉛筆標記也會在延遲之後才移除。</string>
+    <string name="mistake_delay_seconds">%1$d 秒</string>
+    <string name="touched_highlight_summary">突顯您在棋盤上觸碰的格子周圍的格子</string>
+    <string name="touched_highlight_row_column">列與行</string>
+    <string name="touched_highlight_row_column_box">列、行與九宮格</string>
+    <string name="keep_touched_highlight">手指抬起後保留突顯</string>
+    <string name="reject_clashing_digits">拒絕衝突的數字</string>
+    <string name="reject_clashing_digits_summary">用於「先選數字（點按格子輸入）」：若數字已存在於該列、行或九宮格中，或會取代另一個數字，則不會輸入，並以錯誤音效和震動提示。</string>
+    <string name="restart_and_keep_time">重新開始並保留時間</string>
+    <string name="restart_and_clear_time">重新開始並清除時間</string>
 </resources>

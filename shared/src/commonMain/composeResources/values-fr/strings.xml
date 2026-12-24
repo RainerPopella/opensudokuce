@@ -257,7 +257,7 @@
     <string name="import_strategy_clean_name">Propre</string>
     <string name="import_strategy_sync">Synchroniser : permet de refléter les puzzles, l'état de progression et l'historique</string>
     <string name="import_strategy_sync_name">Synchroniser</string>
-    <string name="xmas_challenge">🎄🎅Challenge de Noël🎅🎄</string>
+    <string name="xmas_challenge">Challenge de Noël</string>
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Page d'accueil</string>
     <string name="short_app_description">Open Sudoku est un jeu de Sudoku Open Source.</string>
@@ -329,6 +329,7 @@
     <string name="long_tap_tutorial_intro">Maintenez un chiffre du clavier appuyé pour surligner les valeurs identiques sur la grille. Un appui simple fonctionne toujours comme d'habitude dans ce mode de saisie.</string>
     <string name="long_tap_tutorial_settings_hint">Vous pouvez désactiver cette fonction dans Paramètres → Surlignage des valeurs identiques.</string>
     <string name="got_it">Compris</string>
+    <string name="skip_tutorial">Passer le tutoriel</string>
     <string name="whats_new">Quoi de neuf ?</string>
     <string name="new_badge">NOUVEAU</string>
     <string name="view_full_changelog_online">Voir le journal complet des modifications en ligne</string>
@@ -384,6 +385,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Coup forcé ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Coups forcés ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cellule impossible ➠ %1$s n'a aucun candidat valide</string>
+    <string name="changes_in_v1_4_0">- Délai facultatif avant que les erreurs soient affichées et comptées\n- Option pour refuser les chiffres en conflit\n- Recommencer une grille en gardant le temps de jeu\n- Modes de notes plus visibles, nouvelles icônes et un bouton pour passer le tutoriel</string>
     <string name="changes_in_v1_3_0">- Le jeu fonctionne sur Android TV avec la télécommande\n- L'affichage s'adapte aux tablettes et aux autres grands écrans, et la grille est plus grande sur les écrans carrés\n- Les notes ne se chevauchent plus\n- Le retour depuis une grille reprise ouvre son dossier</string>
     <string name="changes_in_v1_2_0">- Les coups annulés peuvent être rétablis, en jeu, dans l'éditeur et au clavier\n- Les détails de la grille affichent l'auteur, la source et la licence des grilles importées\n- La grille peut être partagée en JSON pendant la partie, avec la solution complète\n- « Annuler jusqu'au point de contrôle » n'annule plus toute la partie</string>
     <string name="changes_in_v1_1_0">- Les grilles peuvent avoir un titre\n- Les grilles peuvent être partagées et copiées en JSON, et importées depuis f-puzzles.com\n- Les grilles avec des règles supplémentaires (killer, thermomètres, flèches, etc.) ou d'autres tailles peuvent être importées et conservées ; elles seront jouables plus tard\n- Les sauvegardes sont plus rapides et plus petites, avec un nouveau type de fichier, .opensudokuce, que l'Open Sudoku d'origine ne peut pas ouvrir</string>
@@ -525,7 +527,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Des milliers de grilles évaluées (de Facile à Diabolique)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archives classiques et techniques de résolution avancées</string>
-    <string name="i_puzzle_details">ℹ️  Détails de la grille</string>
+    <string name="i_puzzle_details">Détails de la grille</string>
     <string name="export_to_file">Exporter vers un fichier</string>
     <string name="hint_next_step">Indice / Étape suivante</string>
     <string name="fill_valid_pencil_marks">Remplir les notes valides</string>
@@ -714,9 +716,9 @@
     <string name="puzzle_playing_solver">En cours (solveur)</string>
     <string name="mistakes_and_hints_count">Erreurs : %1$d • Indices : %2$d</string>
     <string name="delete_puzzle_number_title">Supprimer la grille n° %1$d</string>
-    <string name="puzzle_solved_status_solver">Résolue (solveur) ⚡</string>
-    <string name="puzzle_in_progress_solver">En cours (solveur) ⚡</string>
-    <string name="puzzle_paused_status">En pause ⏸</string>
+    <string name="puzzle_solved_status_solver">Résolue (solveur)</string>
+    <string name="puzzle_in_progress_solver">En cours (solveur)</string>
+    <string name="puzzle_paused_status">En pause</string>
     <string name="puzzle_in_progress_status">En cours</string>
     <string name="strategies_required_steps">Stratégies nécessaires (%1$d étapes) :</string>
     <string name="no_valid_solution_resolved">Aucune solution valide n'a pu être trouvée.</string>
@@ -835,4 +837,19 @@
     <string name="open_folder">Ouvrir le dossier</string>
     <string name="open_address_on_another_device">Ouvrez cette adresse sur un autre appareil, comme un téléphone ou un ordinateur :</string>
     <string name="no_file_picker">Aucune application permettant de choisir des fichiers n'a été trouvée sur cet appareil.</string>
+    <string name="add_puzzle">Nouvelle grille</string>
+    <string name="more_options">Plus d'options</string>
+    <string name="navigate_back">Retour</string>
+    <string name="pause">Pause</string>
+    <string name="sort">Tri</string>
+    <string name="mistake_delay_summary">Délai avant que les erreurs soient affichées et comptées. Une valeur corrigée pendant ce délai ne compte pas comme une erreur. Les notes ne sont elles aussi supprimées qu'après le délai.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Surligne les cases autour de celle que vous touchez sur la grille</string>
+    <string name="touched_highlight_row_column">Ligne et colonne</string>
+    <string name="touched_highlight_row_column_box">Ligne, colonne et bloc</string>
+    <string name="keep_touched_highlight">Conserver le surlignage après avoir levé le doigt</string>
+    <string name="reject_clashing_digits">Refuser les chiffres en conflit</string>
+    <string name="reject_clashing_digits_summary">Pour Chiffre d'abord (saisie au toucher) : un chiffre déjà présent dans la ligne, la colonne ou le bloc, ou qui en remplacerait un autre, n'est pas saisi. Un son d'erreur et une vibration vous le signalent.</string>
+    <string name="restart_and_keep_time">Recommencer en gardant le temps</string>
+    <string name="restart_and_clear_time">Recommencer et effacer le temps</string>
 </resources>

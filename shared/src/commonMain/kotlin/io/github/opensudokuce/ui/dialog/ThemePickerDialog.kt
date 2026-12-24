@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.ui.theme.BuiltInDarkThemes
 import io.github.opensudokuce.ui.theme.BuiltInLightThemes
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.SudokuColorScheme
 import io.github.opensudokuce.ui.theme.ThemeDefinition
@@ -234,8 +236,9 @@ fun ThemePickerDialog(
                                         .padding(horizontal = 6.dp, vertical = 3.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = "✎ " + stringResource(Res.string.edit),
+                                    IconLabel(
+                                        icon = SudokuIcons.Pencil,
+                                        text = stringResource(Res.string.edit),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.activeModeBackground

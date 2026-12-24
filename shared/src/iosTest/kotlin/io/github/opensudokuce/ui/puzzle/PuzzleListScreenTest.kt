@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
@@ -76,7 +77,7 @@ class PuzzleListScreenTest {
             }
         }
         for (button in listOf("Cancel", "Restart and Keep Time", "Restart and Clear Time")) {
-            onAllNodesWithText("⋮")[0].performClick()
+            onAllNodesWithContentDescription("More options")[0].performClick()
             onNode(hasText("Restart Puzzle", substring = true)).performClick()
             onNodeWithText(button).performClick()
             waitForIdle()
@@ -229,7 +230,7 @@ class PuzzleListScreenTest {
                 )
             }
         }
-        onNodeWithText("⋮").performClick()
+        onNodeWithContentDescription("More options").performClick()
         onNode(hasText("Customize List", substring = true)).performClick()
         onNodeWithText("Board Thumbnail").performClick()
         waitForIdle()
@@ -260,7 +261,7 @@ class PuzzleListScreenTest {
         onNodeWithText("Thermo test").assertExists()
         onNodeWithText("Puzzle #7").assertExists()
 
-        onAllNodesWithText("⋮")[0].performClick()
+        onAllNodesWithContentDescription("More options")[0].performClick()
         onNode(hasText("Puzzle Details", substring = true)).performClick()
         onNodeWithContentDescription("Edit Title").performClick()
         onNodeWithText("Cancel").performClick()
@@ -317,7 +318,7 @@ class PuzzleListScreenTest {
         onNodeWithText("Small9").assertExists()
         onNode(hasText("SUID", substring = true)).assertDoesNotExist()
 
-        onAllNodesWithText("⋮")[0].performClick()
+        onAllNodesWithContentDescription("More options")[0].performClick()
         onNode(hasText("Difficulty Rating", substring = true)).assertDoesNotExist()
         onNode(hasText("Puzzle Details", substring = true)).performClick()
         waitForIdle()

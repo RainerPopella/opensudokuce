@@ -40,12 +40,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.OpenSudokuVersion
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.control.SudokuIcons
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.changes_in_v1_0_0
 import opensudoku.shared.generated.resources.changes_in_v1_0_1
 import opensudoku.shared.generated.resources.changes_in_v1_1_0
 import opensudoku.shared.generated.resources.changes_in_v1_2_0
 import opensudoku.shared.generated.resources.changes_in_v1_3_0
+import opensudoku.shared.generated.resources.changes_in_v1_4_0
 import opensudoku.shared.generated.resources.full_change_log
 import opensudoku.shared.generated.resources.new_badge
 import opensudoku.shared.generated.resources.ok
@@ -74,10 +78,7 @@ fun WhatsNewDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "📰",
-                    fontSize = 22.sp
-                )
+                EmojiSizedIcon(SudokuIcons.News, null, colors.uiText, 22.sp)
                 Text(
                     text = stringResource(Res.string.whats_new),
                     fontSize = 20.sp,
@@ -107,8 +108,16 @@ fun WhatsNewDialog(
                     .verticalScrollWithIndicator()
             ) {
                 ReleaseNotesSection(
-                    version = "1.3.0",
+                    version = "1.4.0",
                     isLatest = true,
+                    changes = stringResource(Res.string.changes_in_v1_4_0)
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                ReleaseNotesSection(
+                    version = "1.3.0",
+                    isLatest = false,
                     changes = stringResource(Res.string.changes_in_v1_3_0)
                 )
 
@@ -164,8 +173,9 @@ fun WhatsNewDialog(
                         }
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Text(
-                        text = "🌐  " + stringResource(Res.string.view_full_changelog_online),
+                    IconLabel(
+                        icon = SudokuIcons.Globe,
+                        text = stringResource(Res.string.view_full_changelog_online),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground

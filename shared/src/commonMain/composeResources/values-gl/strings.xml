@@ -25,7 +25,7 @@
     <string name="congrats_mistakes">\nNúmero de erros: %1$d</string>
     <string name="congrats_hints">\nAxuda recibida: %1$d puntos</string>
     <string name="well_done">Ben feito!</string>
-    <string name="resume_puzzle">Continue Game</string>
+    <string name="resume_puzzle">Continuar</string>
 
     <string name="clear_all_pencil_marks">Limpar todas as marcas do lapis</string>
     <string name="delete_puzzle_2">Eliminar partida</string>
@@ -73,6 +73,7 @@
     <string name="long_tap_tutorial_intro">Mantén premido un díxito do teclado numérico para destacar os valores coincidentes no taboleiro. Un toque normal segue funcionando como sempre neste modo de entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Podes desactivalo en Configuración → Destacar os mesmos valores.</string>
     <string name="got_it">Entendido</string>
+    <string name="skip_tutorial">Omitir o titorial</string>
     <string name="im_disable_modes_hint">Lembra que non tes que usar todos os modos de entrada. Podes desactivar calquera deles na configuración do xogo. Tamén podes usar o teclado e o trackball para controlar o xogo. Se queres introducir marcas do lapis co teclado, preme o número xunto con Alt (primarias) ou Maiús (secundarias, se están activadas).</string>
     <string name="help_text">&lt;b&gt;Controis do teclado&lt;/b&gt; Usa as teclas de frecha para ir a unha cela e despois preme un número para introducir o valor. Para editar as marcas do lapis da cela, preme o número xunto con Alt (marcas primarias) ou Maiús (marcas secundarias, se están activadas). Supr, Retroceso, Espazo ou 0 borra o valor; xunto con Alt ou Maiús borra as marcas do lapis. \n&lt;b&gt;Modos de entrada&lt;/b&gt; Podes cambiar entre varios modos de entrada co botón da esquina inferior dereita da pantalla. Podes desactivar nos axustes os modos de entrada que non uses. \n&lt;b&gt;Modo de entrada emerxente&lt;/b&gt; Ao tocar a cela aparece unha xanela emerxente. Úsaa para introducir o valor, as marcas do lapis ou a cor da cela. \n&lt;b&gt;Modo inserir ao tocar a cela&lt;/b&gt; Selecciona un número no teclado e despois toca as celas nas que o queiras introducir. \n&lt;b&gt;Modo seleccionar ao tocar a cela&lt;/b&gt; Selecciona unha cela e despois toca un número no teclado para introducilo. \n&lt;b&gt;Valores, marcas do lapis e cores&lt;/b&gt; Os botóns a carón dos números escollen o que introduces: valores, marcas do lapis ou cores de cela.</string>
     <string name="show_hints">Consellos do primeiro inicio</string>
@@ -149,7 +150,7 @@
     <string name="rating_puzzle_used_strategies">Estratexias usadas ➠</string>
     <string name="sound">Efectos de son</string>
     <string name="hint_strategies_menue_item">Axuda - Estratexias</string>
-    <string name="hint_no_step_found">Non se atopou ningún seguinte paso coas estratexias implementadas 😞</string>
+    <string name="hint_no_step_found">Non se atopou ningún seguinte paso coas estratexias implementadas</string>
     <string name="hint_apply_nextstep">Aplicar</string>
     <string name="hint_strategy_no_step_found">Non se atopou o seguinte paso</string>
     <string name="hint_strategy_wrong_value">Valor incorrecto</string>
@@ -335,10 +336,11 @@
     <string name="import_strategy_clean_name">Limpa</string>
     <string name="import_strategy_sync">Sincronizar: úsase para replicar as partidas, o progreso e o historial</string>
     <string name="import_strategy_sync_name">Sincronizar</string>
-    <string name="xmas_challenge">🎄🎅Desafío de Nadal🎅🎄</string>
+    <string name="xmas_challenge">Desafío de Nadal</string>
     <string name="challenge">Desafío</string>
     <string name="home_page_label">Páxina web</string>
     <string name="short_app_description">Open Sudoku é un xogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_4_0">- Tempo de espera opcional antes de mostrar e contar os erros\n- Opción para rexeitar díxitos en conflito\n- Reiniciar un sudoku conservando o tempo xogado\n- Modos de marcas do lapis máis claros, iconas novas e un botón para omitir o titorial</string>
     <string name="changes_in_v1_3_0">- O xogo funciona en Android TV co mando a distancia\n- O deseño adáptase a tabletas e outras pantallas grandes, e o taboleiro é maior en pantallas cadradas\n- As marcas do lapis xa non se superpoñen\n- Ao volver dunha partida retomada ábrese o seu cartafol</string>
     <string name="changes_in_v1_2_0">- Os movementos desfeitos pódense refacer, na pantalla de xogo, no editor e co teclado\n- Os detalles da partida amosan o autor, a fonte e a licenza das partidas importadas\n- A partida pódese compartir como JSON mentres se xoga, coa solución completa\n- «Desfacer ata o punto de control» xa non desfai toda a partida</string>
     <string name="changes_in_v1_1_0">- As partidas poden ter título\n- As partidas pódense compartir e copiar como JSON, e pódense importar de f-puzzles.com\n- Pódense importar e gardar partidas con regras adicionais (killer, termómetros, frechas e máis) e doutros tamaños; máis adiante poderán xogarse\n- As copias de seguranza son máis rápidas e pequenas, e teñen un novo tipo de ficheiro, .opensudokuce, que o Open Sudoku orixinal non pode abrir</string>
@@ -484,7 +486,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Miles de partidas cualificadas (de fáciles a diabolicamente difíciles)</string>
     <string name="sudocue_daily_practice_collections">Coleccións diarias e de práctica de SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arquivos clásicos e técnicas avanzadas de resolución</string>
-    <string name="i_puzzle_details">ℹ️  Detalles da partida</string>
+    <string name="i_puzzle_details">Detalles da partida</string>
     <string name="export_to_file">Exportar a un ficheiro</string>
     <string name="hint_next_step">Axuda / Seguinte paso</string>
     <string name="set_checkpoint_2">Fixar punto de control</string>
@@ -692,9 +694,9 @@
     <string name="puzzle_playing_solver">Xogando (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Axudas: %2$d</string>
     <string name="delete_puzzle_number_title">Eliminar a partida n.º %1$d</string>
-    <string name="puzzle_solved_status_solver">Solucionada (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">En curso (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">En pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Solucionada (solucionador)</string>
+    <string name="puzzle_in_progress_solver">En curso (solucionador)</string>
+    <string name="puzzle_paused_status">En pausa</string>
     <string name="puzzle_in_progress_status">En curso</string>
     <string name="strategies_required_steps">Estratexias necesarias (%1$d pasos):</string>
     <string name="no_valid_solution_resolved">Non se puido obter ningunha solución válida.</string>
@@ -814,4 +816,19 @@
     <string name="open_folder">Abrir o cartafol</string>
     <string name="open_address_on_another_device">Abre este enderezo noutro dispositivo, como un teléfono ou un ordenador:</string>
     <string name="no_file_picker">Non se atopou ningunha aplicación para escoller ficheiros neste dispositivo.</string>
+    <string name="add_puzzle">Sudoku novo</string>
+    <string name="more_options">Máis opcións</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Ordenar</string>
+    <string name="mistake_delay_summary">Tempo de espera antes de mostrar e contar os erros. Un valor corrixido nese tempo non conta como erro. As marcas do lapis tamén se eliminan só despois da espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Resalta as celas arredor da que tocas no taboleiro</string>
+    <string name="touched_highlight_row_column">Fila e columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna e caixa</string>
+    <string name="keep_touched_highlight">Manter o resaltado ao levantar o dedo</string>
+    <string name="reject_clashing_digits">Rexeitar díxitos en conflito</string>
+    <string name="reject_clashing_digits_summary">Para Díxito primeiro (inserir ao tocar): un díxito que xa está na fila, na columna ou na caixa, ou que substituiría outro, non se introduce. Un son de erro e unha vibración avísante.</string>
+    <string name="restart_and_keep_time">Reiniciar e conservar o tempo</string>
+    <string name="restart_and_clear_time">Reiniciar e borrar o tempo</string>
 </resources>

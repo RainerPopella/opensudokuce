@@ -46,6 +46,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import opensudoku.shared.generated.resources.Res
@@ -305,7 +307,7 @@ fun ImportPuzzlesDialog(
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("📋 " + stringResource(Res.string.paste), fontSize = 13.sp)
+                        IconLabel(icon = SudokuIcons.Paste, text = stringResource(Res.string.paste), fontSize = 13.sp)
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -435,8 +437,9 @@ fun ImportPuzzlesDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "📄 ${selectedFile?.fileName ?: stringResource(Res.string.selected_file)}",
+                                    IconLabel(
+                                        icon = SudokuIcons.File,
+                                        text = selectedFile?.fileName ?: stringResource(Res.string.selected_file),
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.keypadButtonContent
@@ -575,7 +578,7 @@ fun ImportPuzzlesDialog(
                             onClick = { pickFile() },
                             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
                         ) {
-                            Text("📁 " + stringResource(Res.string.select_file), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            IconLabel(icon = SudokuIcons.Folder, text = stringResource(Res.string.select_file), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

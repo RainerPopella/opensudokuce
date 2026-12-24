@@ -154,6 +154,7 @@
     <string name="long_tap_tutorial_intro">Stisknutím a podržením číslice na klávesnici zvýrazníte stejné hodnoty na desce. Běžné klepnutí v tomto režimu zadávání funguje jako dříve.</string>
     <string name="long_tap_tutorial_settings_hint">Tuto funkci můžete vypnout v Nastavení → Zvýraznění stejných hodnot.</string>
     <string name="got_it">Rozumím</string>
+    <string name="skip_tutorial">Přeskočit návod</string>
     <string name="whats_new">Co je nového</string>
     <string name="new_badge">NOVÉ</string>
     <string name="view_full_changelog_online">Zobrazit úplný seznam změn online</string>
@@ -178,7 +179,7 @@
     <string name="rating_puzzle_used_strategies">Použité strategie ➠</string>
     <string name="sound">Zvukové efekty</string>
     <string name="hint_strategies_menue_item">Tip - strategie</string>
-    <string name="hint_no_step_found">Pomocí implementovaných strategií nebyl nalezen žádný další krok 😞</string>
+    <string name="hint_no_step_found">Pomocí implementovaných strategií nebyl nalezen žádný další krok</string>
     <string name="hint_apply_nextstep">Použít</string>
     <string name="hint_strategy_no_step_found">Další krok nenalezen</string>
     <string name="hint_strategy_wrong_value">Chybná hodnota</string>
@@ -366,10 +367,11 @@
     <string name="import_strategy_clean_name">Čistý</string>
     <string name="import_strategy_sync">Synchronizace: zrcadlí sudoku, stav rozehrání a historii</string>
     <string name="import_strategy_sync_name">Synchronizace</string>
-    <string name="xmas_challenge">🎄🎅Vánoční výzva🎅🎄</string>
+    <string name="xmas_challenge">Vánoční výzva</string>
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
+    <string name="changes_in_v1_4_0">- Volitelná prodleva, než se chyby zobrazí a započítají\n- Možnost odmítat kolidující číslice\n- Restartování sudoku se zachováním odehraného času\n- Zřetelnější režimy poznámek, nové ikony a tlačítko pro přeskočení návodu</string>
     <string name="changes_in_v1_3_0">- Hra funguje na Android TV s dálkovým ovladačem\n- Rozvržení se přizpůsobí tabletům a jiným velkým obrazovkám a na čtvercových obrazovkách je deska větší\n- Poznámky se už nepřekrývají\n- Návrat z obnoveného sudoku otevře jeho složku</string>
     <string name="changes_in_v1_2_0">- Vrácené tahy lze provést znovu, při hře, v editoru i z klávesnice\n- Podrobnosti sudoku zobrazují autora, zdroj a licenci importovaných sudoku\n- Sudoku lze sdílet jako JSON i při hře, včetně úplného řešení\n- „Obnovit do záchytného bodu“ už nevrátí celou hru</string>
     <string name="changes_in_v1_1_0">- Sudoku mohou mít název\n- Sudoku lze sdílet a kopírovat jako JSON a importovat z f-puzzles.com\n- Lze importovat a uchovat sudoku s dalšími pravidly (killer, teploměry, šipky a další) a jinými rozměry; hrát je půjde později\n- Zálohy jsou rychlejší a menší a mají nový typ souboru .opensudokuce, který původní Open Sudoku neotevře</string>
@@ -519,7 +521,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tisíce ohodnocených sudoku (od snadných po ďábelsky těžká)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasické archivy a pokročilé techniky řešení</string>
-    <string name="i_puzzle_details">ℹ️  Podrobnosti o sudoku</string>
+    <string name="i_puzzle_details">Podrobnosti o sudoku</string>
     <string name="export_to_file">Exportovat do souboru</string>
     <string name="hint_next_step">Tip / další krok</string>
     <string name="fill_valid_pencil_marks">Vyplnit platné značky</string>
@@ -716,9 +718,9 @@
     <string name="puzzle_playing_solver">Rozehráno (řešitel)</string>
     <string name="mistakes_and_hints_count">Chyby: %1$d • Tipy: %2$d</string>
     <string name="delete_puzzle_number_title">Smazat sudoku č. %1$d</string>
-    <string name="puzzle_solved_status_solver">Vyřešeno (řešitel) ⚡</string>
-    <string name="puzzle_in_progress_solver">Rozehráno (řešitel) ⚡</string>
-    <string name="puzzle_paused_status">Pozastaveno ⏸</string>
+    <string name="puzzle_solved_status_solver">Vyřešeno (řešitel)</string>
+    <string name="puzzle_in_progress_solver">Rozehráno (řešitel)</string>
+    <string name="puzzle_paused_status">Pozastaveno</string>
     <string name="puzzle_in_progress_status">Rozehráno</string>
     <string name="strategies_required_steps">Potřebné strategie (kroků: %1$d):</string>
     <string name="no_valid_solution_resolved">Nepodařilo se najít platné řešení.</string>
@@ -844,4 +846,19 @@
     <string name="open_folder">Otevřít složku</string>
     <string name="open_address_on_another_device">Otevřete tuto adresu na jiném zařízení, například na telefonu nebo počítači:</string>
     <string name="no_file_picker">V tomto zařízení nebyla nalezena žádná aplikace pro výběr souborů.</string>
+    <string name="add_puzzle">Nové sudoku</string>
+    <string name="more_options">Další možnosti</string>
+    <string name="navigate_back">Zpět</string>
+    <string name="pause">Pozastavit</string>
+    <string name="sort">Třídění</string>
+    <string name="mistake_delay_summary">Prodleva, než se chyby zobrazí a započítají. Hodnota opravená během této doby se nepočítá jako chyba. Také poznámky se odstraní až po uplynutí prodlevy.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Zvýrazní buňky kolem té, které se na desce dotknete</string>
+    <string name="touched_highlight_row_column">Řádek a sloupec</string>
+    <string name="touched_highlight_row_column_box">Řádek, sloupec a blok</string>
+    <string name="keep_touched_highlight">Ponechat zvýraznění po zvednutí prstu</string>
+    <string name="reject_clashing_digits">Odmítat kolidující číslice</string>
+    <string name="reject_clashing_digits_summary">Pro režim Nejdřív číslice (dotykem vložit do buňky): číslice, která už v řádku, sloupci nebo bloku je, nebo která by nahradila jinou číslici, se nevloží. Upozorní na to chybový zvuk a vibrace.</string>
+    <string name="restart_and_keep_time">Restartovat a ponechat čas</string>
+    <string name="restart_and_clear_time">Restartovat a vynulovat čas</string>
 </resources>

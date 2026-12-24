@@ -30,11 +30,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.graphics.vector.ImageVector
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -64,8 +68,11 @@ import opensudoku.shared.generated.resources.delete_folder
 import opensudoku.shared.generated.resources.delete_folder_confirm_detailed
 import opensudoku.shared.generated.resources.export_all_folders
 import opensudoku.shared.generated.resources.export_folder
+import opensudoku.shared.generated.resources.import_puzzles
 import opensudoku.shared.generated.resources.import_title
+import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.rename_folder
+import opensudoku.shared.generated.resources.sort
 import org.jetbrains.compose.resources.pluralStringResource
 import opensudoku.shared.generated.resources.reset_all_puzzles
 import opensudoku.shared.generated.resources.settings
@@ -81,6 +88,7 @@ import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import io.github.opensudokuce.ui.tv.rememberRemoteRow
@@ -172,7 +180,7 @@ fun FolderListScreen(
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "⇅", fontSize = 18.sp, color = colors.keypadButtonContent)
+                            EmojiSizedIcon(SudokuIcons.Sort, stringResource(Res.string.sort), colors.keypadButtonContent, 18.sp)
                         }
 
                         // The menu stays open, so the field and the direction can be set in one go.
@@ -203,7 +211,7 @@ fun FolderListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.activeModeBackground)
+                        EmojiSizedIcon(SudokuIcons.Add, stringResource(Res.string.add_folder), colors.activeModeBackground, 20.sp)
                     }
 
                     // Import Button
@@ -214,7 +222,7 @@ fun FolderListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "📥", fontSize = 16.sp)
+                        EmojiSizedIcon(SudokuIcons.Import, stringResource(Res.string.import_puzzles), colors.keypadButtonContent, 16.sp)
                     }
 
                     // 3-dots Options Menu (matching Android FolderListActivity)
@@ -226,12 +234,7 @@ fun FolderListScreen(
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "⋮",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent
-                            )
+                            EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 20.sp)
                         }
 
                         DropdownMenu(
@@ -241,7 +244,7 @@ fun FolderListScreen(
                         ) {
                             if (onAboutClicked != null) {
                                 DropdownMenuItem(
-                                    text = { Text("ℹ️  " + stringResource(Res.string.about)) },
+                                    text = { MenuItemLabel(SudokuIcons.Info, stringResource(Res.string.about)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onAboutClicked()
@@ -250,7 +253,7 @@ fun FolderListScreen(
                             }
                             if (onWhatsNewClicked != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📰  " + stringResource(Res.string.whats_new)) },
+                                    text = { MenuItemLabel(SudokuIcons.News, stringResource(Res.string.whats_new)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onWhatsNewClicked()
@@ -259,7 +262,7 @@ fun FolderListScreen(
                             }
                             if (onExportAllFolders != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📤  " + stringResource(Res.string.export_all_folders)) },
+                                    text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_all_folders)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onExportAllFolders()
@@ -267,7 +270,7 @@ fun FolderListScreen(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                text = { MenuItemLabel(SudokuIcons.Settings, stringResource(Res.string.settings)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onSettingsClicked()
@@ -357,8 +360,9 @@ fun FolderListScreen(
 
                 item {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "🌐  " + stringResource(Res.string.community_puzzle_sources),
+                    IconLabel(
+                        icon = SudokuIcons.Globe,
+                        text = stringResource(Res.string.community_puzzle_sources),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = colors.activeModeBackground,
@@ -371,7 +375,7 @@ fun FolderListScreen(
                     val homepage = stringResource(Res.string.homepage)
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         CommunitySourceCard(
-                            icon = "🌐",
+                            icon = SudokuIcons.Globe,
                             title = stringResource(Res.string.opensudoku_official_website),
                             subtitle = stringResource(Res.string.download_puzzles_or_generate_custom_boards),
                             onClick = {
@@ -382,7 +386,7 @@ fun FolderListScreen(
                         )
 
                         CommunitySourceCard(
-                            icon = "📦",
+                            icon = SudokuIcons.Archive,
                             title = stringResource(Res.string.sudoku_exchange_puzzle_bank_2),
                             subtitle = stringResource(Res.string.thousands_of_rated_puzzles_easy_to_evil),
                             onClick = {
@@ -393,7 +397,7 @@ fun FolderListScreen(
                         )
 
                         CommunitySourceCard(
-                            icon = "🧩",
+                            icon = SudokuIcons.PuzzlePiece,
                             title = stringResource(Res.string.sudocue_daily_practice_collections),
                             subtitle = stringResource(Res.string.classic_archives_and_advanced_solving_techniques),
                             onClick = {
@@ -607,8 +611,10 @@ private fun FolderCard(
                         )
 
                         if (playing > 0) {
-                            Text(
-                                text = "•  ⏱ " + pluralStringResource(Res.plurals.puzzles_in_progress_count, playing, playing),
+                            Text(text = "•", fontSize = 12.sp, color = colors.keypadButtonContent.copy(alpha = 0.7f))
+                            IconLabel(
+                                icon = SudokuIcons.Timer,
+                                text = pluralStringResource(Res.plurals.puzzles_in_progress_count, playing, playing),
                                 fontSize = 12.sp,
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
@@ -626,12 +632,7 @@ private fun FolderCard(
                             .clickable { showMenu = true },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "⋮",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                        )
+                        EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent.copy(alpha = 0.7f), 20.sp)
                     }
 
                     DropdownMenu(
@@ -695,7 +696,7 @@ private fun FolderCard(
 
 @Composable
 private fun CommunitySourceCard(
-    icon: String,
+    icon: ImageVector,
     title: String,
     subtitle: String,
     onClick: () -> Unit
@@ -718,7 +719,7 @@ private fun CommunitySourceCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                Text(text = icon, fontSize = 24.sp)
+                EmojiSizedIcon(icon, null, colors.uiText, 24.sp)
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
@@ -734,13 +735,7 @@ private fun CommunitySourceCard(
                     )
                 }
             }
-            Text(
-                text = "↗",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.activeModeBackground,
-                modifier = Modifier.padding(start = 8.dp)
-            )
+            EmojiSizedIcon(SudokuIcons.OpenLink, null, colors.activeModeBackground, 16.sp, Modifier.padding(start = 8.dp))
         }
     }
 }

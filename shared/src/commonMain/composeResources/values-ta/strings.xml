@@ -60,7 +60,7 @@
     <string name="folder_name">கோப்புறை பெயர்</string>
     <string name="puzzle_value_current">தற்போதைய மதிப்புகள்</string>
     <string name="sound">ஒலி</string>
-    <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை 😞</string>
+    <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை</string>
     <string name="hint_strategy_locked_triple">பூட்டப்பட்ட மூன்று</string>
     <string name="hint_strategy_hidden_pair">மறைக்கப்பட்ட இணை</string>
     <string name="hint_strategy_hidden_triple">மறைக்கப்பட்ட மூன்று</string>
@@ -85,7 +85,7 @@
     <string name="import_strategy_sync">ஒத்திசைக்க: புதிர்களை பிரதிபலிக்க பயன்படுத்து, முன்னேற்ற நிலை மற்றும் வரலாறு</string>
     <string name="import_strategy_clean_name">துடை</string>
     <string name="import_strategy_sync_name">ஒத்திசை</string>
-    <string name="xmas_challenge">🎄🎅ஃசுமசு அறைகூவல்🎅🎄</string>
+    <string name="xmas_challenge">ஃசுமசு அறைகூவல்</string>
     <string name="short_app_description">திறந்த சுடோகு ஒரு திறந்த மூல சுடோகு விளையாட்டு.</string>
     <string name="old_developers_label">முந்தைய ஆசிரியர்கள்</string>
     <string name="localization_contributors_label">மொழிபெயர்ப்பாளர்கள்</string>
@@ -339,6 +339,7 @@
     <string name="with_hints_2">குறிப்புகளுடன்</string>
     <string name="with_mistakes_2">தவறுகளுடன்</string>
     <string name="highlight_wrong_values_conflicts">முரண்பாடுகள்</string>
+    <string name="changes_in_v1_4_0">- தவறுகள் காட்டப்பட்டு எண்ணப்படுவதற்கு முன் விருப்பத் தாமதம்\n- முரண்படும் இலக்கங்களை நிராகரிக்கும் விருப்பம்\n- விளையாடிய நேரத்தை வைத்துக்கொண்டு புதிரை மறுதொடக்கம் செய்யலாம்\n- தெளிவான எழுதுகோல் குறிப்பு முறைகள், புதிய சின்னங்கள், பயிற்சியைத் தவிர்க்கும் பொத்தான்</string>
     <string name="changes_in_v1_3_0">- விளையாட்டு Android TV-யில் தொலையியக்கியுடன் இயங்கும்\n- தளவமைப்பு டேப்லெட்டுகளுக்கும் பிற பெரிய திரைகளுக்கும் பொருந்தும்; சதுரத் திரைகளில் பலகை பெரிதாக இருக்கும்\n- எழுதுகோல் குறிப்புகள் இனி ஒன்றன்மேல் ஒன்று படியாது\n- தொடர்ந்த புதிரிலிருந்து திரும்பினால் அதன் கோப்புறை திறக்கும்</string>
     <string name="changes_in_v1_2_0">- செயல்தவிர்த்த நகர்வுகளை மீண்டும் செய்யலாம்: விளையாட்டுத் திரையிலும், திருத்தியிலும், விசைப்பலகையிலும்\n- புதிர் விவரங்கள் இறக்குமதி செய்த புதிர்களின் ஆசிரியர், மூலம், உரிமம் ஆகியவற்றைக் காட்டும்\n- விளையாடும்போதே புதிரை முழுத் தீர்வுடன் JSON ஆகப் பகிரலாம்\n- "சோதனைச் சாவடி வரை செயல்தவிர்" இனி முழு விளையாட்டையும் செயல்தவிர்க்காது</string>
     <string name="changes_in_v1_1_0">- புதிர்களுக்குத் தலைப்பு வைக்கலாம்\n- புதிர்களை JSON ஆகப் பகிரலாம், நகலெடுக்கலாம்; f-puzzles.com புதிர்களை இறக்குமதி செய்யலாம்\n- கூடுதல் விதிகள் (killer, வெப்பமானிகள், அம்புகள் போன்றவை) அல்லது வேறு அளவுகள் கொண்ட புதிர்களை இறக்குமதி செய்து வைத்திருக்கலாம்; பின்னர் விளையாடலாம்\n- காப்புப்பிரதிகள் வேகமானவை, சிறியவை; அவற்றின் புதிய கோப்பு வகையை (.opensudokuce) அசல் Open Sudoku திறக்காது</string>
@@ -371,6 +372,7 @@
     <string name="long_tap_tutorial_intro">பலகையில் பொருந்தும் மதிப்புகளை முன்னிலைப்படுத்த விசைப்பலகையில் ஓர் இலக்கத்தை அழுத்திப் பிடிக்கவும். இந்த உள்ளீட்டு பயன்முறையில் வழக்கமான தட்டல் வழக்கம்போல் செயல்படும்.</string>
     <string name="long_tap_tutorial_settings_hint">இதை அமைப்புகள் → ஒரே மதிப்பு முன்னிலைப்படுத்தல் என்பதில் முடக்கலாம்.</string>
     <string name="got_it">புரிந்தது</string>
+    <string name="skip_tutorial">பயிற்சியைத் தவிர்</string>
     <string name="whats_new">புதியவை என்ன</string>
     <string name="new_badge">புதியது</string>
     <string name="view_full_changelog_online">முழு மாற்றப்பதிவை இணையத்தில் காண்க</string>
@@ -530,7 +532,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">மதிப்பிடப்பட்ட ஆயிரக்கணக்கான புதிர்கள் (எளிதானது முதல் மிகக் கடினமானது வரை)</string>
     <string name="sudocue_daily_practice_collections">SudoCue தினசரி &amp; பயிற்சித் தொகுப்புகள்</string>
     <string name="classic_archives_and_advanced_solving_techniques">பாரம்பரியக் காப்பகங்கள் மற்றும் மேம்பட்ட தீர்வு நுட்பங்கள்</string>
-    <string name="i_puzzle_details">ℹ️  புதிர் விவரங்கள்</string>
+    <string name="i_puzzle_details">புதிர் விவரங்கள்</string>
     <string name="export_to_file">கோப்புக்கு ஏற்றுமதி செய்</string>
     <string name="hint_next_step">குறிப்பு / அடுத்த படி</string>
     <string name="fill_valid_pencil_marks">செல்லுபடியாகும் எழுதுகோல் குறிப்புகளை நிரப்பு</string>
@@ -719,9 +721,9 @@
     <string name="puzzle_playing_solver">விளையாடுகிறது (தீர்வி)</string>
     <string name="mistakes_and_hints_count">தவறுகள்: %1$d • குறிப்புகள்: %2$d</string>
     <string name="delete_puzzle_number_title">புதிர் #%1$d ஐ நீக்கு</string>
-    <string name="puzzle_solved_status_solver">தீர்க்கப்பட்டது (தீர்வி) ⚡</string>
-    <string name="puzzle_in_progress_solver">நடப்பில் உள்ளது (தீர்வி) ⚡</string>
-    <string name="puzzle_paused_status">இடைநிறுத்தப்பட்டது ⏸</string>
+    <string name="puzzle_solved_status_solver">தீர்க்கப்பட்டது (தீர்வி)</string>
+    <string name="puzzle_in_progress_solver">நடப்பில் உள்ளது (தீர்வி)</string>
+    <string name="puzzle_paused_status">இடைநிறுத்தப்பட்டது</string>
     <string name="puzzle_in_progress_status">நடப்பில் உள்ளது</string>
     <string name="strategies_required_steps">தேவையான உத்திகள் (%1$d படிகள்):</string>
     <string name="no_valid_solution_resolved">செல்லுபடியாகும் தீர்வைக் கண்டறிய முடியவில்லை.</string>
@@ -825,4 +827,19 @@
     <string name="open_folder">கோப்புறையைத் திற</string>
     <string name="open_address_on_another_device">இந்த முகவரியைத் தொலைபேசி அல்லது கணினி போன்ற வேறொரு சாதனத்தில் திறக்கவும்:</string>
     <string name="no_file_picker">இந்தச் சாதனத்தில் கோப்புகளைத் தேர்ந்தெடுக்கும் செயலி எதுவும் இல்லை.</string>
+    <string name="add_puzzle">புதிய புதிர்</string>
+    <string name="more_options">மேலும் விருப்பங்கள்</string>
+    <string name="navigate_back">பின்செல்</string>
+    <string name="pause">இடைநிறுத்து</string>
+    <string name="sort">வரிசைப்படுத்து</string>
+    <string name="mistake_delay_summary">தவறுகள் காட்டப்பட்டு எண்ணப்படுவதற்கு முந்தைய தாமதம். அந்த நேரத்திற்குள் திருத்தப்படும் மதிப்பு தவறாகக் கணக்கிடப்படாது. எழுதுகோல் குறிப்புகளும் தாமதத்திற்குப் பிறகே நீக்கப்படும்.</string>
+    <string name="mistake_delay_seconds">%1$d வி</string>
+    <string name="touched_highlight_summary">பலகையில் நீங்கள் தொடும் அறையைச் சுற்றியுள்ள அறைகளை முன்னிலைப்படுத்தும்</string>
+    <string name="touched_highlight_row_column">வரிசை மற்றும் நெடுவரிசை</string>
+    <string name="touched_highlight_row_column_box">வரிசை, நெடுவரிசை மற்றும் பெட்டி</string>
+    <string name="keep_touched_highlight">விரலை எடுத்த பிறகும் முன்னிலைப்படுத்தலை வைத்திரு</string>
+    <string name="reject_clashing_digits">முரண்படும் இலக்கங்களை நிராகரி</string>
+    <string name="reject_clashing_digits_summary">இலக்கம்-முதலில் (தட்டில் செருகு) முறைக்கு: வரிசை, நெடுவரிசை அல்லது பெட்டியில் ஏற்கனவே உள்ள இலக்கம், அல்லது வேறொரு இலக்கத்தை மாற்றக்கூடிய இலக்கம் உள்ளிடப்படாது. பிழை ஒலியும் அதிர்வும் இதைத் தெரிவிக்கும்.</string>
+    <string name="restart_and_keep_time">மறுதொடக்கம் செய்து நேரத்தை வைத்திரு</string>
+    <string name="restart_and_clear_time">மறுதொடக்கம் செய்து நேரத்தை அழி</string>
 </resources>

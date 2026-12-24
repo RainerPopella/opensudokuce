@@ -14,11 +14,15 @@
 package io.github.opensudokuce.ui.title
 
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
@@ -32,19 +36,27 @@ import kotlin.test.Test
 /** The density of the tests is 1, so pixels are dp. */
 @OptIn(ExperimentalTestApi::class)
 class TitleScreenTest {
-    private fun runOnTitleScreen(width: Float, height: Float, hasChallenge: Boolean = false, block: ComposeUiTest.() -> Unit) =
+    private val clicked = mutableListOf<String>()
+
+    private fun runOnTitleScreen(
+        width: Float,
+        height: Float,
+        hasChallenge: Boolean = false,
+        hasResumePuzzle: Boolean = true,
+        block: ComposeUiTest.() -> Unit
+    ) =
         runSkikoComposeUiTest(size = Size(width, height)) {
             setContent {
                 OpenSudokuTheme {
                     TitleScreen(
                         onContinueClicked = {},
-                        onRandomClicked = {},
-                        onRandomFilterClicked = {},
+                        onRandomClicked = { clicked += "random" },
+                        onRandomFilterClicked = { clicked += "filters" },
                         onFoldersClicked = {},
-                        onSettingsClicked = {},
+                        onSettingsClicked = { clicked += "settings" },
                         onAboutClicked = {},
                         onChallengeClicked = if (hasChallenge) ({}) else null,
-                        hasResumePuzzle = true,
+                        hasResumePuzzle = hasResumePuzzle,
                         resumePuzzleTitle = "Puzzle #61"
                     )
                 }
@@ -57,6 +69,30 @@ class TitleScreenTest {
 
     private fun ComposeUiTest.buttonHeight(text: String): Float =
         onNodeWithText(text, substring = true).fetchSemanticsNode().size.height.toFloat()
+
+    /** Whether the middle of the button is drawn on: the gear has a hole there, the sliders have a line. */
+    private fun ComposeUiTest.isMiddleDrawn(description: String): Boolean {
+        val pixels = onNodeWithContentDescription(description).captureToImage().toPixelMap()
+        return pixels[pixels.width / 2, pixels.height / 2] != pixels[pixels.width / 2, 2]
+    }
+
+    @Test
+    fun settingsAndFiltersHaveTheirOwnButtons() = runOnTitleScreen(360f, 800f) {
+        onNodeWithContentDescription("Settings").performClick()
+        clicked shouldBe listOf("settings")
+        onNodeWithContentDescription("Change Filters").performClick()
+        clicked shouldBe listOf("settings", "filters")
+    }
+
+    @Test
+    fun settingsAndFiltersHaveDifferentIcons() {
+        for (hasResumePuzzle in listOf(true, false)) {
+            runOnTitleScreen(360f, 800f, hasResumePuzzle = hasResumePuzzle) {
+                isMiddleDrawn("Settings") shouldBe false
+                isMiddleDrawn("Change Filters") shouldBe true
+            }
+        }
+    }
 
     @Test
     fun logoHasItsFullSizeOnTallScreen() = runOnTitleScreen(360f, 800f) {

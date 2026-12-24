@@ -119,7 +119,7 @@
     <string name="sound">Suono</string>
     <string name="puzzle_value_current">Valori attuali</string>
     <string name="hint_strategy_last_digit">Ultima cifra</string>
-    <string name="xmas_challenge">🎄🎅Sfida di Natale🎅🎄</string>
+    <string name="xmas_challenge">Sfida di Natale</string>
     <string name="challenge">Sfida</string>
     <string name="hint_strategy_wrong_value">Valore sbagliato</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
@@ -148,7 +148,7 @@
         <item quantity="many">⊞ Case ➠ %1$s</item>
         <item quantity="other">⊞ Case ➠ %1$s</item>
     </plurals>
-    <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate 😞</string>
+    <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate</string>
     <string name="hint_strategy_last_digit_value">⊞ Valore ➠ %1$s</string>
     <string name="hint_strategy_last_digit_house">⊞ Casa ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Candidato ➠ %1$s</string>
@@ -258,6 +258,7 @@
     <string name="long_tap_tutorial_intro">Tieni premuta una cifra sul tastierino per evidenziare i valori corrispondenti sulla griglia. In questa modalità di inserimento un tocco normale funziona come sempre.</string>
     <string name="long_tap_tutorial_settings_hint">Puoi disattivarlo in Impostazioni → Evidenziazione valori uguali.</string>
     <string name="got_it">Ho capito</string>
+    <string name="skip_tutorial">Salta il tutorial</string>
     <string name="whats_new">Novità</string>
     <string name="new_badge">NUOVO</string>
     <string name="view_full_changelog_online">Vedi il changelog completo online</string>
@@ -387,6 +388,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Mossa forzata ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Mosse forzate ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cella impossibile ➠ %1$s non ha candidati validi</string>
+    <string name="changes_in_v1_4_0">- Ritardo facoltativo prima che gli errori vengano mostrati e contati\n- Opzione per rifiutare le cifre in conflitto\n- Riavvio di un sudoku mantenendo il tempo di gioco\n- Modalità dei segni a matita più evidenti, nuove icone e un pulsante per saltare il tutorial</string>
     <string name="changes_in_v1_3_0">- Il gioco funziona su Android TV con il telecomando\n- Il layout si adatta ai tablet e ad altri schermi grandi, e la griglia è più grande sugli schermi quadrati\n- I segni a matita non si sovrappongono più\n- Tornando indietro da un puzzle ripreso si apre la sua cartella</string>
     <string name="changes_in_v1_2_0">- Le mosse annullate si possono ripristinare, durante il gioco, nell'editor e con la tastiera\n- I dettagli del puzzle mostrano autore, fonte e licenza dei puzzle importati\n- Il puzzle si può condividere come JSON durante il gioco, con la soluzione completa\n- "Annulla in punto di controllo" non annulla più l'intera partita</string>
     <string name="changes_in_v1_1_0">- I puzzle possono avere un titolo\n- I puzzle si possono condividere e copiare come JSON, e si possono importare da f-puzzles.com\n- Si possono importare e conservare puzzle con regole aggiuntive (killer, termometri, frecce e altro) e di altre dimensioni; saranno giocabili più avanti\n- I backup sono più veloci e più piccoli, con un nuovo tipo di file, .opensudokuce, che l'Open Sudoku originale non può aprire</string>
@@ -528,7 +530,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Migliaia di puzzle valutati (da facili a diabolici)</string>
     <string name="sudocue_daily_practice_collections">SudoCue: raccolte giornaliere e di allenamento</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archivi classici e tecniche di risoluzione avanzate</string>
-    <string name="i_puzzle_details">ℹ️  Dettagli puzzle</string>
+    <string name="i_puzzle_details">Dettagli puzzle</string>
     <string name="export_to_file">Esporta su file</string>
     <string name="hint_next_step">Suggerimento / Passo successivo</string>
     <string name="fill_valid_pencil_marks">Inserisci segni a matita validi</string>
@@ -719,9 +721,9 @@
     <string name="puzzle_playing_solver">In corso (risolutore)</string>
     <string name="mistakes_and_hints_count">Errori: %1$d • Suggerimenti: %2$d</string>
     <string name="delete_puzzle_number_title">Elimina puzzle n. %1$d</string>
-    <string name="puzzle_solved_status_solver">Risolto (risolutore) ⚡</string>
-    <string name="puzzle_in_progress_solver">In corso (risolutore) ⚡</string>
-    <string name="puzzle_paused_status">In pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Risolto (risolutore)</string>
+    <string name="puzzle_in_progress_solver">In corso (risolutore)</string>
+    <string name="puzzle_paused_status">In pausa</string>
     <string name="puzzle_in_progress_status">In corso</string>
     <string name="strategies_required_steps">Strategie necessarie (%1$d passi):</string>
     <string name="no_valid_solution_resolved">Impossibile trovare una soluzione valida.</string>
@@ -836,4 +838,19 @@
     <string name="open_folder">Apri cartella</string>
     <string name="open_address_on_another_device">Apri questo indirizzo su un altro dispositivo, ad esempio un telefono o un computer:</string>
     <string name="no_file_picker">Su questo dispositivo non è stata trovata alcuna app per scegliere i file.</string>
+    <string name="add_puzzle">Nuovo sudoku</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="navigate_back">Indietro</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Ordina</string>
+    <string name="mistake_delay_summary">Ritardo prima che gli errori vengano mostrati e contati. Un valore corretto entro questo tempo non conta come errore. Anche i segni a matita vengono rimossi solo dopo il ritardo.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Evidenzia le celle intorno a quella che tocchi sulla griglia</string>
+    <string name="touched_highlight_row_column">Riga e colonna</string>
+    <string name="touched_highlight_row_column_box">Riga, colonna e riquadro</string>
+    <string name="keep_touched_highlight">Mantieni l'evidenziazione dopo aver sollevato il dito</string>
+    <string name="reject_clashing_digits">Rifiuta le cifre in conflitto</string>
+    <string name="reject_clashing_digits_summary">Per Prima la cifra (inserisci al tocco): una cifra già presente nella riga, nella colonna o nel riquadro, o che ne sostituirebbe un'altra, non viene inserita. Un suono di errore e una vibrazione te lo segnalano.</string>
+    <string name="restart_and_keep_time">Riavvia e mantieni il tempo</string>
+    <string name="restart_and_clear_time">Riavvia e azzera il tempo</string>
 </resources>

@@ -19,9 +19,11 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
@@ -51,7 +53,7 @@ class FolderListScreenTest {
             }
         }
         // The menu of the first folder: the top bar, which has its own menu, comes after the list.
-        onAllNodesWithText("⋮")[0].performClick()
+        onAllNodesWithContentDescription("More options")[0].performClick()
         onAllNodesWithText("Rename", substring = true).onFirst().performClick()
         waitForIdle()
         val confirm = onNode(hasText("Rename Folder", ignoreCase = true) and hasClickAction())
@@ -64,5 +66,25 @@ class FolderListScreenTest {
         onNodeWithText("already exists", substring = true).assertDoesNotExist()
         confirm.assertIsEnabled().performClick()
         renamed shouldBe (1L to "easy")
+    }
+
+    @Test
+    fun `the menu opens the settings`() = runComposeUiTest {
+        var opened = 0
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                FolderListScreen(
+                    folders = folders,
+                    initialSortOption = FolderSortOption.ID_ASC,
+                    onFolderClicked = { _, _ -> },
+                    onNavigateBack = {},
+                    onSettingsClicked = { opened++ }
+                )
+            }
+        }
+        onAllNodesWithContentDescription("More options").onLast().performClick()
+        onNodeWithText("Settings").performClick()
+        waitForIdle()
+        opened shouldBe 1
     }
 }

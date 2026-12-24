@@ -112,7 +112,7 @@
     <string name="puzzle_value_initial">Początkowe wartości</string>
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
-    <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku 😞</string>
+    <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="import_strategy_clean">Czysty: importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
     <string name="import_strategy_sync">Synchronizuj: używana aby zsynchronizować aktualny stan i historię każdej łamigłówki</string>
@@ -146,7 +146,7 @@
     <string name="hint_strategy_fish_basic_7n">Lewiatan</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ ZestawPodstawowy ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ ZestawPokrywający ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅Świąteczne Wyzwanie🎅🎄</string>
+    <string name="xmas_challenge">Świąteczne Wyzwanie</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_4n">Meduza</string>
     <string name="challenge">Wyzwanie</string>
@@ -316,6 +316,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
+    <string name="changes_in_v1_4_0">- Opcjonalne opóźnienie, po którym pomyłki są pokazywane i liczone\n- Opcja odrzucania kolidujących cyfr\n- Restart sudoku z zachowaniem czasu gry\n- Wyraźniejsze tryby adnotacji, nowe ikony i przycisk pomijający samouczek</string>
     <string name="changes_in_v1_3_0">- Gra działa na Android TV i można nią sterować pilotem\n- Układ dopasowuje się do tabletów i innych dużych ekranów, a na kwadratowych ekranach plansza jest większa\n- Adnotacje nie nachodzą już na siebie\n- Powrót ze wznowionej łamigłówki otwiera jej katalog</string>
     <string name="changes_in_v1_2_0">- Cofnięte ruchy można ponowić, podczas gry, w edytorze i z klawiatury\n- Szczegóły łamigłówki pokazują autora, źródło i licencję zaimportowanych łamigłówek\n- Łamigłówkę można udostępnić jako JSON podczas gry, z pełnym rozwiązaniem\n- „Cofnij do punktu kontrolnego” nie cofa już całej gry</string>
     <string name="changes_in_v1_1_0">- Łamigłówki mogą mieć tytuł\n- Łamigłówki można udostępniać i kopiować jako JSON oraz importować z f-puzzles.com\n- Można importować i przechowywać łamigłówki z dodatkowymi zasadami (killer, termometry, strzałki i inne) oraz innymi rozmiarami plansz; granie w nie pojawi się później\n- Kopie zapasowe są szybsze i mniejsze oraz mają nowy typ pliku, .opensudokuce, którego oryginalne Open Sudoku nie otworzy</string>
@@ -425,6 +426,7 @@
     <string name="long_tap_tutorial_message">Nowa funkcjonalność: Przytrzymaj cyfrę na klawiaturze aby wyróżnić takie same wartości na planszy. Zwykłe dotknięcie działa tak jak dotychczas w tym trybie.</string>
     <string name="long_tap_tutorial_intro">Przytrzymaj cyfrę na klawiaturze aby wyróżnić takie same wartości na planszy. Zwykłe dotknięcie działa tak jak dotychczas w tym trybie.</string>
     <string name="got_it">Rozumiem</string>
+    <string name="skip_tutorial">Pomiń samouczek</string>
     <string name="long_tap_tutorial_settings_hint">Możesz to wyłączyć w Ustawienia → Podświetlanie tych samych wartości.</string>
     <string name="secondary_marks_positional_summary">Umieszczaj adnotacje dodatkowe na stałych pozycjach wzdłuż brzegów komórki</string>
     <string name="secondary_marks_corners_first_summary">Najpierw wypełniaj narożniki, a potem kolejne pozycje w stronę środka</string>
@@ -527,7 +529,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tysiące ocenionych łamigłówek (od łatwych do diabelnie trudnych)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - zbiory dzienne i treningowe</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasyczne archiwa i zaawansowane techniki rozwiązywania</string>
-    <string name="i_puzzle_details">ℹ️  Szczegóły łamigłówki</string>
+    <string name="i_puzzle_details">Szczegóły łamigłówki</string>
     <string name="export_to_file">Eksportuj do pliku</string>
     <string name="hint_next_step">Podpowiedź / Następny krok</string>
     <string name="fill_valid_pencil_marks">Wypełnij poprawne adnotacje</string>
@@ -714,9 +716,9 @@
     <string name="puzzle_playing_solver">W trakcie (solver)</string>
     <string name="mistakes_and_hints_count">Pomyłki: %1$d • Podpowiedzi: %2$d</string>
     <string name="delete_puzzle_number_title">Usuń łamigłówkę nr %1$d</string>
-    <string name="puzzle_solved_status_solver">Rozwiązane (solver) ⚡</string>
-    <string name="puzzle_in_progress_solver">W trakcie (solver) ⚡</string>
-    <string name="puzzle_paused_status">Wstrzymane ⏸</string>
+    <string name="puzzle_solved_status_solver">Rozwiązane (solver)</string>
+    <string name="puzzle_in_progress_solver">W trakcie (solver)</string>
+    <string name="puzzle_paused_status">Wstrzymane</string>
     <string name="puzzle_in_progress_status">W trakcie</string>
     <string name="strategies_required_steps">Wymagane strategie (kroki: %1$d):</string>
     <string name="no_valid_solution_resolved">Nie udało się znaleźć poprawnego rozwiązania.</string>
@@ -842,4 +844,19 @@
     <string name="open_folder">Otwórz katalog</string>
     <string name="open_address_on_another_device">Otwórz ten adres na innym urządzeniu, na przykład na telefonie lub komputerze:</string>
     <string name="no_file_picker">Na tym urządzeniu nie ma aplikacji do wybierania plików.</string>
+    <string name="add_puzzle">Nowe sudoku</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="navigate_back">Wstecz</string>
+    <string name="pause">Pauza</string>
+    <string name="sort">Sortuj</string>
+    <string name="mistake_delay_summary">Opóźnienie, po którym pomyłki są pokazywane i liczone. Wartość poprawiona w tym czasie nie liczy się jako pomyłka. Adnotacje też są usuwane dopiero po tym czasie.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Podświetla pola wokół tego, którego dotykasz na planszy</string>
+    <string name="touched_highlight_row_column">Wiersz i kolumna</string>
+    <string name="touched_highlight_row_column_box">Wiersz, kolumna i blok</string>
+    <string name="keep_touched_highlight">Zachowaj podświetlenie po uniesieniu palca</string>
+    <string name="reject_clashing_digits">Odrzucaj kolidujące cyfry</string>
+    <string name="reject_clashing_digits_summary">Dla trybu Najpierw cyfra (Wprowadź przy dotknięciu): cyfra, która już jest w wierszu, kolumnie lub bloku albo zastąpiłaby inną cyfrę, nie zostaje wpisana. Informują o tym dźwięk błędu i wibracja.</string>
+    <string name="restart_and_keep_time">Zrestartuj i zachowaj czas</string>
+    <string name="restart_and_clear_time">Zrestartuj i wyzeruj czas</string>
 </resources>

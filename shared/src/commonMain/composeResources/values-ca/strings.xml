@@ -183,7 +183,7 @@
     <string name="import_strategy_clean">Neta: importa el puzle sense progrés ni historial</string>
     <string name="import_strategy_clean_name">Neta</string>
     <string name="import_strategy_sync">Sincronitza: usa per a clonar puzles, estat de progrés i historial</string>
-    <string name="xmas_challenge">🎄🎅Repte de Nadal🎅🎄</string>
+    <string name="xmas_challenge">Repte de Nadal</string>
     <string name="help_text">&lt;b&gt;Controls de teclat&lt;/b&gt; Useu les tecles de fletxa per a anar a una cel·la i després premeu un número per a introduir el valor. Per a editar les anotacions de la cel·la, premeu el número amb Alt (anotacions primàries) o Maj (anotacions secundàries, si estan activades). Supr, Retrocés, Espai o 0 esborra el valor; amb Alt o Maj esborra les anotacions. \n&lt;b&gt;Modes d'entrada&lt;/b&gt; Podeu canviar entre diversos modes d'entrada amb el botó de la cantonada inferior dreta de la pantalla. Podeu desactivar a la configuració els modes d'entrada que no utilitzeu. \n&lt;b&gt;Mode d'entrada emergent&lt;/b&gt; En tocar la cel·la es mostra un diàleg emergent. Feu-lo servir per a introduir el valor, les anotacions o el color de la cel·la. \n&lt;b&gt;Mode d'inserció en tocar la cel·la&lt;/b&gt; Seleccioneu un número al teclat numèric i després toqueu les cel·les on el voleu introduir. \n&lt;b&gt;Mode de selecció en tocar la cel·la&lt;/b&gt; Seleccioneu una cel·la i després toqueu un número al teclat numèric per a introduir-lo. \n&lt;b&gt;Valors, anotacions i colors&lt;/b&gt; Els botons del costat dels números trien què introduïu: valors, anotacions o colors de cel·la.</string>
     <string name="resume_puzzle">Reprèn</string>
 
@@ -240,6 +240,7 @@
     <string name="long_tap_tutorial_intro">Manteniu premuda una xifra del teclat per a ressaltar els valors coincidents al tauler. Un toc normal continua funcionant com sempre en aquest mode d'entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Podeu desactivar-ho a Configuració → Ressaltat del mateix valor.</string>
     <string name="got_it">Entesos</string>
+    <string name="skip_tutorial">Omet el tutorial</string>
     <string name="whats_new">Novetats</string>
     <string name="new_badge">NOU</string>
     <string name="view_full_changelog_online">Mostra el registre de canvis complet en línia</string>
@@ -255,7 +256,7 @@
     <string name="rating_stop_after_n_steps">El procés de valoració s'ha aturat després de %1$s passos!</string>
     <string name="rating_puzzle_level">Nivell ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Valoració ➠ %1$s</string>
-    <string name="hint_no_step_found">No s'ha trobat cap pas següent amb les estratègies implementades 😞</string>
+    <string name="hint_no_step_found">No s'ha trobat cap pas següent amb les estratègies implementades</string>
     <string name="hint_apply_nextstep">Aplica</string>
     <string name="hint_strategy_no_step_found">No s'ha trobat el pas següent</string>
     <string name="hint_strategy_missing_candidate">Falta un candidat a les anotacions primàries</string>
@@ -368,6 +369,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Moviment forçat ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Moviments forçats ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Cel·la impossible ➠ %1$s no té cap candidat vàlid</string>
+    <string name="changes_in_v1_4_0">- Retard opcional abans que els errors es mostrin i es comptin\n- Opció per rebutjar les xifres en conflicte\n- Reinicia un sudoku conservant el temps jugat\n- Modes d'anotació més clars, icones noves i un botó per ometre el tutorial</string>
     <string name="changes_in_v1_3_0">- El joc funciona a l'Android TV amb el comandament a distància\n- El disseny s'adapta a les tauletes i altres pantalles grans, i el tauler és més gran en pantalles quadrades\n- Les anotacions de llapis ja no se superposen\n- En tornar enrere des d'un puzle reprès s'obre la seva carpeta</string>
     <string name="changes_in_v1_2_0">- Els moviments desfets es poden refer, a la pantalla de joc, a l'editor i amb el teclat\n- Els detalls del puzle mostren l'autor, la font i la llicència dels puzles importats\n- El puzle es pot compartir com a JSON mentre es juga, amb la solució completa\n- "Desfés el punt de control" ja no desfà tota la partida</string>
     <string name="changes_in_v1_1_0">- Els puzles poden tenir un títol\n- Els puzles es poden compartir i copiar com a JSON, i es poden importar puzles d'f-puzzles.com\n- Es poden importar i conservar puzles amb regles addicionals (killer, termòmetres, fletxes i més) i altres mides; més endavant també s'hi podrà jugar\n- Les còpies de seguretat són més ràpides i petites, i tenen un tipus de fitxer nou, .opensudokuce, que l'Open Sudoku original no pot obrir</string>
@@ -512,7 +514,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milers de puzles valorats (de Fàcil a Diabòlic)</string>
     <string name="sudocue_daily_practice_collections">Col·leccions diàries i de pràctica de SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arxius clàssics i tècniques de resolució avançades</string>
-    <string name="i_puzzle_details">ℹ️  Detalls del puzle</string>
+    <string name="i_puzzle_details">Detalls del puzle</string>
     <string name="export_to_file">Exporta a un fitxer</string>
     <string name="hint_next_step">Pista / Pas següent</string>
     <string name="fill_valid_pencil_marks">Omple les anotacions vàlides</string>
@@ -701,9 +703,9 @@
     <string name="puzzle_playing_solver">En joc (solucionador)</string>
     <string name="mistakes_and_hints_count">Errors: %1$d • Pistes: %2$d</string>
     <string name="delete_puzzle_number_title">Suprimeix el puzle núm. %1$d</string>
-    <string name="puzzle_solved_status_solver">Resolt (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">En curs (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">En pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Resolt (solucionador)</string>
+    <string name="puzzle_in_progress_solver">En curs (solucionador)</string>
+    <string name="puzzle_paused_status">En pausa</string>
     <string name="puzzle_in_progress_status">En curs</string>
     <string name="strategies_required_steps">Estratègies necessàries (%1$d passos):</string>
     <string name="no_valid_solution_resolved">No s'ha pogut trobar cap solució vàlida.</string>
@@ -823,4 +825,19 @@
     <string name="open_folder">Obre la carpeta</string>
     <string name="open_address_on_another_device">Obriu aquesta adreça en un altre dispositiu, com ara un telèfon o un ordinador:</string>
     <string name="no_file_picker">No s'ha trobat cap aplicació per triar fitxers en aquest dispositiu.</string>
+    <string name="add_puzzle">Sudoku nou</string>
+    <string name="more_options">Més opcions</string>
+    <string name="navigate_back">Enrere</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Ordena</string>
+    <string name="mistake_delay_summary">Retard abans que els errors es mostrin i es comptin. Un valor corregit dins d'aquest temps no compta com a error. Les anotacions també s'eliminen només després del retard.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Ressalta les cel·les al voltant de la que toques al tauler</string>
+    <string name="touched_highlight_row_column">Fila i columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna i requadre</string>
+    <string name="keep_touched_highlight">Mantén el ressaltat després d'aixecar el dit</string>
+    <string name="reject_clashing_digits">Rebutja les xifres en conflicte</string>
+    <string name="reject_clashing_digits_summary">Per a Primer la xifra (Insereix en tocar): una xifra que ja és a la fila, la columna o el requadre, o que en substituiria una altra, no s'introdueix. Un so d'error i una vibració t'ho indiquen.</string>
+    <string name="restart_and_keep_time">Reinicia i conserva el temps</string>
+    <string name="restart_and_clear_time">Reinicia i esborra el temps</string>
 </resources>

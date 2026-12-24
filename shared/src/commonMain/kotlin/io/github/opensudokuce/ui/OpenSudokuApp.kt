@@ -1334,6 +1334,7 @@ private fun PlayScreenContainer(
         showTutorial = settingsRepository?.isShowTutorial ?: false,
         isTutorialStepSeen = { step -> settingsRepository?.isTutorialStepSeen(step) ?: true },
         onTutorialStepSeen = { step -> settingsRepository?.markTutorialStepSeen(step) },
+        onTutorialSkipped = { settingsRepository?.isShowTutorial = false },
         onNavigateBack = {
             // Save state on exit
             repository?.updatePuzzle(gameState.game)

@@ -177,7 +177,7 @@
     <string name="hint_strategy_empty_rectangle_pair">⊞ Пара ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Блок ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Удалённая пара ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅Рождественское испытание🎅🎄</string>
+    <string name="xmas_challenge">Рождественское испытание</string>
     <string name="hint_strategy_unique_rectangle_type_2">Уникальный Прямоугольник Тип 2 (уникальный берег)</string>
     <string name="hint_strategy_obsolete_candidate_cell">⊞ Ячейка ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
@@ -314,6 +314,7 @@
     <string name="long_tap_tutorial_intro">Нажмите и удерживайте цифру на клавиатуре, чтобы подсветить такие же значения на поле. Обычное нажатие в этом режиме ввода работает как прежде.</string>
     <string name="long_tap_tutorial_settings_hint">Это можно отключить в разделе Настройки → Подсветка одинаковых значений.</string>
     <string name="got_it">Понятно</string>
+    <string name="skip_tutorial">Пропустить обучение</string>
     <string name="new_badge">НОВОЕ</string>
     <string name="view_full_changelog_online">Полный список изменений онлайн</string>
     <string name="ok">OK</string>
@@ -383,6 +384,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Вынужденный ход ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Вынужденные ходы ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Невозможная ячейка ➠ у %1$s нет допустимых кандидатов</string>
+    <string name="changes_in_v1_4_0">- Необязательная задержка перед показом и подсчётом ошибок\n- Возможность отклонять конфликтующие цифры\n- Перезапуск судоку с сохранением времени игры\n- Более заметные режимы пометок, новые значки и кнопка пропуска обучения</string>
     <string name="changes_in_v1_3_0">- Игра работает на Android TV с пультом\n- Интерфейс подстраивается под планшеты и другие большие экраны, а на квадратных экранах поле стало больше\n- Пометки больше не накладываются друг на друга\n- При возврате из продолженного пазла открывается его папка</string>
     <string name="changes_in_v1_2_0">- Отменённые ходы можно повторить: в игре, в редакторе и с клавиатуры\n- В сведениях о пазле показаны автор, источник и лицензия импортированных пазлов\n- Пазлом можно поделиться как JSON во время игры, вместе с полным решением\n- «Вернуться к чекпоинту» больше не отменяет всю игру</string>
     <string name="changes_in_v1_1_0">- У пазлов может быть название\n- Пазлами можно делиться в формате JSON, копировать их и импортировать с f-puzzles.com\n- Можно импортировать и хранить пазлы с дополнительными правилами (killer, термометры, стрелки и другие) и других размеров; играть в них можно будет позже\n- Резервные копии создаются быстрее и занимают меньше места; у них новый тип файлов .opensudokuce, который исходный Open Sudoku не открывает</string>
@@ -526,7 +528,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Тысячи оценённых пазлов (от лёгких до дьявольски сложных)</string>
     <string name="sudocue_daily_practice_collections">Ежедневные и тренировочные наборы SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Классические архивы и продвинутые методы решения</string>
-    <string name="i_puzzle_details">ℹ️  Сведения о пазле</string>
+    <string name="i_puzzle_details">Сведения о пазле</string>
     <string name="export_to_file">Экспорт в файл</string>
     <string name="hint_next_step">Подсказка / Следующий шаг</string>
     <string name="fill_valid_pencil_marks">Заполнить допустимые пометки</string>
@@ -716,9 +718,9 @@
     <string name="puzzle_playing_solver">В процессе (авторешение)</string>
     <string name="mistakes_and_hints_count">Ошибки: %1$d • Подсказки: %2$d</string>
     <string name="delete_puzzle_number_title">Удалить пазл №%1$d</string>
-    <string name="puzzle_solved_status_solver">Решено (авторешение) ⚡</string>
-    <string name="puzzle_in_progress_solver">В процессе (авторешение) ⚡</string>
-    <string name="puzzle_paused_status">На паузе ⏸</string>
+    <string name="puzzle_solved_status_solver">Решено (авторешение)</string>
+    <string name="puzzle_in_progress_solver">В процессе (авторешение)</string>
+    <string name="puzzle_paused_status">На паузе</string>
     <string name="puzzle_in_progress_status">В процессе</string>
     <string name="strategies_required_steps">Необходимые стратегии (шагов: %1$d):</string>
     <string name="no_valid_solution_resolved">Не удалось найти корректное решение.</string>
@@ -843,4 +845,19 @@
     <string name="open_folder">Открыть папку</string>
     <string name="open_address_on_another_device">Откройте этот адрес на другом устройстве, например на телефоне или компьютере:</string>
     <string name="no_file_picker">На этом устройстве не найдено приложение для выбора файлов.</string>
+    <string name="add_puzzle">Новое судоку</string>
+    <string name="more_options">Другие действия</string>
+    <string name="navigate_back">Назад</string>
+    <string name="pause">Пауза</string>
+    <string name="sort">Сортировка</string>
+    <string name="mistake_delay_summary">Задержка, после которой ошибки показываются и засчитываются. Значение, исправленное за это время, не считается ошибкой. Пометки тоже удаляются только после задержки.</string>
+    <string name="mistake_delay_seconds">%1$d с</string>
+    <string name="touched_highlight_summary">Подсвечивает ячейки вокруг той, которой вы касаетесь на поле</string>
+    <string name="touched_highlight_row_column">Строка и столбец</string>
+    <string name="touched_highlight_row_column_box">Строка, столбец и блок</string>
+    <string name="keep_touched_highlight">Сохранять подсветку после отпускания пальца</string>
+    <string name="reject_clashing_digits">Отклонять конфликтующие цифры</string>
+    <string name="reject_clashing_digits_summary">Для режима Сначала цифра (вставка при нажатии): цифра, которая уже есть в строке, столбце или блоке либо заменила бы другую цифру, не вводится. Об этом сообщают звук ошибки и вибрация.</string>
+    <string name="restart_and_keep_time">Начать заново, сохранив время</string>
+    <string name="restart_and_clear_time">Начать заново и сбросить время</string>
 </resources>

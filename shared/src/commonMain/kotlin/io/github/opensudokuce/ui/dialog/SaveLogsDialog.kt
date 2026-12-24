@@ -43,6 +43,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.opensudokuce.OpenSudokuVersion
@@ -92,10 +94,7 @@ fun SaveLogsDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "💾",
-                    fontSize = 22.sp
-                )
+                EmojiSizedIcon(SudokuIcons.Disk, null, colors.uiText, 22.sp)
                 Text(
                     text = stringResource(Res.string.debug_logs),
                     fontSize = 20.sp,

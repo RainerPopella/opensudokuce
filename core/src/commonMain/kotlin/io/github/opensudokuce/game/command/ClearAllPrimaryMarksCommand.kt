@@ -15,17 +15,9 @@ package io.github.opensudokuce.game.command
 
 import io.github.opensudokuce.game.CellMarks
 
+/** Removes the primary pencil marks of all cells. */
 class ClearAllPrimaryMarksCommand : AbstractMultiMarksCommand() {
-    override fun execute() {
-        val cells = cells
-        primaryMarksBeforeCommandEntries.clear()
-        cells.cells.forEachIndexed { rowIndex, row ->
-            row.forEachIndexed { columnIndex, cell ->
-                if (!cell.primaryMarks.isEmpty) {
-                    primaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.primaryMarks))
-                    cell.primaryMarks = CellMarks()
-                }
-            }
-        }
+    override fun execute() = recordMarksChanges {
+        cells.cells.flatten().forEach { it.primaryMarks = CellMarks.EMPTY }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="resume_puzzle">Continue Game</string>
+    <string name="resume_puzzle">Продовжити гру</string>
 
     <string name="edit_puzzle_2">Редагувати пазл</string>
     <string name="edit">Редагувати</string>
@@ -64,6 +64,7 @@
     <string name="long_tap_tutorial_intro">Натисніть і утримуйте цифру на клавіатурі, щоб підсвітити такі самі значення на полі. Звичайний дотик у цьому режимі введення працює як раніше.</string>
     <string name="long_tap_tutorial_settings_hint">Це можна вимкнути в Налаштування → Підсвічування однакових значень.</string>
     <string name="got_it">Зрозуміло</string>
+    <string name="skip_tutorial">Пропустити навчання</string>
     <string name="im_disable_modes_hint">Пам'ятайте, що не обов'язково використовувати всі режими введення. Будь-який із них можна вимкнути в налаштуваннях гри. Керувати грою можна також клавіатурою та трекболом. Щоб вводити позначки з клавіатури, натискайте цифру разом з Alt (основні) або Shift (додаткові, якщо увімкнені).</string>
     <string name="help_text">&lt;b&gt;Керування з клавіатури&lt;/b&gt; Перейдіть до клітинки клавішами зі стрілками й натисніть цифру, щоб ввести значення. Щоб редагувати позначки клітинки, натисніть цифру разом з Alt (основні позначки) або Shift (додаткові позначки, якщо увімкнені). Delete, Backspace, пробіл або 0 видаляє значення, а разом з Alt або Shift — позначки. \n&lt;b&gt;Режими введення&lt;/b&gt; Перемикати режими введення можна кнопкою в правому нижньому куті екрана. Непотрібні режими введення можна вимкнути в налаштуваннях. \n&lt;b&gt;Режим «Спливне вікно»&lt;/b&gt; Після дотику до клітинки з'являється спливне вікно. У ньому можна ввести значення, позначки або колір клітинки. \n&lt;b&gt;Режим «Вставлення дотиком до клітинки»&lt;/b&gt; Виберіть цифру на клавіатурі, а потім торкайтеся клітинок, у які хочете її вставити. \n&lt;b&gt;Режим «Вибір дотиком до клітинки»&lt;/b&gt; Виберіть клітинку, а потім торкніться цифри на клавіатурі, щоб ввести її. \n&lt;b&gt;Значення, позначки та кольори&lt;/b&gt; Кнопки поруч із цифрами визначають, що ви вводите: значення, позначки або кольори клітинок.</string>
     <string name="show_hints">Підказки під час першого запуску</string>
@@ -140,7 +141,7 @@
     <string name="rating_puzzle_used_strategies">Використані стратегії ➠</string>
     <string name="sound">Звукові ефекти</string>
     <string name="hint_strategies_menue_item">Підказка – стратегії</string>
-    <string name="hint_no_step_found">За допомогою реалізованих стратегій наступний крок не знайдено 😞</string>
+    <string name="hint_no_step_found">За допомогою реалізованих стратегій наступний крок не знайдено</string>
     <string name="hint_apply_nextstep">Застосувати</string>
     <string name="hint_strategy_no_step_found">Наступний крок не знайдено</string>
     <string name="hint_strategy_wrong_value">Неправильне значення</string>
@@ -328,10 +329,11 @@
     <string name="import_strategy_clean_name">Чистий</string>
     <string name="import_strategy_sync">Синхронізація: для дзеркального копіювання пазлів, стану прогресу та історії</string>
     <string name="import_strategy_sync_name">Синхронізація</string>
-    <string name="xmas_challenge">🎄🎅Різдвяний виклик🎅🎄</string>
+    <string name="xmas_challenge">Різдвяний виклик</string>
     <string name="challenge">Виклик</string>
     <string name="home_page_label">Домашня сторінка</string>
     <string name="short_app_description">Open Sudoku – це гра судоку з відкритим кодом.</string>
+    <string name="changes_in_v1_4_0">- Необов'язкова затримка перед показом і підрахунком помилок\n- Можливість відхиляти конфліктні цифри\n- Перезапуск судоку зі збереженням часу гри\n- Помітніші режими позначок, нові значки та кнопка пропуску навчання</string>
     <string name="changes_in_v1_3_0">- Гра працює на Android TV з пультом\n- Інтерфейс пристосовується до планшетів та інших великих екранів, а на квадратних екранах поле більше\n- Позначки більше не накладаються одна на одну\n- Повернення з продовженого пазла відкриває його папку</string>
     <string name="changes_in_v1_2_0">- Скасовані ходи можна повторити: у грі, у редакторі та з клавіатури\n- У відомостях про пазл показано автора, джерело та ліцензію імпортованих пазлів\n- Пазлом можна поділитися як JSON під час гри, разом із повним розв'язком\n- «Скасувати до контрольної точки» більше не скасовує всю гру</string>
     <string name="changes_in_v1_1_0">- Пазли можуть мати назву\n- Пазлами можна ділитися у форматі JSON, копіювати їх та імпортувати з f-puzzles.com\n- Можна імпортувати й зберігати пазли з додатковими правилами (killer, термометри, стрілки та інші) та інших розмірів; грати в них можна буде пізніше\n- Резервні копії створюються швидше й займають менше місця; вони мають новий тип файлів .opensudokuce, який оригінальний Open Sudoku не відкриває</string>
@@ -483,7 +485,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Тисячі оцінених пазлів (від легких до диявольськи складних)</string>
     <string name="sudocue_daily_practice_collections">SudoCue: щоденні та тренувальні колекції</string>
     <string name="classic_archives_and_advanced_solving_techniques">Класичні архіви та просунуті техніки розв'язування</string>
-    <string name="i_puzzle_details">ℹ️  Відомості про пазл</string>
+    <string name="i_puzzle_details">Відомості про пазл</string>
     <string name="export_to_file">Експортувати у файл</string>
     <string name="hint_next_step">Підказка / Наступний крок</string>
     <string name="set_checkpoint_2">Встановити контрольну точку</string>
@@ -699,10 +701,10 @@
     <string name="puzzle_not_started">Не розпочато</string>
     <string name="mistakes_and_hints_count">Помилки: %1$d • Підказки: %2$d</string>
     <string name="delete_puzzle_number_title">Видалити пазл №%1$d</string>
-    <string name="puzzle_solved_status_solver">Розв'язано (автоматично) ⚡</string>
-    <string name="puzzle_solved_status">Розв'язано 🎉</string>
-    <string name="puzzle_in_progress_solver">У процесі (автоматичне розв'язання) ⚡</string>
-    <string name="puzzle_paused_status">Призупинено ⏸</string>
+    <string name="puzzle_solved_status_solver">Розв'язано (автоматично)</string>
+    <string name="puzzle_solved_status">Розв'язано</string>
+    <string name="puzzle_in_progress_solver">У процесі (автоматичне розв'язання)</string>
+    <string name="puzzle_paused_status">Призупинено</string>
     <string name="puzzle_in_progress_status">У процесі</string>
     <string name="strategies_required_steps">Потрібні стратегії (кроків: %1$d):</string>
     <string name="no_valid_solution_resolved">Не вдалося знайти правильний розв'язок.</string>
@@ -832,4 +834,19 @@
     <string name="open_folder">Відкрити папку</string>
     <string name="open_address_on_another_device">Відкрийте цю адресу на іншому пристрої, наприклад на телефоні чи комп'ютері:</string>
     <string name="no_file_picker">На цьому пристрої не знайдено застосунку для вибору файлів.</string>
+    <string name="add_puzzle">Нове судоку</string>
+    <string name="more_options">Інші дії</string>
+    <string name="navigate_back">Назад</string>
+    <string name="pause">Пауза</string>
+    <string name="sort">Сортування</string>
+    <string name="mistake_delay_summary">Затримка, після якої помилки показуються й зараховуються. Значення, виправлене за цей час, не вважається помилкою. Позначки теж видаляються лише після затримки.</string>
+    <string name="mistake_delay_seconds">%1$d с</string>
+    <string name="touched_highlight_summary">Підсвічує клітинки навколо тієї, якої ви торкаєтеся на полі</string>
+    <string name="touched_highlight_row_column">Рядок і стовпець</string>
+    <string name="touched_highlight_row_column_box">Рядок, стовпець і блок</string>
+    <string name="keep_touched_highlight">Зберігати підсвічування після відпускання пальця</string>
+    <string name="reject_clashing_digits">Відхиляти конфліктні цифри</string>
+    <string name="reject_clashing_digits_summary">Для режиму Спочатку цифра (вставлення дотиком): цифра, яка вже є в рядку, стовпці або блоці чи замінила б іншу цифру, не вводиться. Про це повідомляють звук помилки та вібрація.</string>
+    <string name="restart_and_keep_time">Почати заново, зберігши час</string>
+    <string name="restart_and_clear_time">Почати заново й скинути час</string>
 </resources>

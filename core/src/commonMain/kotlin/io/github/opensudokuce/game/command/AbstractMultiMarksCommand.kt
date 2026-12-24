@@ -39,22 +39,21 @@ abstract class AbstractMultiMarksCommand : AbstractCellCommand() {
 
     override fun deserialize(data: StringTokenizer, dataVersion: Int) {
         super.deserialize(data, dataVersion)
-        var marksSize = data.nextToken().toInt()
-        repeat(marksSize) {
-            val row = data.nextToken().toInt()
-            val col = data.nextToken().toInt()
-            primaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
-        }
-
+        primaryMarksBeforeCommandEntries += readMarksEntries(data)
         // There are no tokens for secondary marks if deserializing data from before double marks existed.
-        if (dataVersion < SudokuBoard.DATA_VERSION_4 || !data.hasMoreTokens()) {
-            return
+        if (dataVersion >= SudokuBoard.DATA_VERSION_4 && data.hasMoreTokens()) {
+            secondaryMarksBeforeCommandEntries += readMarksEntries(data)
         }
-        marksSize = data.nextToken().toInt()
-        repeat(marksSize) {
-            val row = data.nextToken().toInt()
-            val col = data.nextToken().toInt()
-            secondaryMarksBeforeCommandEntries.add(MarksEntry(row, col, CellMarks.deserialize(data.nextToken())))
+    }
+
+    private fun readMarksEntries(data: StringTokenizer): List<MarksEntry> {
+        val count = data.nextToken().toInt()
+        return List(count) {
+            MarksEntry(
+                rowIndex = data.nextToken().toInt(),
+                colIndex = data.nextToken().toInt(),
+                marks = CellMarks.deserialize(data.nextToken())
+            )
         }
     }
 

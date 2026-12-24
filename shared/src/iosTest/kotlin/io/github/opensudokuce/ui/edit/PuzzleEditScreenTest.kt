@@ -125,7 +125,7 @@ class PuzzleEditScreenTest {
     @Test
     fun `a new puzzle is saved with the pasted title`() = runComposeUiTest {
         showEditor(puzzleId = null, folders = listOf(FolderInfo(1L, "Easy", created = 1L)))
-        onNodeWithText("⋮").performClick()
+        onNodeWithContentDescription("More options").performClick()
         onNodeWithText("Paste puzzle", ignoreCase = true).performClick()
         onNode(hasSetTextAction()).performTextReplacement(PuzzleSharing.toJson(SudokuGame(clues.replaceFirst('5', '0')).apply { title = "Shared one" }))
         onNodeWithText("Apply", substring = true).performClick()

@@ -178,6 +178,7 @@
     <string name="long_tap_tutorial_intro">Mantenha premido um dígito no teclado para destacar os valores correspondentes no tabuleiro. Um toque normal continua a funcionar como habitualmente neste modo de entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Pode desativar isto em Configurações → Destaque de valores iguais.</string>
     <string name="got_it">Entendido</string>
+    <string name="skip_tutorial">Saltar tutorial</string>
     <string name="whats_new">Novidades</string>
     <string name="new_badge">NOVO</string>
     <string name="view_full_changelog_online">Ver histórico completo de alterações online</string>
@@ -193,7 +194,7 @@
     <string name="rating_puzzle_rating_value">Classificação ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Estratégias usadas ➠</string>
     <string name="hint_strategies_menue_item">Dica - Estratégias</string>
-    <string name="hint_no_step_found">Não foi encontrado nenhum passo seguinte com as estratégias implementadas 😞</string>
+    <string name="hint_no_step_found">Não foi encontrado nenhum passo seguinte com as estratégias implementadas</string>
     <string name="hint_apply_nextstep">Aplicar</string>
     <string name="hint_strategy_no_step_found">Passo seguinte não encontrado</string>
     <string name="hint_strategy_wrong_value">Valor errado</string>
@@ -369,9 +370,10 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Jogada forçada ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Jogadas forçadas ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Célula impossível ➠ %1$s não tem candidatos válidos</string>
-    <string name="xmas_challenge">🎄🎅Desafio de Natal🎅🎄</string>
+    <string name="xmas_challenge">Desafio de Natal</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">O Open Sudoku é um jogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_4_0">- Tempo de espera opcional antes de os erros serem mostrados e contados\n- Opção para rejeitar dígitos em conflito\n- Reiniciar um sudoku mantendo o tempo jogado\n- Modos de notas mais claros, ícones novos e um botão para saltar o tutorial</string>
     <string name="changes_in_v1_3_0">- O jogo funciona no Android TV com o telecomando\n- A disposição adapta-se a tablets e outros ecrãs grandes, e o tabuleiro é maior em ecrãs quadrados\n- As anotações já não se sobrepõem\n- Voltar de um puzzle retomado abre a respetiva pasta</string>
     <string name="changes_in_v1_2_0">- Os movimentos desfeitos podem ser refeitos, no ecrã de jogo, no editor e com o teclado\n- Os detalhes do puzzle mostram o autor, a fonte e a licença dos puzzles importados\n- O puzzle pode ser partilhado como JSON durante o jogo, com a solução completa\n- "Desfaz até o checkpoint" já não desfaz o jogo inteiro</string>
     <string name="changes_in_v1_1_0">- Os puzzles podem ter um título\n- Os puzzles podem ser partilhados e copiados como JSON, e importados de f-puzzles.com\n- É possível importar e guardar puzzles com regras adicionais (killer, termómetros, setas e outras) e de outros tamanhos; poderão ser jogados mais tarde\n- As cópias de segurança são mais rápidas e pequenas, com um novo tipo de ficheiro, .opensudokuce, que o Open Sudoku original não consegue abrir</string>
@@ -517,7 +519,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milhares de puzzles classificados (de fácil a diabólico)</string>
     <string name="sudocue_daily_practice_collections">Coleções diárias e de prática SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arquivos clássicos e técnicas de resolução avançadas</string>
-    <string name="i_puzzle_details">ℹ️  Detalhes do puzzle</string>
+    <string name="i_puzzle_details">Detalhes do puzzle</string>
     <string name="export_to_file">Exportar para ficheiro</string>
     <string name="hint_next_step">Dica / Passo seguinte</string>
     <string name="fill_valid_pencil_marks">Preencher marcas de lápis válidas</string>
@@ -710,9 +712,9 @@
     <string name="puzzle_playing_solver">Em jogo (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Dicas: %2$d</string>
     <string name="delete_puzzle_number_title">Excluir puzzle n.º %1$d</string>
-    <string name="puzzle_solved_status_solver">Resolvido (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">Em curso (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">Em pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Resolvido (solucionador)</string>
+    <string name="puzzle_in_progress_solver">Em curso (solucionador)</string>
+    <string name="puzzle_paused_status">Em pausa</string>
     <string name="puzzle_in_progress_status">Em curso</string>
     <string name="strategies_required_steps">Estratégias necessárias (%1$d passos):</string>
     <string name="no_valid_solution_resolved">Não foi possível encontrar uma solução válida.</string>
@@ -835,4 +837,19 @@
     <string name="open_folder">Abrir pasta</string>
     <string name="open_address_on_another_device">Abra este endereço noutro dispositivo, como um telemóvel ou computador:</string>
     <string name="no_file_picker">Não foi encontrada nenhuma aplicação para escolher ficheiros neste dispositivo.</string>
+    <string name="add_puzzle">Novo sudoku</string>
+    <string name="more_options">Mais opções</string>
+    <string name="navigate_back">Voltar</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Organizar</string>
+    <string name="mistake_delay_summary">Tempo de espera antes de os erros serem mostrados e contados. Um valor corrigido nesse tempo não conta como erro. As notas também só são removidas depois da espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Destaca as células à volta daquela em que toca no tabuleiro</string>
+    <string name="touched_highlight_row_column">Linha e coluna</string>
+    <string name="touched_highlight_row_column_box">Linha, coluna e caixa</string>
+    <string name="keep_touched_highlight">Manter o destaque depois de levantar o dedo</string>
+    <string name="reject_clashing_digits">Rejeitar dígitos em conflito</string>
+    <string name="reject_clashing_digits_summary">Para Dígito primeiro (inserir ao tocar): um dígito que já está na linha, na coluna ou na caixa, ou que substituiria outro, não é introduzido. Um som de erro e uma vibração avisam-no disso.</string>
+    <string name="restart_and_keep_time">Reiniciar e manter o tempo</string>
+    <string name="restart_and_clear_time">Reiniciar e limpar o tempo</string>
 </resources>

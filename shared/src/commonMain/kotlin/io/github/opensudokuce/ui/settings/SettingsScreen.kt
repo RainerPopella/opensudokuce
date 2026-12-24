@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.rememberLazyListState
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.localizedThemeName
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
@@ -72,6 +73,7 @@ import io.github.opensudokuce.settings.UI_MODE_LIGHT
 import io.github.opensudokuce.settings.UI_MODE_SYSTEM
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.localizedImportStrategySummary
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.dialog.ThemePickerDialog
 import io.github.opensudokuce.ui.dialog.ThemeSwatchChip
 import io.github.opensudokuce.ui.theme.BuiltInDarkThemes
@@ -1469,8 +1471,9 @@ private fun SettingThemePickerRow(
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "✎ " + stringResource(Res.string.edit),
+                        IconLabel(
+                            icon = SudokuIcons.Pencil,
+                            text = stringResource(Res.string.edit),
                             fontSize = 12.sp,
                             lineHeight = 15.sp,
                             fontWeight = FontWeight.Bold,

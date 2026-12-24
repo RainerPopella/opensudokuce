@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,7 @@ import io.github.opensudokuce.ui.theme.getContrastingContentColor
 /** Button of [DialogButtons]. The primary one is filled with the accent color. */
 internal class DialogButton(
     val text: String,
+    val icon: ImageVector? = null,
     val isPrimary: Boolean = false,
     val contentColor: Color = Color.Unspecified,
     val onClick: () -> Unit
@@ -64,7 +66,11 @@ internal fun DialogButtons(vararg rows: List<DialogButton>) {
                         colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = button.contentColor.takeOrElse { content }),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
                     ) {
-                        Text(button.text, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        if (button.icon != null) {
+                            IconLabel(button.icon, button.text, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        } else {
+                            Text(button.text, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        }
                     }
                 }
             }

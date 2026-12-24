@@ -353,7 +353,7 @@ class RemoteControlTest {
         waitForText("My folder")
         moveTo("My folder", Key.DirectionDown)
         press(Key.DirectionRight)
-        focusedText() shouldBe "\u22EE"
+        focusedText() shouldBe "More options"
         press(Key.DirectionLeft)
         focusedText()!!.contains("My folder") shouldBe true
         mainClock.advanceTimeBy(10_000)
@@ -388,9 +388,19 @@ class RemoteControlTest {
     }
 
     @Test
+    fun `the filters of the random puzzle are reached and opened`() = runAndroidComposeUiTest<ComponentActivity> {
+        showApp()
+        moveTo("Play random puzzle", Key.DirectionDown, 8)
+        press(Key.DirectionRight)
+        focusedText() shouldBe "Change Filters"
+        press(Key.DirectionCenter)
+        waitForText("Select puzzle selection criteria")
+    }
+
+    @Test
     fun `no setting is skipped on the way down and back up`() = runAndroidComposeUiTest<ComponentActivity> {
         showApp()
-        moveTo("\u2699", Key.DirectionUp, 8)
+        moveTo("Settings", Key.DirectionUp, 8)
         press(Key.DirectionCenter)
         waitForText("Theme")
         waitForIdle()
@@ -466,6 +476,36 @@ class RemoteControlTest {
         repeat(5) { if (focusedText() == "Got it") press(Key.DirectionCenter) }
         press(Key.DirectionDown)
         gameState.selectedRow shouldBe 1
+    }
+
+    @Test
+    fun `the tutorial can be skipped with the remote control`() = runAndroidComposeUiTest<ComponentActivity> {
+        val gameState = SudokuGameState(SudokuGame(SudokuBoard.fromString(clues, false))).apply { selectCell(0, 0) }
+        var isSkipped = false
+        setContent {
+            CompositionLocalProvider(LocalIsTv provides true) {
+                OpenSudokuTheme {
+                    OpenSudokuPlayScreen(
+                        gameState = gameState,
+                        hasSeenLongTapTutorial = false,
+                        showTutorial = true,
+                        isTutorialStepSeen = { false },
+                        onTutorialSkipped = { isSkipped = true }
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        focusedText() shouldBe "Got it"
+        press(Key.DirectionLeft)
+        focusedText() shouldBe "Skip tutorial"
+        press(Key.DirectionRight)
+        focusedText() shouldBe "Got it"
+        press(listOf(Key.DirectionLeft, Key.DirectionCenter))
+        isSkipped shouldBe true
+        onNodeWithText("Got it").assertDoesNotExist()
+        press(Key.DirectionDown)
+        withClue("the board has the focus again") { gameState.selectedRow shouldBe 1 }
     }
 
     @Test
