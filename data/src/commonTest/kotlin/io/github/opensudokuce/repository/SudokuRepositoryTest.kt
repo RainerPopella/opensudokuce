@@ -854,7 +854,7 @@ class SudokuRepositoryTest {
         val result6 = repository.batchInsertPuzzles(
             targetFolderId = folder1.id,
             puzzles = listOf(puzzle1Import6),
-            importStrategy = ImportStrategy.NO_DUPLICATES
+            importStrategy = ImportStrategy.CLEAN
         )
         result6.importedCount shouldBe 0
         result6.duplicatesCount shouldBe 0
