@@ -67,6 +67,7 @@ import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.platform.rememberDocumentPicker
+import io.github.opensudokuce.theme.ThemeSharing
 import io.github.opensudokuce.ui.common.localizedImportStrategySummary
 import io.github.opensudokuce.ui.common.localizedImportStrategyTitle
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
@@ -78,6 +79,7 @@ import opensudoku.shared.generated.resources.backup_from_newer_version
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.change_file
 import opensudoku.shared.generated.resources.create_new_folder_option
+import opensudoku.shared.generated.resources.file_is_a_theme
 import opensudoku.shared.generated.resources.file_is_not_a_backup
 import opensudoku.shared.generated.resources.from_clipboard
 import opensudoku.shared.generated.resources.from_file
@@ -155,7 +157,11 @@ fun ImportPuzzlesDialog(
         puzzleSource = withContext(Dispatchers.Default) {
             try {
                 if (activeTab == ImportSourceTab.FROM_FILE && file != null) {
-                    openFile(file).also { if (it?.puzzleCount == 0) fileError = Res.string.no_puzzles_in_file }
+                    openFile(file).also {
+                        if (it?.puzzleCount == 0) {
+                            fileError = if (ThemeSharing.isTheme(file)) Res.string.file_is_a_theme else Res.string.no_puzzles_in_file
+                        }
+                    }
                 } else {
                     ListPuzzleImportSource(SudokuImportExport.parse(text))
                 }

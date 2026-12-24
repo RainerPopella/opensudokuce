@@ -126,6 +126,8 @@ fun SudokuBoardCanvas(
     highlightInvalidPencilMarks: Boolean = false,
     isEvenBoxColoringEnabled: Boolean = true,
     isBackgroundColorEnabled: Boolean = true,
+    /** Cell colors to use instead of those of the current theme, by number. */
+    cellColors: Map<Int, Color>? = null,
     blinkingDigit: Int = 0,
     isStrategyHighlightActive: Boolean = false,
     activeHintCandidates: Map<Pair<Int, Int>, Set<Int>> = emptyMap(),
@@ -253,7 +255,9 @@ fun SudokuBoardCanvas(
                 val isSameValue = shouldHighlightSameValue(cell, effectiveHighlightedValue, sameValueHighlightMode)
                 val isSameMark = shouldHighlightSameMark(cell, effectiveHighlightedValue, sameValueHighlightMode, doubleMarksMode)
 
-                val cellTint = if (effectiveIsBackgroundColorEnabled) getCellTintColor(cell.color, colors.isDark, settingsRepo) else null
+                val cellTint = if (effectiveIsBackgroundColorEnabled) {
+                    cellColors?.get(cell.color) ?: getCellTintColor(cell.color, colors.isDark, settingsRepo)
+                } else null
                 val cellColors = resolveCellColors(
                     colors = colors,
                     isError = isHintError || isInvalid,

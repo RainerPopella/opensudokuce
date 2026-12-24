@@ -30,6 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.ClipboardManager
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -45,6 +47,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runAndroidComposeUiTest
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.toSize
 import app.cash.sqldelight.db.SqlDriver
 import com.russhwolf.settings.MapSettings
@@ -54,7 +57,10 @@ import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.gui.settings.InputMethodMode
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
 import io.github.opensudokuce.settings.GameSettingsRepository
+import io.github.opensudokuce.theme.SharedTheme
+import io.github.opensudokuce.theme.ThemeSharing
 import io.github.opensudokuce.ui.OpenSudokuApp
+import io.github.opensudokuce.ui.navigation.Screen
 import io.github.opensudokuce.ui.control.SudokuEditMode
 import io.github.opensudokuce.ui.dialog.HintStrategiesDialog
 import io.github.opensudokuce.ui.dialog.PuzzleTitleField
@@ -67,6 +73,7 @@ import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import io.kotest.matchers.string.shouldContain
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -177,6 +184,40 @@ class RemoteControlTest {
         gameState.selectedCol shouldBe 3
         press(Key.DirectionCenter)
         withClue("the keypad remembers the last button") { focusedText() shouldBe "4" }
+    }
+
+    @Test
+    fun `a theme is imported with the remote control`() = runAndroidComposeUiTest<ComponentActivity> {
+        val theme = SharedTheme("Sea", isDark = false, baseTheme = "latte", isEvenBoxShaded = false, colors = mapOf("Line" to -1))
+        val clipboard = object : ClipboardManager {
+            override fun getText() = AnnotatedString(ThemeSharing.write(theme))
+            override fun setText(annotatedString: AnnotatedString) = Unit
+        }
+        setContent {
+            CompositionLocalProvider(LocalIsTv provides true, LocalClipboardManager provides clipboard) {
+                OpenSudokuApp(settingsRepository = settings, initialScreen = Screen.CustomTheme(isDark = false))
+            }
+        }
+        waitForIdle()
+
+        fun focusOn(text: String, key: Key) {
+            repeat(12) { if (focusedText()?.contains(text) != true) press(key) }
+            focusedText().orEmpty() shouldContain text
+        }
+        fun choose(menuItem: String) {
+            repeat(12) { if (focusedText()?.contains("More options") != true) press(if (focusedText() == "Back") Key.DirectionRight else Key.DirectionUp) }
+            focusedText() shouldBe "More options"
+            press(Key.DirectionCenter)
+            focusOn(menuItem, Key.DirectionDown)
+            press(Key.DirectionCenter)
+        }
+
+        choose("Paste theme")
+        onNodeWithText("Sea").assertExists()
+        focusOn("Cancel", Key.DirectionDown)
+        focusOn("Import", Key.DirectionRight)
+        press(Key.DirectionCenter)
+        settings.getSharedTheme(isDark = false, name = "Sea") shouldBe theme
     }
 
     @Test

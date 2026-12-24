@@ -732,6 +732,17 @@ zatrit
     <string name="reset_to_default_colors">Reset to default colors</string>
     <string name="reset_custom_theme">Reset Custom Theme</string>
     <string name="reset_all_custom_colors_to_the_base_theme_default_colors">Reset all custom colors to the base theme default colors?</string>
+    <string name="export_theme">Export theme</string>
+    <string name="import_theme">Import theme</string>
+    <string name="import_theme_from_file">Import theme from file</string>
+    <string name="paste_theme">Paste theme</string>
+    <string name="theme_name_optional">Theme name (optional)</string>
+    <string name="import_replaces_custom_light_theme">It will replace the colors of your custom light theme, and this cannot be undone. To keep them, export your theme first.</string>
+    <string name="import_replaces_custom_dark_theme">It will replace the colors of your custom dark theme, and this cannot be undone. To keep them, export your theme first.</string>
+    <string name="theme_base_unknown">The base theme of this file is not available in your version of the app, so the default one will be used.</string>
+    <string name="theme_unreadable">This is not a color theme, or it is damaged. Nothing was changed. Puzzles can be imported in Browse Puzzles.</string>
+    <string name="theme_from_newer_version">This theme was made by a newer version of Open Sudoku. Update the app to import it.</string>
+    <string name="file_is_a_theme">This file is a color theme. Import it from the menu of the custom theme editor, which you can open in Settings.</string>
     <string name="primary_base_theme">Primary Base Theme</string>
     <string name="alternating_boxes_shading">Alternating Boxes Shading</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Apply custom colors to alternating 3x3 boxes</string>

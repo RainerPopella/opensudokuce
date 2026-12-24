@@ -44,7 +44,10 @@ class CustomThemeScreenTest {
                     isDark = false,
                     settingsRepository = repository,
                     onNavigateBack = {},
-                    onSettingsChanged = {}
+                    onSettingsChanged = {},
+                    onExportTheme = {},
+                    onImportThemeFile = {},
+                    onImportThemeText = {}
                 )
             }
         }

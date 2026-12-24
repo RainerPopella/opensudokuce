@@ -115,7 +115,15 @@ import io.github.opensudokuce.ui.puzzle.PuzzleListQuery
 import io.github.opensudokuce.ui.puzzle.PuzzleListSession
 import io.github.opensudokuce.ui.settings.AboutScreen
 import io.github.opensudokuce.ui.settings.SettingsScreen
+import io.github.opensudokuce.settings.SHARED_THEME_COLORS
+import io.github.opensudokuce.theme.SharedTheme
+import io.github.opensudokuce.theme.ThemeSharing
+import io.github.opensudokuce.theme.UnreadableThemeException
+import io.github.opensudokuce.ui.theme.ContrastCheck
 import io.github.opensudokuce.ui.theme.CustomThemeScreen
+import io.github.opensudokuce.ui.theme.ImportThemeDialog
+import io.github.opensudokuce.ui.theme.LowContrastDialog
+import io.github.opensudokuce.ui.theme.themeErrorMessage
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.LowContrastNotice
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
@@ -198,6 +206,9 @@ fun OpenSudokuApp(
     // Failed export or import: the message resource and the error details.
     var operationError by remember { mutableStateOf<Pair<StringResource, String>?>(null) }
     var pendingExternalImport by remember { mutableStateOf<Pair<PuzzleImportSource, String?>?>(null) }
+    var pendingTheme by remember { mutableStateOf<SharedTheme?>(null) }
+    // Hard to read colors of a theme that was just imported, and whether it is the dark one.
+    var importedLowContrast by remember { mutableStateOf<Pair<Boolean, List<ContrastCheck>>?>(null) }
     var showRandomFilterDialog by remember { mutableStateOf(false) }
     var showNoRandomPuzzleDialog by remember { mutableStateOf(false) }
         var showNotPlayableDialog by remember { mutableStateOf(false) }
@@ -226,10 +237,26 @@ fun OpenSudokuApp(
         }
     }
 
+    // Asks before importing the theme that [read] gives, or tells why it cannot be read.
+    fun offerTheme(read: () -> SharedTheme) {
+        try {
+            pendingTheme = read()
+        } catch (e: Exception) {
+            operationError = themeErrorMessage(e) to ""
+        }
+    }
+
     // Handle externally provided puzzle files (e.g. from system URL / AirDrop / Send intent)
     // The file is only scanned for its puzzle count here; its puzzles are streamed again during the import.
     LaunchedEffect(externalFile) {
         val file = externalFile ?: return@LaunchedEffect
+        val isTheme = withContext(Dispatchers.Default) { runCatching { ThemeSharing.isTheme(file) }.getOrDefault(false) }
+        if (isTheme) {
+            offerTheme { ThemeSharing.read(file, SHARED_THEME_COLORS) }
+            file.delete()
+            onExternalFileImported?.invoke()
+            return@LaunchedEffect
+        }
         val source = withContext(Dispatchers.Default) {
             try {
                 repository?.openImportFile(file)
@@ -800,6 +827,21 @@ fun OpenSudokuApp(
                     onSettingsChanged = {
                         settingsVersion++
                     },
+                    onExportTheme = { name ->
+                        settingsRepository?.getSharedTheme(screen.isDark, name)?.let { theme ->
+                            try {
+                                shareService.shareFile(ThemeSharing.fileName(theme), ThemeSharing.write(theme))
+                            } catch (e: Exception) {
+                                operationError = Res.string.unknown_export_error to e.message.orEmpty()
+                            }
+                        }
+                    },
+                    onImportThemeFile = { file ->
+                        offerTheme { ThemeSharing.read(file ?: throw UnreadableThemeException(), SHARED_THEME_COLORS) }
+                        file?.delete()
+                    },
+                    onImportThemeText = { text -> offerTheme { ThemeSharing.read(text, SHARED_THEME_COLORS) } },
+                    settingsVersion = settingsVersion,
                     modifier = modifier
                 )
             }
@@ -831,6 +873,42 @@ fun OpenSudokuApp(
                     pendingExternalImport = null
                     runImport(source, targetFolderId, newFolderName, folderDisplayName, selectedStrategy)
                 }
+            )
+        }
+
+        pendingTheme?.let { theme ->
+            ImportThemeDialog(
+                theme = theme,
+                onImport = {
+                    pendingTheme = null
+                    if (settingsRepository != null) {
+                        settingsRepository.importTheme(theme)
+                        settingsVersion++
+                        importedLowContrast = (theme.isDark to settingsRepository.getLowContrastChecks(theme.isDark)).takeIf { it.second.isNotEmpty() }
+                        val editor = Screen.CustomTheme(theme.isDark)
+                        if (navController.currentScreen != editor) {
+                            if (navController.currentScreen is Screen.CustomTheme) navController.popBackStack()
+                            navController.navigateTo(editor)
+                        }
+                    }
+                },
+                onDismiss = { pendingTheme = null }
+            )
+        }
+
+        importedLowContrast?.let { (isDarkTheme, checks) ->
+            val answer = {
+                settingsRepository?.markLowContrastNoticeSeen(isDarkTheme)
+                importedLowContrast = null
+            }
+            LowContrastDialog(
+                checks = checks,
+                onFix = {
+                    settingsRepository?.fixLowContrast(isDarkTheme, checks)
+                    settingsVersion++
+                    answer()
+                },
+                onKeep = answer
             )
         }
 

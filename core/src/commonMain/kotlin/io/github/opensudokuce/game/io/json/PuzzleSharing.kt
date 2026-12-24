@@ -22,12 +22,16 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
+private const val MAX_FILE_NAME_LENGTH = 60
+
+/** [title] as a file name without an extension. Empty if nothing usable is left. */
+internal fun cleanFileName(title: String): String =
+    title.map { if (it.isLetterOrDigit() || it in " -_()'") it else '_' }.joinToString("").take(MAX_FILE_NAME_LENGTH).trim(' ', '_')
+
 /** Single puzzles of any kind as text: the app's own JSON, and the JSON and links of f-puzzles.com. */
 object PuzzleSharing {
     /** Far above any real puzzle, so that no file can fill the memory. */
     const val MAX_LENGTH = 4_000_000
-
-    private const val MAX_FILE_NAME_LENGTH = 60
 
     /** The puzzle of [game] as JSON, without anything the player did. */
     fun toJson(game: SudokuGame): String {
@@ -41,10 +45,7 @@ object PuzzleSharing {
     }
 
     /** The name of a file with the JSON of [game]. */
-    fun fileName(game: SudokuGame): String {
-        val title = game.title.orEmpty().map { if (it.isLetterOrDigit() || it in " -_()'") it else '_' }.joinToString("")
-        return title.take(MAX_FILE_NAME_LENGTH).trim(' ', '_').ifEmpty { "puzzle-${game.id}" } + ".json"
-    }
+    fun fileName(game: SudokuGame): String = cleanFileName(game.title.orEmpty()).ifEmpty { "puzzle-${game.id}" } + ".json"
 
     /** Reads a JSON puzzle. Returns null if [text] is not one. */
     internal fun parseJson(text: String): ParsedPuzzle? = readOrNull {

@@ -61,10 +61,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.SudokuBoard
+import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.platform.rememberDocumentPicker
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.GameSettingsRepository
@@ -120,6 +123,9 @@ import opensudoku.shared.generated.resources.matching_number_highlights
 import opensudoku.shared.generated.resources.pencil_marks_background_2
 import opensudoku.shared.generated.resources.pencil_marks_text_2
 import opensudoku.shared.generated.resources.primary_base_theme
+import opensudoku.shared.generated.resources.export_theme
+import opensudoku.shared.generated.resources.import_theme_from_file
+import opensudoku.shared.generated.resources.paste_theme
 import opensudoku.shared.generated.resources.reset
 import opensudoku.shared.generated.resources.reset_all_custom_colors_to_the_base_theme_default_colors
 import opensudoku.shared.generated.resources.reset_custom_theme
@@ -157,13 +163,34 @@ private data class ColorCategory(
     val items: List<ColorPreferenceItem>
 )
 
+/** A started puzzle that shows every color of a theme. */
+internal fun createThemePreviewBoard(): SudokuBoard {
+    val (b, _) = SudokuBoard.deserialize(PREVIEW_BOARD_DATA, false)
+    var colorIdx = 1
+    for (r in 3..5) {
+        for (c in 6..8) {
+            val cell = b.getCell(r, c)
+            cell.color = colorIdx++
+            cell.value = 0
+            cell.isEditable = true
+        }
+    }
+    b.validateAllCells()
+    return b
+}
+
+/** [onImportThemeFile] gets null when the picked file could not be read. */
 @Composable
 fun CustomThemeScreen(
     isDark: Boolean,
     settingsRepository: GameSettingsRepository?,
     onNavigateBack: () -> Unit,
     onSettingsChanged: () -> Unit,
-    modifier: Modifier = Modifier
+    onExportTheme: (name: String?) -> Unit,
+    onImportThemeFile: (ImportFile?) -> Unit,
+    onImportThemeText: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    settingsVersion: Int = 0
 ) {
     var themeUpdateVersion by remember { mutableIntStateOf(0) }
 
@@ -172,6 +199,9 @@ fun CustomThemeScreen(
     var showCopyThemeDialog by remember { mutableStateOf(false) }
     var showCreateFromColorDialog by remember { mutableStateOf(false) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
+    var showExportDialog by remember { mutableStateOf(false) }
+    val clipboardManager = LocalClipboardManager.current
+    val documentPicker = rememberDocumentPicker()
     var showBaseThemeDialog by remember { mutableStateOf(false) }
     var showCellColorsDialog by remember { mutableStateOf(false) }
 
@@ -179,20 +209,7 @@ fun CustomThemeScreen(
     var activeColorItem by remember { mutableStateOf<ColorPreferenceItem?>(null) }
 
     // Live preview board state
-    val previewBoard = remember {
-        val (b, _) = SudokuBoard.deserialize(PREVIEW_BOARD_DATA, false)
-        var colorIdx = 1
-        for (r in 3..5) {
-            for (c in 6..8) {
-                val cell = b.getCell(r, c)
-                cell.color = colorIdx++
-                cell.value = 0
-                cell.isEditable = true
-            }
-        }
-        b.validateAllCells()
-        b
-    }
+    val previewBoard = remember { createThemePreviewBoard() }
 
     var selectedRow by remember { mutableIntStateOf(2) }
     var selectedCol by remember { mutableIntStateOf(1) }
@@ -200,11 +217,11 @@ fun CustomThemeScreen(
     var touchedCol by remember { mutableIntStateOf(3) }
     var highlightedValue by remember { mutableIntStateOf(3) }
 
-    val currentScheme = remember(themeUpdateVersion, isDark, settingsRepository) {
+    val currentScheme = remember(themeUpdateVersion, settingsVersion, isDark, settingsRepository) {
         settingsRepository?.getCustomColorScheme(isDark) ?: if (isDark) AmoledSudokuColors else LightSudokuColors
     }
 
-    val lowContrastChecks = remember(themeUpdateVersion, isDark, settingsRepository) {
+    val lowContrastChecks = remember(themeUpdateVersion, settingsVersion, isDark, settingsRepository) {
         settingsRepository?.getLowContrastChecks(isDark).orEmpty()
     }
     // Hard to read colors the user is being asked about, after picking one of them
@@ -263,6 +280,27 @@ fun CustomThemeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
+                                    text = { Text(stringResource(Res.string.export_theme)) },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        showExportDialog = true
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(Res.string.import_theme_from_file)) },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        documentPicker.pickDocument(onFilePicked = onImportThemeFile)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(Res.string.paste_theme)) },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        onImportThemeText(clipboardManager.getText()?.text.orEmpty())
+                                    }
+                                )
+                                DropdownMenuItem(
                                     text = { Text(stringResource(Res.string.reset_to_default_colors)) },
                                     onClick = {
                                         showOverflowMenu = false
@@ -298,7 +336,7 @@ fun CustomThemeScreen(
                         ) {
                             SudokuBoardCanvas(
                                 board = previewBoard,
-                                boardVersion = themeUpdateVersion,
+                                boardVersion = themeUpdateVersion + settingsVersion,
                                 selectedRow = selectedRow,
                                 selectedCol = selectedCol,
                                 touchedRow = touchedRow,
@@ -374,7 +412,7 @@ fun CustomThemeScreen(
                             }
                             SudokuBoardCanvas(
                                 board = previewBoard,
-                                boardVersion = themeUpdateVersion,
+                                boardVersion = themeUpdateVersion + settingsVersion,
                                 selectedRow = selectedRow,
                                 selectedCol = selectedCol,
                                 touchedRow = touchedRow,
@@ -530,6 +568,16 @@ fun CustomThemeScreen(
                 showCreateFromColorDialog = false
             },
             onDismiss = { showCreateFromColorDialog = false }
+        )
+    }
+
+    if (showExportDialog) {
+        ExportThemeDialog(
+            onExport = { name ->
+                showExportDialog = false
+                onExportTheme(name)
+            },
+            onDismiss = { showExportDialog = false }
         )
     }
 

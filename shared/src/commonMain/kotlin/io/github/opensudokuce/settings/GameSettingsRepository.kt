@@ -27,6 +27,9 @@ import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import io.github.opensudokuce.theme.SharedTheme
+import io.github.opensudokuce.ui.theme.BuiltInDarkThemes
+import io.github.opensudokuce.ui.theme.BuiltInLightThemes
 import io.github.opensudokuce.ui.theme.ContrastCheck
 import io.github.opensudokuce.ui.theme.SudokuColorScheme
 import io.github.opensudokuce.ui.theme.colorFromArgbInt
@@ -461,14 +464,11 @@ class GameSettingsRepository(val settings: Settings) {
         return "$prefix$suffix"
     }
 
-    fun getCustomColor(isDark: Boolean, suffix: String, fallback: Color): Color {
-        val key = getCustomColorKey(isDark, suffix)
-        return if (settings.hasKey(key)) {
-            colorFromArgbInt(settings.getInt(key, fallback.toArgbInt()))
-        } else {
-            fallback
-        }
-    }
+    /** The color stored for the custom theme, or null if it follows another one. */
+    private fun getStoredCustomColor(isDark: Boolean, suffix: String): Int? = settings.getIntOrNull(getCustomColorKey(isDark, suffix))
+
+    fun getCustomColor(isDark: Boolean, suffix: String, fallback: Color): Color =
+        getStoredCustomColor(isDark, suffix)?.let(::colorFromArgbInt) ?: fallback
 
     fun setCustomColor(isDark: Boolean, suffix: String, color: Color) {
         val key = getCustomColorKey(isDark, suffix)
@@ -577,52 +577,87 @@ class GameSettingsRepository(val settings: Settings) {
         }
     }
 
-    fun getCustomColorScheme(isDark: Boolean): SudokuColorScheme {
-        val baseThemeCode = getCustomBaseTheme(isDark)
-        val fallback = resolveSudokuColors(darkTheme = isDark, themeVariant = baseThemeCode)
-        val cellBg = getCustomColor(isDark, "Background", fallback.cellBackground)
-        val pencilMarksBg = getCustomColor(isDark, "HighlightedMarksBackground", fallback.pencilMarksBackground)
-        val selectedBorder = getCustomColor(isDark, "SelectedBackground", fallback.cellSelectedBorder)
-        val givenBackground = getCustomColor(isDark, "GivenValueBackground", fallback.cellGivenBackground)
-        val valueText = getCustomColor(isDark, "ValueText", fallback.textValue)
-        val givenText = getCustomColor(isDark, "GivenValueText", fallback.textGivenValue)
-        val markText = getCustomColor(isDark, "MarksText", fallback.textMark)
-        val isEvenBoxColored = isEvenBoxColoringEnabled(isDark)
-        fun evenBoxColor(suffix: String, unset: Color, ordinary: Color): Color =
-            if (isEvenBoxColored) getCustomColor(isDark, suffix, unset) else ordinary
+    fun getCustomColorScheme(isDark: Boolean): SudokuColorScheme =
+        customColorScheme(isDark, getCustomBaseTheme(isDark), isEvenBoxColoringEnabled(isDark)) { getStoredCustomColor(isDark, it) }
 
-        return SudokuColorScheme(
-            background = fallback.background,
-            surface = fallback.surface,
-            cellBackground = cellBg,
-            cellEvenBoxBackground = evenBoxColor("EvenBackground", fallback.cellEvenBoxBackground, cellBg),
-            cellGivenBackground = givenBackground,
-            cellTouchedBackground = getCustomColor(isDark, "TouchedBackground", fallback.cellTouchedBackground),
-            cellHighlightedBackground = getCustomColor(isDark, "HighlightedBackground", fallback.cellHighlightedBackground),
-            cellInvalidBackground = getCustomColor(isDark, "BackgroundError", fallback.cellInvalidBackground),
-            cellSelectedBorder = selectedBorder,
-            gridLine = getCustomColor(isDark, "Line", fallback.gridLine),
-            sectorLine = getCustomColor(isDark, "SectorLine", fallback.sectorLine),
-            textValue = valueText,
-            textGivenValue = givenText,
-            textTouched = getCustomColor(isDark, "TouchedText", fallback.textTouched),
-            textHighlighted = getCustomColor(isDark, "HighlightedText", fallback.textHighlighted),
-            textInvalid = getCustomColor(isDark, "TextError", fallback.textInvalid),
-            textMark = markText,
-            textMarkHighlighted = getCustomColor(isDark, "HighlightedMarksText", fallback.textMarkHighlighted),
-            keypadButtonBackground = fallback.keypadButtonBackground,
-            keypadButtonContent = fallback.keypadButtonContent,
-            activeModeBackground = fallback.activeModeBackground,
-            pencilMarksBackground = pencilMarksBg,
-            isDark = isDark,
-            isEvenBoxShaded = isEvenBoxColored,
-            textMarkTouched = getCustomColor(isDark, "TouchedMarksText", markText),
-            textEvenBoxValue = evenBoxColor("EvenText", valueText, valueText),
-            textEvenBoxMark = evenBoxColor("EvenMarksText", markText, markText),
-            textEvenBoxGivenValue = evenBoxColor("EvenGivenValueText", givenText, givenText),
-            cellEvenBoxGivenBackground = evenBoxColor("EvenGivenValueBackground", givenBackground, givenBackground)
-        )
+    /** The custom theme for sharing. Colors that are not set stay unset, so they follow the same colors after an import. */
+    fun getSharedTheme(isDark: Boolean, name: String?): SharedTheme = SharedTheme(
+        name = name,
+        isDark = isDark,
+        baseTheme = builtInThemeCode(isDark, getCustomBaseTheme(isDark)),
+        isEvenBoxShaded = isEvenBoxColoringEnabled(isDark),
+        colors = SHARED_THEME_COLORS.mapNotNull { suffix -> getStoredCustomColor(isDark, suffix)?.let { suffix to it } }.toMap()
+    )
+
+    /** Replaces the custom light or dark theme with [theme] and selects it. */
+    fun importTheme(theme: SharedTheme) {
+        val isDark = theme.isDark
+        resetCustomTheme(isDark)
+        setCustomBaseTheme(isDark, builtInThemeCode(isDark, theme.baseTheme))
+        setEvenBoxColoringEnabled(isDark, theme.isEvenBoxShaded)
+        for ((suffix, argb) in theme.colors) settings.putInt(getCustomColorKey(isDark, suffix), argb)
+        settings.remove(if (isDark) LOW_CONTRAST_NOTICE_SEEN_DARK else LOW_CONTRAST_NOTICE_SEEN_LIGHT)
+        if (isDark) darkTheme = THEME_CUSTOM_DARK else this.theme = THEME_CUSTOM_LIGHT
     }
+}
+
+/** Names of the colors in a shared theme: those of the board and of the nine cell colors. */
+val SHARED_THEME_COLORS: List<String> get() = ALL_CUSTOM_COLOR_SUFFIXES + (1..9).map { "Value$it" }
+
+/** The code of the built-in theme used for [code]: the default one if there is no such theme. */
+internal fun builtInThemeCode(isDark: Boolean, code: String?): String =
+    (if (isDark) BuiltInDarkThemes else BuiltInLightThemes).find { it.code == code }?.code ?: if (isDark) THEME_AMOLED else THEME_OPENSUDOKU
+
+/** The colors of a custom theme. [storedColor] gives the ARGB value of a color by its name, or null if it is not set. */
+internal fun customColorScheme(
+    isDark: Boolean,
+    baseTheme: String,
+    isEvenBoxColored: Boolean,
+    storedColor: (suffix: String) -> Int?
+): SudokuColorScheme {
+    fun color(suffix: String, unset: Color): Color = storedColor(suffix)?.let(::colorFromArgbInt) ?: unset
+    val fallback = resolveSudokuColors(darkTheme = isDark, themeVariant = baseTheme)
+    val cellBg = color("Background", fallback.cellBackground)
+    val pencilMarksBg = color("HighlightedMarksBackground", fallback.pencilMarksBackground)
+    val selectedBorder = color("SelectedBackground", fallback.cellSelectedBorder)
+    val givenBackground = color("GivenValueBackground", fallback.cellGivenBackground)
+    val valueText = color("ValueText", fallback.textValue)
+    val givenText = color("GivenValueText", fallback.textGivenValue)
+    val markText = color("MarksText", fallback.textMark)
+    fun evenBoxColor(suffix: String, unset: Color, ordinary: Color): Color =
+        if (isEvenBoxColored) color(suffix, unset) else ordinary
+
+    return SudokuColorScheme(
+        background = fallback.background,
+        surface = fallback.surface,
+        cellBackground = cellBg,
+        cellEvenBoxBackground = evenBoxColor("EvenBackground", fallback.cellEvenBoxBackground, cellBg),
+        cellGivenBackground = givenBackground,
+        cellTouchedBackground = color("TouchedBackground", fallback.cellTouchedBackground),
+        cellHighlightedBackground = color("HighlightedBackground", fallback.cellHighlightedBackground),
+        cellInvalidBackground = color("BackgroundError", fallback.cellInvalidBackground),
+        cellSelectedBorder = selectedBorder,
+        gridLine = color("Line", fallback.gridLine),
+        sectorLine = color("SectorLine", fallback.sectorLine),
+        textValue = valueText,
+        textGivenValue = givenText,
+        textTouched = color("TouchedText", fallback.textTouched),
+        textHighlighted = color("HighlightedText", fallback.textHighlighted),
+        textInvalid = color("TextError", fallback.textInvalid),
+        textMark = markText,
+        textMarkHighlighted = color("HighlightedMarksText", fallback.textMarkHighlighted),
+        keypadButtonBackground = fallback.keypadButtonBackground,
+        keypadButtonContent = fallback.keypadButtonContent,
+        activeModeBackground = fallback.activeModeBackground,
+        pencilMarksBackground = pencilMarksBg,
+        isDark = isDark,
+        isEvenBoxShaded = isEvenBoxColored,
+        textMarkTouched = color("TouchedMarksText", markText),
+        textEvenBoxValue = evenBoxColor("EvenText", valueText, valueText),
+        textEvenBoxMark = evenBoxColor("EvenMarksText", markText, markText),
+        textEvenBoxGivenValue = evenBoxColor("EvenGivenValueText", givenText, givenText),
+        cellEvenBoxGivenBackground = evenBoxColor("EvenGivenValueBackground", givenBackground, givenBackground)
+    )
 }
 
 val ALL_CUSTOM_COLOR_SUFFIXES = listOf(
