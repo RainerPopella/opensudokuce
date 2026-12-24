@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
+import io.github.opensudokuce.BuildKind
 import io.github.opensudokuce.ui.common.IconGap
 import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.MenuItemLabel
@@ -85,6 +86,8 @@ import opensudoku.shared.generated.resources.clean_open_source_sudoku
 import opensudoku.shared.generated.resources.community_edition
 import opensudoku.shared.generated.resources.hint_strategies_menue_item
 import opensudoku.shared.generated.resources.main_banner
+import opensudoku.shared.generated.resources.main_banner_letter_beta
+import opensudoku.shared.generated.resources.main_banner_letter_debug
 import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.play_random_puzzle
 import opensudoku.shared.generated.resources.play_random_puzzle_subtitle
@@ -127,6 +130,7 @@ fun TitleScreen(
     onChallengeClicked: (() -> Unit)? = null,
     hasResumePuzzle: Boolean = false,
     resumePuzzleTitle: String? = null,
+    buildKind: BuildKind = BuildKind.PUBLIC,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -249,7 +253,7 @@ fun TitleScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            TitleBrandSection(isCompact = isCompact, logoSize = logoSize)
+                            TitleBrandSection(isCompact = isCompact, logoSize = logoSize, buildKind = buildKind)
                         }
                     }
 
@@ -289,6 +293,7 @@ fun TitleScreen(
                 PortraitTitleLayout(
                     logoSize = logoSize,
                     hasCompactButtons = hasCompactButtons,
+                    buildKind = buildKind,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
@@ -318,13 +323,14 @@ fun TitleScreen(
 private fun TitleBrandSection(
     isCompact: Boolean,
     logoSize: Dp,
+    buildKind: BuildKind,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TitleLogo(modifier = Modifier.size(logoSize))
+        TitleLogo(buildKind, modifier = Modifier.size(logoSize))
 
         Spacer(modifier = Modifier.height(if (isCompact) 8.dp else 16.dp))
 
@@ -332,13 +338,21 @@ private fun TitleBrandSection(
     }
 }
 
+/** The logo with the same sign as the app icon: "9" for a public release, "B" for a beta and "D" for a debug build. */
 @Composable
-private fun TitleLogo(modifier: Modifier = Modifier) {
-    Image(
-        painter = painterResource(Res.drawable.main_banner),
-        contentDescription = null,
-        modifier = modifier.testTag(TITLE_LOGO_TAG)
-    )
+private fun TitleLogo(buildKind: BuildKind, modifier: Modifier = Modifier) {
+    // The banner itself shows "9". The other pictures have the same size and cover only the middle of it.
+    val letter = when (buildKind) {
+        BuildKind.PUBLIC -> null
+        BuildKind.BETA -> Res.drawable.main_banner_letter_beta
+        BuildKind.DEBUG -> Res.drawable.main_banner_letter_debug
+    }
+    Box(modifier = modifier.testTag(TITLE_LOGO_TAG)) {
+        Image(painterResource(Res.drawable.main_banner), contentDescription = null, modifier = Modifier.fillMaxSize())
+        if (letter != null) {
+            Image(painterResource(letter), contentDescription = null, modifier = Modifier.fillMaxSize())
+        }
+    }
 }
 
 @Composable
@@ -380,11 +394,12 @@ private fun TitleTexts(isCompact: Boolean) {
 private fun PortraitTitleLayout(
     logoSize: Dp,
     hasCompactButtons: Boolean,
+    buildKind: BuildKind,
     modifier: Modifier = Modifier,
     buttons: @Composable () -> Unit
 ) {
     Layout(
-        contents = listOf({ TitleLogo() }, { TitleTexts(isCompact = false) }, buttons),
+        contents = listOf({ TitleLogo(buildKind) }, { TitleTexts(isCompact = false) }, buttons),
         modifier = modifier
     ) { (logoMeasurables, titleMeasurables, buttonMeasurables), constraints ->
         val content = constraints.copy(minWidth = 0, minHeight = 0)

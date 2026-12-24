@@ -100,7 +100,9 @@ class MainActivity : ComponentActivity() {
                         externalFile = externalFile,
                         onExternalFileImported = {
                             externalFile = null
-                        }
+                        },
+                        // The demo build counts as a debug one, as in the app icon.
+                        isDebugBuild = BuildConfig.BUILD_TYPE != "release"
                     )
                 }
             }

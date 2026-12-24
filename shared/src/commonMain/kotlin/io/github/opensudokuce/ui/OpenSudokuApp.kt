@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui
 
+import io.github.opensudokuce.BuildKind
 import io.github.opensudokuce.ui.common.puzzleTitle
 import io.github.opensudokuce.game.io.json.PuzzleSharing
 import opensudoku.shared.generated.resources.puzzle_not_playable_yet
@@ -169,7 +170,8 @@ fun OpenSudokuApp(
     darkTheme: Boolean = false,
     onScanPuzzle: ((folderId: Long, onScanned: (String) -> Unit) -> Unit)? = null,
     externalFile: ImportFile? = null,
-    onExternalFileImported: (() -> Unit)? = null
+    onExternalFileImported: (() -> Unit)? = null,
+    isDebugBuild: Boolean = false
 ) {
     val resolvedInitialScreen = remember(initialScreen, settingsRepository?.isShowPuzzleListOnStartup) {
         if (initialScreen == Screen.Title && settingsRepository?.isShowPuzzleListOnStartup == true) {
@@ -392,6 +394,7 @@ fun OpenSudokuApp(
                 TitleScreen(
                     hasResumePuzzle = hasResumePuzzle,
                     resumePuzzleTitle = if (hasResumePuzzle) puzzleTitle(lastPuzzle) else null,
+                    buildKind = BuildKind.of(isDebugBuild),
                     onContinueClicked = {
                         val puzzleId = if (lastPuzzleId > 0L) lastPuzzleId else 1L
                         val folder = lastPuzzle?.let { repository?.getFolderInfo(it.folderId) }

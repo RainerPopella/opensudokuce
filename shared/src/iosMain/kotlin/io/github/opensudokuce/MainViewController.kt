@@ -29,6 +29,7 @@ import io.github.opensudokuce.ui.startup.DatabaseStartup
 import io.github.opensudokuce.ui.startup.DatabaseStartupGate
 import platform.Foundation.NSURL
 import platform.UIKit.UIViewController
+import kotlin.experimental.ExperimentalNativeApi
 
 object IosFileImporter {
     var incomingFile by mutableStateOf<ImportFile?>(null)
@@ -47,6 +48,7 @@ fun handleIncomingFileUrl(url: NSURL, fileName: String?) {
 
 private var processDatabaseStartup: DatabaseStartup? = null
 
+@OptIn(ExperimentalNativeApi::class)
 fun MainViewController(): UIViewController = ComposeUIViewController(
     configure = {
         enforceStrictPlistSanityCheck = false
@@ -68,7 +70,8 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
             externalFile = IosFileImporter.incomingFile,
             onExternalFileImported = {
                 IosFileImporter.incomingFile = null
-            }
+            },
+            isDebugBuild = Platform.isDebugBinary
         )
     }
 }

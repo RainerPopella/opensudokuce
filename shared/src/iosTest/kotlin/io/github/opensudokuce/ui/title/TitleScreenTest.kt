@@ -14,6 +14,7 @@
 package io.github.opensudokuce.ui.title
 
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runSkikoComposeUiTest
+import io.github.opensudokuce.BuildKind
 import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.matchers.floats.plusOrMinus
@@ -43,6 +45,7 @@ class TitleScreenTest {
         height: Float,
         hasChallenge: Boolean = false,
         hasResumePuzzle: Boolean = true,
+        buildKind: BuildKind = BuildKind.PUBLIC,
         block: ComposeUiTest.() -> Unit
     ) =
         runSkikoComposeUiTest(size = Size(width, height)) {
@@ -57,7 +60,8 @@ class TitleScreenTest {
                         onAboutClicked = {},
                         onChallengeClicked = if (hasChallenge) ({}) else null,
                         hasResumePuzzle = hasResumePuzzle,
-                        resumePuzzleTitle = "Puzzle #61"
+                        resumePuzzleTitle = "Puzzle #61",
+                        buildKind = buildKind
                     )
                 }
             }
@@ -121,6 +125,23 @@ class TitleScreenTest {
         var lowerHeight = 0f
         runOnTitleScreen(360f, 480f, hasChallenge = true) { lowerHeight = buttonHeight("Browse Puzzles") }
         runOnTitleScreen(360f, 585f, hasChallenge = true) { buttonHeight("Browse Puzzles") shouldBeGreaterThan lowerHeight + 4f }
+    }
+
+    @Test
+    fun logoShowsTheKindOfBuildInBothOrientations() {
+        val colors = mapOf(BuildKind.PUBLIC to Color.White, BuildKind.BETA to Color(0xFFFFD600), BuildKind.DEBUG to Color(0xFFE52828))
+        for ((width, height) in listOf(360f to 800f, 800f to 360f)) {
+            for ((buildKind, color) in colors) {
+                runOnTitleScreen(width, height, buildKind = buildKind) {
+                    val pixels = onNodeWithTag(TITLE_LOGO_TAG).captureToImage().toPixelMap()
+                    // This place is inside the left edge of "9", "B" and "D".
+                    val pixel = pixels[(pixels.width * 0.445f).toInt(), (pixels.height * 0.44f).toInt()]
+                    pixel.red shouldBe (color.red plusOrMinus 0.1f)
+                    pixel.green shouldBe (color.green plusOrMinus 0.1f)
+                    pixel.blue shouldBe (color.blue plusOrMinus 0.1f)
+                }
+            }
+        }
     }
 
     @Test
