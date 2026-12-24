@@ -24,8 +24,10 @@ import io.github.opensudokuce.game.StringTokenizer
 class SetCellValueCommand : AbstractSingleCellCommand {
     private var value = 0
     private var oldValue = 0
-    private var oldPrimaryMarks: CellMarks = CellMarks.EMPTY
-    private var oldSecondaryMarks: CellMarks = CellMarks.EMPTY
+
+    /** The marks the cell had before, or null if the text form does not tell them: then the command did not change them. */
+    private var oldPrimaryMarks: CellMarks? = null
+    private var oldSecondaryMarks: CellMarks? = null
 
     /** A value shown as a mistake keeps the cell's pencil marks, so they are there again once it is erased. */
     private var isKeepingMarks = false
@@ -41,21 +43,30 @@ class SetCellValueCommand : AbstractSingleCellCommand {
         super.serialize(data)
         data.append(value).append("|")
         data.append(oldValue).append("|")
-        oldPrimaryMarks.serialize(data)
-        oldSecondaryMarks.serialize(data)
+        oldPrimaryMarks?.serialize(data)
+        oldSecondaryMarks?.serialize(data)
     }
 
     override fun deserialize(data: StringTokenizer, dataVersion: Int) {
         super.deserialize(data, dataVersion)
         value = data.nextToken().toInt()
         oldValue = data.nextToken().toInt()
-        val next = data.peekToken()
-        if (next != null && next.isNotEmpty() && !next.startsWith("c")) {
-            oldPrimaryMarks = CellMarks.deserialize(data.nextToken())
-            val next2 = data.peekToken()
-            if (next2 != null && next2.isNotEmpty() && !next2.startsWith("c")) {
-                oldSecondaryMarks = CellMarks.deserialize(data.nextToken())
-            }
+        val marksCount = countMarksTokens(data)
+        if (marksCount > 0) oldPrimaryMarks = CellMarks.deserialize(data.nextToken())
+        if (marksCount > 1) oldSecondaryMarks = CellMarks.deserialize(data.nextToken())
+    }
+
+    /**
+     * The old marks (primary, then secondary) are optional. They are followed by the next command or the end of the text,
+     * which tells them from the numbers that the original Open Sudoku writes after the last move: branches and moves to redo.
+     */
+    private fun countMarksTokens(data: StringTokenizer): Int {
+        val next = data.peekTokens(3).takeWhile { it.isNotEmpty() }
+        val nextCommand = next.indexOfFirst { it.startsWith("c") }
+        return when {
+            nextCommand >= 0 -> nextCommand
+            next.size < 3 -> next.size
+            else -> 0
         }
     }
 
@@ -72,8 +83,8 @@ class SetCellValueCommand : AbstractSingleCellCommand {
 
     override fun undo(): Cell {
         cell.value = oldValue
-        cell.primaryMarks = oldPrimaryMarks
-        cell.secondaryMarks = oldSecondaryMarks
+        oldPrimaryMarks?.let { cell.primaryMarks = it }
+        oldSecondaryMarks?.let { cell.secondaryMarks = it }
         return cell
     }
 }

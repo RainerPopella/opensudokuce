@@ -25,6 +25,7 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.db.createTestDriver
+import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
@@ -1571,5 +1572,48 @@ class SudokuRepositoryTest {
             }, 1) { bindLong(0, VirtualFolder.FAVORITES.id) }.value
             plan.any { "puzzles_favorite_idx" in it } shouldBe true
         }
+    }
+
+    @Test
+    fun `file of the original Open Sudoku 5_1_3 is imported`() {
+        // The history ends with moves to redo, which are left out; the marks of the cell with a 6 stay under it.
+        val played = SudokuBoard.fromString("530070000600195000098000060800060003400803001700020006060000280000419005000080079", false).apply {
+            getCell(0, 3).value = 6
+            getCell(0, 3).primaryMarks = CellMarks(34)
+            getCell(0, 5).color = 3
+        }.serialize().replace("\n", "&#10;")
+        val untouched = "000000010400000000020000000000050407008000300001090000300400200050100000000806000"
+        val xml = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><opensudoku version="3">""" +
+            """<folder name='A &amp; "B"' created="1765000000000" icon="local_fire_department" tone="violet">""" +
+            """<game created="1766000000001" state="0" mistake_counter="2" hint_usage="9" time="61234" last_played="1766500000123" """ +
+            """cells_data="$played" user_note="" command_stack="6|c0|c2|0|3|34|0|c0|c9|0|5|3|c0|c4|0|3|6|0|0|1|2|c0|c4|0|5|8|0|" """ +
+            """rating_version="0" rating_level="0" rating_value="0" rating_strategies="" />""" +
+            """<game created="1766000000002" state="1" mistake_counter="0" hint_usage="0" time="0" last_played="0" """ +
+            """cells_data="$untouched" user_note='"x" &lt;b&gt;&#10;Å¼' command_stack="" """ +
+            """rating_version="1" rating_level="4" rating_value="71" rating_strategies="S5*3S64*1" /></folder></opensudoku>"""
+        repository.importPuzzles(ListPuzzleImportSource(SudokuImportExport.parse(xml))).totalProcessed shouldBe 2
+
+        repository.getFolderList().single().name shouldBe "A & \"B\""
+        val game = repository.getPuzzle(1L).shouldNotBeNull()
+        game.board.serialize().replace("\n", "&#10;") shouldBe played
+        listOf(game.created, game.playingDuration, game.lastPlayed) shouldBe listOf(1766000000001L, 61234L, 1766500000123L)
+        listOf(game.state, game.mistakeCounter, game.hintUsage) shouldBe listOf(SudokuGame.GAME_STATE_PLAYING, 2, 9)
+        game.hasSomethingToRedo() shouldBe false
+        val cell = game.board.getCell(0, 3)
+        game.undo()
+        listOf(cell.value, cell.primaryMarks, cell.secondaryMarks) shouldBe listOf(0, CellMarks(34), CellMarks.EMPTY)
+        game.undo()
+        game.board.getCell(0, 5).color shouldBe 0
+        game.undo()
+        game.hasSomethingToUndo() shouldBe false
+        game.board.serialize() shouldBe SudokuBoard.fromString(game.originalValues, false).serialize()
+
+        val notStarted = repository.getPuzzle(2L).shouldNotBeNull()
+        notStarted.originalValues shouldBe untouched
+        notStarted.state shouldBe SudokuGame.GAME_STATE_NOT_STARTED
+        notStarted.userNote shouldBe "\"x\" <b>\nÅ¼"
+        listOf(notStarted.ratingVersion, notStarted.ratingLevel, notStarted.ratingValue) shouldBe listOf(1, 4, 71)
+        notStarted.ratingStrategies shouldBe mapOf(StrategyIds.NAKED_SINGLE to 3, StrategyIds.DYNAMIC_FORCING_CHAIN to 1)
+        notStarted.hasSomethingToUndo() shouldBe false
     }
 }

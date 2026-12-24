@@ -21,14 +21,12 @@ class StringTokenizer(private val data: String, private val delimiter: String = 
 
     fun hasMoreTokens(): Boolean = pos < data.length
 
-    fun peekToken(): String? {
-        if (pos >= data.length) return null
-        val nextDelim = data.indexOf(delimiter, pos)
-        return if (nextDelim == -1) {
-            data.substring(pos)
-        } else {
-            data.substring(pos, nextDelim)
-        }
+    /** The next tokens, [count] at most, without moving past them. */
+    fun peekTokens(count: Int): List<String> {
+        val start = pos
+        return buildList {
+            while (size < count && hasMoreTokens()) add(nextToken())
+        }.also { pos = start }
     }
 
     fun nextToken(): String {

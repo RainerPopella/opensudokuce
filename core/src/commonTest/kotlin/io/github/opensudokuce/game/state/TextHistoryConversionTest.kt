@@ -193,6 +193,65 @@ class TextHistoryConversionTest {
         history.records.map { it is HistoryCheckpoint } shouldBe listOf(false, true, false)
     }
 
+    /** The boards seen while undoing all moves of [text], from [finalBoard] on: value, primary and secondary marks of the cells in [watched]. */
+    private fun undoneCells(finalBoard: SudokuBoard, text: String, vararg watched: Cell): List<List<String>> {
+        val history = MoveHistory(finalBoard, textHistory(finalBoard, text).toHistoryData())
+        fun watchedCells() = watched.map { "${it.value} ${it.primaryMarks.binaryValue} ${it.secondaryMarks.binaryValue}" }
+        return buildList {
+            add(watchedCells())
+            while (history.canUndo) {
+                history.undo()
+                add(watchedCells())
+            }
+        }
+    }
+
+    @Test
+    fun `branches and moves to redo after the last move are left out`() {
+        // Written by the original Open Sudoku 5.1.3: a checkpoint with a branch that holds two branches itself, then two moves to redo.
+        val moves = "9|c0|c2|0|3|34|0|c0|c8|0|3|32|0|c0|c4|0|2|4|0|c5|c0|c4|0|3|6|0|"
+        val branches = "1|6|0|2|1|1|3|c0|c4|0|3|6|0|c5|1|2|0|3|2|1|2|c0|c4|0|5|1|0|0|2|2|c0|c4|0|5|8|0|0|"
+        val redo = "2|2|c0|c9|0|5|2|2|c0|c4|0|5|8|0|"
+        for (rest in listOf("", branches, branches + redo, "0|$redo", "1|-1|0|3|0|")) {
+            val board = SudokuBoard.fromString(puzzle, false)
+            val first = board.getCell(0, 2).apply { value = 4 }
+            val second = board.getCell(0, 3).apply {
+                value = 6
+                primaryMarks = CellMarks(34)
+                secondaryMarks = CellMarks(32)
+            }
+            undoneCells(board, moves + rest, first, second) shouldBe listOf(
+                listOf("4 0 0", "6 34 32"),
+                listOf("4 0 0", "0 34 32"),
+                listOf("0 0 0", "0 34 32"),
+                listOf("0 0 0", "0 34 0"),
+                listOf("0 0 0", "0 0 0")
+            )
+        }
+    }
+
+    @Test
+    fun `history with only moves to redo has nothing to undo`() {
+        val board = SudokuBoard.fromString(puzzle, false)
+        textHistory(board, "0|0|1|2|c0|c6|0|0|0|2|4|0|").toHistoryData().records shouldHaveSize 0
+    }
+
+    @Test
+    fun `old marks written with a value come back`() {
+        for ((marks, undone) in listOf("34|32|" to "0 34 32", "34|" to "0 34 0", "" to "0 0 0")) {
+            val board = SudokuBoard.fromString(puzzle, false)
+            val cell = board.getCell(0, 2).apply { value = 4 }
+            val other = board.getCell(0, 3).apply { value = 6 }
+            val last = "2|c0|c4|0|2|4|0|$marks"
+            val followed = "4|c0|c4|0|2|4|0|${marks}c0|c4|0|3|6|0|"
+            undoneCells(board, last, cell).last() shouldBe listOf(undone)
+            cell.primaryMarks = CellMarks.EMPTY
+            cell.secondaryMarks = CellMarks.EMPTY
+            cell.value = 4
+            undoneCells(board, followed, cell, other).last() shouldBe listOf(undone, "0 0 0")
+        }
+    }
+
     @Test
     fun `damaged history keeps the newest moves`() {
         val board = SudokuBoard.fromString(puzzle, false)
