@@ -388,9 +388,19 @@ class RemoteControlTest {
     }
 
     @Test
+    fun `the filters of the random puzzle are reached and opened`() = runAndroidComposeUiTest<ComponentActivity> {
+        showApp()
+        moveTo("Play random puzzle", Key.DirectionDown, 8)
+        press(Key.DirectionRight)
+        focusedText() shouldBe "Change Filters"
+        press(Key.DirectionCenter)
+        waitForText("Select puzzle selection criteria")
+    }
+
+    @Test
     fun `no setting is skipped on the way down and back up`() = runAndroidComposeUiTest<ComponentActivity> {
         showApp()
-        moveTo("\u2699", Key.DirectionUp, 8)
+        moveTo("Settings", Key.DirectionUp, 8)
         press(Key.DirectionCenter)
         waitForText("Theme")
         waitForIdle()

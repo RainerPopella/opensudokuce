@@ -95,6 +95,7 @@ import io.github.opensudokuce.gui.settings.TouchHighlight
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.common.HistoryShortcut
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.historyShortcut
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
@@ -520,7 +521,7 @@ fun PuzzleEditScreen(
                             if (onSettingsClicked != null) {
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                                 DropdownMenuItem(
-                                    text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                    text = { MenuItemLabel(SudokuIcons.Settings, stringResource(Res.string.settings)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         onSettingsClicked()

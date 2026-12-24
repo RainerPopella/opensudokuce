@@ -35,6 +35,7 @@ import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -81,6 +82,7 @@ import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import io.github.opensudokuce.ui.tv.rememberRemoteRow
@@ -267,7 +269,7 @@ fun FolderListScreen(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                text = { MenuItemLabel(SudokuIcons.Settings, stringResource(Res.string.settings)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onSettingsClicked()

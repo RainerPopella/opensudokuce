@@ -50,6 +50,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
@@ -126,6 +127,7 @@ import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.localizedUiMessageText
 import io.github.opensudokuce.ui.common.rememberLocalizedSolverStringResolver
 import io.github.opensudokuce.ui.common.replaceDigitsInBraces
+import io.github.opensudokuce.ui.control.SudokuIcons
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.well_done
@@ -749,7 +751,7 @@ fun OpenSudokuPlayScreen(
 
                                 if (onSettingsClicked != null) {
                                     DropdownMenuItem(
-                                        text = { Text("⚙️  " + stringResource(Res.string.settings)) },
+                                        text = { MenuItemLabel(SudokuIcons.Settings, stringResource(Res.string.settings)) },
                                         onClick = {
                                             showOptionsMenu = false
                                             onSettingsClicked()

@@ -14,6 +14,8 @@ package io.github.opensudokuce.ui.control
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
@@ -202,6 +204,46 @@ object SudokuIcons {
             "M17,3L5,3c-1.11,0 -2,0.9 -2,2v14c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2L21,7l-4,-4zM12,19c-1.66,0 -3,-1.34 -3,-3s1.34,-3 3,-3 3,1.34 3,3 -1.34,3 -3,3zM15,9L5,9L5,5h10v4z"
         )
     }
+
+    /** The app settings: a gear with eight teeth. Teeth and gaps are arcs of the same radius that touch each other, between circles of radius 7 and 9. */
+    val Settings: ImageVector by lazy {
+        outlineIcon(
+            "ic_settings",
+            "M10.33,4.33A1.71,1.71 0 0 1 13.67,4.33A1.71,1.71 0 0 0 16.24,5.40A1.71,1.71 0 0 1 18.60,7.76A1.71,1.71 0 0 0 19.67,10.33" +
+                "A1.71,1.71 0 0 1 19.67,13.67A1.71,1.71 0 0 0 18.60,16.24A1.71,1.71 0 0 1 16.24,18.60A1.71,1.71 0 0 0 13.67,19.67" +
+                "A1.71,1.71 0 0 1 10.33,19.67A1.71,1.71 0 0 0 7.76,18.60A1.71,1.71 0 0 1 5.40,16.24A1.71,1.71 0 0 0 4.33,13.67" +
+                "A1.71,1.71 0 0 1 4.33,10.33A1.71,1.71 0 0 0 5.40,7.76A1.71,1.71 0 0 1 7.76,5.40A1.71,1.71 0 0 0 10.33,4.33Z" +
+                circle(12, 12, 3)
+        )
+    }
+
+    /** The filters of the random puzzle: three horizontal sliders. */
+    val Filters: ImageVector by lazy {
+        outlineIcon(
+            "ic_filters",
+            "M4,6H12M16,6H20" + circle(14, 6, 2) +
+                "M4,12H6M10,12H20" + circle(8, 12, 2) +
+                "M4,18H15M19,18H20" + circle(17, 18, 2)
+        )
+    }
+
+    private fun circle(x: Int, y: Int, radius: Int) =
+        "M${x - radius},${y}A$radius,$radius 0 1 0 ${x + radius},${y}A$radius,$radius 0 1 0 ${x - radius},${y}Z"
+
+    private fun outlineIcon(name: String, path: String): ImageVector =
+        ImageVector.Builder(
+            name = name,
+            defaultWidth = 24.dp,
+            defaultHeight = 24.dp,
+            viewportWidth = 24f,
+            viewportHeight = 24f
+        ).addPath(
+            pathData = PathParser().parsePathString(path).toNodes(),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round
+        ).build()
 
     private fun simpleIcon(name: String, path: String): ImageVector =
         ImageVector.Builder(

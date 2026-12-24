@@ -39,12 +39,14 @@ import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.mistakes_counter
 import opensudoku.shared.generated.resources.hints_counter
 import opensudoku.shared.generated.resources.paused_status
 import opensudoku.shared.generated.resources.redo
+import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.sudoku_title
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
@@ -218,10 +220,7 @@ fun SudokuHeader(
                         .padding(horizontal = 6.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "⚙️",
-                        fontSize = 16.sp
-                    )
+                    EmojiSizedIcon(SudokuIcons.Settings, stringResource(Res.string.settings), colors.keypadButtonContent, 16.sp)
                 }
             }
         }

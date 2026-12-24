@@ -44,6 +44,7 @@ import androidx.compose.ui.util.lerp
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -61,6 +62,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import io.github.opensudokuce.ui.tv.RemoteRow
@@ -74,6 +76,7 @@ import opensudoku.shared.generated.resources.app_name
 import opensudoku.shared.generated.resources.app_name_short
 import opensudoku.shared.generated.resources.browse_puzzles
 import opensudoku.shared.generated.resources.browse_puzzles_subtitle
+import opensudoku.shared.generated.resources.change_filters
 import opensudoku.shared.generated.resources.clean_open_source_sudoku
 import opensudoku.shared.generated.resources.community_edition
 import opensudoku.shared.generated.resources.hint_strategies_menue_item
@@ -83,6 +86,7 @@ import opensudoku.shared.generated.resources.play_random_puzzle_subtitle
 import opensudoku.shared.generated.resources.resume_puzzle
 import opensudoku.shared.generated.resources.resume_puzzle_subtitle
 import opensudoku.shared.generated.resources.save_logs
+import opensudoku.shared.generated.resources.settings
 import opensudoku.shared.generated.resources.whats_new
 import opensudoku.shared.generated.resources.xmas_challenge
 import org.jetbrains.compose.resources.painterResource
@@ -142,10 +146,7 @@ fun TitleScreen(
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "⚙️",
-                                fontSize = 18.sp
-                            )
+                            EmojiSizedIcon(SudokuIcons.Settings, stringResource(Res.string.settings), colors.keypadButtonContent, 18.sp)
                         }
 
                         Box {
@@ -489,7 +490,7 @@ private fun TitleActionButtonsSection(
             onClick = onRandomClicked,
             remoteRow = randomRow,
             trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
-                {
+                { contentColor ->
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
@@ -497,7 +498,7 @@ private fun TitleActionButtonsSection(
                             .clickable { onClickFilter() }
                             .padding(if (isCompact) 6.dp else 8.dp)
                     ) {
-                        Text(text = "⚙️", fontSize = if (isCompact) 16.sp else 18.sp)
+                        EmojiSizedIcon(SudokuIcons.Filters, stringResource(Res.string.change_filters), contentColor, if (isCompact) 16.sp else 18.sp)
                     }
                 }
             },
@@ -584,7 +585,8 @@ private fun TitleActionButton(
     isPrimary: Boolean,
     onClick: () -> Unit,
     remoteRow: RemoteRow? = null,
-    trailingIcon: (@Composable () -> Unit)? = null,
+    /** Gets the color of the texts in the button. */
+    trailingIcon: (@Composable (contentColor: Color) -> Unit)? = null,
     isCompact: Boolean = false
 ) {
     val colors = LocalSudokuColors.current
@@ -645,7 +647,7 @@ private fun TitleActionButton(
                 }
             }
             if (trailingIcon != null) {
-                trailingIcon()
+                trailingIcon(textCol)
             }
         }
     }

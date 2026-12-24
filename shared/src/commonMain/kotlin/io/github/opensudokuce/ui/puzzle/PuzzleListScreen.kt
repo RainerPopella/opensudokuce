@@ -58,6 +58,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -99,6 +100,7 @@ import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.dialog.EditUserNoteDialog
 import io.github.opensudokuce.ui.dialog.PuzzleRatingDialog
@@ -115,6 +117,7 @@ import io.github.opensudokuce.ui.tv.remoteRow
 import io.github.opensudokuce.ui.tv.remoteRowButton
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.StringResource
+import opensudoku.shared.generated.resources.settings
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.copy_to_clipboard
@@ -350,10 +353,7 @@ fun PuzzleListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "⚙️",
-                            fontSize = 18.sp
-                        )
+                        EmojiSizedIcon(SudokuIcons.Settings, stringResource(Res.string.settings), colors.keypadButtonContent, 18.sp)
                     }
 
                     // Overflow Menu (Import / Export)
