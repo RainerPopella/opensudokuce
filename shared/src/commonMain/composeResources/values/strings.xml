@@ -373,6 +373,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_4_0">- Optional delay before mistakes are shown and counted\n- Option to reject clashing digits\n- Restart a puzzle and keep the time played\n- Clearer pencil marks modes, new icons and a button that skips the tutorial</string>
     <string name="changes_in_v1_3_0">- The app works on Android TV with a remote control\n- The layout fits tablets and other large screens, and the board is bigger on square screens\n- Pencil marks no longer overlap\n- Going back from a resumed puzzle opens its folder</string>
     <string name="changes_in_v1_2_0">- Undone moves can be redone, on the play screen, in the editor and with the keyboard\n- Puzzle Details shows the author, source and licence of imported puzzles\n- A puzzle can be shared as JSON while playing, with its complete solution\n- "Undo to Checkpoint" no longer undoes the whole game</string>
     <string name="changes_in_v1_1_0">- Puzzles can have a title\n- Puzzles can be shared and copied as JSON, and puzzles from f-puzzles.com can be imported\n- Puzzles with additional rules (killer, thermometers, arrows and more) and other sizes can be imported and kept; playing them will come later\n- Backups are faster and smaller, with a new file type, .opensudokuce, which the original Open Sudoku cannot open</string>

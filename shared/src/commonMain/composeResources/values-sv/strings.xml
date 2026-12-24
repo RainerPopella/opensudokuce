@@ -315,6 +315,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
+    <string name="changes_in_v1_4_0">- Valfri fördröjning innan misstag visas och räknas\n- Möjlighet att avvisa motstridiga siffror\n- Starta om ett pussel och behåll speltiden\n- Tydligare lägen för blyertsmarkeringar, nya ikoner och en knapp som hoppar över introduktionen</string>
     <string name="changes_in_v1_3_0">- Spelet fungerar på Android TV med fjärrkontroll\n- Layouten anpassas till surfplattor och andra stora skärmar, och brädet är större på kvadratiska skärmar\n- Blyertsmarkeringar överlappar inte längre varandra\n- Att gå tillbaka från ett återupptaget pussel öppnar dess mapp</string>
     <string name="changes_in_v1_2_0">- Ångrade drag kan göras om, i spelet, i redigeraren och med tangentbordet\n- Pusseldetaljerna visar skapare, källa och licens för importerade pussel\n- Pusslet kan delas som JSON under spelet, med hela lösningen\n- ”Ångra till kontrollpunkt” ångrar inte längre hela spelet</string>
     <string name="changes_in_v1_1_0">- Pussel kan ha en titel\n- Pussel kan delas och kopieras som JSON, och pussel från f-puzzles.com kan importeras\n- Pussel med extra regler (killer, termometrar, pilar med mera) och andra storlekar kan importeras och sparas; de går att spela längre fram\n- Säkerhetskopior är snabbare och mindre och har en ny filtyp, .opensudokuce, som ursprungliga Open Sudoku inte kan öppna</string>
