@@ -817,4 +817,19 @@
     <string name="open_folder">開啟資料夾</string>
     <string name="open_address_on_another_device">請在其他裝置（例如手機或電腦）上開啟此網址：</string>
     <string name="no_file_picker">此裝置上找不到用於選擇檔案的應用程式。</string>
+    <string name="add_puzzle">新增謎題</string>
+    <string name="more_options">更多選項</string>
+    <string name="navigate_back">返回</string>
+    <string name="pause">暫停</string>
+    <string name="sort">排序</string>
+    <string name="mistake_delay_summary">顯示並計入錯誤之前的延遲。在此時間內更正的數值不計為錯誤。鉛筆標記也會在延遲之後才移除。</string>
+    <string name="mistake_delay_seconds">%1$d 秒</string>
+    <string name="touched_highlight_summary">突顯您在棋盤上觸碰的格子周圍的格子</string>
+    <string name="touched_highlight_row_column">列與行</string>
+    <string name="touched_highlight_row_column_box">列、行與九宮格</string>
+    <string name="keep_touched_highlight">手指抬起後保留突顯</string>
+    <string name="reject_clashing_digits">拒絕衝突的數字</string>
+    <string name="reject_clashing_digits_summary">用於「先選數字（點按格子輸入）」：若數字已存在於該列、行或九宮格中，或會取代另一個數字，則不會輸入，並以錯誤音效和震動提示。</string>
+    <string name="restart_and_keep_time">重新開始並保留時間</string>
+    <string name="restart_and_clear_time">重新開始並清除時間</string>
 </resources>

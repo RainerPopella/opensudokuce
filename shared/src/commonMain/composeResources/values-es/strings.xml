@@ -836,4 +836,19 @@
     <string name="open_folder">Abrir carpeta</string>
     <string name="open_address_on_another_device">Abre esta dirección en otro dispositivo, como un teléfono o un ordenador:</string>
     <string name="no_file_picker">No se ha encontrado ninguna aplicación para elegir archivos en este dispositivo.</string>
+    <string name="add_puzzle">Sudoku nuevo</string>
+    <string name="more_options">Más opciones</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Ordenar</string>
+    <string name="mistake_delay_summary">Tiempo de espera antes de mostrar y contar los errores. Un valor corregido en ese tiempo no cuenta como error. Las notas también se borran solo después de la espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Resalta las celdas alrededor de la que tocas en el tablero</string>
+    <string name="touched_highlight_row_column">Fila y columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna y bloque</string>
+    <string name="keep_touched_highlight">Mantener el resaltado al levantar el dedo</string>
+    <string name="reject_clashing_digits">Rechazar dígitos en conflicto</string>
+    <string name="reject_clashing_digits_summary">Para Dígito primero (insertar al tocar): un dígito que ya está en la fila, la columna o el bloque, o que sustituiría a otro, no se introduce. Un sonido de error y una vibración te avisan.</string>
+    <string name="restart_and_keep_time">Reiniciar y conservar el tiempo</string>
+    <string name="restart_and_clear_time">Reiniciar y borrar el tiempo</string>
 </resources>

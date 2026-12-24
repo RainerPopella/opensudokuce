@@ -845,4 +845,19 @@
     <string name="open_folder">Otevřít složku</string>
     <string name="open_address_on_another_device">Otevřete tuto adresu na jiném zařízení, například na telefonu nebo počítači:</string>
     <string name="no_file_picker">V tomto zařízení nebyla nalezena žádná aplikace pro výběr souborů.</string>
+    <string name="add_puzzle">Nové sudoku</string>
+    <string name="more_options">Další možnosti</string>
+    <string name="navigate_back">Zpět</string>
+    <string name="pause">Pozastavit</string>
+    <string name="sort">Třídění</string>
+    <string name="mistake_delay_summary">Prodleva, než se chyby zobrazí a započítají. Hodnota opravená během této doby se nepočítá jako chyba. Také poznámky se odstraní až po uplynutí prodlevy.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Zvýrazní buňky kolem té, které se na desce dotknete</string>
+    <string name="touched_highlight_row_column">Řádek a sloupec</string>
+    <string name="touched_highlight_row_column_box">Řádek, sloupec a blok</string>
+    <string name="keep_touched_highlight">Ponechat zvýraznění po zvednutí prstu</string>
+    <string name="reject_clashing_digits">Odmítat kolidující číslice</string>
+    <string name="reject_clashing_digits_summary">Pro režim Nejdřív číslice (dotykem vložit do buňky): číslice, která už v řádku, sloupci nebo bloku je, nebo která by nahradila jinou číslici, se nevloží. Upozorní na to chybový zvuk a vibrace.</string>
+    <string name="restart_and_keep_time">Restartovat a ponechat čas</string>
+    <string name="restart_and_clear_time">Restartovat a vynulovat čas</string>
 </resources>

@@ -815,4 +815,19 @@
     <string name="open_folder">Άνοιγμα φακέλου</string>
     <string name="open_address_on_another_device">Ανοίξτε αυτή τη διεύθυνση σε άλλη συσκευή, όπως κινητό ή υπολογιστή:</string>
     <string name="no_file_picker">Δεν βρέθηκε εφαρμογή επιλογής αρχείων σε αυτή τη συσκευή.</string>
+    <string name="add_puzzle">Νέο παζλ</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="navigate_back">Πίσω</string>
+    <string name="pause">Παύση</string>
+    <string name="sort">Ταξινόμηση</string>
+    <string name="mistake_delay_summary">Καθυστέρηση πριν τα λάθη εμφανιστούν και μετρηθούν. Μια τιμή που διορθώνεται μέσα σε αυτόν τον χρόνο δεν μετράει ως λάθος. Και οι σημειώσεις μολυβιού αφαιρούνται μόνο μετά την καθυστέρηση.</string>
+    <string name="mistake_delay_seconds">%1$d δ</string>
+    <string name="touched_highlight_summary">Επισημαίνει τα κελιά γύρω από αυτό που αγγίζετε στον πίνακα</string>
+    <string name="touched_highlight_row_column">Σειρά και στήλη</string>
+    <string name="touched_highlight_row_column_box">Σειρά, στήλη και κουτί</string>
+    <string name="keep_touched_highlight">Διατήρηση της επισήμανσης αφού σηκώσετε το δάχτυλο</string>
+    <string name="reject_clashing_digits">Απόρριψη ψηφίων που συγκρούονται</string>
+    <string name="reject_clashing_digits_summary">Για τη λειτουργία Πρώτα ψηφίο (εισαγωγή με πάτημα): ένα ψηφίο που υπάρχει ήδη στη σειρά, στη στήλη ή στο κουτί, ή που θα αντικαθιστούσε άλλο ψηφίο, δεν εισάγεται. Σας ειδοποιούν ένας ήχος λάθους και μια δόνηση.</string>
+    <string name="restart_and_keep_time">Επανεκκίνηση με διατήρηση του χρόνου</string>
+    <string name="restart_and_clear_time">Επανεκκίνηση με μηδενισμό του χρόνου</string>
 </resources>

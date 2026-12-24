@@ -826,4 +826,19 @@
     <string name="open_folder">Ordner öffnen</string>
     <string name="open_address_on_another_device">Öffne diese Adresse auf einem anderen Gerät, zum Beispiel auf einem Handy oder Computer:</string>
     <string name="no_file_picker">Auf diesem Gerät wurde keine App zum Auswählen von Dateien gefunden.</string>
+    <string name="add_puzzle">Neues Rätsel</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="navigate_back">Zurück</string>
+    <string name="pause">Pause</string>
+    <string name="sort">Sortieren</string>
+    <string name="mistake_delay_summary">Verzögerung, bevor Fehler angezeigt und gezählt werden. Ein in dieser Zeit korrigierter Wert zählt nicht als Fehler. Auch Kandidaten werden erst nach der Verzögerung entfernt.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Hebt die Zellen rund um die Zelle hervor, die du auf dem Spielfeld berührst</string>
+    <string name="touched_highlight_row_column">Zeile und Spalte</string>
+    <string name="touched_highlight_row_column_box">Zeile, Spalte und Block</string>
+    <string name="keep_touched_highlight">Hervorhebung nach dem Loslassen beibehalten</string>
+    <string name="reject_clashing_digits">Widersprüchliche Zahlen ablehnen</string>
+    <string name="reject_clashing_digits_summary">Für Zahl zuerst (Eintragen durch Tippen): Eine Zahl, die in der Zeile, der Spalte oder im Block schon vorkommt oder eine andere Zahl ersetzen würde, wird nicht eingetragen. Ein Fehlerton und eine Vibration weisen darauf hin.</string>
+    <string name="restart_and_keep_time">Neu starten und Zeit behalten</string>
+    <string name="restart_and_clear_time">Neu starten und Zeit löschen</string>
 </resources>

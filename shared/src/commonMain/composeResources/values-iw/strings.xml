@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>    <string name="resume_puzzle">Continue Game</string>
+<resources>    <string name="resume_puzzle">המשך המשחק</string>
     <string name="app_name">Open Sudoku</string>
     <string name="edit">עריכה</string>
     <string name="homepage_introduction">מידע נוסף (כולל איך לדווח על רעיונות ותקלות) זמין בדף הבית של הפרויקט:</string>
@@ -824,4 +824,19 @@
     <string name="open_folder">פתיחת התיקייה</string>
     <string name="open_address_on_another_device">יש לפתוח את הכתובת הזאת במכשיר אחר, כמו טלפון או מחשב:</string>
     <string name="no_file_picker">לא נמצאה במכשיר הזה אפליקציה לבחירת קבצים.</string>
+    <string name="add_puzzle">חידה חדשה</string>
+    <string name="more_options">אפשרויות נוספות</string>
+    <string name="navigate_back">חזרה</string>
+    <string name="pause">השהיה</string>
+    <string name="sort">מיון</string>
+    <string name="mistake_delay_summary">השהיה לפני שטעויות מוצגות ונספרות. ערך שתוקן בזמן הזה אינו נספר כטעות. גם סימוני העיפרון מוסרים רק לאחר ההשהיה.</string>
+    <string name="mistake_delay_seconds">%1$d שנ׳</string>
+    <string name="touched_highlight_summary">מדגיש את המשבצות שסביב המשבצת שנוגעים בה בלוח</string>
+    <string name="touched_highlight_row_column">שורה ועמודה</string>
+    <string name="touched_highlight_row_column_box">שורה, עמודה וריבוע</string>
+    <string name="keep_touched_highlight">השארת ההדגשה לאחר הרמת האצבע</string>
+    <string name="reject_clashing_digits">דחיית ספרות מתנגשות</string>
+    <string name="reject_clashing_digits_summary">עבור ספרה תחילה (הכנסה בהקשה): ספרה שכבר נמצאת בשורה, בעמודה או בריבוע, או שתחליף ספרה אחרת, אינה מוזנת. צליל שגיאה ורטט מודיעים על כך.</string>
+    <string name="restart_and_keep_time">התחלה מחדש ושמירת הזמן</string>
+    <string name="restart_and_clear_time">התחלה מחדש ואיפוס הזמן</string>
 </resources>

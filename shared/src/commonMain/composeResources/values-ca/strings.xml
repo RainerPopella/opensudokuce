@@ -824,4 +824,19 @@
     <string name="open_folder">Obre la carpeta</string>
     <string name="open_address_on_another_device">Obriu aquesta adreça en un altre dispositiu, com ara un telèfon o un ordinador:</string>
     <string name="no_file_picker">No s'ha trobat cap aplicació per triar fitxers en aquest dispositiu.</string>
+    <string name="add_puzzle">Sudoku nou</string>
+    <string name="more_options">Més opcions</string>
+    <string name="navigate_back">Enrere</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Ordena</string>
+    <string name="mistake_delay_summary">Retard abans que els errors es mostrin i es comptin. Un valor corregit dins d'aquest temps no compta com a error. Les anotacions també s'eliminen només després del retard.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Ressalta les cel·les al voltant de la que toques al tauler</string>
+    <string name="touched_highlight_row_column">Fila i columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna i requadre</string>
+    <string name="keep_touched_highlight">Mantén el ressaltat després d'aixecar el dit</string>
+    <string name="reject_clashing_digits">Rebutja les xifres en conflicte</string>
+    <string name="reject_clashing_digits_summary">Per a Primer la xifra (Insereix en tocar): una xifra que ja és a la fila, la columna o el requadre, o que en substituiria una altra, no s'introdueix. Un so d'error i una vibració t'ho indiquen.</string>
+    <string name="restart_and_keep_time">Reinicia i conserva el temps</string>
+    <string name="restart_and_clear_time">Reinicia i esborra el temps</string>
 </resources>

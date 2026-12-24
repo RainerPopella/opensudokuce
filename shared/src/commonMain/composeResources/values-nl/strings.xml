@@ -826,4 +826,19 @@
     <string name="open_folder">Map openen</string>
     <string name="open_address_on_another_device">Open dit adres op een ander apparaat, zoals een telefoon of computer:</string>
     <string name="no_file_picker">Op dit apparaat is geen app gevonden om bestanden te kiezen.</string>
+    <string name="add_puzzle">Nieuwe puzzel</string>
+    <string name="more_options">Meer opties</string>
+    <string name="navigate_back">Terug</string>
+    <string name="pause">Pauzeren</string>
+    <string name="sort">Sorteren</string>
+    <string name="mistake_delay_summary">Vertraging voordat fouten worden getoond en geteld. Een waarde die in die tijd wordt verbeterd, telt niet als fout. Ook kandidaten worden pas na de vertraging verwijderd.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Accentueert de cellen rond de cel die je op het bord aanraakt</string>
+    <string name="touched_highlight_row_column">Rij en kolom</string>
+    <string name="touched_highlight_row_column_box">Rij, kolom en vierkant</string>
+    <string name="keep_touched_highlight">Accentuering behouden na het optillen van de vinger</string>
+    <string name="reject_clashing_digits">Botsende cijfers weigeren</string>
+    <string name="reject_clashing_digits_summary">Voor Cijfer eerst (Invoegen op cel tikken): een cijfer dat al in de rij, de kolom of het vierkant staat, of dat een ander cijfer zou vervangen, wordt niet ingevoerd. Een foutgeluid en een trilling laten dat weten.</string>
+    <string name="restart_and_keep_time">Opnieuw starten en tijd behouden</string>
+    <string name="restart_and_clear_time">Opnieuw starten en tijd wissen</string>
 </resources>

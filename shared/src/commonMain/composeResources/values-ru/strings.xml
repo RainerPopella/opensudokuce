@@ -844,4 +844,19 @@
     <string name="open_folder">Открыть папку</string>
     <string name="open_address_on_another_device">Откройте этот адрес на другом устройстве, например на телефоне или компьютере:</string>
     <string name="no_file_picker">На этом устройстве не найдено приложение для выбора файлов.</string>
+    <string name="add_puzzle">Новое судоку</string>
+    <string name="more_options">Другие действия</string>
+    <string name="navigate_back">Назад</string>
+    <string name="pause">Пауза</string>
+    <string name="sort">Сортировка</string>
+    <string name="mistake_delay_summary">Задержка, после которой ошибки показываются и засчитываются. Значение, исправленное за это время, не считается ошибкой. Пометки тоже удаляются только после задержки.</string>
+    <string name="mistake_delay_seconds">%1$d с</string>
+    <string name="touched_highlight_summary">Подсвечивает ячейки вокруг той, которой вы касаетесь на поле</string>
+    <string name="touched_highlight_row_column">Строка и столбец</string>
+    <string name="touched_highlight_row_column_box">Строка, столбец и блок</string>
+    <string name="keep_touched_highlight">Сохранять подсветку после отпускания пальца</string>
+    <string name="reject_clashing_digits">Отклонять конфликтующие цифры</string>
+    <string name="reject_clashing_digits_summary">Для режима Сначала цифра (вставка при нажатии): цифра, которая уже есть в строке, столбце или блоке либо заменила бы другую цифру, не вводится. Об этом сообщают звук ошибки и вибрация.</string>
+    <string name="restart_and_keep_time">Начать заново, сохранив время</string>
+    <string name="restart_and_clear_time">Начать заново и сбросить время</string>
 </resources>

@@ -837,4 +837,9 @@
     <string name="keep_touched_highlight">Behåll markeringen efter att du lyft fingret</string>
     <string name="reject_clashing_digits">Avvisa motstridiga siffror</string>
     <string name="reject_clashing_digits_summary">För Siffra först (Infoga vid tryck): en siffra som redan finns i raden, kolumnen eller rutan, eller som skulle ersätta en annan siffra, anges inte. En felsignal och en vibration indikerar detta.</string>
+    <string name="add_puzzle">Nytt pussel</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="navigate_back">Tillbaka</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Sortera</string>
 </resources>

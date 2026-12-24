@@ -810,4 +810,19 @@
     <string name="open_folder">Buka folder</string>
     <string name="open_address_on_another_device">Buka alamat ini di perangkat lain, seperti ponsel atau komputer:</string>
     <string name="no_file_picker">Tidak ditemukan aplikasi untuk memilih fail di perangkat ini.</string>
+    <string name="add_puzzle">Puzzle baru</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="navigate_back">Kembali</string>
+    <string name="pause">Jeda</string>
+    <string name="sort">Urutkan</string>
+    <string name="mistake_delay_summary">Jeda waktu sebelum kesalahan ditampilkan dan dihitung. Nilai yang diperbaiki dalam waktu itu tidak dihitung sebagai kesalahan. Tanda pensil juga baru dihapus setelah jeda itu.</string>
+    <string name="mistake_delay_seconds">%1$d dtk</string>
+    <string name="touched_highlight_summary">Menyorot sel-sel di sekitar sel yang Anda sentuh di papan</string>
+    <string name="touched_highlight_row_column">Baris dan Kolom</string>
+    <string name="touched_highlight_row_column_box">Baris, Kolom, dan Kotak</string>
+    <string name="keep_touched_highlight">Pertahankan sorotan setelah jari diangkat</string>
+    <string name="reject_clashing_digits">Tolak Angka yang Bentrok</string>
+    <string name="reject_clashing_digits_summary">Untuk Angka Dulu (Masukkan saat diketuk): angka yang sudah ada di baris, kolom, atau kotak, atau yang akan menggantikan angka lain, tidak dimasukkan. Suara kesalahan dan getaran memberi tahu Anda.</string>
+    <string name="restart_and_keep_time">Mulai Ulang dan Simpan Waktu</string>
+    <string name="restart_and_clear_time">Mulai Ulang dan Hapus Waktu</string>
 </resources>

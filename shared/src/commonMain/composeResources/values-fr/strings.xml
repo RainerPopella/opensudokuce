@@ -836,4 +836,19 @@
     <string name="open_folder">Ouvrir le dossier</string>
     <string name="open_address_on_another_device">Ouvrez cette adresse sur un autre appareil, comme un téléphone ou un ordinateur :</string>
     <string name="no_file_picker">Aucune application permettant de choisir des fichiers n'a été trouvée sur cet appareil.</string>
+    <string name="add_puzzle">Nouvelle grille</string>
+    <string name="more_options">Plus d'options</string>
+    <string name="navigate_back">Retour</string>
+    <string name="pause">Pause</string>
+    <string name="sort">Tri</string>
+    <string name="mistake_delay_summary">Délai avant que les erreurs soient affichées et comptées. Une valeur corrigée pendant ce délai ne compte pas comme une erreur. Les notes ne sont elles aussi supprimées qu'après le délai.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Surligne les cases autour de celle que vous touchez sur la grille</string>
+    <string name="touched_highlight_row_column">Ligne et colonne</string>
+    <string name="touched_highlight_row_column_box">Ligne, colonne et bloc</string>
+    <string name="keep_touched_highlight">Conserver le surlignage après avoir levé le doigt</string>
+    <string name="reject_clashing_digits">Refuser les chiffres en conflit</string>
+    <string name="reject_clashing_digits_summary">Pour Chiffre d'abord (saisie au toucher) : un chiffre déjà présent dans la ligne, la colonne ou le bloc, ou qui en remplacerait un autre, n'est pas saisi. Un son d'erreur et une vibration vous le signalent.</string>
+    <string name="restart_and_keep_time">Recommencer en gardant le temps</string>
+    <string name="restart_and_clear_time">Recommencer et effacer le temps</string>
 </resources>

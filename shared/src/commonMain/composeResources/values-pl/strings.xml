@@ -843,4 +843,19 @@
     <string name="open_folder">Otwórz katalog</string>
     <string name="open_address_on_another_device">Otwórz ten adres na innym urządzeniu, na przykład na telefonie lub komputerze:</string>
     <string name="no_file_picker">Na tym urządzeniu nie ma aplikacji do wybierania plików.</string>
+    <string name="add_puzzle">Nowe sudoku</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="navigate_back">Wstecz</string>
+    <string name="pause">Pauza</string>
+    <string name="sort">Sortuj</string>
+    <string name="mistake_delay_summary">Opóźnienie, po którym pomyłki są pokazywane i liczone. Wartość poprawiona w tym czasie nie liczy się jako pomyłka. Adnotacje też są usuwane dopiero po tym czasie.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Podświetla pola wokół tego, którego dotykasz na planszy</string>
+    <string name="touched_highlight_row_column">Wiersz i kolumna</string>
+    <string name="touched_highlight_row_column_box">Wiersz, kolumna i blok</string>
+    <string name="keep_touched_highlight">Zachowaj podświetlenie po uniesieniu palca</string>
+    <string name="reject_clashing_digits">Odrzucaj kolidujące cyfry</string>
+    <string name="reject_clashing_digits_summary">Dla trybu Najpierw cyfra (Wprowadź przy dotknięciu): cyfra, która już jest w wierszu, kolumnie lub bloku albo zastąpiłaby inną cyfrę, nie zostaje wpisana. Informują o tym dźwięk błędu i wibracja.</string>
+    <string name="restart_and_keep_time">Zrestartuj i zachowaj czas</string>
+    <string name="restart_and_clear_time">Zrestartuj i wyzeruj czas</string>
 </resources>

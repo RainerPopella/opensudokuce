@@ -835,4 +835,19 @@
     <string name="open_folder">Abrir pasta</string>
     <string name="open_address_on_another_device">Abra este endereço em outro dispositivo, como um celular ou computador:</string>
     <string name="no_file_picker">Nenhum aplicativo para escolher arquivos foi encontrado neste dispositivo.</string>
+    <string name="add_puzzle">Novo sudoku</string>
+    <string name="more_options">Mais opções</string>
+    <string name="navigate_back">Voltar</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Organizar</string>
+    <string name="mistake_delay_summary">Tempo de espera antes de os erros serem mostrados e contados. Um valor corrigido nesse tempo não conta como erro. As notas também só são removidas depois da espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Destaca as células ao redor daquela que você toca no tabuleiro</string>
+    <string name="touched_highlight_row_column">Linha e coluna</string>
+    <string name="touched_highlight_row_column_box">Linha, coluna e caixa</string>
+    <string name="keep_touched_highlight">Manter o destaque depois de levantar o dedo</string>
+    <string name="reject_clashing_digits">Rejeitar dígitos em conflito</string>
+    <string name="reject_clashing_digits_summary">Para Dígito primeiro (Inserir ao tocar): um dígito que já está na linha, na coluna ou na caixa, ou que substituiria outro, não é inserido. Um som de erro e uma vibração avisam você.</string>
+    <string name="restart_and_keep_time">Reiniciar e manter o tempo</string>
+    <string name="restart_and_clear_time">Reiniciar e zerar o tempo</string>
 </resources>

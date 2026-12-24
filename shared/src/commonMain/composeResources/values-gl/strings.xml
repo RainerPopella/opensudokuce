@@ -25,7 +25,7 @@
     <string name="congrats_mistakes">\nNúmero de erros: %1$d</string>
     <string name="congrats_hints">\nAxuda recibida: %1$d puntos</string>
     <string name="well_done">Ben feito!</string>
-    <string name="resume_puzzle">Continue Game</string>
+    <string name="resume_puzzle">Continuar</string>
 
     <string name="clear_all_pencil_marks">Limpar todas as marcas do lapis</string>
     <string name="delete_puzzle_2">Eliminar partida</string>
@@ -815,4 +815,19 @@
     <string name="open_folder">Abrir o cartafol</string>
     <string name="open_address_on_another_device">Abre este enderezo noutro dispositivo, como un teléfono ou un ordenador:</string>
     <string name="no_file_picker">Non se atopou ningunha aplicación para escoller ficheiros neste dispositivo.</string>
+    <string name="add_puzzle">Sudoku novo</string>
+    <string name="more_options">Máis opcións</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="pause">Pausar</string>
+    <string name="sort">Ordenar</string>
+    <string name="mistake_delay_summary">Tempo de espera antes de mostrar e contar os erros. Un valor corrixido nese tempo non conta como erro. As marcas do lapis tamén se eliminan só despois da espera.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Resalta as celas arredor da que tocas no taboleiro</string>
+    <string name="touched_highlight_row_column">Fila e columna</string>
+    <string name="touched_highlight_row_column_box">Fila, columna e caixa</string>
+    <string name="keep_touched_highlight">Manter o resaltado ao levantar o dedo</string>
+    <string name="reject_clashing_digits">Rexeitar díxitos en conflito</string>
+    <string name="reject_clashing_digits_summary">Para Díxito primeiro (inserir ao tocar): un díxito que xa está na fila, na columna ou na caixa, ou que substituiría outro, non se introduce. Un son de erro e unha vibración avísante.</string>
+    <string name="restart_and_keep_time">Reiniciar e conservar o tempo</string>
+    <string name="restart_and_clear_time">Reiniciar e borrar o tempo</string>
 </resources>

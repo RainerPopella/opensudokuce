@@ -826,4 +826,19 @@
     <string name="open_folder">Mappa megnyitása</string>
     <string name="open_address_on_another_device">Nyissa meg ezt a címet egy másik eszközön, például telefonon vagy számítógépen:</string>
     <string name="no_file_picker">Ezen az eszközön nem található fájlok kiválasztására szolgáló alkalmazás.</string>
+    <string name="add_puzzle">Új feladvány</string>
+    <string name="more_options">További lehetőségek</string>
+    <string name="navigate_back">Vissza</string>
+    <string name="pause">Szünet</string>
+    <string name="sort">Sorrend</string>
+    <string name="mistake_delay_summary">Késleltetés a hibák megjelenítése és számolása előtt. Az ez idő alatt kijavított érték nem számít hibának. A megjegyzések is csak a késleltetés után törlődnek.</string>
+    <string name="mistake_delay_seconds">%1$d mp</string>
+    <string name="touched_highlight_summary">Kiemeli a táblán megérintett cella körüli cellákat</string>
+    <string name="touched_highlight_row_column">Sor és oszlop</string>
+    <string name="touched_highlight_row_column_box">Sor, oszlop és szektor</string>
+    <string name="keep_touched_highlight">Kiemelés megtartása az ujj felemelése után</string>
+    <string name="reject_clashing_digits">Ütköző számok elutasítása</string>
+    <string name="reject_clashing_digits_summary">Szám először (beírás koppintásra) módhoz: az a szám, amely már szerepel a sorban, az oszlopban vagy a szektorban, illetve egy másik számot cserélne le, nem íródik be. Erre hibahang és rezgés figyelmeztet.</string>
+    <string name="restart_and_keep_time">Újrakezdés az idő megtartásával</string>
+    <string name="restart_and_clear_time">Újrakezdés az idő törlésével</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Open Sudoku</string>
-    <string name="resume_puzzle">Continue Game</string>
+    <string name="resume_puzzle">Продовжити гру</string>
 
     <string name="edit_puzzle_2">Редагувати пазл</string>
     <string name="edit">Редагувати</string>
@@ -833,4 +833,19 @@
     <string name="open_folder">Відкрити папку</string>
     <string name="open_address_on_another_device">Відкрийте цю адресу на іншому пристрої, наприклад на телефоні чи комп'ютері:</string>
     <string name="no_file_picker">На цьому пристрої не знайдено застосунку для вибору файлів.</string>
+    <string name="add_puzzle">Нове судоку</string>
+    <string name="more_options">Інші дії</string>
+    <string name="navigate_back">Назад</string>
+    <string name="pause">Пауза</string>
+    <string name="sort">Сортування</string>
+    <string name="mistake_delay_summary">Затримка, після якої помилки показуються й зараховуються. Значення, виправлене за цей час, не вважається помилкою. Позначки теж видаляються лише після затримки.</string>
+    <string name="mistake_delay_seconds">%1$d с</string>
+    <string name="touched_highlight_summary">Підсвічує клітинки навколо тієї, якої ви торкаєтеся на полі</string>
+    <string name="touched_highlight_row_column">Рядок і стовпець</string>
+    <string name="touched_highlight_row_column_box">Рядок, стовпець і блок</string>
+    <string name="keep_touched_highlight">Зберігати підсвічування після відпускання пальця</string>
+    <string name="reject_clashing_digits">Відхиляти конфліктні цифри</string>
+    <string name="reject_clashing_digits_summary">Для режиму Спочатку цифра (вставлення дотиком): цифра, яка вже є в рядку, стовпці або блоці чи замінила б іншу цифру, не вводиться. Про це повідомляють звук помилки та вібрація.</string>
+    <string name="restart_and_keep_time">Почати заново, зберігши час</string>
+    <string name="restart_and_clear_time">Почати заново й скинути час</string>
 </resources>

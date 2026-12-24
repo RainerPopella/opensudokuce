@@ -867,4 +867,19 @@
     <string name="open_folder">فتح المجلد</string>
     <string name="open_address_on_another_device">افتح هذا العنوان على جهاز آخر، مثل هاتف أو حاسوب:</string>
     <string name="no_file_picker">لم يُعثر على هذا الجهاز على تطبيق لاختيار الملفات.</string>
+    <string name="add_puzzle">لغز جديد</string>
+    <string name="more_options">خيارات أخرى</string>
+    <string name="navigate_back">رجوع</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="sort">فرز</string>
+    <string name="mistake_delay_summary">المهلة قبل إظهار الأخطاء واحتسابها. القيمة التي تُصحَّح خلال هذه المهلة لا تُحتسب خطأً. كما لا تُزال علامات القلم الرصاص إلا بعد انتهاء المهلة.</string>
+    <string name="mistake_delay_seconds">%1$d ث</string>
+    <string name="touched_highlight_summary">يميّز الخلايا المحيطة بالخلية التي تلمسها على اللوحة</string>
+    <string name="touched_highlight_row_column">الصف والعمود</string>
+    <string name="touched_highlight_row_column_box">الصف والعمود والمربع</string>
+    <string name="keep_touched_highlight">إبقاء التمييز بعد رفع الإصبع</string>
+    <string name="reject_clashing_digits">رفض الأرقام المتعارضة</string>
+    <string name="reject_clashing_digits_summary">لوضع الرقم أولاً (إدخال عند النقر): الرقم الموجود بالفعل في الصف أو العمود أو المربع، أو الذي سيحل محل رقم آخر، لا يُدخل. ينبهك إلى ذلك صوت خطأ واهتزاز.</string>
+    <string name="restart_and_keep_time">إعادة البدء مع الاحتفاظ بالوقت</string>
+    <string name="restart_and_clear_time">إعادة البدء مع تصفير الوقت</string>
 </resources>

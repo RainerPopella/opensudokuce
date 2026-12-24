@@ -837,4 +837,19 @@
     <string name="open_folder">Apri cartella</string>
     <string name="open_address_on_another_device">Apri questo indirizzo su un altro dispositivo, ad esempio un telefono o un computer:</string>
     <string name="no_file_picker">Su questo dispositivo non è stata trovata alcuna app per scegliere i file.</string>
+    <string name="add_puzzle">Nuovo sudoku</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="navigate_back">Indietro</string>
+    <string name="pause">Pausa</string>
+    <string name="sort">Ordina</string>
+    <string name="mistake_delay_summary">Ritardo prima che gli errori vengano mostrati e contati. Un valore corretto entro questo tempo non conta come errore. Anche i segni a matita vengono rimossi solo dopo il ritardo.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Evidenzia le celle intorno a quella che tocchi sulla griglia</string>
+    <string name="touched_highlight_row_column">Riga e colonna</string>
+    <string name="touched_highlight_row_column_box">Riga, colonna e riquadro</string>
+    <string name="keep_touched_highlight">Mantieni l'evidenziazione dopo aver sollevato il dito</string>
+    <string name="reject_clashing_digits">Rifiuta le cifre in conflitto</string>
+    <string name="reject_clashing_digits_summary">Per Prima la cifra (inserisci al tocco): una cifra già presente nella riga, nella colonna o nel riquadro, o che ne sostituirebbe un'altra, non viene inserita. Un suono di errore e una vibrazione te lo segnalano.</string>
+    <string name="restart_and_keep_time">Riavvia e mantieni il tempo</string>
+    <string name="restart_and_clear_time">Riavvia e azzera il tempo</string>
 </resources>

@@ -826,4 +826,19 @@
     <string name="open_folder">Avaa kansio</string>
     <string name="open_address_on_another_device">Avaa tämä osoite toisella laitteella, kuten puhelimella tai tietokoneella:</string>
     <string name="no_file_picker">Tästä laitteesta ei löytynyt sovellusta tiedostojen valitsemiseen.</string>
+    <string name="add_puzzle">Uusi sudoku</string>
+    <string name="more_options">Lisää valintoja</string>
+    <string name="navigate_back">Takaisin</string>
+    <string name="pause">Tauko</string>
+    <string name="sort">Lajittele</string>
+    <string name="mistake_delay_summary">Viive ennen kuin virheet näytetään ja lasketaan. Sinä aikana korjattua arvoa ei lasketa virheeksi. Myös apumerkinnät poistetaan vasta viiveen jälkeen.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Korostaa solut sen solun ympärillä, jota kosketat laudalla</string>
+    <string name="touched_highlight_row_column">Rivi ja pylväs</string>
+    <string name="touched_highlight_row_column_box">Rivi, pylväs ja laatikko</string>
+    <string name="keep_touched_highlight">Säilytä korostus sormen nostamisen jälkeen</string>
+    <string name="reject_clashing_digits">Hylkää ristiriitaiset numerot</string>
+    <string name="reject_clashing_digits_summary">Tilalle Numero ensin (sijoita napauttamalla): numeroa, joka on jo rivillä, pylväässä tai laatikossa tai joka korvaisi toisen numeron, ei syötetä. Virheääni ja värinä kertovat siitä.</string>
+    <string name="restart_and_keep_time">Aloita alusta ja säilytä aika</string>
+    <string name="restart_and_clear_time">Aloita alusta ja nollaa aika</string>
 </resources>

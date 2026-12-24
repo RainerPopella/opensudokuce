@@ -825,4 +825,20 @@
     <string name="open_folder">Ireki karpeta</string>
     <string name="open_address_on_another_device">Ireki helbide hau beste gailu batean, hala nola telefonoan edo ordenagailuan:</string>
     <string name="no_file_picker">Ez da fitxategiak aukeratzeko aplikaziorik aurkitu gailu honetan.</string>
+    <string name="add_puzzle">Sudoku berria</string>
+    <string name="more_options">Aukera gehiago</string>
+    <string name="navigate_back">Atzera</string>
+    <string name="pause">Pausatu</string>
+    <string name="sort">Ordenatu</string>
+    <string name="mistake_delay_summary">Akatsak erakutsi eta zenbatu aurreko atzerapena. Denbora horretan zuzendutako balioa ez da akatstzat hartzen. Oharrak ere atzerapenaren ondoren bakarrik kentzen dira.</string>
+    <string name="mistake_delay_seconds">%1$d s</string>
+    <string name="touched_highlight_summary">Taulan ukitzen duzunaren inguruko gelaxkak nabarmentzen ditu</string>
+    <string name="touched_highlight_row_column">Errenkada eta zutabea</string>
+    <string name="touched_highlight_row_column_box">Errenkada, zutabea eta blokea</string>
+    <string name="keep_touched_highlight">Mantendu nabarmentzea hatza altxatu ondoren</string>
+    <string name="reject_clashing_digits">Baztertu gatazkan dauden zifrak</string>
+    <string name="reject_clashing_digits_summary">Zifra lehenik (txertatu ukitzean) modurako: errenkadan, zutabean edo blokean dagoeneko badagoen zifra, edo beste bat ordeztuko lukeena, ez da sartzen. Errore-soinu batek eta bibrazio batek jakinarazten dizute.</string>
+    <string name="restart_and_keep_time">Berrasi eta gorde denbora</string>
+    <string name="restart_and_clear_time">Berrasi eta garbitu denbora</string>
+    <string name="restart_confirm">Ziur zaude joko hau berrasi nahi duzula?</string>
 </resources>
