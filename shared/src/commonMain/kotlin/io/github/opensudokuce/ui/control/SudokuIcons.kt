@@ -153,46 +153,27 @@ object SudokuIcons {
         ).build()
     }
 
+    /** The cell coloring: nine dots of different hues in a frame of [frameColor]. */
     fun backgroundColorVector(frameColor: Color): ImageVector {
-        return ImageVector.Builder(
-            name = "ic_background_color",
+        val icon = ImageVector.Builder(
+            name = "ic_cell_coloring",
             defaultWidth = 24.dp,
             defaultHeight = 24.dp,
             viewportWidth = 24f,
             viewportHeight = 24f
-        ).addPath(
-            pathData = PathParser().parsePathString("M5,5h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFFF44336))
-        ).addPath(
-            pathData = PathParser().parsePathString("M10,5h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFFFF9800))
-        ).addPath(
-            pathData = PathParser().parsePathString("M15,5h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFFFFEB3B))
-        ).addPath(
-            pathData = PathParser().parsePathString("M5,10h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFF4CAF50))
-        ).addPath(
-            pathData = PathParser().parsePathString("M10,10h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFF2196F3))
-        ).addPath(
-            pathData = PathParser().parsePathString("M15,10h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFF9C27B0))
-        ).addPath(
-            pathData = PathParser().parsePathString("M5,15h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFF00BCD4))
-        ).addPath(
-            pathData = PathParser().parsePathString("M10,15h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFFFF5722))
-        ).addPath(
-            pathData = PathParser().parsePathString("M15,15h4v4h-4z").toNodes(),
-            fill = SolidColor(Color(0xFF9E9E9E))
-        ).addPath(
-            pathData = PathParser().parsePathString(
-                "M20.4718,0.9858L3.312,0.9858c-1.3483,0 -2.4514,1.1031 -2.4514,2.4514L0.8606,20.597c0,1.3483 1.1031,2.4514 2.4514,2.4514L20.4718,23.0484c1.3483,0 2.4514,-1.1031 2.4514,-2.4514L22.9232,3.4372c0,-1.3483 -1.1031,-2.4514 -2.4514,-2.4514zM20.4718,20.597L3.312,20.597L3.312,3.4372L20.4718,3.4372Z"
-            ).toNodes(),
-            pathFillType = PathFillType.EvenOdd,
-            fill = SolidColor(frameColor)
+        )
+        val centers = listOf(7, 12, 17)
+        val dots = centers.flatMap { y -> centers.map { x -> x to y } }
+        dots.forEachIndexed { index, (x, y) ->
+            icon.addPath(
+                pathData = PathParser().parsePathString(circle(x, y, 2)).toNodes(),
+                fill = SolidColor(Color.hsv(hue = index * 360f / dots.size, saturation = 0.8f, value = 0.9f))
+            )
+        }
+        return icon.addPath(
+            pathData = PathParser().parsePathString("M4,2H20A2,2 0 0 1 22,4V20A2,2 0 0 1 20,22H4A2,2 0 0 1 2,20V4A2,2 0 0 1 4,2Z").toNodes(),
+            stroke = SolidColor(frameColor),
+            strokeLineWidth = 2f
         ).build()
     }
 

@@ -14,6 +14,7 @@ package io.github.opensudokuce.game.command
 
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.StringTokenizer
+import kotlin.reflect.KClass
 
 /**
  * Generic interface for command in application.
@@ -21,19 +22,10 @@ import io.github.opensudokuce.game.StringTokenizer
 abstract class AbstractCommand {
     protected open fun deserialize(data: StringTokenizer, dataVersion: Int) {}
     open fun serialize(data: StringBuilder) {
-        val cmdLongName = commandClass
-        for (cmdDef in commands) {
-            if (cmdDef.longName == cmdLongName) {
-                data.append(cmdDef.shortName)
-                    .append("|")
-                return
-            }
-        }
-        throw IllegalArgumentException("Unknown command class '$cmdLongName'.")
+        val type = commandTypes.find { it.commandClass == this::class }
+        requireNotNull(type) { "Unknown command class '${this::class.simpleName}'." }
+        data.append(type.code).append("|")
     }
-
-    private val commandClass: String
-        get() = this::class.simpleName ?: ""
 
     /**
      * Executes the command.
@@ -48,84 +40,35 @@ abstract class AbstractCommand {
     /** The cell in which the player made this command, or null for a command on the whole board. */
     open val focusCell: Cell? get() = null
 
-    private interface CommandCreatorFunction {
-        fun create(): AbstractCommand
-    }
-
-    private class CommandDef(var longName: String, var shortName: String, var creator: CommandCreatorFunction) {
-        fun create(): AbstractCommand = creator.create()
-    }
+    /** A kind of command and its [code] in the text form, which must never change. */
+    private class CommandType(val code: String, val commandClass: KClass<out AbstractCommand>, val create: () -> AbstractCommand)
 
     companion object {
-        private val commands = arrayOf(
-            CommandDef(ManualActionCommand::class.simpleName ?: "ManualActionCommand", "c0",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ManualActionCommand()
-                }),
-            CommandDef(ClearAllMarksCommand::class.simpleName ?: "ClearAllMarksCommand", "c1",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ClearAllMarksCommand()
-                }),
-            CommandDef(EditCellPrimaryMarksCommand::class.simpleName ?: "EditCellPrimaryMarksCommand", "c2",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = EditCellPrimaryMarksCommand()
-                }),
-            CommandDef(FillInMarksCommand::class.simpleName ?: "FillInMarksCommand", "c3",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = FillInMarksCommand()
-                }),
-            CommandDef(SetCellValueCommand::class.simpleName ?: "SetCellValueCommand", "c4",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = SetCellValueCommand()
-                }),
-            CommandDef(CheckpointCommand::class.simpleName ?: "CheckpointCommand", "c5",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = CheckpointCommand()
-                }),
-            CommandDef(SetCellValueAndRemoveMarksCommand::class.simpleName ?: "SetCellValueAndRemoveMarksCommand", "c6",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = SetCellValueAndRemoveMarksCommand()
-                }),
-            CommandDef(FillInMarksWithAllValuesCommand::class.simpleName ?: "FillInMarksWithAllValuesCommand", "c7",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = FillInMarksWithAllValuesCommand()
-                }),
-            CommandDef(EditCellSecondaryMarksCommand::class.simpleName ?: "EditCellSecondaryMarksCommand", "c8",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = EditCellSecondaryMarksCommand()
-                }),
-            CommandDef(SetCellColorCommand::class.simpleName ?: "SetCellColorCommand", "c9",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = SetCellColorCommand()
-                }),
-            CommandDef(ClearAllPrimaryMarksCommand::class.simpleName ?: "ClearAllPrimaryMarksCommand", "c10",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ClearAllPrimaryMarksCommand()
-                }),
-            CommandDef(ClearAllSecondaryMarksCommand::class.simpleName ?: "ClearAllSecondaryMarksCommand", "c11",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ClearAllSecondaryMarksCommand()
-                }),
-            CommandDef(ClearAllColorsCommand::class.simpleName ?: "ClearAllColorsCommand", "c12",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ClearAllColorsCommand()
-                }),
-            CommandDef(ClearAllValuesCommand::class.simpleName ?: "ClearAllValuesCommand", "c13",
-                object : CommandCreatorFunction {
-                    override fun create(): AbstractCommand = ClearAllValuesCommand()
-                })
+        private inline fun <reified T : AbstractCommand> type(code: String, noinline create: () -> T) =
+            CommandType(code, T::class, create)
+
+        private val commandTypes = listOf(
+            type("c0") { ManualActionCommand() },
+            type("c1") { ClearAllMarksCommand() },
+            type("c2") { EditCellPrimaryMarksCommand() },
+            type("c3") { FillInMarksCommand() },
+            type("c4") { SetCellValueCommand() },
+            type("c5") { CheckpointCommand() },
+            type("c6") { SetCellValueAndRemoveMarksCommand() },
+            type("c7") { FillInMarksWithAllValuesCommand() },
+            type("c8") { EditCellSecondaryMarksCommand() },
+            type("c9") { SetCellColorCommand() },
+            type("c10") { ClearAllPrimaryMarksCommand() },
+            type("c11") { ClearAllSecondaryMarksCommand() },
+            type("c12") { ClearAllColorsCommand() },
+            type("c13") { ClearAllValuesCommand() },
         )
 
         fun deserialize(data: StringTokenizer, dataVersion: Int): AbstractCommand {
-            val cmdShortName = data.nextToken()
-            for (cmdDef in commands) {
-                if (cmdDef.shortName == cmdShortName) {
-                    val cmd = cmdDef.create()
-                    cmd.deserialize(data, dataVersion)
-                    return cmd
-                }
-            }
-            throw IllegalArgumentException("Unknown command class '$cmdShortName'.")
+            val code = data.nextToken()
+            val type = commandTypes.find { it.code == code }
+            requireNotNull(type) { "Unknown command class '$code'." }
+            return type.create().also { it.deserialize(data, dataVersion) }
         }
     }
 }

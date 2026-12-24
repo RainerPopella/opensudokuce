@@ -312,12 +312,11 @@ class SudokuGame {
         return false
     }
 
+    /** Changes the background color of [cell], clues included. Returns false if it already has this color. */
     fun setCellColor(cell: Cell, color: Int, isManual: Boolean): Boolean {
-        if (cell.color != color) {
-            execute(SetCellColorCommand(cell, color))
-            return true
-        }
-        return false
+        val isChanged = color != cell.color
+        if (isChanged) execute(SetCellColorCommand(cell, color))
+        return isChanged
     }
 
     private fun execute(command: AbstractCellCommand, isUnsettled: Boolean = false) {

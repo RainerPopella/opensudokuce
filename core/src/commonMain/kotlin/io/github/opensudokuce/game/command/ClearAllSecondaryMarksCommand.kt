@@ -15,17 +15,9 @@ package io.github.opensudokuce.game.command
 
 import io.github.opensudokuce.game.CellMarks
 
+/** Removes the secondary pencil marks of all cells. */
 class ClearAllSecondaryMarksCommand : AbstractMultiMarksCommand() {
-    override fun execute() {
-        val cells = cells
-        secondaryMarksBeforeCommandEntries.clear()
-        cells.cells.forEachIndexed { rowIndex, row ->
-            row.forEachIndexed { columnIndex, cell ->
-                if (!cell.secondaryMarks.isEmpty) {
-                    secondaryMarksBeforeCommandEntries.add(MarksEntry(rowIndex, columnIndex, cell.secondaryMarks))
-                    cell.secondaryMarks = CellMarks()
-                }
-            }
-        }
+    override fun execute() = recordMarksChanges {
+        cells.cells.flatten().forEach { it.secondaryMarks = CellMarks.EMPTY }
     }
 }
