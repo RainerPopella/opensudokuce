@@ -322,6 +322,7 @@
     <string name="long_tap_tutorial_intro">Houd een cijfer op het toetsenbord ingedrukt om overeenkomende nummers op het bord te accentueren. Gewoon tikken werkt in deze invoermodus zoals altijd.</string>
     <string name="long_tap_tutorial_settings_hint">Je kunt dit uitschakelen in Instellingen → Gelijke nummers accentueren.</string>
     <string name="got_it">Begrepen</string>
+    <string name="skip_tutorial">Uitleg overslaan</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="new_badge">NIEUW</string>
     <string name="view_full_changelog_online">Volledig wijzigingslogboek online bekijken</string>

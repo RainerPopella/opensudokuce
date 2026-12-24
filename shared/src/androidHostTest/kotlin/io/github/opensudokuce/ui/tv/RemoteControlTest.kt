@@ -479,6 +479,36 @@ class RemoteControlTest {
     }
 
     @Test
+    fun `the tutorial can be skipped with the remote control`() = runAndroidComposeUiTest<ComponentActivity> {
+        val gameState = SudokuGameState(SudokuGame(SudokuBoard.fromString(clues, false))).apply { selectCell(0, 0) }
+        var isSkipped = false
+        setContent {
+            CompositionLocalProvider(LocalIsTv provides true) {
+                OpenSudokuTheme {
+                    OpenSudokuPlayScreen(
+                        gameState = gameState,
+                        hasSeenLongTapTutorial = false,
+                        showTutorial = true,
+                        isTutorialStepSeen = { false },
+                        onTutorialSkipped = { isSkipped = true }
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        focusedText() shouldBe "Got it"
+        press(Key.DirectionLeft)
+        focusedText() shouldBe "Skip tutorial"
+        press(Key.DirectionRight)
+        focusedText() shouldBe "Got it"
+        press(listOf(Key.DirectionLeft, Key.DirectionCenter))
+        isSkipped shouldBe true
+        onNodeWithText("Got it").assertDoesNotExist()
+        press(Key.DirectionDown)
+        withClue("the board has the focus again") { gameState.selectedRow shouldBe 1 }
+    }
+
+    @Test
     fun `the arrow leads from Hint to the first row of the keypad`() = play { gameState, _ ->
         gameState.selectCell(0, 2)
         press(listOf(Key.DirectionCenter, Key.DirectionDown, Key.DirectionDown))

@@ -319,6 +319,7 @@
     <string name="long_tap_tutorial_intro">Paina ja pidä näppäimistön numeroa korostaaksesi samat numerot laudalla. Tavallinen napautus toimii tässä syöttötilassa kuten ennenkin.</string>
     <string name="long_tap_tutorial_settings_hint">Voit poistaa tämän käytöstä kohdassa Asetukset → Saman numeron korostus.</string>
     <string name="got_it">Selvä</string>
+    <string name="skip_tutorial">Ohita opastus</string>
     <string name="whats_new">Mitä uutta</string>
     <string name="new_badge">UUSI</string>
     <string name="view_full_changelog_online">Näytä koko muutosloki verkossa</string>

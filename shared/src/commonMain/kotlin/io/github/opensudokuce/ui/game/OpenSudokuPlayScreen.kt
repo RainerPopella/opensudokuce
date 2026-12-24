@@ -273,7 +273,8 @@ fun OpenSudokuPlayScreen(
     onLongTapTutorialSeen: (() -> Unit)? = null,
     showTutorial: Boolean = false,
     isTutorialStepSeen: (String) -> Boolean = { true },
-    onTutorialStepSeen: (String) -> Unit = {}
+    onTutorialStepSeen: (String) -> Unit = {},
+    onTutorialSkipped: () -> Unit = {}
 ) {
     gameState.sameValueHighlightMode = sameValueHighlightMode
     gameState.isKeypadHighlightingEnabled = keypadHighlightingEnabled
@@ -299,6 +300,7 @@ fun OpenSudokuPlayScreen(
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
+    var isTutorialShown by remember(showTutorial) { mutableStateOf(showTutorial) }
     val tutorialQueue = remember { mutableStateListOf<TutorialStep>() }
     val currentTutorialStep = tutorialQueue.firstOrNull()
     var isColorButtonExplained by remember { mutableStateOf(isTutorialStepSeen(TutorialStep.ColorButton.key)) }
@@ -308,14 +310,14 @@ fun OpenSudokuPlayScreen(
         if (tutorialQueue.none { it.key == step.key }) tutorialQueue.add(step)
     }
 
-    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, showTutorial, enabledInputMethods, showHints, isCellColoringEnabled, isViewingSolved) {
+    LaunchedEffect(gameState.inputMethod, longTapTutorialSeen, keypadHighlightingEnabled, isTutorialShown, enabledInputMethods, showHints, isCellColoringEnabled, isViewingSolved) {
         // The tutorial explains the keypad, which a solved puzzle does not show.
         if (isViewingSolved) return@LaunchedEffect
         val method = gameState.inputMethod
         val longTapApplies = !longTapTutorialSeen && keypadHighlightingEnabled &&
             (method == InputMethodMode.CONTROL_PANEL || method == InputMethodMode.INSERT_ON_TAP)
         var longTapExplained = tutorialQueue.any { it is TutorialStep.InputMethod && it.withLongTap }
-        if (showTutorial) {
+        if (isTutorialShown) {
             if (!isTutorialStepSeen(TutorialStep.Welcome.key)) enqueueTutorialStep(TutorialStep.Welcome)
             if (!isTutorialStepSeen(method.name)) {
                 val withLongTap = longTapApplies && !longTapExplained
@@ -334,7 +336,7 @@ fun OpenSudokuPlayScreen(
             enqueueTutorialStep(TutorialStep.ColorButton)
         }
         if (longTapApplies && !longTapExplained) enqueueTutorialStep(TutorialStep.LongTap)
-        if (showTutorial && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
+        if (isTutorialShown && !isTutorialStepSeen(TutorialStep.ThatIsAll.key)) {
             val allMethodsCovered = enabledInputMethods.all { enabled ->
                 isTutorialStepSeen(enabled.name) || tutorialQueue.any { it is TutorialStep.InputMethod && it.method == enabled }
             }
@@ -361,6 +363,19 @@ fun OpenSudokuPlayScreen(
                 }
             }
         }
+    }
+
+    val skipTutorial: () -> Unit = {
+        isTutorialShown = false
+        onTutorialSkipped()
+        // These two cards do not depend on the tutorial setting, so they would appear right after skipping.
+        longTapTutorialSeen = true
+        onLongTapTutorialSeen?.invoke()
+        if (isCellColoringEnabled) {
+            isColorButtonExplained = true
+            onTutorialStepSeen(TutorialStep.ColorButton.key)
+        }
+        tutorialQueue.clear()
     }
 
     BackHandler(enabled = true) {
@@ -1072,7 +1087,7 @@ fun OpenSudokuPlayScreen(
             } else {
                 tutorialTargetBounds
             }
-            TutorialStepOverlay(step = step, targetBounds = shownTargets, onDismiss = dismissTutorialStep)
+            TutorialStepOverlay(step = step, targetBounds = shownTargets, onDismiss = dismissTutorialStep, onSkipTutorial = skipTutorial)
         }
 
         // Puzzle Solvability Alert Dialog

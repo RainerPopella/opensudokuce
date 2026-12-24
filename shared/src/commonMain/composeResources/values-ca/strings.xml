@@ -240,6 +240,7 @@
     <string name="long_tap_tutorial_intro">Manteniu premuda una xifra del teclat per a ressaltar els valors coincidents al tauler. Un toc normal continua funcionant com sempre en aquest mode d'entrada.</string>
     <string name="long_tap_tutorial_settings_hint">Podeu desactivar-ho a Configuració → Ressaltat del mateix valor.</string>
     <string name="got_it">Entesos</string>
+    <string name="skip_tutorial">Omet el tutorial</string>
     <string name="whats_new">Novetats</string>
     <string name="new_badge">NOU</string>
     <string name="view_full_changelog_online">Mostra el registre de canvis complet en línia</string>

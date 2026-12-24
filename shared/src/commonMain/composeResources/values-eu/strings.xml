@@ -157,6 +157,7 @@
     <string name="long_tap_tutorial_intro">Sakatu eta eutsi zenbaki-teklatuko zifra bat taulako balio berdinak nabarmentzeko. Ukitu arruntak ohi bezala funtzionatzen du sarrera-modu honetan.</string>
     <string name="long_tap_tutorial_settings_hint">Hau desaktibatu dezakezu Ezarpenak → Balio berdinen nabarmentzea atalean.</string>
     <string name="got_it">Ulertuta</string>
+    <string name="skip_tutorial">Saltatu tutoriala</string>
     <string name="whats_new">Zer berri?</string>
     <string name="new_badge">BERRIA</string>
     <string name="view_full_changelog_online">Ikusi aldaketa-erregistro osoa linean</string>

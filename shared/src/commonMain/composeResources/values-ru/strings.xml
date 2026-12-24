@@ -314,6 +314,7 @@
     <string name="long_tap_tutorial_intro">Нажмите и удерживайте цифру на клавиатуре, чтобы подсветить такие же значения на поле. Обычное нажатие в этом режиме ввода работает как прежде.</string>
     <string name="long_tap_tutorial_settings_hint">Это можно отключить в разделе Настройки → Подсветка одинаковых значений.</string>
     <string name="got_it">Понятно</string>
+    <string name="skip_tutorial">Пропустить обучение</string>
     <string name="new_badge">НОВОЕ</string>
     <string name="view_full_changelog_online">Полный список изменений онлайн</string>
     <string name="ok">OK</string>

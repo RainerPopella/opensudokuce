@@ -329,6 +329,7 @@
     <string name="long_tap_tutorial_intro">Maintenez un chiffre du clavier appuyé pour surligner les valeurs identiques sur la grille. Un appui simple fonctionne toujours comme d'habitude dans ce mode de saisie.</string>
     <string name="long_tap_tutorial_settings_hint">Vous pouvez désactiver cette fonction dans Paramètres → Surlignage des valeurs identiques.</string>
     <string name="got_it">Compris</string>
+    <string name="skip_tutorial">Passer le tutoriel</string>
     <string name="whats_new">Quoi de neuf ?</string>
     <string name="new_badge">NOUVEAU</string>
     <string name="view_full_changelog_online">Voir le journal complet des modifications en ligne</string>
