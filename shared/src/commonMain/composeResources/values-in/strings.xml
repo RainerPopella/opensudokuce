@@ -196,7 +196,7 @@
     <string name="rating_puzzle_rating_value">Penilaian ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Strategi yang digunakan ➠</string>
     <string name="sound">Efek Suara</string>
-    <string name="hint_no_step_found">Tidak ditemukan langkah berikutnya dengan strategi yang diterapkan 😞</string>
+    <string name="hint_no_step_found">Tidak ditemukan langkah berikutnya dengan strategi yang diterapkan</string>
     <string name="hint_strategy_no_step_found">Langkah berikutnya tidak ditemukan</string>
     <string name="hint_strategy_wrong_value">Nilai salah</string>
     <string name="hint_strategy_wrong_value_cell"> ⊞ Sel ➠ %1$s</string>
@@ -375,7 +375,7 @@
     <string name="import_strategy_clean_name">Bersih</string>
     <string name="import_strategy_sync">Sinkronkan: gunakan untuk mencerminkan puzzle, status progres, dan riwayat</string>
     <string name="import_strategy_sync_name">Sinkronkan</string>
-    <string name="xmas_challenge">🎄🎅Tantangan Natal🎅🎄</string>
+    <string name="xmas_challenge">Tantangan Natal</string>
     <string name="challenge">Tantangan</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
@@ -502,7 +502,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Ribuan puzzle yang telah dinilai (dari Mudah hingga Super Sulit)</string>
     <string name="sudocue_daily_practice_collections">Koleksi Harian &amp; Latihan SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arsip klasik dan teknik pemecahan tingkat lanjut</string>
-    <string name="i_puzzle_details">ℹ️  Detail Puzzle</string>
+    <string name="i_puzzle_details">Detail Puzzle</string>
     <string name="export_to_file">Ekspor ke Fail</string>
     <string name="hint_next_step">Petunjuk / Langkah Berikutnya</string>
     <string name="set_checkpoint_2">Tetapkan Titik Simpan</string>
@@ -712,10 +712,10 @@
     <string name="puzzle_not_started">Belum Dimulai</string>
     <string name="mistakes_and_hints_count">Kesalahan: %1$d • Petunjuk: %2$d</string>
     <string name="delete_puzzle_number_title">Hapus Puzzle #%1$d</string>
-    <string name="puzzle_solved_status_solver">Terpecahkan (Pemecah) ⚡</string>
-    <string name="puzzle_solved_status">Terpecahkan 🎉</string>
-    <string name="puzzle_in_progress_solver">Berlangsung (Pemecah) ⚡</string>
-    <string name="puzzle_paused_status">Dijeda ⏸</string>
+    <string name="puzzle_solved_status_solver">Terpecahkan (Pemecah)</string>
+    <string name="puzzle_solved_status">Terpecahkan</string>
+    <string name="puzzle_in_progress_solver">Berlangsung (Pemecah)</string>
+    <string name="puzzle_paused_status">Dijeda</string>
     <string name="puzzle_in_progress_status">Berlangsung</string>
     <string name="strategies_required_steps">Strategi yang Diperlukan (%1$d langkah):</string>
     <string name="no_valid_solution_resolved">Tidak ada solusi valid yang dapat ditemukan.</string>

@@ -40,6 +40,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.OpenSudokuVersion
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.control.SudokuIcons
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.changes_in_v1_0_0
 import opensudoku.shared.generated.resources.changes_in_v1_0_1
@@ -74,10 +77,7 @@ fun WhatsNewDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "📰",
-                    fontSize = 22.sp
-                )
+                EmojiSizedIcon(SudokuIcons.News, null, colors.uiText, 22.sp)
                 Text(
                     text = stringResource(Res.string.whats_new),
                     fontSize = 20.sp,
@@ -164,8 +164,9 @@ fun WhatsNewDialog(
                         }
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Text(
-                        text = "🌐  " + stringResource(Res.string.view_full_changelog_online),
+                    IconLabel(
+                        icon = SudokuIcons.Globe,
+                        text = stringResource(Res.string.view_full_changelog_online),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.activeModeBackground

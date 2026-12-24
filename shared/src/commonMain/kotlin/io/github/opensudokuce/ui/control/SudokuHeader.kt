@@ -38,6 +38,10 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.IconLabel
+import opensudoku.shared.generated.resources.navigate_back
+import opensudoku.shared.generated.resources.pause
+import opensudoku.shared.generated.resources.resume
 import org.jetbrains.compose.resources.stringResource
 import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import opensudoku.shared.generated.resources.Res
@@ -88,12 +92,7 @@ fun SudokuHeader(
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "←",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.keypadButtonContent
-                )
+                EmojiSizedIcon(SudokuIcons.Back, stringResource(Res.string.navigate_back), colors.keypadButtonContent, 18.sp)
             }
         }
 
@@ -152,8 +151,9 @@ fun SudokuHeader(
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "⚡ " + stringResource(Res.string.solver_used),
+                    IconLabel(
+                        icon = SudokuIcons.Bolt,
+                        text = stringResource(Res.string.solver_used),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent
@@ -179,8 +179,9 @@ fun SudokuHeader(
                         "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
                     }
 
-                    Text(
-                        text = if (isPaused) "⏸ " + stringResource(Res.string.paused_status) else "⏱ $timeText",
+                    IconLabel(
+                        icon = if (isPaused) SudokuIcons.Pause else SudokuIcons.Timer,
+                        text = if (isPaused) stringResource(Res.string.paused_status) else timeText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.keypadButtonContent
@@ -195,10 +196,11 @@ fun SudokuHeader(
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = if (isPaused) "▶" else "⏸",
-                        fontSize = 13.sp,
-                        color = colors.keypadButtonContent
+                    EmojiSizedIcon(
+                        icon = if (isPaused) SudokuIcons.Play else SudokuIcons.Pause,
+                        contentDescription = stringResource(if (isPaused) Res.string.resume else Res.string.pause),
+                        tint = colors.keypadButtonContent,
+                        fontSize = 13.sp
                     )
                 }
             }

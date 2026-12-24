@@ -140,7 +140,7 @@
     <string name="rating_puzzle_used_strategies">Використані стратегії ➠</string>
     <string name="sound">Звукові ефекти</string>
     <string name="hint_strategies_menue_item">Підказка – стратегії</string>
-    <string name="hint_no_step_found">За допомогою реалізованих стратегій наступний крок не знайдено 😞</string>
+    <string name="hint_no_step_found">За допомогою реалізованих стратегій наступний крок не знайдено</string>
     <string name="hint_apply_nextstep">Застосувати</string>
     <string name="hint_strategy_no_step_found">Наступний крок не знайдено</string>
     <string name="hint_strategy_wrong_value">Неправильне значення</string>
@@ -328,7 +328,7 @@
     <string name="import_strategy_clean_name">Чистий</string>
     <string name="import_strategy_sync">Синхронізація: для дзеркального копіювання пазлів, стану прогресу та історії</string>
     <string name="import_strategy_sync_name">Синхронізація</string>
-    <string name="xmas_challenge">🎄🎅Різдвяний виклик🎅🎄</string>
+    <string name="xmas_challenge">Різдвяний виклик</string>
     <string name="challenge">Виклик</string>
     <string name="home_page_label">Домашня сторінка</string>
     <string name="short_app_description">Open Sudoku – це гра судоку з відкритим кодом.</string>
@@ -483,7 +483,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Тисячі оцінених пазлів (від легких до диявольськи складних)</string>
     <string name="sudocue_daily_practice_collections">SudoCue: щоденні та тренувальні колекції</string>
     <string name="classic_archives_and_advanced_solving_techniques">Класичні архіви та просунуті техніки розв'язування</string>
-    <string name="i_puzzle_details">ℹ️  Відомості про пазл</string>
+    <string name="i_puzzle_details">Відомості про пазл</string>
     <string name="export_to_file">Експортувати у файл</string>
     <string name="hint_next_step">Підказка / Наступний крок</string>
     <string name="set_checkpoint_2">Встановити контрольну точку</string>
@@ -699,10 +699,10 @@
     <string name="puzzle_not_started">Не розпочато</string>
     <string name="mistakes_and_hints_count">Помилки: %1$d • Підказки: %2$d</string>
     <string name="delete_puzzle_number_title">Видалити пазл №%1$d</string>
-    <string name="puzzle_solved_status_solver">Розв'язано (автоматично) ⚡</string>
-    <string name="puzzle_solved_status">Розв'язано 🎉</string>
-    <string name="puzzle_in_progress_solver">У процесі (автоматичне розв'язання) ⚡</string>
-    <string name="puzzle_paused_status">Призупинено ⏸</string>
+    <string name="puzzle_solved_status_solver">Розв'язано (автоматично)</string>
+    <string name="puzzle_solved_status">Розв'язано</string>
+    <string name="puzzle_in_progress_solver">У процесі (автоматичне розв'язання)</string>
+    <string name="puzzle_paused_status">Призупинено</string>
     <string name="puzzle_in_progress_status">У процесі</string>
     <string name="strategies_required_steps">Потрібні стратегії (кроків: %1$d):</string>
     <string name="no_valid_solution_resolved">Не вдалося знайти правильний розв'язок.</string>

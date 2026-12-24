@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.runComposeUiTest
@@ -41,6 +42,7 @@ import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.withClue
 import io.kotest.matchers.floats.plusOrMinus
 import io.kotest.matchers.floats.shouldBeLessThanOrEqual
+import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.hint
@@ -111,22 +113,25 @@ class HintButtonTest {
                     }
                 }
                 waitForIdle()
-                val perText = listOf("💡", label).map { text ->
-                    val nodes = onAllNodesWithText(text, useUnmergedTree = true)
-                    cases.mapIndexed { index, case ->
-                        val layouts = mutableListOf<TextLayoutResult>()
-                        nodes[index].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
-                        val layout = layouts.single()
-                        val width = layout.multiParagraph.intrinsics.maxIntrinsicWidth
-                        val ordinary = measurer.measure(
-                            text, textStyle.copy(fontSize = case.ordinaryFontSize.sp), softWrap = false, density = Density(density, case.fontScale)
-                        )
-                        layout.lineCount shouldBe 1
-                        Shown(text, width / density, layout.multiParagraph.height / density, width / ordinary.multiParagraph.intrinsics.maxIntrinsicWidth)
-                    }
+                val icons = onAllNodesWithTag(HINT_ICON_TAG, useUnmergedTree = true).fetchSemanticsNodes().map { node ->
+                    node.size.width shouldBeGreaterThan 0
+                    Shown("icon", node.size.width / density, node.size.height / density, 1f)
                 }
+                val nodes = onAllNodesWithText(label, useUnmergedTree = true)
+                val labels = cases.mapIndexed { index, case ->
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    nodes[index].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                    val layout = layouts.single()
+                    val width = layout.multiParagraph.intrinsics.maxIntrinsicWidth
+                    val ordinary = measurer.measure(
+                        label, textStyle.copy(fontSize = case.ordinaryFontSize.sp), softWrap = false, density = Density(density, case.fontScale)
+                    )
+                    layout.lineCount shouldBe 1
+                    Shown(label, width / density, layout.multiParagraph.height / density, width / ordinary.multiParagraph.intrinsics.maxIntrinsicWidth)
+                }
+                icons.size shouldBe cases.size
                 withClue("$language is loaded") { (label == "Hint") shouldBe (language in listOf("en", "nl")) }
-                shown += perText[0].zip(perText[1]) { icon, text -> listOf(icon, text) }
+                shown += icons.zip(labels) { icon, text -> listOf(icon, text) }
             }
         } finally {
             defaults.setVolatileDomain(arguments, NSArgumentDomain)

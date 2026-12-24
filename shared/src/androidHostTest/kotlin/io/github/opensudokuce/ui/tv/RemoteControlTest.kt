@@ -353,7 +353,7 @@ class RemoteControlTest {
         waitForText("My folder")
         moveTo("My folder", Key.DirectionDown)
         press(Key.DirectionRight)
-        focusedText() shouldBe "\u22EE"
+        focusedText() shouldBe "More options"
         press(Key.DirectionLeft)
         focusedText()!!.contains("My folder") shouldBe true
         mainClock.advanceTimeBy(10_000)

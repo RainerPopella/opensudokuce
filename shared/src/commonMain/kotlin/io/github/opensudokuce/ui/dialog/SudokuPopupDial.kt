@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -234,8 +235,9 @@ fun SudokuPopupDial(
                     TextButton(
                         onClick = onEraseClicked
                     ) {
-                        Text(
-                            text = "⌫ " + stringResource(Res.string.erase),
+                        IconLabel(
+                            icon = SudokuIcons.Backspace,
+                            text = stringResource(Res.string.erase),
                             color = Color(0xFFD32F2F),
                             fontWeight = FontWeight.SemiBold
                         )

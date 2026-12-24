@@ -13,6 +13,8 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import io.github.opensudokuce.ui.common.horizontalScrollFade
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
@@ -21,6 +23,10 @@ import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.puzzleNumber
 import io.github.opensudokuce.ui.common.puzzleTitle
 import io.github.opensudokuce.ui.dialog.EditPuzzleTitleDialog
+import opensudoku.shared.generated.resources.add_puzzle
+import opensudoku.shared.generated.resources.more_options
+import opensudoku.shared.generated.resources.rating_updates_when_opened
+import opensudoku.shared.generated.resources.sort
 import opensudoku.shared.generated.resources.title_updated
 import opensudoku.shared.generated.resources.share_as_json
 import kotlin.math.roundToInt
@@ -310,7 +316,7 @@ fun PuzzleListScreen(
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "⇅", fontSize = 18.sp, color = colors.keypadButtonContent)
+                            EmojiSizedIcon(SudokuIcons.Sort, stringResource(Res.string.sort), colors.keypadButtonContent, 18.sp)
                         }
 
                         // The menu stays open, so the field and the direction can be set in one go.
@@ -342,7 +348,7 @@ fun PuzzleListScreen(
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = "＋", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.activeModeBackground)
+                        EmojiSizedIcon(SudokuIcons.Add, stringResource(Res.string.add_puzzle), colors.activeModeBackground, 20.sp)
                     }
 
                     // Settings Button
@@ -365,7 +371,7 @@ fun PuzzleListScreen(
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "⋮", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.keypadButtonContent)
+                            EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 20.sp)
                         }
 
                         DropdownMenu(
@@ -373,14 +379,14 @@ fun PuzzleListScreen(
                             onDismissRequest = { showTopOptionsMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("👁  " + stringResource(Res.string.customize_list)) },
+                                text = { MenuItemLabel(SudokuIcons.Eye, stringResource(Res.string.customize_list)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     showCustomizeListDialog = true
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📋  " + stringResource(Res.string.paste_puzzle)) },
+                                text = { MenuItemLabel(SudokuIcons.Paste, stringResource(Res.string.paste_puzzle)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     val clipText = clipboardManager.getText()?.text.orEmpty().trim()
@@ -403,7 +409,7 @@ fun PuzzleListScreen(
                             )
                             if (onScanPuzzle != null) {
                                 DropdownMenuItem(
-                                    text = { Text("📷  " + stringResource(Res.string.scan_puzzle_2)) },
+                                    text = { MenuItemLabel(SudokuIcons.Camera, stringResource(Res.string.scan_puzzle_2)) },
                                     onClick = {
                                         showTopOptionsMenu = false
                                         onScanPuzzle()
@@ -411,14 +417,14 @@ fun PuzzleListScreen(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("📥  " + stringResource(Res.string.import_puzzles)) },
+                                text = { MenuItemLabel(SudokuIcons.Import, stringResource(Res.string.import_puzzles)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onImportPuzzles()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📤  " + stringResource(Res.string.export_folder_puzzles)) },
+                                text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_folder_puzzles)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     onExportFolder()
@@ -426,7 +432,7 @@ fun PuzzleListScreen(
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                             DropdownMenuItem(
-                                text = { Text("🔄  " + stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
+                                text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showTopOptionsMenu = false
                                     showResetFolderDialog = true
@@ -979,8 +985,8 @@ private fun PuzzleRow(
     val (badgeText, badgeBg, badgeTextColor) = when (game.state) {
         SudokuGame.GAME_STATE_COMPLETED -> {
         val text = when {
-            game.usedSolver() -> "⚡ " + stringResource(Res.string.puzzle_solved_solver)
-            !showStatus -> "⏱ $timeFormatted"
+            game.usedSolver() -> stringResource(Res.string.puzzle_solved_solver)
+            !showStatus -> timeFormatted
             showTime -> "✓ " + stringResource(Res.string.puzzle_solved_with_time, timeFormatted)
             else -> "✓ " + stringResource(Res.string.puzzle_solved)
         }
@@ -988,8 +994,8 @@ private fun PuzzleRow(
         }
         SudokuGame.GAME_STATE_PLAYING -> {
         val text = when {
-            game.usedSolver() -> "⚡ " + stringResource(Res.string.puzzle_playing_solver)
-            showTime -> "⏱ $timeFormatted"
+            game.usedSolver() -> stringResource(Res.string.puzzle_playing_solver)
+            showTime -> timeFormatted
             else -> stringResource(Res.string.puzzle_playing)
         }
         Triple(text, colors.activeModeBackground, getContrastingContentColor(colors.activeModeBackground))
@@ -997,6 +1003,13 @@ private fun PuzzleRow(
         else -> {
         Triple(stringResource(Res.string.puzzle_not_started), colors.background, colors.keypadButtonContent.copy(alpha = 0.7f))
         }
+    }
+
+    val badgeIcon = when {
+        game.state == SudokuGame.GAME_STATE_NOT_STARTED -> null
+        game.usedSolver() -> SudokuIcons.Bolt
+        if (game.state == SudokuGame.GAME_STATE_COMPLETED) !showStatus else showTime -> SudokuIcons.Timer
+        else -> null
     }
 
     Box(
@@ -1042,12 +1055,11 @@ private fun PuzzleRow(
                                     .padding(horizontal = 10.dp, vertical = 5.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = badgeText,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = badgeTextColor
-                                )
+                                if (badgeIcon != null) {
+                                    IconLabel(badgeIcon, badgeText, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = badgeTextColor)
+                                } else {
+                                    Text(text = badgeText, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = badgeTextColor)
+                                }
                             }
                         }
                     }
@@ -1062,12 +1074,7 @@ private fun PuzzleRow(
                                 .clickable { showMenu = true },
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "⋮",
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                            )
+                            EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent.copy(alpha = 0.7f), 18.sp)
                         }
 
                         DropdownMenu(
@@ -1076,7 +1083,7 @@ private fun PuzzleRow(
                             maxHeight = 460.dp
                         ) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.i_puzzle_details)) },
+                                text = { MenuItemLabel(SudokuIcons.Info, stringResource(Res.string.i_puzzle_details)) },
                                 onClick = {
                                     showMenu = false
                                     onShowDetails()
@@ -1084,7 +1091,7 @@ private fun PuzzleRow(
                             )
                             if (game.isPlayable) {
                                 DropdownMenuItem(
-                                    text = { Text("⭐  " + stringResource(Res.string.difficulty_rating_details)) },
+                                    text = { MenuItemLabel(SudokuIcons.Star, stringResource(Res.string.difficulty_rating_details)) },
                                     onClick = {
                                         showMenu = false
                                         onRate()
@@ -1092,35 +1099,35 @@ private fun PuzzleRow(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("📝  " + stringResource(Res.string.edit_note_2)) },
+                                text = { MenuItemLabel(SudokuIcons.Note, stringResource(Res.string.edit_note_2)) },
                                 onClick = {
                                     showMenu = false
                                     onEditNote()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("✏️  " + stringResource(Res.string.edit_puzzle_2)) },
+                                text = { MenuItemLabel(SudokuIcons.Pencil, stringResource(Res.string.edit_puzzle_2)) },
                                 onClick = {
                                     showMenu = false
                                     onEdit()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📤  " + stringResource(Res.string.export_to_file)) },
+                                text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_to_file)) },
                                 onClick = {
                                     showMenu = false
                                     onExport()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("🧩  " + stringResource(Res.string.share_as_json)) },
+                                text = { MenuItemLabel(SudokuIcons.Json, stringResource(Res.string.share_as_json)) },
                                 onClick = {
                                     showMenu = false
                                     onShareJson()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📋  " + stringResource(Res.string.copy_to_clipboard)) },
+                                text = { MenuItemLabel(SudokuIcons.Copy, stringResource(Res.string.copy_to_clipboard)) },
                                 onClick = {
                                     showMenu = false
                                     onCopy()
@@ -1128,7 +1135,7 @@ private fun PuzzleRow(
                             )
                             if (game.state != SudokuGame.GAME_STATE_NOT_STARTED) {
                                 DropdownMenuItem(
-                                    text = { Text("🔄  " + stringResource(Res.string.restart)) },
+                                    text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.restart)) },
                                     onClick = {
                                         showMenu = false
                                         onReset()
@@ -1136,7 +1143,7 @@ private fun PuzzleRow(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("🗑️  " + stringResource(Res.string.delete_puzzle_2), color = Color(0xFFD32F2F)) },
+                                text = { MenuItemLabel(SudokuIcons.Delete, stringResource(Res.string.delete_puzzle_2), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showMenu = false
                                     onDelete()
@@ -1165,17 +1172,22 @@ private fun PuzzleRow(
                             StrategyLevelIds.MASTER -> Color(0xFF6A1B9A)
                             else -> colors.activeModeBackground
                         }
-                        Text(
-                            text = "⭐ " + stringResource(
-                                Res.string.rating_level_value,
-                                levelEnum.getStrategyLevelName(stringResolver),
-                                game.ratingValue
-                            ) + (if (game.ratingVersion < StrategyIds.RATING_VERSION) "  🚫" else ""),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium,
-                            // Dimmed until the outdated rating is recalculated, which happens when the puzzle is opened.
-                            color = if (game.ratingVersion < StrategyIds.RATING_VERSION) levelColor.copy(alpha = 0.5f) else levelColor
-                        )
+                        val isOutdated = game.ratingVersion < StrategyIds.RATING_VERSION
+                        // Dimmed until the outdated rating is recalculated, which happens when the puzzle is opened.
+                        val ratingColor = if (isOutdated) levelColor.copy(alpha = 0.5f) else levelColor
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            IconLabel(
+                                icon = SudokuIcons.Star,
+                                text = stringResource(Res.string.rating_level_value, levelEnum.getStrategyLevelName(stringResolver), game.ratingValue),
+                                modifier = Modifier.weight(1f, fill = false),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = ratingColor
+                            )
+                            if (isOutdated) {
+                                EmojiSizedIcon(SudokuIcons.Prohibited, stringResource(Res.string.rating_updates_when_opened), ratingColor, 11.sp)
+                            }
+                        }
                     }
 
                     if (PuzzleListItem.MISTAKES_AND_HINTS in visibleItems && ((game.mistakeCounter ?: 0) > 0 || (game.hintUsage ?: 0) > 0)) {
@@ -1200,8 +1212,9 @@ private fun PuzzleRow(
                     }
 
                     if (PuzzleListItem.NOTE in visibleItems && game.userNote.isNotBlank()) {
-                        Text(
-                            text = "📝 ${game.userNote}",
+                        IconLabel(
+                            icon = SudokuIcons.Note,
+                            text = game.userNote,
                             fontSize = 11.sp,
                             color = colors.keypadButtonContent.copy(alpha = 0.85f),
                             maxLines = 2,

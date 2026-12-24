@@ -108,7 +108,7 @@
     <string name="do_you_want_to_save_anyway">仍要保存吗？</string>
     <string name="folder_already_exists">具有此名称的文件夹已存在。请使用唯一的文件夹名称。</string>
     <string name="folder_name">文件夹名称</string>
-    <string name="hint_no_step_found">已实现的策略未能找到下一步 😞</string>
+    <string name="hint_no_step_found">已实现的策略未能找到下一步</string>
     <string name="puzzle_value_initial">初始值</string>
     <string name="puzzle_value_current">当前值</string>
     <string name="copy_to_clp">复制到剪贴板</string>
@@ -129,7 +129,7 @@
     <string name="hint_strategy_turbot_crane">多宝鱼 - 起重机</string>
     <string name="privacy_policy">隐私政策</string>
     <string name="import_strategy_sync_name">同步</string>
-    <string name="xmas_challenge">🎄🎅圣诞挑战🎅🎄</string>
+    <string name="xmas_challenge">圣诞挑战</string>
     <string name="challenge">挑战</string>
     <string name="hint_strategy_fish_basic_6n">六阶鱼</string>
     <string name="hint_strategy_fish_basic_7n">七阶鱼</string>
@@ -514,7 +514,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">数千道已评级的谜题（从简单到极难）</string>
     <string name="sudocue_daily_practice_collections">SudoCue 每日与练习合集</string>
     <string name="classic_archives_and_advanced_solving_techniques">经典谜题存档与高级解题技巧</string>
-    <string name="i_puzzle_details">ℹ️  谜题详情</string>
+    <string name="i_puzzle_details">谜题详情</string>
     <string name="export_to_file">导出到文件</string>
     <string name="hint_next_step">提示 / 下一步</string>
     <string name="fill_valid_pencil_marks">填入有效的铅笔记号</string>
@@ -701,9 +701,9 @@
     <string name="puzzle_playing_solver">游戏中（求解器）</string>
     <string name="mistakes_and_hints_count">错误：%1$d • 提示：%2$d</string>
     <string name="delete_puzzle_number_title">删除谜题 #%1$d</string>
-    <string name="puzzle_solved_status_solver">已解决（求解器）⚡</string>
-    <string name="puzzle_in_progress_solver">进行中（求解器）⚡</string>
-    <string name="puzzle_paused_status">已暂停 ⏸</string>
+    <string name="puzzle_solved_status_solver">已解决（求解器）</string>
+    <string name="puzzle_in_progress_solver">进行中（求解器）</string>
+    <string name="puzzle_paused_status">已暂停</string>
     <string name="puzzle_in_progress_status">进行中</string>
     <string name="strategies_required_steps">所需策略（%1$d 步）：</string>
     <string name="no_valid_solution_resolved">无法求出有效解。</string>

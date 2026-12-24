@@ -36,16 +36,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.IconGap
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.OpenSudokuVersion
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.tv.remoteReadable
@@ -215,7 +219,8 @@ fun AboutContent(
             Spacer(modifier = Modifier.height(8.dp))
             val homepage = stringResource(Res.string.homepage)
             ClickableLinkButton(
-                title = "🌐  $homepage",
+                icon = SudokuIcons.Globe,
+                title = homepage,
                 onClick = { uriHandler.openUri(homepage) }
             )
         }
@@ -225,7 +230,8 @@ fun AboutContent(
         AboutSectionCard(title = stringResource(Res.string.privacy_policy)) {
             val privacyPolicyUrl = stringResource(Res.string.privacy_policy_url)
             ClickableLinkButton(
-                title = "🔒  $privacyPolicyUrl",
+                icon = SudokuIcons.Lock,
+                title = privacyPolicyUrl,
                 onClick = { uriHandler.openUri(privacyPolicyUrl) }
             )
         }
@@ -316,6 +322,7 @@ private fun AboutSectionCard(
 
 @Composable
 private fun ClickableLinkButton(
+    icon: ImageVector,
     title: String,
     onClick: () -> Unit
 ) {
@@ -329,7 +336,9 @@ private fun ClickableLinkButton(
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
-        Text(
+        IconLabel(
+            icon = icon,
+            gap = IconGap.WIDE,
             text = title,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,

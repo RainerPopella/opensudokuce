@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.Layout
@@ -41,6 +42,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
+import io.github.opensudokuce.ui.common.IconGap
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.common.MenuItemLabel
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.DropdownMenu
@@ -81,6 +85,7 @@ import opensudoku.shared.generated.resources.clean_open_source_sudoku
 import opensudoku.shared.generated.resources.community_edition
 import opensudoku.shared.generated.resources.hint_strategies_menue_item
 import opensudoku.shared.generated.resources.main_banner
+import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.play_random_puzzle
 import opensudoku.shared.generated.resources.play_random_puzzle_subtitle
 import opensudoku.shared.generated.resources.resume_puzzle
@@ -158,12 +163,7 @@ fun TitleScreen(
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "⋮",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.keypadButtonContent
-                            )
+                            EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 20.sp)
                         }
 
                         DropdownMenu(
@@ -172,28 +172,28 @@ fun TitleScreen(
                             maxHeight = 280.dp
                         ) {
                             DropdownMenuItem(
-                                text = { Text("ℹ️  " + stringResource(Res.string.about)) },
+                                text = { MenuItemLabel(SudokuIcons.Info, stringResource(Res.string.about)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onAboutClicked()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("📰  " + stringResource(Res.string.whats_new)) },
+                                text = { MenuItemLabel(SudokuIcons.News, stringResource(Res.string.whats_new)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onWhatsNewClicked()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("💡  " + stringResource(Res.string.hint_strategies_menue_item)) },
+                                text = { MenuItemLabel(SudokuIcons.Hint, stringResource(Res.string.hint_strategies_menue_item)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onHintStrategiesClicked()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("💾  " + stringResource(Res.string.save_logs)) },
+                                text = { MenuItemLabel(SudokuIcons.Disk, stringResource(Res.string.save_logs)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     onSaveLogsClicked()
@@ -475,7 +475,8 @@ private fun TitleActionButtonsSection(
     ) {
         if (hasResumePuzzle) {
             TitleActionButton(
-                title = "▶  " + stringResource(Res.string.resume_puzzle),
+                icon = SudokuIcons.Play,
+                title = stringResource(Res.string.resume_puzzle),
                 subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
                 isPrimary = true,
                 onClick = onContinueClicked,
@@ -484,7 +485,8 @@ private fun TitleActionButtonsSection(
         }
 
         TitleActionButton(
-            title = "🎲  " + stringResource(Res.string.play_random_puzzle),
+            icon = SudokuIcons.Dice,
+            title = stringResource(Res.string.play_random_puzzle),
             subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
             isPrimary = !hasResumePuzzle,
             onClick = onRandomClicked,
@@ -507,6 +509,7 @@ private fun TitleActionButtonsSection(
 
         if (onChallengeClicked != null) {
             TitleActionButton(
+                icon = SudokuIcons.Tree,
                 title = stringResource(Res.string.xmas_challenge),
                 subtitle = null,
                 isPrimary = false,
@@ -516,7 +519,8 @@ private fun TitleActionButtonsSection(
         }
 
         TitleActionButton(
-            title = "📂  " + stringResource(Res.string.browse_puzzles),
+            icon = SudokuIcons.Folder,
+            title = stringResource(Res.string.browse_puzzles),
             subtitle = stringResource(Res.string.browse_puzzles_subtitle),
             isPrimary = false,
             onClick = onFoldersClicked,
@@ -541,7 +545,7 @@ private fun TitleActionButtonsSection(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(text = "📰", fontSize = if (isCompact) 14.sp else 15.sp)
+                    EmojiSizedIcon(SudokuIcons.News, null, colors.keypadButtonContent, if (isCompact) 14.sp else 15.sp)
                     Text(
                         text = stringResource(Res.string.whats_new),
                         fontSize = if (isCompact) 12.sp else 13.sp,
@@ -565,7 +569,7 @@ private fun TitleActionButtonsSection(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(text = "ℹ️", fontSize = if (isCompact) 14.sp else 15.sp)
+                    EmojiSizedIcon(SudokuIcons.Info, null, colors.keypadButtonContent, if (isCompact) 14.sp else 15.sp)
                     Text(
                         text = stringResource(Res.string.about),
                         fontSize = if (isCompact) 12.sp else 13.sp,
@@ -580,6 +584,7 @@ private fun TitleActionButtonsSection(
 
 @Composable
 private fun TitleActionButton(
+    icon: ImageVector,
     title: String,
     subtitle: String?,
     isPrimary: Boolean,
@@ -631,7 +636,9 @@ private fun TitleActionButton(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                IconLabel(
+                    icon = icon,
+                    gap = IconGap.WIDE,
                     text = title,
                     fontSize = titleFontSize,
                     fontWeight = FontWeight.Bold,

@@ -70,6 +70,20 @@ class EmojiSizedIconTest {
     }
 
     @Test
+    fun narrowIconTakesLessWidthThanTheOthers() = runComposeUiTest {
+        setContent {
+            OpenSudokuTheme {
+                Column {
+                    Box(Modifier.testTag("settings")) { EmojiSizedIcon(SudokuIcons.Settings, null, Color.Black, 18.sp) }
+                    Box(Modifier.testTag("more")) { EmojiSizedIcon(SudokuIcons.More, null, Color.Black, 18.sp) }
+                }
+            }
+        }
+        sizeOf("settings").width shouldBeGreaterThan sizeOf("more").width * 2
+        sizeOf("more").height shouldBe sizeOf("settings").height
+    }
+
+    @Test
     fun menuTextStartsWhereItDoesAfterAnEmoji() = runComposeUiTest {
         var emojiItem: TextLayoutResult? = null
         setContent {

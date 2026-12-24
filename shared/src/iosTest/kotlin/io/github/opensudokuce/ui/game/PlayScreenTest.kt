@@ -78,7 +78,7 @@ class PlayScreenTest {
         showPlayScreen(gameState)
         waitForIdle()
         onNodeWithText("Play Again").assertDoesNotExist()
-        onNodeWithText("⌫", substring = true).assertDoesNotExist()
+        onNodeWithContentDescription("Erase").assertDoesNotExist()
         gameState.restart()
         waitForIdle()
         gameState.isViewingSolved shouldBe false
@@ -107,7 +107,7 @@ class PlayScreenTest {
             gameState.game.playingDuration = 90_000L
             shownGameState = gameState
             waitForIdle()
-            onNodeWithText("⋮").performClick()
+            onNodeWithContentDescription("More options").performClick()
             onNode(hasText("Restart Puzzle", substring = true)).performClick()
             onNodeWithText(button).performClick()
             waitForIdle()
@@ -149,7 +149,7 @@ class PlayScreenTest {
         gameState.selectCell(0, 2)
         gameState.inputDigit(4)
         showPlayScreen(gameState)
-        onNodeWithText("⋮").performClick()
+        onNodeWithContentDescription("More options").performClick()
         onNode(hasText("Undo to Checkpoint", substring = true)).performClick()
         waitForIdle()
         gameState.selectedCell!!.value shouldBe 4
@@ -227,7 +227,7 @@ class PlayScreenTest {
     fun `the title is shown above the board and can be changed in the details`() = runComposeUiTest {
         showPlayScreen(SudokuGameState(newGame().apply { title = "Thermo test" }))
         onNodeWithText("Thermo test").assertExists()
-        onNodeWithText("⋮").performClick()
+        onNodeWithContentDescription("More options").performClick()
         onNode(hasText("Puzzle Details", substring = true)).performClick()
         onNodeWithContentDescription("Edit Title").performClick()
         onNode(hasSetTextAction()).performTextReplacement("New name")

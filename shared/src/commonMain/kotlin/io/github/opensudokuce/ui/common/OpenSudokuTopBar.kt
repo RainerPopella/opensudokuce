@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.navigate_back
 import opensudoku.shared.generated.resources.settings
 import org.jetbrains.compose.resources.stringResource
 
@@ -79,12 +80,7 @@ fun OpenSudokuTopBar(
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "←",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.keypadButtonContent
-                    )
+                    EmojiSizedIcon(SudokuIcons.Back, stringResource(Res.string.navigate_back), colors.keypadButtonContent, 20.sp)
                 }
             }
 

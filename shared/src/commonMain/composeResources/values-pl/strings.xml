@@ -112,7 +112,7 @@
     <string name="puzzle_value_initial">Początkowe wartości</string>
     <string name="puzzle_value_current">Aktualne wartości</string>
     <string name="sound">Dźwięk</string>
-    <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku 😞</string>
+    <string name="hint_no_step_found">Zaimplementowane strategie nie pozwalają na odnalezienie następnego kroku</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="import_strategy_clean">Czysty: importuje łamigłówki pomijając stan i historię rozwiązywania każdej łamigłówki</string>
     <string name="import_strategy_sync">Synchronizuj: używana aby zsynchronizować aktualny stan i historię każdej łamigłówki</string>
@@ -146,7 +146,7 @@
     <string name="hint_strategy_fish_basic_7n">Lewiatan</string>
     <string name="hint_strategy_fish_basic_base_set">⊞ ZestawPodstawowy ➠ %1$s</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ ZestawPokrywający ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅Świąteczne Wyzwanie🎅🎄</string>
+    <string name="xmas_challenge">Świąteczne Wyzwanie</string>
     <string name="hint_strategy_fish_basic_2n">X-Wing</string>
     <string name="hint_strategy_fish_basic_4n">Meduza</string>
     <string name="challenge">Wyzwanie</string>
@@ -527,7 +527,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tysiące ocenionych łamigłówek (od łatwych do diabelnie trudnych)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - zbiory dzienne i treningowe</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasyczne archiwa i zaawansowane techniki rozwiązywania</string>
-    <string name="i_puzzle_details">ℹ️  Szczegóły łamigłówki</string>
+    <string name="i_puzzle_details">Szczegóły łamigłówki</string>
     <string name="export_to_file">Eksportuj do pliku</string>
     <string name="hint_next_step">Podpowiedź / Następny krok</string>
     <string name="fill_valid_pencil_marks">Wypełnij poprawne adnotacje</string>
@@ -714,9 +714,9 @@
     <string name="puzzle_playing_solver">W trakcie (solver)</string>
     <string name="mistakes_and_hints_count">Pomyłki: %1$d • Podpowiedzi: %2$d</string>
     <string name="delete_puzzle_number_title">Usuń łamigłówkę nr %1$d</string>
-    <string name="puzzle_solved_status_solver">Rozwiązane (solver) ⚡</string>
-    <string name="puzzle_in_progress_solver">W trakcie (solver) ⚡</string>
-    <string name="puzzle_paused_status">Wstrzymane ⏸</string>
+    <string name="puzzle_solved_status_solver">Rozwiązane (solver)</string>
+    <string name="puzzle_in_progress_solver">W trakcie (solver)</string>
+    <string name="puzzle_paused_status">Wstrzymane</string>
     <string name="puzzle_in_progress_status">W trakcie</string>
     <string name="strategies_required_steps">Wymagane strategie (kroki: %1$d):</string>
     <string name="no_valid_solution_resolved">Nie udało się znaleźć poprawnego rozwiązania.</string>

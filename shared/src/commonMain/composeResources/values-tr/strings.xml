@@ -115,7 +115,7 @@
     <string name="copy_to_clp">Panoya kopyala</string>
     <string name="puzzle_value_initial">Başlangıç değerleri</string>
     <string name="sound">Ses</string>
-    <string name="hint_no_step_found">Uygulanan stratejiler kullanılarak bir sonraki adım bulunamadı 😞</string>
+    <string name="hint_no_step_found">Uygulanan stratejiler kullanılarak bir sonraki adım bulunamadı</string>
     <string name="privacy_policy">Mahremiyet Politikası</string>
     <string name="import_strategy_no_duplicates">Yineleme olmasın: Eğer bulmaca herhangi bir klasörde zaten mevcutsa, içe aktarılmasın</string>
     <string name="import_strategy_clean">Temiz: Bulmacayı ilerleme durumu ve geçmişi olmadan içe aktar</string>
@@ -201,7 +201,7 @@
     <string name="hint_strategy_level_intermediate">Orta seviye</string>
     <string name="hint_strategy_level_advanced">Gelişmiş</string>
     <string name="hint_strategy_level_master">Usta</string>
-    <string name="xmas_challenge">🎄🎅Noel Meydan okuması🎅🎄</string>
+    <string name="xmas_challenge">Noel Meydan okuması</string>
     <string name="challenge">Meydan okuma</string>
     <string name="home_page_label">Ana sayfa</string>
     <string name="short_app_description">Open Sudoku, özgür bir Sudoku oyunudur.</string>
@@ -521,7 +521,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Binlerce değerlendirilmiş bulmaca (kolaydan şeytani zora)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Günlük ve Alıştırma Koleksiyonları</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasik arşivler ve ileri çözüm teknikleri</string>
-    <string name="i_puzzle_details">ℹ️  Bulmaca Ayrıntıları</string>
+    <string name="i_puzzle_details">Bulmaca Ayrıntıları</string>
     <string name="export_to_file">Dosyaya Aktar</string>
     <string name="hint_next_step">İpucu / Sonraki Adım</string>
     <string name="fill_valid_pencil_marks">Geçerli Kalem İşaretlerini Doldur</string>
@@ -708,9 +708,9 @@
     <string name="puzzle_playing_solver">Oynanıyor (Çözücü)</string>
     <string name="mistakes_and_hints_count">Hatalar: %1$d • İpuçları: %2$d</string>
     <string name="delete_puzzle_number_title">Bulmaca #%1$d Sil</string>
-    <string name="puzzle_solved_status_solver">Çözüldü (Çözücü) ⚡</string>
-    <string name="puzzle_in_progress_solver">Devam Ediyor (Çözücü) ⚡</string>
-    <string name="puzzle_paused_status">Duraklatıldı ⏸</string>
+    <string name="puzzle_solved_status_solver">Çözüldü (Çözücü)</string>
+    <string name="puzzle_in_progress_solver">Devam Ediyor (Çözücü)</string>
+    <string name="puzzle_paused_status">Duraklatıldı</string>
     <string name="puzzle_in_progress_status">Devam Ediyor</string>
     <string name="strategies_required_steps">Gereken Stratejiler (%1$d adım):</string>
     <string name="no_valid_solution_resolved">Geçerli bir çözüm bulunamadı.</string>

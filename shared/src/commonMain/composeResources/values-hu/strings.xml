@@ -129,7 +129,7 @@
     <string name="hint_strategy_obsolete_candidate">Elavult jelölt</string>
     <string name="puzzle_value_initial">Kezdeti értékek</string>
     <string name="homepage_introduction">További információkért (pl. ötletek és problémák közlésének menete) látogasd meg a projekt weboldalát:</string>
-    <string name="xmas_challenge">🎄🎅Karácsonyi kihívás🎅🎄</string>
+    <string name="xmas_challenge">Karácsonyi kihívás</string>
     <string name="home_page_label">Weboldal</string>
     <string name="full_change_log">Az előző verziókban eszközöl változtatások teljes leírása a CHANGELOG.md fájlban található, online:</string>
     <string name="play_random_puzzle">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
@@ -513,7 +513,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Több ezer értékelt feladvány (a könnyűtől az ördögien nehézig)</string>
     <string name="sudocue_daily_practice_collections">SudoCue napi és gyakorló gyűjtemények</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasszikus archívumok és haladó megoldási technikák</string>
-    <string name="i_puzzle_details">ℹ️  Feladvány adatai</string>
+    <string name="i_puzzle_details">Feladvány adatai</string>
     <string name="export_to_file">Exportálás fájlba</string>
     <string name="hint_next_step">Segítség / következő lépés</string>
     <string name="fill_valid_pencil_marks">Érvényes ceruzajelek kitöltése</string>
@@ -705,9 +705,9 @@
     <string name="puzzle_playing_solver">Folyamatban (megoldó)</string>
     <string name="mistakes_and_hints_count">Hibák: %1$d • Segítség: %2$d</string>
     <string name="delete_puzzle_number_title">%1$d. feladvány törlése</string>
-    <string name="puzzle_solved_status_solver">Megoldott (megoldó) ⚡</string>
-    <string name="puzzle_in_progress_solver">Folyamatban (megoldó) ⚡</string>
-    <string name="puzzle_paused_status">Szünetel ⏸</string>
+    <string name="puzzle_solved_status_solver">Megoldott (megoldó)</string>
+    <string name="puzzle_in_progress_solver">Folyamatban (megoldó)</string>
+    <string name="puzzle_paused_status">Szünetel</string>
     <string name="puzzle_in_progress_status">Folyamatban</string>
     <string name="strategies_required_steps">Szükséges stratégiák (%1$d lépés):</string>
     <string name="no_valid_solution_resolved">Nem található érvényes megoldás.</string>

@@ -178,7 +178,7 @@
     <string name="rating_puzzle_used_strategies">Použité strategie ➠</string>
     <string name="sound">Zvukové efekty</string>
     <string name="hint_strategies_menue_item">Tip - strategie</string>
-    <string name="hint_no_step_found">Pomocí implementovaných strategií nebyl nalezen žádný další krok 😞</string>
+    <string name="hint_no_step_found">Pomocí implementovaných strategií nebyl nalezen žádný další krok</string>
     <string name="hint_apply_nextstep">Použít</string>
     <string name="hint_strategy_no_step_found">Další krok nenalezen</string>
     <string name="hint_strategy_wrong_value">Chybná hodnota</string>
@@ -366,7 +366,7 @@
     <string name="import_strategy_clean_name">Čistý</string>
     <string name="import_strategy_sync">Synchronizace: zrcadlí sudoku, stav rozehrání a historii</string>
     <string name="import_strategy_sync_name">Synchronizace</string>
-    <string name="xmas_challenge">🎄🎅Vánoční výzva🎅🎄</string>
+    <string name="xmas_challenge">Vánoční výzva</string>
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
@@ -519,7 +519,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tisíce ohodnocených sudoku (od snadných po ďábelsky těžká)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klasické archivy a pokročilé techniky řešení</string>
-    <string name="i_puzzle_details">ℹ️  Podrobnosti o sudoku</string>
+    <string name="i_puzzle_details">Podrobnosti o sudoku</string>
     <string name="export_to_file">Exportovat do souboru</string>
     <string name="hint_next_step">Tip / další krok</string>
     <string name="fill_valid_pencil_marks">Vyplnit platné značky</string>
@@ -716,9 +716,9 @@
     <string name="puzzle_playing_solver">Rozehráno (řešitel)</string>
     <string name="mistakes_and_hints_count">Chyby: %1$d • Tipy: %2$d</string>
     <string name="delete_puzzle_number_title">Smazat sudoku č. %1$d</string>
-    <string name="puzzle_solved_status_solver">Vyřešeno (řešitel) ⚡</string>
-    <string name="puzzle_in_progress_solver">Rozehráno (řešitel) ⚡</string>
-    <string name="puzzle_paused_status">Pozastaveno ⏸</string>
+    <string name="puzzle_solved_status_solver">Vyřešeno (řešitel)</string>
+    <string name="puzzle_in_progress_solver">Rozehráno (řešitel)</string>
+    <string name="puzzle_paused_status">Pozastaveno</string>
     <string name="puzzle_in_progress_status">Rozehráno</string>
     <string name="strategies_required_steps">Potřebné strategie (kroků: %1$d):</string>
     <string name="no_valid_solution_resolved">Nepodařilo se najít platné řešení.</string>

@@ -36,6 +36,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.graphics.vector.ImageVector
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.ui.common.LocalWindowSizing
@@ -69,6 +72,7 @@ import io.github.opensudokuce.settings.LocalGameSettingsRepository
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.localizedThemeName
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.dialog.BaseThemePickerDialog
 import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
 import io.github.opensudokuce.ui.dialog.ColorPickerDialog
@@ -78,6 +82,7 @@ import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.fix_automatically
 import opensudoku.shared.generated.resources.low_contrast_title
+import opensudoku.shared.generated.resources.more_options
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.alternating_boxes_shading
@@ -237,12 +242,7 @@ fun CustomThemeScreen(
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "⋮",
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = currentScheme.uiText
-                                )
+                                EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), currentScheme.uiText, 20.sp)
                             }
                             DropdownMenu(
                                 expanded = showOverflowMenu,
@@ -575,7 +575,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 ) {
     if (lowContrastChecks.isNotEmpty()) {
         item {
-            CategoryCard(title = "⚠️ " + stringResource(Res.string.low_contrast_title)) {
+            CategoryCard(title = stringResource(Res.string.low_contrast_title), icon = SudokuIcons.Warning) {
                 Text(
                     text = lowContrastMessage(lowContrastChecks),
                     fontSize = 13.sp,
@@ -854,6 +854,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
 @Composable
 private fun CategoryCard(
     title: String,
+    icon: ImageVector? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalSudokuColors.current
@@ -865,13 +866,12 @@ private fun CategoryCard(
             .background(colors.keypadButtonBackground)
             .padding(12.dp)
     ) {
-        Text(
-            text = title,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = colors.activeModeBackground,
-            modifier = Modifier.padding(bottom = 6.dp)
-        )
+        val titleModifier = Modifier.padding(bottom = 6.dp)
+        if (icon != null) {
+            IconLabel(icon, title, titleModifier, colors.activeModeBackground, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        } else {
+            Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.activeModeBackground, modifier = titleModifier)
+        }
         content()
     }
 }

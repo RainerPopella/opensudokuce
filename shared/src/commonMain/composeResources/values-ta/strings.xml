@@ -60,7 +60,7 @@
     <string name="folder_name">கோப்புறை பெயர்</string>
     <string name="puzzle_value_current">தற்போதைய மதிப்புகள்</string>
     <string name="sound">ஒலி</string>
-    <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை 😞</string>
+    <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை</string>
     <string name="hint_strategy_locked_triple">பூட்டப்பட்ட மூன்று</string>
     <string name="hint_strategy_hidden_pair">மறைக்கப்பட்ட இணை</string>
     <string name="hint_strategy_hidden_triple">மறைக்கப்பட்ட மூன்று</string>
@@ -85,7 +85,7 @@
     <string name="import_strategy_sync">ஒத்திசைக்க: புதிர்களை பிரதிபலிக்க பயன்படுத்து, முன்னேற்ற நிலை மற்றும் வரலாறு</string>
     <string name="import_strategy_clean_name">துடை</string>
     <string name="import_strategy_sync_name">ஒத்திசை</string>
-    <string name="xmas_challenge">🎄🎅ஃசுமசு அறைகூவல்🎅🎄</string>
+    <string name="xmas_challenge">ஃசுமசு அறைகூவல்</string>
     <string name="short_app_description">திறந்த சுடோகு ஒரு திறந்த மூல சுடோகு விளையாட்டு.</string>
     <string name="old_developers_label">முந்தைய ஆசிரியர்கள்</string>
     <string name="localization_contributors_label">மொழிபெயர்ப்பாளர்கள்</string>
@@ -530,7 +530,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">மதிப்பிடப்பட்ட ஆயிரக்கணக்கான புதிர்கள் (எளிதானது முதல் மிகக் கடினமானது வரை)</string>
     <string name="sudocue_daily_practice_collections">SudoCue தினசரி &amp; பயிற்சித் தொகுப்புகள்</string>
     <string name="classic_archives_and_advanced_solving_techniques">பாரம்பரியக் காப்பகங்கள் மற்றும் மேம்பட்ட தீர்வு நுட்பங்கள்</string>
-    <string name="i_puzzle_details">ℹ️  புதிர் விவரங்கள்</string>
+    <string name="i_puzzle_details">புதிர் விவரங்கள்</string>
     <string name="export_to_file">கோப்புக்கு ஏற்றுமதி செய்</string>
     <string name="hint_next_step">குறிப்பு / அடுத்த படி</string>
     <string name="fill_valid_pencil_marks">செல்லுபடியாகும் எழுதுகோல் குறிப்புகளை நிரப்பு</string>
@@ -719,9 +719,9 @@
     <string name="puzzle_playing_solver">விளையாடுகிறது (தீர்வி)</string>
     <string name="mistakes_and_hints_count">தவறுகள்: %1$d • குறிப்புகள்: %2$d</string>
     <string name="delete_puzzle_number_title">புதிர் #%1$d ஐ நீக்கு</string>
-    <string name="puzzle_solved_status_solver">தீர்க்கப்பட்டது (தீர்வி) ⚡</string>
-    <string name="puzzle_in_progress_solver">நடப்பில் உள்ளது (தீர்வி) ⚡</string>
-    <string name="puzzle_paused_status">இடைநிறுத்தப்பட்டது ⏸</string>
+    <string name="puzzle_solved_status_solver">தீர்க்கப்பட்டது (தீர்வி)</string>
+    <string name="puzzle_in_progress_solver">நடப்பில் உள்ளது (தீர்வி)</string>
+    <string name="puzzle_paused_status">இடைநிறுத்தப்பட்டது</string>
     <string name="puzzle_in_progress_status">நடப்பில் உள்ளது</string>
     <string name="strategies_required_steps">தேவையான உத்திகள் (%1$d படிகள்):</string>
     <string name="no_valid_solution_resolved">செல்லுபடியாகும் தீர்வைக் கண்டறிய முடியவில்லை.</string>

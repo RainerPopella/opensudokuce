@@ -370,7 +370,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Jogada forçada ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Jogadas forçadas ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Célula impossível ➠ %1$s não tem candidatos válidos</string>
-    <string name="xmas_challenge">🎄🎅Desafio de Natal🎅🎄</string>
+    <string name="xmas_challenge">Desafio de Natal</string>
     <string name="challenge">Desafio</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">Open Sudoku é um jogo de Sudoku de código aberto.</string>
@@ -519,7 +519,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milhares de quebra-cabeças avaliados (de Fácil a Diabólico)</string>
     <string name="sudocue_daily_practice_collections">Coleções diárias e de prática do SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arquivos clássicos e técnicas avançadas de resolução</string>
-    <string name="i_puzzle_details">ℹ️  Detalhes do quebra-cabeça</string>
+    <string name="i_puzzle_details">Detalhes do quebra-cabeça</string>
     <string name="export_to_file">Exportar para arquivo</string>
     <string name="hint_next_step">Dica / Próximo passo</string>
     <string name="fill_valid_pencil_marks">Preencher marcas de lápis válidas</string>
@@ -709,9 +709,9 @@
     <string name="puzzle_playing_solver">Jogando (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Dicas: %2$d</string>
     <string name="delete_puzzle_number_title">Excluir quebra-cabeça nº %1$d</string>
-    <string name="puzzle_solved_status_solver">Resolvido (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">Em andamento (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">Pausado ⏸</string>
+    <string name="puzzle_solved_status_solver">Resolvido (solucionador)</string>
+    <string name="puzzle_in_progress_solver">Em andamento (solucionador)</string>
+    <string name="puzzle_paused_status">Pausado</string>
     <string name="puzzle_in_progress_status">Em andamento</string>
     <string name="strategies_required_steps">Estratégias necessárias (%1$d passos):</string>
     <string name="no_valid_solution_resolved">Não foi possível encontrar uma solução válida.</string>

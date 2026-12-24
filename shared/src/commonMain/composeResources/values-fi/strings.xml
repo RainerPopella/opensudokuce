@@ -105,7 +105,7 @@
     <string name="hint_strategy_fish_basic_7n">Leviataani</string>
     <string name="hint_strategy_pointing_triple">Lukittu Kandidaatti Tyyppi 1 - Osoittavat kolmoset</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ PeittoSetti ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅Jouluhaaste🎅🎄</string>
+    <string name="xmas_challenge">Jouluhaaste</string>
     <string name="hint_strategy_naked_pair">Alaston pari</string>
     <string name="hint_strategy_locked_triple">Lukitut kolmoset</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Pohja ➠ %1$s ➠ %2$s</string>
@@ -518,7 +518,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tuhansia arvioituja pulmia (helpoista pirullisen vaikeisiin)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klassisia arkistoja ja edistyneitä ratkaisutekniikoita</string>
-    <string name="i_puzzle_details">ℹ️  Pulman tiedot</string>
+    <string name="i_puzzle_details">Pulman tiedot</string>
     <string name="export_to_file">Vie tiedostoon</string>
     <string name="hint_next_step">Vinkki / seuraava askel</string>
     <string name="fill_valid_pencil_marks">Täytä kelvolliset apumerkinnät</string>
@@ -708,9 +708,9 @@
     <string name="puzzle_playing_solver">Kesken (ratkaisija)</string>
     <string name="mistakes_and_hints_count">Virheet: %1$d • Vinkit: %2$d</string>
     <string name="delete_puzzle_number_title">Poista pulma #%1$d</string>
-    <string name="puzzle_solved_status_solver">Ratkaistu (ratkaisija) ⚡</string>
-    <string name="puzzle_in_progress_solver">Kesken (ratkaisija) ⚡</string>
-    <string name="puzzle_paused_status">Tauolla ⏸</string>
+    <string name="puzzle_solved_status_solver">Ratkaistu (ratkaisija)</string>
+    <string name="puzzle_in_progress_solver">Kesken (ratkaisija)</string>
+    <string name="puzzle_paused_status">Tauolla</string>
     <string name="puzzle_in_progress_status">Kesken</string>
     <string name="strategies_required_steps">Tarvittavat strategiat (%1$d askelta):</string>
     <string name="no_valid_solution_resolved">Kelvollista ratkaisua ei löytynyt.</string>

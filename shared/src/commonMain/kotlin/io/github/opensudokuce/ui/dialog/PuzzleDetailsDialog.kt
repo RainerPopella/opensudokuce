@@ -14,10 +14,14 @@
 package io.github.opensudokuce.ui.dialog
 
 import androidx.compose.material3.IconButton
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.puzzleTitle
+import io.github.opensudokuce.ui.control.SudokuIcons
 import opensudoku.shared.generated.resources.edit_title
 import opensudoku.shared.generated.resources.sort_puzzle_number
 import androidx.compose.foundation.clickable
@@ -164,8 +168,8 @@ fun PuzzleDetailsDialog(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = "ℹ️ ", fontSize = 20.sp)
-                Text(
+                IconLabel(
+                    icon = SudokuIcons.Info,
                     text = puzzleTitle(game),
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f, fill = false)
@@ -176,7 +180,7 @@ fun PuzzleDetailsDialog(
                         onClick = onEditTitle,
                         modifier = Modifier.semantics { contentDescription = editTitleLabel }
                     ) {
-                        Text(text = "✏️", fontSize = 16.sp, modifier = Modifier.clearAndSetSemantics {})
+                        EmojiSizedIcon(SudokuIcons.Pencil, null, LocalContentColor.current, 16.sp)
                     }
                 }
             }
@@ -213,7 +217,7 @@ fun PuzzleDetailsDialog(
                 )
                 InfoRow(
                     label = stringResource(Res.string.playing_time),
-                    value = if (usedSolver) stringResource(Res.string.solver_used) + " ⚡" else formattedTime
+                    value = if (usedSolver) stringResource(Res.string.solver_used) else formattedTime
                 )
                 InfoRow(label = stringResource(Res.string.givens_clues), value = "$givens")
                 InfoRow(
@@ -223,7 +227,7 @@ fun PuzzleDetailsDialog(
                 InfoRow(label = stringResource(Res.string.mistakes), value = "${game.mistakeCounter ?: 0}")
                 InfoRow(label = stringResource(Res.string.hints_used), value = "${game.hintUsage ?: 0}")
                 if (hasCheckpoint) {
-                    InfoRow(label = stringResource(Res.string.checkpoint), value = stringResource(Res.string.active_status) + " 🔖")
+                    InfoRow(label = stringResource(Res.string.checkpoint), value = stringResource(Res.string.active_status))
                 }
                 InfoRow(
                     label = "SUID",
@@ -239,11 +243,8 @@ fun PuzzleDetailsDialog(
                     Spacer(modifier = Modifier.height(4.dp))
                     EditRow(
                         label = stringResource(Res.string.note),
-                        action = if (game.userNote.isNotBlank()) {
-                            "✏️ " + stringResource(Res.string.edit)
-                        } else {
-                            "+ " + stringResource(Res.string.add_note)
-                        },
+                        icon = if (game.userNote.isNotBlank()) SudokuIcons.Pencil else SudokuIcons.Add,
+                        action = stringResource(if (game.userNote.isNotBlank()) Res.string.edit else Res.string.add_note),
                         onClick = onEditNote
                     )
                     if (game.userNote.isNotBlank()) {
@@ -263,7 +264,8 @@ fun PuzzleDetailsDialog(
                     val isRatingOutdated = game.ratingVersion < StrategyIds.RATING_VERSION
                     InfoRow(
                         label = stringResource(Res.string.difficulty_rating),
-                        value = stringResource(Res.string.rating_level_value, levelName, game.ratingValue) + (if (isRatingOutdated) "  🚫" else "")
+                        value = stringResource(Res.string.rating_level_value, levelName, game.ratingValue),
+                        valueIcon = SudokuIcons.Prohibited.takeIf { isRatingOutdated }
                     )
                     if (isRatingOutdated && onRate == null) {
                         Text(
@@ -306,6 +308,8 @@ fun PuzzleDetailsDialog(
 private fun InfoRow(
     label: String,
     value: String,
+    /** Shown after the [value]. */
+    valueIcon: ImageVector? = null,
     onClick: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
@@ -328,27 +332,33 @@ private fun InfoRow(
             fontWeight = FontWeight.Medium,
             color = colors.keypadButtonContent.copy(alpha = 0.7f)
         )
-        Text(
-            text = value,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f, fill = false).padding(start = 12.dp),
-            color = if (onClick != null) colors.activeModeBackground else colors.keypadButtonContent
-        )
+        Row(modifier = Modifier.weight(1f, fill = false).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = value,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.End,
+                modifier = Modifier.weight(1f, fill = false),
+                color = if (onClick != null) colors.activeModeBackground else colors.keypadButtonContent
+            )
+            if (valueIcon != null) {
+                EmojiSizedIcon(valueIcon, null, colors.keypadButtonContent, 13.sp, Modifier.padding(start = 6.dp))
+            }
+        }
     }
 }
 
 /** A label with a button for changing what is shown elsewhere in the dialog. */
 @Composable
-private fun EditRow(label: String, action: String, onClick: () -> Unit) {
+private fun EditRow(label: String, icon: ImageVector, action: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-        Text(
+        IconLabel(
+            icon = icon,
             text = action,
             fontSize = 12.sp,
             color = LocalSudokuColors.current.activeModeBackground,

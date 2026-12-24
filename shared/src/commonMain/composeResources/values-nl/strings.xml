@@ -255,7 +255,7 @@
     <string name="import_strategy_clean_name">Schoon</string>
     <string name="import_strategy_sync">Synchroniseren: gebruiken om puzzels, voortgangsstatus en geschiedenis te spiegelen</string>
     <string name="import_strategy_sync_name">Synchroniseren</string>
-    <string name="xmas_challenge">🎄🎅Kerst Challenge🎅🎄</string>
+    <string name="xmas_challenge">Kerst Challenge</string>
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Startpagina</string>
     <string name="short_app_description">Open Sudoku is een Open Source Sudoku spel.</string>
@@ -518,7 +518,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Duizenden beoordeelde puzzels (van makkelijk tot duivels moeilijk)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - dagelijkse en oefenverzamelingen</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klassieke archieven en geavanceerde oplostechnieken</string>
-    <string name="i_puzzle_details">ℹ️  Puzzeldetails</string>
+    <string name="i_puzzle_details">Puzzeldetails</string>
     <string name="export_to_file">Exporteren naar bestand</string>
     <string name="hint_next_step">Hint / Volgende stap</string>
     <string name="fill_valid_pencil_marks">Geldige kandidaten invullen</string>
@@ -708,9 +708,9 @@
     <string name="puzzle_playing_solver">Aan het spelen (oplosser)</string>
     <string name="mistakes_and_hints_count">Fouten: %1$d • Hints: %2$d</string>
     <string name="delete_puzzle_number_title">Puzzel #%1$d verwijderen</string>
-    <string name="puzzle_solved_status_solver">Opgelost (oplosser) ⚡</string>
-    <string name="puzzle_in_progress_solver">Bezig (oplosser) ⚡</string>
-    <string name="puzzle_paused_status">Gepauzeerd ⏸</string>
+    <string name="puzzle_solved_status_solver">Opgelost (oplosser)</string>
+    <string name="puzzle_in_progress_solver">Bezig (oplosser)</string>
+    <string name="puzzle_paused_status">Gepauzeerd</string>
     <string name="puzzle_in_progress_status">Bezig</string>
     <string name="strategies_required_steps">Benodigde strategieën (%1$d stappen):</string>
     <string name="no_valid_solution_resolved">Er kon geen geldige oplossing worden gevonden.</string>

@@ -119,7 +119,7 @@
     <string name="sound">Suono</string>
     <string name="puzzle_value_current">Valori attuali</string>
     <string name="hint_strategy_last_digit">Ultima cifra</string>
-    <string name="xmas_challenge">🎄🎅Sfida di Natale🎅🎄</string>
+    <string name="xmas_challenge">Sfida di Natale</string>
     <string name="challenge">Sfida</string>
     <string name="hint_strategy_wrong_value">Valore sbagliato</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unique ID)</string>
@@ -148,7 +148,7 @@
         <item quantity="many">⊞ Case ➠ %1$s</item>
         <item quantity="other">⊞ Case ➠ %1$s</item>
     </plurals>
-    <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate 😞</string>
+    <string name="hint_no_step_found">Nessun passaggio successivo trovato con le strategie implementate</string>
     <string name="hint_strategy_last_digit_value">⊞ Valore ➠ %1$s</string>
     <string name="hint_strategy_last_digit_house">⊞ Casa ➠ %1$s</string>
     <string name="hint_strategy_naked_single_candidate">⊞ Candidato ➠ %1$s</string>
@@ -528,7 +528,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Migliaia di puzzle valutati (da facili a diabolici)</string>
     <string name="sudocue_daily_practice_collections">SudoCue: raccolte giornaliere e di allenamento</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archivi classici e tecniche di risoluzione avanzate</string>
-    <string name="i_puzzle_details">ℹ️  Dettagli puzzle</string>
+    <string name="i_puzzle_details">Dettagli puzzle</string>
     <string name="export_to_file">Esporta su file</string>
     <string name="hint_next_step">Suggerimento / Passo successivo</string>
     <string name="fill_valid_pencil_marks">Inserisci segni a matita validi</string>
@@ -719,9 +719,9 @@
     <string name="puzzle_playing_solver">In corso (risolutore)</string>
     <string name="mistakes_and_hints_count">Errori: %1$d • Suggerimenti: %2$d</string>
     <string name="delete_puzzle_number_title">Elimina puzzle n. %1$d</string>
-    <string name="puzzle_solved_status_solver">Risolto (risolutore) ⚡</string>
-    <string name="puzzle_in_progress_solver">In corso (risolutore) ⚡</string>
-    <string name="puzzle_paused_status">In pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Risolto (risolutore)</string>
+    <string name="puzzle_in_progress_solver">In corso (risolutore)</string>
+    <string name="puzzle_paused_status">In pausa</string>
     <string name="puzzle_in_progress_status">In corso</string>
     <string name="strategies_required_steps">Strategie necessarie (%1$d passi):</string>
     <string name="no_valid_solution_resolved">Impossibile trovare una soluzione valida.</string>

@@ -18,19 +18,24 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
@@ -55,6 +60,11 @@ enum class SudokuEditMode(val id: Int) {
         fun fromId(id: Int): SudokuEditMode = entries.firstOrNull { it.id == id } ?: VALUE
     }
 }
+
+internal const val HINT_ICON_TAG = "hint_icon"
+
+/** The width of an emoji compared with its font size. */
+private const val EMOJI_WIDTH = 1.25f
 
 @Composable
 fun SudokuControls(
@@ -85,7 +95,7 @@ fun SudokuControls(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                HintButtonText(text = "💡", fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
+                HintButtonIcon(fontSize = if (buttonHeight >= 42.dp) 16.sp else 15.sp)
                 Spacer(modifier = Modifier.width(6.dp))
                 HintButtonText(text = stringResource(Res.string.hint), fontSize = if (buttonHeight >= 42.dp) 15.sp else 13.sp)
             }
@@ -112,7 +122,7 @@ fun SudokuVerticalHintButton(
         contentAlignment = Alignment.Center
     ) {
         Column(modifier = Modifier.padding(horizontal = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            HintButtonText(text = "💡", fontSize = if (width >= 42.dp) 20.sp * keypadContentScale(width) else 16.sp)
+            HintButtonIcon(fontSize = if (width >= 42.dp) 20.sp * keypadContentScale(width) else 16.sp)
             Spacer(modifier = Modifier.height(4.dp))
             HintButtonText(
                 text = stringResource(Res.string.hint),
@@ -120,6 +130,18 @@ fun SudokuVerticalHintButton(
             )
         }
     }
+}
+
+/** The icon of a Hint button, as high as wide, smaller than an emoji of [fontSize] when the button has less space. */
+@Composable
+private fun HintButtonIcon(fontSize: TextUnit) {
+    val size = with(LocalDensity.current) { (fontSize * EMOJI_WIDTH).toDp() }
+    Icon(
+        imageVector = SudokuIcons.Hint,
+        contentDescription = null,
+        tint = LocalSudokuColors.current.keypadButtonContent,
+        modifier = Modifier.sizeIn(maxWidth = size, maxHeight = size).aspectRatio(1f).testTag(HINT_ICON_TAG)
+    )
 }
 
 /** One line of text in a Hint button, smaller than [fontSize] when a long translation or a large system font would not fit. */

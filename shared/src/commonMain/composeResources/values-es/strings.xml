@@ -115,7 +115,7 @@
     <string name="copy_to_clp">Copiar al portapapeles</string>
     <string name="puzzle_value_initial">Valores iniciales</string>
     <string name="sound">Sonido</string>
-    <string name="hint_no_step_found">No se ha encontrado ningún paso siguiente utilizando las estrategias aplicadas 😞</string>
+    <string name="hint_no_step_found">No se ha encontrado ningún paso siguiente utilizando las estrategias aplicadas</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="import_strategy_no_duplicates">Sin duplicados: si el puzle ya existe en alguna carpeta no se importará</string>
     <string name="import_strategy_clean">Limpio: importar el puzle sin progreso ni historial</string>
@@ -151,7 +151,7 @@
     <string name="hint_strategy_fish_basic_4n">Medusa</string>
     <string name="hint_strategy_fish_basic_5n">Squirmbag o estrella de mar</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ Conjunto cubierta ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅 Desafío navideño 🎅🎄</string>
+    <string name="xmas_challenge">Desafío navideño</string>
     <string name="hint_strategy_turbot_skyscraper">Pez Turbot - Rascacielos</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Base ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_turbot_skyscraper_walls">⊞ Paredes ➠ %1$s</string>
@@ -525,7 +525,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Miles de puzles puntuados (de Fácil a Diabólico)</string>
     <string name="sudocue_daily_practice_collections">Colecciones diarias y de práctica de SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archivos clásicos y técnicas de resolución avanzadas</string>
-    <string name="i_puzzle_details">ℹ️  Detalles del puzle</string>
+    <string name="i_puzzle_details">Detalles del puzle</string>
     <string name="export_to_file">Exportar a archivo</string>
     <string name="hint_next_step">Pista / Siguiente paso</string>
     <string name="fill_valid_pencil_marks">Rellenar anotaciones válidas</string>
@@ -714,9 +714,9 @@
     <string name="puzzle_playing_solver">Jugando (solucionador)</string>
     <string name="mistakes_and_hints_count">Errores: %1$d • Pistas: %2$d</string>
     <string name="delete_puzzle_number_title">Borrar puzle n.º %1$d</string>
-    <string name="puzzle_solved_status_solver">Resuelto (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">En curso (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">En pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Resuelto (solucionador)</string>
+    <string name="puzzle_in_progress_solver">En curso (solucionador)</string>
+    <string name="puzzle_paused_status">En pausa</string>
     <string name="puzzle_in_progress_status">En curso</string>
     <string name="strategies_required_steps">Estrategias necesarias (%1$d pasos):</string>
     <string name="no_valid_solution_resolved">No se ha podido determinar ninguna solución válida.</string>

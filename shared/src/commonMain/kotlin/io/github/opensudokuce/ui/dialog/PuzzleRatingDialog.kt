@@ -47,6 +47,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.opensudokuce.game.SudokuBoard
@@ -118,10 +120,7 @@ fun PuzzleRatingDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = "⭐ ", fontSize = 20.sp)
-                Text(text = stringResource(Res.string.puzzle_difficulty_rating), fontWeight = FontWeight.Bold)
-            }
+            IconLabel(SudokuIcons.Star, stringResource(Res.string.puzzle_difficulty_rating), fontWeight = FontWeight.Bold)
         },
         text = {
             Column(
@@ -150,8 +149,9 @@ fun PuzzleRatingDialog(
                         modifier = Modifier.padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = "⚠️ " + stringResource(Res.string.unable_to_rate_puzzle),
+                        IconLabel(
+                            icon = SudokuIcons.Warning,
+                            text = stringResource(Res.string.unable_to_rate_puzzle),
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFD32F2F)
                         )

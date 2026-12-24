@@ -32,6 +32,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
@@ -40,52 +44,87 @@ import androidx.compose.ui.unit.min
 /** Any emoji does: all of them have the same width. */
 private const val SAMPLE_EMOJI = "📰"
 
-/** The gap between the emoji and the text of a menu item. */
-private const val EMOJI_GAP = "  "
-
-/** The space an emoji takes in [style] and how far from its start the text of a menu item begins. */
+/** The space an emoji takes in [style] and how far from its start the text after the gap begins. */
 private class EmojiMetrics(val size: DpSize, val textStart: Dp)
 
+/** The gap between an icon and its text, as wide as one or two spaces. */
+internal enum class IconGap(val spaces: String) { NARROW(" "), WIDE("  ") }
+
 @Composable
-private fun rememberEmojiMetrics(style: TextStyle): EmojiMetrics {
+private fun rememberEmojiMetrics(style: TextStyle, gap: IconGap = IconGap.WIDE): EmojiMetrics {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(measurer, density, style) {
-        val measured = measurer.measure("$SAMPLE_EMOJI${EMOJI_GAP}x", style.copy(textDirection = TextDirection.Ltr), softWrap = false)
+    return remember(measurer, density, style, gap) {
+        val measured = measurer.measure("$SAMPLE_EMOJI${gap.spaces}x", style.copy(textDirection = TextDirection.Ltr), softWrap = false)
         with(density) {
             EmojiMetrics(
                 size = DpSize(measured.getHorizontalPosition(SAMPLE_EMOJI.length, true).toDp(), measured.size.height.toDp()),
-                textStart = measured.getHorizontalPosition(SAMPLE_EMOJI.length + EMOJI_GAP.length, true).toDp()
+                textStart = measured.getHorizontalPosition(SAMPLE_EMOJI.length + gap.spaces.length, true).toDp()
             )
         }
     }
 }
 
-/** A drawn icon that takes as much space as an emoji of the same [fontSize], so it lines up with emoji and grows with the system font. */
+/**
+ * A drawn icon that takes as much space as an emoji of the same [fontSize], so it lines up with text and grows with the system font.
+ * An icon that is narrower than it is high takes less width.
+ */
 @Composable
 internal fun EmojiSizedIcon(
     icon: ImageVector,
     contentDescription: String?,
     tint: Color,
-    fontSize: TextUnit = TextUnit.Unspecified
-) {
-    val size = rememberEmojiMetrics(LocalTextStyle.current.merge(fontSize = fontSize)).size
-    Box(modifier = Modifier.size(size), contentAlignment = Alignment.Center) {
+    fontSize: TextUnit = TextUnit.Unspecified,
+    modifier: Modifier = Modifier
+) = IconInSpace(icon, contentDescription, tint, rememberEmojiMetrics(LocalTextStyle.current.merge(fontSize = fontSize)).size, modifier)
+
+@Composable
+private fun IconInSpace(icon: ImageVector, contentDescription: String?, tint: Color, space: DpSize, modifier: Modifier = Modifier) {
+    val widthToHeight = icon.viewportWidth / icon.viewportHeight
+    val iconHeight = min(space.width, space.height)
+    Box(modifier = modifier.size(space.width * widthToHeight, space.height), contentAlignment = Alignment.Center) {
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = tint,
-            modifier = Modifier.size(min(size.width, size.height))
+            modifier = Modifier.size(iconHeight * widthToHeight, iconHeight)
         )
     }
 }
 
-/** The content of a menu item with a drawn icon. Its text starts where it does in items that begin with an emoji and two spaces. */
+/** A text with a drawn icon before its first line. Both have the same color. The icon is only decoration for a screen reader. */
 @Composable
-internal fun MenuItemLabel(icon: ImageVector, text: String) {
-    val textStart = rememberEmojiMetrics(LocalTextStyle.current).textStart
-    Row {
-        Box(Modifier.width(textStart)) { EmojiSizedIcon(icon, contentDescription = null, tint = LocalContentColor.current) }
-        Text(text)
+internal fun IconLabel(
+    icon: ImageVector,
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    lineHeight: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign = TextAlign.Unspecified,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+    gap: IconGap = IconGap.NARROW
+) {
+    val style = LocalTextStyle.current.merge(fontSize = fontSize, lineHeight = lineHeight)
+    val contentColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    val metrics = rememberEmojiMetrics(style, gap)
+    Row(modifier) {
+        Box(Modifier.width(metrics.textStart)) { IconInSpace(icon, contentDescription = null, tint = contentColor, space = metrics.size) }
+        Text(
+            text = text,
+            color = contentColor,
+            fontSize = fontSize,
+            lineHeight = lineHeight,
+            fontWeight = fontWeight,
+            textAlign = textAlign,
+            maxLines = maxLines,
+            overflow = overflow
+        )
     }
 }
+
+/** The content of a menu item with a drawn icon. */
+@Composable
+internal fun MenuItemLabel(icon: ImageVector, text: String, color: Color = Color.Unspecified) = IconLabel(icon, text, color = color, gap = IconGap.WIDE)

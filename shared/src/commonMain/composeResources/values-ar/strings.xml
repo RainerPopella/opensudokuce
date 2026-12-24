@@ -258,7 +258,7 @@
     <string name="import_strategy_clean_name">نظيف</string>
     <string name="import_strategy_sync">مزامنة: استخدام لعكس الألغاز وحالة التقدم والسجل</string>
     <string name="import_strategy_sync_name">مزامنة</string>
-    <string name="xmas_challenge">🎄🎅تحدي الكريسماس🎅🎄</string>
+    <string name="xmas_challenge">تحدي الكريسماس</string>
     <string name="challenge">تحدي</string>
     <string name="home_page_label">الصفحة الرئيسية</string>
     <string name="short_app_description">سودوكو مفتوح هو لعبة سودوكو مفتوحة المصدر.</string>
@@ -539,7 +539,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">آلاف الألغاز المقيّمة (من سهل إلى صعب للغاية)</string>
     <string name="sudocue_daily_practice_collections">مجموعات SudoCue اليومية والتدريبية</string>
     <string name="classic_archives_and_advanced_solving_techniques">أرشيفات كلاسيكية وتقنيات حل متقدمة</string>
-    <string name="i_puzzle_details">ℹ️  تفاصيل اللغز</string>
+    <string name="i_puzzle_details">تفاصيل اللغز</string>
     <string name="export_to_file">تصدير إلى ملف</string>
     <string name="hint_next_step">تلميح / الخطوة التالية</string>
     <string name="fill_valid_pencil_marks">ملء علامات القلم الرصاص الصالحة</string>
@@ -729,9 +729,9 @@
     <string name="puzzle_playing_solver">قيد اللعب (أداة الحل)</string>
     <string name="mistakes_and_hints_count">الأخطاء: %1$d • التلميحات: %2$d</string>
     <string name="delete_puzzle_number_title">حذف اللغز رقم %1$d</string>
-    <string name="puzzle_solved_status_solver">تم الحل (أداة الحل) ⚡</string>
-    <string name="puzzle_in_progress_solver">قيد التقدم (أداة الحل) ⚡</string>
-    <string name="puzzle_paused_status">متوقف مؤقتًا ⏸</string>
+    <string name="puzzle_solved_status_solver">تم الحل (أداة الحل)</string>
+    <string name="puzzle_in_progress_solver">قيد التقدم (أداة الحل)</string>
+    <string name="puzzle_paused_status">متوقف مؤقتًا</string>
     <string name="puzzle_in_progress_status">قيد التقدم</string>
     <string name="strategies_required_steps">الإستراتيجيات المطلوبة (عدد الخطوات: %1$d):</string>
     <string name="no_valid_solution_resolved">تعذر إيجاد حل صالح.</string>

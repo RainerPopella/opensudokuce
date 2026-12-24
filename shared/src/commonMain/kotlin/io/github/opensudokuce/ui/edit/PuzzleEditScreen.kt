@@ -11,6 +11,8 @@
 
 package io.github.opensudokuce.ui.edit
 
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.game.keypadHeight
 import io.github.opensudokuce.ui.game.keypadWidth
 import io.github.opensudokuce.ui.game.narrowKeypadWidth
@@ -20,6 +22,7 @@ import io.github.opensudokuce.ui.game.resolveLargeLandscapeLayout
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.dialog.PuzzleTitleField
 import io.github.opensudokuce.game.io.SudokuImportExport
+import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.puzzle_not_playable_yet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -476,7 +479,7 @@ fun PuzzleEditScreen(
                     // Overflow Menu
                     Box {
                         IconButton(onClick = { showOptionsMenu = true }, modifier = Modifier.size(40.dp)) {
-                            Text("⋮", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = colors.keypadButtonContent)
+                            EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 22.sp)
                         }
 
                         DropdownMenu(
@@ -751,10 +754,10 @@ fun PuzzleEditScreen(
 
     // Solvability Result Dialog
     showSolvabilityDialog?.let { status ->
-        val title = when (status) {
-            SolvabilityStatus.Solvable -> "✅ " + stringResource(Res.string.solvability_solvable_title)
-            SolvabilityStatus.NoSolution -> "❌ " + stringResource(Res.string.solvability_no_solution_title)
-            SolvabilityStatus.MultipleSolutions -> "⚠️ " + stringResource(Res.string.solvability_multiple_solutions_title)
+        val (icon, title) = when (status) {
+            SolvabilityStatus.Solvable -> SudokuIcons.CheckCircle to stringResource(Res.string.solvability_solvable_title)
+            SolvabilityStatus.NoSolution -> SudokuIcons.CrossCircle to stringResource(Res.string.solvability_no_solution_title)
+            SolvabilityStatus.MultipleSolutions -> SudokuIcons.Warning to stringResource(Res.string.solvability_multiple_solutions_title)
         }
         val message = when (status) {
             SolvabilityStatus.Solvable -> stringResource(Res.string.solvability_solvable_message)
@@ -764,7 +767,7 @@ fun PuzzleEditScreen(
 
         AlertDialog(
             onDismissRequest = { showSolvabilityDialog = null },
-            title = { Text(title, fontWeight = FontWeight.Bold) },
+            title = { IconLabel(icon, title, fontWeight = FontWeight.Bold) },
             text = { Text(message, fontSize = 14.sp) },
             confirmButton = {
                 TextButton(onClick = { showSolvabilityDialog = null }) {

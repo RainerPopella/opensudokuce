@@ -96,7 +96,7 @@
     <string name="rating_puzzle_used_strategies">Χρησιμοποιούμενες στρατηγικές ➠</string>
     <string name="sound">Ήχος</string>
     <string name="hint_strategies_menue_item">Υπόδειξη - Στρατηγικές</string>
-    <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές 😞</string>
+    <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές</string>
     <string name="hint_strategy_no_step_found">Δεν βρέθηκε επόμενο βήμα</string>
     <string name="hint_strategy_wrong_value">Λάθος τιμή</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Κελί ➠ %1$s</string>
@@ -259,7 +259,7 @@
     <string name="hint_strategy_unique_rectangle_type_6">Μοναδικό ορθογώνιο Τύπου 6 (μοναδική γωνία)</string>
     <string name="hint_strategy_unique_rectangle_type_7">Μοναδικό ορθογώνιο Τύπου 7 (κρυφό ορθογώνιο)</string>
     <string name="challenge">Πρόκληση</string>
-    <string name="xmas_challenge">🎄🎅Χριστουγεννιάτικη πρόκληση🎅🎄</string>
+    <string name="xmas_challenge">Χριστουγεννιάτικη πρόκληση</string>
     <string name="home_page_label">Αρχική σελίδα</string>
     <string name="short_app_description">Το Open Sudoku είναι ένα παιχνίδι Sudoku ανοιχτού κώδικα.</string>
     <string name="full_change_log">Η πλήρης έκδοση του αρχείου καταγραφής αλλαγών για τις προηγούμενες εκδόσεις είναι διαθέσιμη στο αρχείο CHANGELOG.md στο διαδίκτυο:</string>
@@ -509,7 +509,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Χιλιάδες αξιολογημένα παζλ (από εύκολα έως εξαιρετικά δύσκολα)</string>
     <string name="sudocue_daily_practice_collections">SudoCue - Ημερήσιες συλλογές &amp; συλλογές εξάσκησης</string>
     <string name="classic_archives_and_advanced_solving_techniques">Κλασικά αρχεία και προχωρημένες τεχνικές επίλυσης</string>
-    <string name="i_puzzle_details">ℹ️  Λεπτομέρειες παζλ</string>
+    <string name="i_puzzle_details">Λεπτομέρειες παζλ</string>
     <string name="export_to_file">Εξαγωγή σε αρχείο</string>
     <string name="hint_next_step">Υπόδειξη / Επόμενο βήμα</string>
     <string name="fill_valid_pencil_marks">Συμπλήρωση έγκυρων σημαδιών μολυβιού</string>
@@ -698,9 +698,9 @@
     <string name="puzzle_playing_solver">Σε εξέλιξη (επιλυτής)</string>
     <string name="mistakes_and_hints_count">Λάθη: %1$d • Υποδείξεις: %2$d</string>
     <string name="delete_puzzle_number_title">Διαγραφή παζλ #%1$d</string>
-    <string name="puzzle_solved_status_solver">Λυμένο (επιλυτής) ⚡</string>
-    <string name="puzzle_in_progress_solver">Σε εξέλιξη (επιλυτής) ⚡</string>
-    <string name="puzzle_paused_status">Σε παύση ⏸</string>
+    <string name="puzzle_solved_status_solver">Λυμένο (επιλυτής)</string>
+    <string name="puzzle_in_progress_solver">Σε εξέλιξη (επιλυτής)</string>
+    <string name="puzzle_paused_status">Σε παύση</string>
     <string name="puzzle_in_progress_status">Σε εξέλιξη</string>
     <string name="strategies_required_steps">Απαιτούμενες στρατηγικές (%1$d βήματα):</string>
     <string name="no_valid_solution_resolved">Δεν βρέθηκε έγκυρη λύση.</string>

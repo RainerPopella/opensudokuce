@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
@@ -367,7 +370,7 @@ actual fun rememberShareService(): PlatformShareService {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     IosExportOptionRow(
-                        icon = "📁",
+                        icon = SudokuIcons.Folder,
                         title = "Save to Files...",
                         subtitle = "Save to Downloads, On My iPhone, or iCloud",
                         onClick = {
@@ -410,7 +413,7 @@ actual fun rememberShareService(): PlatformShareService {
                     )
 
                     IosExportOptionRow(
-                        icon = "📤",
+                        icon = SudokuIcons.Export,
                         title = "Share with Apps",
                         subtitle = "Send via AirDrop, Mail, or Messages",
                         onClick = {
@@ -424,7 +427,7 @@ actual fun rememberShareService(): PlatformShareService {
 
                     if (target.clipboardText != null) {
                         IosExportOptionRow(
-                            icon = "📋",
+                            icon = SudokuIcons.Copy,
                             title = "Copy to Clipboard",
                             subtitle = "Copy the content to clipboard",
                             onClick = {
@@ -459,7 +462,7 @@ actual fun rememberShareService(): PlatformShareService {
 
 @Composable
 private fun IosExportOptionRow(
-    icon: String,
+    icon: ImageVector,
     title: String,
     subtitle: String,
     onClick: () -> Unit
@@ -474,10 +477,7 @@ private fun IosExportOptionRow(
             .padding(vertical = 8.dp, horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = icon,
-            fontSize = 20.sp
-        )
+        EmojiSizedIcon(icon, null, colors.uiText, 20.sp)
         Spacer(modifier = Modifier.width(12.dp))
         Column {
             Text(

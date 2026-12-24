@@ -200,7 +200,7 @@
     <string name="rating_puzzle_rating_value">評級 ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">使用的策略 ➠</string>
     <string name="hint_strategies_menue_item">提示 - 策略</string>
-    <string name="hint_no_step_found">使用已實作的策略找不到下一步 😞</string>
+    <string name="hint_no_step_found">使用已實作的策略找不到下一步</string>
     <string name="hint_apply_nextstep">套用</string>
     <string name="hint_strategy_no_step_found">找不到下一步</string>
     <string name="hint_strategy_wrong_value">錯誤的值</string>
@@ -362,7 +362,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ 強制步驟 ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ 強制步驟 ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ 矛盾格子 ➠ %1$s 沒有任何有效候選數</string>
-    <string name="xmas_challenge">🎄🎅聖誕挑戰🎅🎄</string>
+    <string name="xmas_challenge">聖誕挑戰</string>
     <string name="challenge">挑戰</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
@@ -505,7 +505,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">數千個已評級的謎題（從簡單到極難）</string>
     <string name="sudocue_daily_practice_collections">SudoCue 每日與練習謎題集</string>
     <string name="classic_archives_and_advanced_solving_techniques">經典題庫與進階解題技巧</string>
-    <string name="i_puzzle_details">ℹ️  謎題詳細資訊</string>
+    <string name="i_puzzle_details">謎題詳細資訊</string>
     <string name="export_to_file">匯出到檔案</string>
     <string name="hint_next_step">提示 / 下一步</string>
     <string name="fill_valid_pencil_marks">填寫有效的鉛筆標記</string>
@@ -697,9 +697,9 @@
     <string name="puzzle_playing_solver">遊玩中（求解器）</string>
     <string name="mistakes_and_hints_count">錯誤：%1$d • 提示：%2$d</string>
     <string name="delete_puzzle_number_title">刪除謎題 #%1$d</string>
-    <string name="puzzle_solved_status_solver">已解決（求解器）⚡</string>
-    <string name="puzzle_in_progress_solver">進行中（求解器）⚡</string>
-    <string name="puzzle_paused_status">已暫停 ⏸</string>
+    <string name="puzzle_solved_status_solver">已解決（求解器）</string>
+    <string name="puzzle_in_progress_solver">進行中（求解器）</string>
+    <string name="puzzle_paused_status">已暫停</string>
     <string name="puzzle_in_progress_status">進行中</string>
     <string name="strategies_required_steps">所需策略（%1$d 步）：</string>
     <string name="no_valid_solution_resolved">無法求出有效解。</string>

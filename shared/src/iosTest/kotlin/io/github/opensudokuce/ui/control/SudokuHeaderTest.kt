@@ -106,7 +106,7 @@ class SudokuHeaderTest {
                     OpenSudokuTheme {
                         mistakes = stringResource(Res.string.mistakes_counter, 12)
                         hints = stringResource(Res.string.hints_counter, 34)
-                        solver = "⚡ " + stringResource(Res.string.solver_used)
+                        solver = stringResource(Res.string.solver_used)
                         Column {
                             for (case in cases) {
                                 CompositionLocalProvider(LocalDensity provides Density(1f, case.fontScale)) {
@@ -123,12 +123,14 @@ class SudokuHeaderTest {
                 waitForIdle()
                 val mistakesNodes = nodesWithText(mistakes).also { it shouldHaveSize cases.size }
                 val hintsNodes = nodesWithText(hints).also { it shouldHaveSize cases.size }
-                val timers = nodesWithText("⏱ 1:10:25")
+                val timers = nodesWithText("1:10:25")
                 val solvers = nodesWithText(solver)
                 val menus = onAllNodesWithTag("menu").fetchSemanticsNodes()
                 cases.forEachIndexed { index, case ->
                     withClue("$language, font scale ${case.fontScale}, solver used: ${case.isSolverUsed}") {
-                        val pill = (if (case.isSolverUsed) solvers else timers)[index / 2].bounds
+                        val pillText = (if (case.isSolverUsed) solvers else timers)[index / 2].bounds
+                        // The icon is before the text.
+                        val pill = pillText.copy(left = pillText.left - 20f * case.fontScale)
                         for ((name, node) in listOf(mistakes to mistakesNodes[index], hints to hintsNodes[index])) {
                             withClue(name) {
                                 node.shouldShowItsWholeText()

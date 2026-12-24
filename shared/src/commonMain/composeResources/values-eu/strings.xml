@@ -177,7 +177,7 @@
     <string name="rating_puzzle_used_strategies">Erabilitako estrategiak ➠</string>
     <string name="sound">Soinu-efektuak</string>
     <string name="hint_strategies_menue_item">Pista - Estrategiak</string>
-    <string name="hint_no_step_found">Ez da hurrengo urratsik aurkitu inplementatutako estrategiekin 😞</string>
+    <string name="hint_no_step_found">Ez da hurrengo urratsik aurkitu inplementatutako estrategiekin</string>
     <string name="hint_apply_nextstep">Aplikatu</string>
     <string name="hint_strategy_no_step_found">Ez da hurrengo urratsik aurkitu</string>
     <string name="hint_strategy_wrong_value">Balio okerra</string>
@@ -363,7 +363,7 @@
     <string name="import_strategy_clean_name">Garbia</string>
     <string name="import_strategy_sync">Sinkronizatu: erabili sudokuak, aurrerapen-egoera eta historia islatzeko</string>
     <string name="import_strategy_sync_name">Sinkronizatu</string>
-    <string name="xmas_challenge">🎄🎅Gabonetako erronka🎅🎄</string>
+    <string name="xmas_challenge">Gabonetako erronka</string>
     <string name="challenge">Erronka</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
@@ -510,7 +510,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Baloratutako milaka sudoku (errazetik izugarri zailera)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Artxibo klasikoak eta ebazteko teknika aurreratuak</string>
-    <string name="i_puzzle_details">ℹ️  Sudokuaren xehetasunak</string>
+    <string name="i_puzzle_details">Sudokuaren xehetasunak</string>
     <string name="export_to_file">Esportatu fitxategira</string>
     <string name="hint_next_step">Pista / Hurrengo urratsa</string>
     <string name="fill_valid_pencil_marks">Bete arkatz-marka baliodunak</string>
@@ -706,9 +706,9 @@
     <string name="puzzle_playing_solver">Jolasten (ebaztailea)</string>
     <string name="mistakes_and_hints_count">Akatsak: %1$d • Pistak: %2$d</string>
     <string name="delete_puzzle_number_title">Ezabatu %1$d. sudokua</string>
-    <string name="puzzle_solved_status_solver">Ebatzita (ebaztailea) ⚡</string>
-    <string name="puzzle_in_progress_solver">Martxan (ebaztailea) ⚡</string>
-    <string name="puzzle_paused_status">Pausatuta ⏸</string>
+    <string name="puzzle_solved_status_solver">Ebatzita (ebaztailea)</string>
+    <string name="puzzle_in_progress_solver">Martxan (ebaztailea)</string>
+    <string name="puzzle_paused_status">Pausatuta</string>
     <string name="puzzle_in_progress_status">Martxan</string>
     <string name="strategies_required_steps">Beharrezko estrategiak (%1$d urrats):</string>
     <string name="no_valid_solution_resolved">Ezin izan da soluzio baliodunik aurkitu.</string>

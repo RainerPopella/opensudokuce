@@ -257,7 +257,7 @@
     <string name="import_strategy_clean_name">Propre</string>
     <string name="import_strategy_sync">Synchroniser : permet de refléter les puzzles, l'état de progression et l'historique</string>
     <string name="import_strategy_sync_name">Synchroniser</string>
-    <string name="xmas_challenge">🎄🎅Challenge de Noël🎅🎄</string>
+    <string name="xmas_challenge">Challenge de Noël</string>
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Page d'accueil</string>
     <string name="short_app_description">Open Sudoku est un jeu de Sudoku Open Source.</string>
@@ -525,7 +525,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Des milliers de grilles évaluées (de Facile à Diabolique)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Archives classiques et techniques de résolution avancées</string>
-    <string name="i_puzzle_details">ℹ️  Détails de la grille</string>
+    <string name="i_puzzle_details">Détails de la grille</string>
     <string name="export_to_file">Exporter vers un fichier</string>
     <string name="hint_next_step">Indice / Étape suivante</string>
     <string name="fill_valid_pencil_marks">Remplir les notes valides</string>
@@ -714,9 +714,9 @@
     <string name="puzzle_playing_solver">En cours (solveur)</string>
     <string name="mistakes_and_hints_count">Erreurs : %1$d • Indices : %2$d</string>
     <string name="delete_puzzle_number_title">Supprimer la grille n° %1$d</string>
-    <string name="puzzle_solved_status_solver">Résolue (solveur) ⚡</string>
-    <string name="puzzle_in_progress_solver">En cours (solveur) ⚡</string>
-    <string name="puzzle_paused_status">En pause ⏸</string>
+    <string name="puzzle_solved_status_solver">Résolue (solveur)</string>
+    <string name="puzzle_in_progress_solver">En cours (solveur)</string>
+    <string name="puzzle_paused_status">En pause</string>
     <string name="puzzle_in_progress_status">En cours</string>
     <string name="strategies_required_steps">Stratégies nécessaires (%1$d étapes) :</string>
     <string name="no_valid_solution_resolved">Aucune solution valide n'a pu être trouvée.</string>

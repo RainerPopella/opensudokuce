@@ -126,7 +126,7 @@
     <string name="hint_strategy_hidden_single">Dold singel</string>
     <string name="hint_strategy_locked_triple">Låst trippel</string>
     <string name="privacy_policy">Integritetspolicy</string>
-    <string name="xmas_challenge">🎄🎅Julutmaning🎅🎄</string>
+    <string name="xmas_challenge">Julutmaning</string>
     <string name="import_strategy_sync">Synkronisera: Använd för att spegla pussel, framsteg status och historia</string>
     <string name="hint_strategy_turbot_skyscraper">Skyskrapa</string>
     <string name="hint_strategy_turbot_skyscraper_base">⊞ Bas ➠ %1$s ➠ %2$s</string>
@@ -158,7 +158,7 @@
     <string name="hint_strategy_turbot_2_string_kite_col">⊞ Kolumn ➠ %1$s ➠ %2$s</string>
     <string name="no_mistakes_found">Pusslet kan fortfarande lösas, inga misstag hittades.</string>
     <string name="puzzle_value_current">Nuvarande värden</string>
-    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier 😞</string>
+    <string name="hint_no_step_found">Inget steg hittades med hjälp av implementerade strategier</string>
     <string name="play_random_puzzle">Spela slumpmässigt pussel</string>
     <string name="save_logs">Spara felsökningsloggar</string>
     <string name="hint_strategy_turbot_crane_box">⊞ Ruta ➠ %1$s ➠ %2$s</string>
@@ -520,7 +520,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Tusentals graderade pussel (från enkla till djävulskt svåra)</string>
     <string name="sudocue_daily_practice_collections">SudoCue Daily &amp; Practice Collections</string>
     <string name="classic_archives_and_advanced_solving_techniques">Klassiska arkiv och avancerade lösningstekniker</string>
-    <string name="i_puzzle_details">ℹ️  Pusseldetaljer</string>
+    <string name="i_puzzle_details">Pusseldetaljer</string>
     <string name="export_to_file">Exportera till fil</string>
     <string name="hint_next_step">Tips / Nästa steg</string>
     <string name="fill_valid_pencil_marks">Fyll i giltiga blyertsmarkeringar</string>
@@ -707,9 +707,9 @@
     <string name="puzzle_playing_solver">Påbörjad (lösaren)</string>
     <string name="mistakes_and_hints_count">Misstag: %1$d • Tips: %2$d</string>
     <string name="delete_puzzle_number_title">Ta bort pussel #%1$d</string>
-    <string name="puzzle_solved_status_solver">Löst (lösaren) ⚡</string>
-    <string name="puzzle_in_progress_solver">Pågår (lösaren) ⚡</string>
-    <string name="puzzle_paused_status">Pausat ⏸</string>
+    <string name="puzzle_solved_status_solver">Löst (lösaren)</string>
+    <string name="puzzle_in_progress_solver">Pågår (lösaren)</string>
+    <string name="puzzle_paused_status">Pausat</string>
     <string name="puzzle_in_progress_status">Pågår</string>
     <string name="strategies_required_steps">Strategier som krävs (%1$d steg):</string>
     <string name="no_valid_solution_resolved">Ingen giltig lösning kunde hittas.</string>

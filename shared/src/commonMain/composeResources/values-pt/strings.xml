@@ -193,7 +193,7 @@
     <string name="rating_puzzle_rating_value">Classificação ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Estratégias usadas ➠</string>
     <string name="hint_strategies_menue_item">Dica - Estratégias</string>
-    <string name="hint_no_step_found">Não foi encontrado nenhum passo seguinte com as estratégias implementadas 😞</string>
+    <string name="hint_no_step_found">Não foi encontrado nenhum passo seguinte com as estratégias implementadas</string>
     <string name="hint_apply_nextstep">Aplicar</string>
     <string name="hint_strategy_no_step_found">Passo seguinte não encontrado</string>
     <string name="hint_strategy_wrong_value">Valor errado</string>
@@ -369,7 +369,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Jogada forçada ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Jogadas forçadas ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Célula impossível ➠ %1$s não tem candidatos válidos</string>
-    <string name="xmas_challenge">🎄🎅Desafio de Natal🎅🎄</string>
+    <string name="xmas_challenge">Desafio de Natal</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">O Open Sudoku é um jogo de Sudoku de código aberto.</string>
     <string name="changes_in_v1_3_0">- O jogo funciona no Android TV com o telecomando\n- A disposição adapta-se a tablets e outros ecrãs grandes, e o tabuleiro é maior em ecrãs quadrados\n- As anotações já não se sobrepõem\n- Voltar de um puzzle retomado abre a respetiva pasta</string>
@@ -517,7 +517,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Milhares de puzzles classificados (de fácil a diabólico)</string>
     <string name="sudocue_daily_practice_collections">Coleções diárias e de prática SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Arquivos clássicos e técnicas de resolução avançadas</string>
-    <string name="i_puzzle_details">ℹ️  Detalhes do puzzle</string>
+    <string name="i_puzzle_details">Detalhes do puzzle</string>
     <string name="export_to_file">Exportar para ficheiro</string>
     <string name="hint_next_step">Dica / Passo seguinte</string>
     <string name="fill_valid_pencil_marks">Preencher marcas de lápis válidas</string>
@@ -710,9 +710,9 @@
     <string name="puzzle_playing_solver">Em jogo (solucionador)</string>
     <string name="mistakes_and_hints_count">Erros: %1$d • Dicas: %2$d</string>
     <string name="delete_puzzle_number_title">Excluir puzzle n.º %1$d</string>
-    <string name="puzzle_solved_status_solver">Resolvido (solucionador) ⚡</string>
-    <string name="puzzle_in_progress_solver">Em curso (solucionador) ⚡</string>
-    <string name="puzzle_paused_status">Em pausa ⏸</string>
+    <string name="puzzle_solved_status_solver">Resolvido (solucionador)</string>
+    <string name="puzzle_in_progress_solver">Em curso (solucionador)</string>
+    <string name="puzzle_paused_status">Em pausa</string>
     <string name="puzzle_in_progress_status">Em curso</string>
     <string name="strategies_required_steps">Estratégias necessárias (%1$d passos):</string>
     <string name="no_valid_solution_resolved">Não foi possível encontrar uma solução válida.</string>

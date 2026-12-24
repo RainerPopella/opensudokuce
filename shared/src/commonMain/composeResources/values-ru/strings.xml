@@ -177,7 +177,7 @@
     <string name="hint_strategy_empty_rectangle_pair">⊞ Пара ➠ %1$s ➠ %2$s</string>
     <string name="hint_strategy_empty_rectangle_box">⊞ Блок ➠ %1$s ➠ %2$s ➠ %3$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Удалённая пара ➠ %1$s</string>
-    <string name="xmas_challenge">🎄🎅Рождественское испытание🎅🎄</string>
+    <string name="xmas_challenge">Рождественское испытание</string>
     <string name="hint_strategy_unique_rectangle_type_2">Уникальный Прямоугольник Тип 2 (уникальный берег)</string>
     <string name="hint_strategy_obsolete_candidate_cell">⊞ Ячейка ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Угловая-Ячейка ➠ %1$s</string>
@@ -526,7 +526,7 @@
     <string name="thousands_of_rated_puzzles_easy_to_evil">Тысячи оценённых пазлов (от лёгких до дьявольски сложных)</string>
     <string name="sudocue_daily_practice_collections">Ежедневные и тренировочные наборы SudoCue</string>
     <string name="classic_archives_and_advanced_solving_techniques">Классические архивы и продвинутые методы решения</string>
-    <string name="i_puzzle_details">ℹ️  Сведения о пазле</string>
+    <string name="i_puzzle_details">Сведения о пазле</string>
     <string name="export_to_file">Экспорт в файл</string>
     <string name="hint_next_step">Подсказка / Следующий шаг</string>
     <string name="fill_valid_pencil_marks">Заполнить допустимые пометки</string>
@@ -716,9 +716,9 @@
     <string name="puzzle_playing_solver">В процессе (авторешение)</string>
     <string name="mistakes_and_hints_count">Ошибки: %1$d • Подсказки: %2$d</string>
     <string name="delete_puzzle_number_title">Удалить пазл №%1$d</string>
-    <string name="puzzle_solved_status_solver">Решено (авторешение) ⚡</string>
-    <string name="puzzle_in_progress_solver">В процессе (авторешение) ⚡</string>
-    <string name="puzzle_paused_status">На паузе ⏸</string>
+    <string name="puzzle_solved_status_solver">Решено (авторешение)</string>
+    <string name="puzzle_in_progress_solver">В процессе (авторешение)</string>
+    <string name="puzzle_paused_status">На паузе</string>
     <string name="puzzle_in_progress_status">В процессе</string>
     <string name="strategies_required_steps">Необходимые стратегии (шагов: %1$d):</string>
     <string name="no_valid_solution_resolved">Не удалось найти корректное решение.</string>

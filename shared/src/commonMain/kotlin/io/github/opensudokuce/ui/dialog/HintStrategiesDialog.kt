@@ -41,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.ui.common.EmojiSizedIcon
+import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.stringResource
@@ -85,10 +87,7 @@ fun HintStrategiesDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "💡",
-                    fontSize = 22.sp
-                )
+                EmojiSizedIcon(SudokuIcons.Hint, null, colors.uiText, 22.sp)
                 Text(
                     text = stringResource(Res.string.hint_strategies_menue_item),
                     fontSize = 20.sp,
