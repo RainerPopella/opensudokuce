@@ -23,6 +23,7 @@ import io.github.opensudokuce.db.Puzzles
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import io.github.opensudokuce.game.io.FilePuzzleImportSource
@@ -54,6 +55,9 @@ class SqlDelightSudokuRepository(
         return folders
     }
 
+    override fun getVirtualFolders(): List<FolderInfo> =
+        VirtualFolder.entries.mapNotNull { getFolderInfoWithCounts(it.id) }.filter { it.puzzleCount > 0 }
+
     override fun getFolderInfo(folderId: Long): FolderInfo? {
         return folderQueries.selectById(folderId).executeAsOneOrNull()?.toFolderInfo()
     }
@@ -63,22 +67,26 @@ class SqlDelightSudokuRepository(
     }
 
     override fun getFolderInfoWithCounts(folderId: Long): FolderInfo? {
-        val folder = getFolderInfo(folderId) ?: return null
+        val folder = if (VirtualFolder.of(folderId) != null) FolderInfo(folderId, "", 0L) else getFolderInfo(folderId) ?: return null
         supplyCounts(folder)
         return folder
     }
 
     private fun supplyCounts(folder: FolderInfo) {
-        val counts = puzzleQueries.countPuzzlesByStateForFolder(folder.id).executeAsList()
+        val counts = if (folder.virtualFolder != null) {
+            puzzleQueries.countPuzzlesByStateForVirtualFolder(folder.id) { state, count -> state to count }.executeAsList()
+        } else {
+            puzzleQueries.countPuzzlesByStateForFolder(folder.id) { state, count -> state to count }.executeAsList()
+        }
         folder.puzzleCount = 0
         folder.solvedCount = 0
         folder.playingCount = 0
-        for (row in counts) {
-            val count = row.count.toInt()
+        for ((state, stateCount) in counts) {
+            val count = stateCount.toInt()
             folder.puzzleCount += count
-            if (row.state.toInt() == SudokuGame.GAME_STATE_COMPLETED) {
+            if (state.toInt() == SudokuGame.GAME_STATE_COMPLETED) {
                 folder.solvedCount = count
-            } else if (row.state.toInt() == SudokuGame.GAME_STATE_PLAYING) {
+            } else if (state.toInt() == SudokuGame.GAME_STATE_PLAYING) {
                 folder.playingCount = count
             }
         }
@@ -174,16 +182,30 @@ class SqlDelightSudokuRepository(
             PuzzleSortOption.RATING_DESC -> 10L
             PuzzleSortOption.RATING_ASC -> 11L
         }
-        return puzzleQueries.selectByFolderIdFiltered(
-            folderId = folderId,
-            statusState = statusState,
-            withMistakes = if (withMistakes) 1L else 0L,
-            withHints = if (withHints) 1L else 0L,
-            sortOption = sortCode,
-            limit = limit.toLong(),
-            offset = offset.toLong(),
-            mapper = ::Puzzles
-        ).executeAsList().map { row ->
+        val rows = if (VirtualFolder.of(folderId) != null) {
+            puzzleQueries.selectByVirtualFolderFiltered(
+                virtualFolderId = folderId,
+                statusState = statusState,
+                withMistakes = if (withMistakes) 1L else 0L,
+                withHints = if (withHints) 1L else 0L,
+                sortOption = sortCode,
+                limit = limit.toLong(),
+                offset = offset.toLong(),
+                mapper = ::Puzzles
+            )
+        } else {
+            puzzleQueries.selectByFolderIdFiltered(
+                folderId = folderId,
+                statusState = statusState,
+                withMistakes = if (withMistakes) 1L else 0L,
+                withHints = if (withHints) 1L else 0L,
+                sortOption = sortCode,
+                limit = limit.toLong(),
+                offset = offset.toLong(),
+                mapper = ::Puzzles
+            )
+        }
+        return rows.executeAsList().map { row ->
             row.toSudokuGame(isEditMode).apply { isHistoryOmitted = true }
         }
     }
@@ -200,12 +222,22 @@ class SqlDelightSudokuRepository(
             PuzzleStatusFilter.PLAYING -> SudokuGame.GAME_STATE_PLAYING.toLong()
             PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
         }
-        return puzzleQueries.countPuzzlesByFolderFiltered(
-            folderId = folderId,
-            statusState = statusState,
-            withMistakes = if (withMistakes) 1L else 0L,
-            withHints = if (withHints) 1L else 0L
-        ).executeAsOne()
+        val count = if (VirtualFolder.of(folderId) != null) {
+            puzzleQueries.countPuzzlesByVirtualFolderFiltered(
+                virtualFolderId = folderId,
+                statusState = statusState,
+                withMistakes = if (withMistakes) 1L else 0L,
+                withHints = if (withHints) 1L else 0L
+            )
+        } else {
+            puzzleQueries.countPuzzlesByFolderFiltered(
+                folderId = folderId,
+                statusState = statusState,
+                withMistakes = if (withMistakes) 1L else 0L,
+                withHints = if (withHints) 1L else 0L
+            )
+        }
+        return count.executeAsOne()
     }
 
     override fun insertPuzzle(game: SudokuGame): Long {
@@ -233,7 +265,8 @@ class SqlDelightSudokuRepository(
                 solution = game.solution,
                 rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
                 rating_version = game.ratingVersion.toLong(),
-                is_solver_used = if (game.usedSolver()) 1L else 0L
+                is_solver_used = if (game.usedSolver()) 1L else 0L,
+                is_favorite = if (game.isFavorite) 1L else 0L
             )
             val id = puzzleQueries.lastInsertRowId().executeAsOne()
             if (id > 0L) id else (puzzleQueries.selectByOriginalValues(game.originalValues).executeAsOneOrNull()?._id ?: id)
@@ -266,7 +299,8 @@ class SqlDelightSudokuRepository(
             solution = game.solution,
             rating_strategies = ratingStrategiesSerialize(game.ratingStrategies),
             rating_version = game.ratingVersion.toLong(),
-            is_solver_used = if (game.usedSolver()) 1L else 0L
+            is_solver_used = if (game.usedSolver()) 1L else 0L,
+            is_favorite = if (game.isFavorite) 1L else 0L
         )
     }
 
@@ -327,6 +361,10 @@ class SqlDelightSudokuRepository(
 
     override fun updateUserNote(puzzleId: Long, userNote: String) {
         puzzleQueries.updateUserNote(user_note = userNote, id = puzzleId)
+    }
+
+    override fun updateFavorite(puzzleId: Long, isFavorite: Boolean) {
+        puzzleQueries.updateFavorite(is_favorite = if (isFavorite) 1L else 0L, id = puzzleId)
     }
 
     override fun resetAllPuzzles(folderId: Long) {
@@ -432,7 +470,8 @@ class SqlDelightSudokuRepository(
             solution = puzzle.solution,
             rating_strategies = puzzle.ratingStrategies,
             rating_version = puzzle.ratingVersion.toLong(),
-            is_solver_used = if (isProgressKept && puzzle.usedSolver) 1L else 0L
+            is_solver_used = if (isProgressKept && puzzle.usedSolver) 1L else 0L,
+            is_favorite = if (puzzle.isFavorite) 1L else 0L
         )
     }
 
@@ -460,6 +499,8 @@ class SqlDelightSudokuRepository(
             is_solver_used = if (isProgressKept && puzzle.usedSolver) 1L else 0L,
             id = existing.id
         )
+        // An import never takes the mark away: files of older versions and text files know no favorites.
+        if (puzzle.isFavorite) updateFavorite(existing.id, true)
     }
 
     override fun importPuzzles(

@@ -74,7 +74,8 @@ internal class BackupImportSource private constructor(
             title = title,
             definition = definition,
             definitionHash = definitionHash,
-            isSolverUsed = is_solver_used != 0L
+            isSolverUsed = is_solver_used != 0L,
+            isFavorite = is_favorite != 0L
         )
     }
 
@@ -85,6 +86,9 @@ internal class BackupImportSource private constructor(
 
         /** Tables that a backup can have. The last two are created by SQLite and by Android. */
         private val TABLES = setOf("folders", "puzzles", BackupFormat.INFO_TABLE, "sqlite_sequence", "android_metadata")
+
+        /** The indexes that the migrations add when a backup of an older version is opened. */
+        private val MIGRATION_INDEXES = setOf("CREATE INDEX puzzles_favorite_idx ON puzzles(state) WHERE is_favorite = 1")
 
         /** Checks [file]. Throws [UnreadableBackupException] if it is not a backup that this version of the app can read. */
         fun open(file: ImportFile, openBackup: (path: String) -> SqlDriver): BackupImportSource {
@@ -113,7 +117,7 @@ internal class BackupImportSource private constructor(
             val isPlain = entries.all { (type, name, sql) ->
                 when (type) {
                     "table" -> name in TABLES && sql.orEmpty().startsWith("CREATE TABLE")
-                    "index" -> sql == null // made by SQLite for a UNIQUE column
+                    "index" -> sql == null /* made by SQLite for a UNIQUE column */ || sql in MIGRATION_INDEXES
                     else -> false
                 }
             }

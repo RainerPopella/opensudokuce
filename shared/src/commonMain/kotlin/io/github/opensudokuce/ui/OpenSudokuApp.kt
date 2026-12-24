@@ -49,9 +49,11 @@ import io.github.opensudokuce.backup.UnreadableBackupException
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.getTimestamp
 import io.github.opensudokuce.game.isDecember
 import io.github.opensudokuce.ui.common.LocalizedUiMessage
+import io.github.opensudokuce.ui.common.title
 import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.gui.settings.InputMethodMode
@@ -451,20 +453,21 @@ fun OpenSudokuApp(
 
             is Screen.FolderList -> {
                 var isLoadingFolders by remember(repository, refreshTrigger) { mutableStateOf(true) }
-                val folders by produceState<List<FolderInfo>>(initialValue = emptyList(), repository, refreshTrigger) {
+                val (virtualFolders, folders) = produceState(emptyList<FolderInfo>() to emptyList<FolderInfo>(), repository, refreshTrigger) {
                     if (repository == null) {
                         isLoadingFolders = true
                         return@produceState
                     }
                     isLoadingFolders = true
                     value = withContext(Dispatchers.Default) {
-                        repository.getFolderList(withCounts = true)
+                        repository.getVirtualFolders() to repository.getFolderList(withCounts = true)
                     }
                     isLoadingFolders = false
-                }
+                }.value
 
                 FolderListScreen(
                     folders = folders,
+                    virtualFolders = virtualFolders,
                     isLoading = isLoadingFolders || repository == null,
                     initialSortOption = settingsRepository?.folderSortOption ?: FolderSortOption.NAME_ASC,
                     onSortOptionChanged = { option ->
@@ -492,7 +495,7 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = { folderId, folderName ->
-                        exportBackup(BackupContent.Folder(folderId), backupFileName(folderName))
+                        exportBackup(folderContent(folderId), backupFileName(folderName))
                     },
                     onExportAllFolders = {
                         exportBackup(BackupContent.AllFolders, backupFileName("all-folders"))
@@ -552,9 +555,13 @@ fun OpenSudokuApp(
                     if (repository != null) listSession.loadFolderInfo(repository)
                 }
 
+                // A virtual folder is named in the current language of the app.
+                val listName = listSession.virtualFolder?.let { stringResource(it.title) } ?: screen.folderName
                 PuzzleListScreen(
-                    folderName = screen.folderName,
+                    folderName = listName,
                     puzzles = listSession.puzzles,
+                    virtualFolder = listSession.virtualFolder,
+                    folderNames = listSession.folderNames,
                     folderInfo = listSession.folderInfo,
                     totalPuzzleCount = listSession.totalCount,
                     isLoading = listSession.isLoading || repository == null,
@@ -595,7 +602,7 @@ fun OpenSudokuApp(
                         navController.navigateTo(Screen.Edit(puzzleId = null, folderId = screen.folderId))
                     },
                     onEditPuzzle = { puzzleId ->
-                        openIfPlayable(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId), puzzleId)
+                        openIfPlayable(Screen.Edit(puzzleId = puzzleId, folderId = screen.folderId.takeIf { listSession.virtualFolder == null }), puzzleId)
                     },
                     onResetPuzzle = { puzzleId, isTimeKept ->
                         repository?.resetPuzzle(puzzleId, isTimeKept)
@@ -608,10 +615,10 @@ fun OpenSudokuApp(
                         refreshTrigger++
                     },
                     onExportFolder = {
-                        exportBackup(BackupContent.Folder(screen.folderId), backupFileName(screen.folderName))
+                        exportBackup(folderContent(screen.folderId), backupFileName(listName))
                     },
                     onExportPuzzle = { game ->
-                        exportBackup(BackupContent.Puzzle(game.id), backupFileName(screen.folderName, game.id))
+                        exportBackup(BackupContent.Puzzle(game.id), backupFileName(listSession.folderNames[game.folderId] ?: listName, game.id))
                     },
                     onImportPuzzles = {
                         importTargetFolderId = screen.folderId
@@ -627,6 +634,10 @@ fun OpenSudokuApp(
                     },
                     onUpdatePuzzleSuid = { puzzleId, suid ->
                         repository?.updatePuzzleSuid(puzzleId, suid)
+                    },
+                    onFavoriteChanged = { puzzleId, isFavorite ->
+                        repository?.updateFavorite(puzzleId, isFavorite)
+                        refreshTrigger++
                     },
                     onUpdateTitle = { puzzleId, title ->
                         repository?.updateTitle(puzzleId, title)
@@ -997,6 +1008,8 @@ fun OpenSudokuApp(
     }
 }
 
+private fun folderContent(folderId: Long): BackupContent = VirtualFolder.of(folderId)?.let { BackupContent.Virtual(it) } ?: BackupContent.Folder(folderId)
+
 /** Name of an exported file. [puzzleId] is given if it holds only that puzzle. */
 private fun backupFileName(folderName: String, puzzleId: Long? = null): String {
     val cleanName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
@@ -1356,6 +1369,7 @@ private fun PlayScreenContainer(
             onExportPuzzle(game, gameState.folderName.ifEmpty { defaultFolderName })
         },
         onSharePuzzleJson = onSharePuzzleJson,
+        onFavoriteChanged = { game -> repository?.updateFavorite(game.id, game.isFavorite) },
         modifier = modifier
     )
 

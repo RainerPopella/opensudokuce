@@ -87,12 +87,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.formatDateTime
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
@@ -103,9 +105,12 @@ import io.github.opensudokuce.gui.settings.PuzzleListItem
 import io.github.opensudokuce.gui.settings.PuzzleSortField
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
+import io.github.opensudokuce.ui.common.FavoriteMenuItem
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
+import io.github.opensudokuce.ui.common.emptyText
+import io.github.opensudokuce.ui.common.favoriteChangedMessage
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
 import io.github.opensudokuce.ui.dialog.EditUserNoteDialog
@@ -124,6 +129,7 @@ import io.github.opensudokuce.ui.tv.remoteRowButton
 import opensudoku.shared.generated.resources.Res
 import org.jetbrains.compose.resources.StringResource
 import opensudoku.shared.generated.resources.settings
+import opensudoku.shared.generated.resources.favorites
 import org.jetbrains.compose.resources.stringResource
 import opensudoku.shared.generated.resources.cancel
 import opensudoku.shared.generated.resources.copy_to_clipboard
@@ -191,6 +197,10 @@ import opensudoku.shared.generated.resources.clipboard_unrecognized_puzzle_hint
 fun PuzzleListScreen(
     folderName: String,
     puzzles: List<SudokuGame>,
+    /** Set when the list is not a stored folder. Its puzzles can then be changed only one by one, and none can be added. */
+    virtualFolder: VirtualFolder? = null,
+    /** The names of the stored folders by ID, for the puzzles of a virtual folder. */
+    folderNames: Map<Long, String> = emptyMap(),
     folderInfo: FolderInfo? = null,
     totalPuzzleCount: Int = puzzles.size,
     isLoading: Boolean = false,
@@ -220,6 +230,7 @@ fun PuzzleListScreen(
     onCopyPuzzle: (SudokuGame) -> Unit = {},
     onUpdatePuzzleRating: ((puzzleId: Long, level: Int, value: Int, strategies: Map<StrategyIds, Int>) -> Unit)? = null,
     onUpdatePuzzleSuid: ((puzzleId: Long, suid: String) -> Unit)? = null,
+    onFavoriteChanged: (puzzleId: Long, isFavorite: Boolean) -> Unit = { _, _ -> },
     onUpdateTitle: ((puzzleId: Long, title: String?) -> Unit)? = null,
     onUpdateUserNote: ((puzzleId: Long, note: String) -> Unit)? = null,
     onResetFolder: (() -> Unit)? = null,
@@ -258,6 +269,8 @@ fun PuzzleListScreen(
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
     var pendingPaste by remember { mutableStateOf<PendingPaste?>(null) }
     var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
+
+    fun folderNameOf(game: SudokuGame): String = if (virtualFolder == null) folderName else folderNames[game.folderId].orEmpty()
 
     fun pastePuzzles(puzzles: List<ParsedPuzzle>, asCopies: Boolean) {
         onImportParsedPuzzles?.invoke(puzzles, asCopies)
@@ -340,15 +353,17 @@ fun PuzzleListScreen(
                         }
                     }
 
-                    // New Puzzle Button
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { onCreatePuzzle() }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        EmojiSizedIcon(SudokuIcons.Add, stringResource(Res.string.add_puzzle), colors.activeModeBackground, 20.sp)
+                    if (virtualFolder == null) {
+                        // New Puzzle Button
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { onCreatePuzzle() }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            EmojiSizedIcon(SudokuIcons.Add, stringResource(Res.string.add_puzzle), colors.activeModeBackground, 20.sp)
+                        }
                     }
 
                     // Settings Button
@@ -385,29 +400,31 @@ fun PuzzleListScreen(
                                     showCustomizeListDialog = true
                                 }
                             )
-                            DropdownMenuItem(
-                                text = { MenuItemLabel(SudokuIcons.Paste, stringResource(Res.string.paste_puzzle)) },
-                                onClick = {
-                                    showTopOptionsMenu = false
-                                    val clipText = clipboardManager.getText()?.text.orEmpty().trim()
-                                    if (clipText.isEmpty()) {
-                                        pasteAlertDialogMessage = emptyClipboardMessage
-                                    } else {
-                                        val parsed = SudokuImportExport.parse(clipText)
-                                        if (parsed.isEmpty()) {
-                                            pasteAlertDialogMessage = unrecognizedClipboardMessage
+                            if (virtualFolder == null) {
+                                DropdownMenuItem(
+                                    text = { MenuItemLabel(SudokuIcons.Paste, stringResource(Res.string.paste_puzzle)) },
+                                    onClick = {
+                                        showTopOptionsMenu = false
+                                        val clipText = clipboardManager.getText()?.text.orEmpty().trim()
+                                        if (clipText.isEmpty()) {
+                                            pasteAlertDialogMessage = emptyClipboardMessage
                                         } else {
-                                            val existing = parsed.mapNotNull { findFolderWithPuzzle(it)?.let { folder -> it to folder } }
-                                            if (existing.isEmpty()) {
-                                                pastePuzzles(parsed, false)
+                                            val parsed = SudokuImportExport.parse(clipText)
+                                            if (parsed.isEmpty()) {
+                                                pasteAlertDialogMessage = unrecognizedClipboardMessage
                                             } else {
-                                                pendingPaste = PendingPaste(parsed, existing.map { it.first }.toSet(), existing.first().second)
+                                                val existing = parsed.mapNotNull { findFolderWithPuzzle(it)?.let { folder -> it to folder } }
+                                                if (existing.isEmpty()) {
+                                                    pastePuzzles(parsed, false)
+                                                } else {
+                                                    pendingPaste = PendingPaste(parsed, existing.map { it.first }.toSet(), existing.first().second)
+                                                }
                                             }
                                         }
                                     }
-                                }
-                            )
-                            if (onScanPuzzle != null) {
+                                )
+                            }
+                            if (virtualFolder == null && onScanPuzzle != null) {
                                 DropdownMenuItem(
                                     text = { MenuItemLabel(SudokuIcons.Camera, stringResource(Res.string.scan_puzzle_2)) },
                                     onClick = {
@@ -416,13 +433,15 @@ fun PuzzleListScreen(
                                     }
                                 )
                             }
-                            DropdownMenuItem(
-                                text = { MenuItemLabel(SudokuIcons.Import, stringResource(Res.string.import_puzzles)) },
-                                onClick = {
-                                    showTopOptionsMenu = false
-                                    onImportPuzzles()
-                                }
-                            )
+                            if (virtualFolder == null) {
+                                DropdownMenuItem(
+                                    text = { MenuItemLabel(SudokuIcons.Import, stringResource(Res.string.import_puzzles)) },
+                                    onClick = {
+                                        showTopOptionsMenu = false
+                                        onImportPuzzles()
+                                    }
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_folder_puzzles)) },
                                 onClick = {
@@ -430,14 +449,16 @@ fun PuzzleListScreen(
                                     onExportFolder()
                                 }
                             )
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                            DropdownMenuItem(
-                                text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
-                                onClick = {
-                                    showTopOptionsMenu = false
-                                    showResetFolderDialog = true
-                                }
-                            )
+                            if (virtualFolder == null) {
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                                DropdownMenuItem(
+                                    text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles_2), color = Color(0xFFD32F2F)) },
+                                    onClick = {
+                                        showTopOptionsMenu = false
+                                        showResetFolderDialog = true
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -580,10 +601,12 @@ fun PuzzleListScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             text = stringResource(
-                                if (isHiddenByFilter) Res.string.no_puzzles_match_filter else Res.string.no_puzzles_in_folder
+                                if (isHiddenByFilter) Res.string.no_puzzles_match_filter else virtualFolder?.emptyText ?: Res.string.no_puzzles_in_folder
                             ),
                             color = colors.keypadButtonContent.copy(alpha = 0.6f),
-                            fontSize = 15.sp
+                            fontSize = 15.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 24.dp)
                         )
                         if (isHiddenByFilter) {
                             TextButton(
@@ -630,11 +653,16 @@ fun PuzzleListScreen(
                             game = game,
                             stringResolver = stringResolver,
                             visibleItems = visibleItems,
+                            folderName = if (virtualFolder == null) null else folderNames[game.folderId],
                             onSuidCalculated = { suid -> onUpdatePuzzleSuid?.invoke(game.id, suid) },
                             modifier = if (game.id == openedPuzzleId) Modifier.remoteInitialFocus() else Modifier,
                             onClick = { onPuzzleClicked(game.id) },
                             onShowDetails = { detailsPuzzle = game },
                             onEdit = { onEditPuzzle(game.id) },
+                            onFavoriteChanged = { isFavorite ->
+                                onFavoriteChanged(game.id, isFavorite)
+                                bannerMessage = favoriteChangedMessage(isFavorite)
+                            },
                             onEditNote = { editingNotePuzzle = game },
                             onExport = { onExportPuzzle(game) },
                             onShareJson = { onSharePuzzleJson(game) },
@@ -681,7 +709,7 @@ fun PuzzleListScreen(
     detailsPuzzle?.takeIf { editingTitlePuzzle == null && editingNotePuzzle == null && ratingPuzzle == null }?.let { game ->
         PuzzleDetailsDialog(
             game = game,
-            folderName = folderName,
+            folderName = folderNameOf(game),
             elapsedSeconds = game.playingDuration / 1000L,
             isActivelyPlaying = false,
             onDismiss = { detailsPuzzle = null },
@@ -823,7 +851,7 @@ fun PuzzleListScreen(
             onDismissRequest = { deletingPuzzle = null },
             title = { Text(stringResource(Res.string.delete_puzzle_number_title, game.id)) },
             text = {
-                Text(stringResource(Res.string.delete_puzzle_from_folder_confirmation, folderName))
+                Text(stringResource(Res.string.delete_puzzle_from_folder_confirmation, folderNameOf(game)))
             },
             confirmButton = {
                 TextButton(
@@ -957,10 +985,13 @@ private fun PuzzleRow(
     stringResolver: StringResolver,
     visibleItems: Set<PuzzleListItem>,
     modifier: Modifier = Modifier,
+    /** Shown when the list holds puzzles of several folders. */
+    folderName: String? = null,
     onSuidCalculated: (String) -> Unit = {},
     onClick: () -> Unit,
     onShowDetails: () -> Unit = {},
     onEdit: () -> Unit = {},
+    onFavoriteChanged: (Boolean) -> Unit = {},
     onEditNote: () -> Unit = {},
     onExport: () -> Unit = {},
     onShareJson: () -> Unit = {},
@@ -1039,12 +1070,18 @@ private fun PuzzleRow(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                         itemVerticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = puzzleTitle(game),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.uiText
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = puzzleTitle(game),
+                                modifier = Modifier.weight(1f, fill = false),
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.uiText
+                            )
+                            if (game.isFavorite) {
+                                EmojiSizedIcon(SudokuIcons.StarFilled, stringResource(Res.string.favorites), colors.activeModeBackground, 14.sp)
+                            }
+                        }
 
                         // Status and time badge
                         if (showStatus || (showTime && hasPlayingTime)) {
@@ -1089,9 +1126,13 @@ private fun PuzzleRow(
                                     onShowDetails()
                                 }
                             )
+                            FavoriteMenuItem(game.isFavorite) {
+                                showMenu = false
+                                onFavoriteChanged(!game.isFavorite)
+                            }
                             if (game.isPlayable) {
                                 DropdownMenuItem(
-                                    text = { MenuItemLabel(SudokuIcons.Star, stringResource(Res.string.difficulty_rating_details)) },
+                                    text = { MenuItemLabel(SudokuIcons.Difficulty, stringResource(Res.string.difficulty_rating_details)) },
                                     onClick = {
                                         showMenu = false
                                         onRate()
@@ -1163,6 +1204,10 @@ private fun PuzzleRow(
                         Text(text = puzzleNumber(game), fontSize = 11.sp, color = colors.keypadButtonContent.copy(alpha = 0.6f))
                     }
 
+                    if (folderName != null) {
+                        IconLabel(SudokuIcons.Folder, folderName, fontSize = 11.sp, color = colors.keypadButtonContent.copy(alpha = 0.6f))
+                    }
+
                     if (PuzzleListItem.DIFFICULTY in visibleItems && game.ratingLevel > 0) {
                         val levelEnum = StrategyLevelIds.getStrategyLevel(game.ratingLevel)
                         val levelColor = when (levelEnum) {
@@ -1177,7 +1222,7 @@ private fun PuzzleRow(
                         val ratingColor = if (isOutdated) levelColor.copy(alpha = 0.5f) else levelColor
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             IconLabel(
-                                icon = SudokuIcons.Star,
+                                icon = SudokuIcons.Difficulty,
                                 text = stringResource(Res.string.rating_level_value, levelEnum.getStrategyLevelName(stringResolver), game.ratingValue),
                                 modifier = Modifier.weight(1f, fill = false),
                                 fontSize = 11.sp,

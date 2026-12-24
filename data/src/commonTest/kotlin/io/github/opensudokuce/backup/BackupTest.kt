@@ -28,6 +28,7 @@ import io.github.opensudokuce.db.writeTestFile
 import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.definition.PuzzleDefinition
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import io.github.opensudokuce.game.definition.PuzzleFixtures
@@ -92,6 +93,7 @@ class BackupTest {
         ratingValue = 71
         ratingStrategies = mapOf(StrategyIds.NAKED_SINGLE to 4)
         suid = "abc123"
+        isFavorite = true
         solution = "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
     }
 
@@ -281,5 +283,49 @@ class BackupTest {
         val source = repository.openImportFile(file)
         source.puzzleCount shouldBe 2
         source.hasFolderNames shouldBe false
+    }
+
+    /** Changes the backup into one made with version 1 of the schema, which had no favorites. */
+    private fun makeBackupOld() = changeBackup("ALTER TABLE puzzles DROP COLUMN is_favorite", "PRAGMA user_version = 1")
+
+    @Test
+    fun `a backup made before favorites existed is imported`() {
+        exportOnePuzzle()
+        makeBackupOld()
+        val restored = restoreOnNewDevice()
+        rows(restored).map(::content) shouldBe rows(driver).map { content(it.copy(is_favorite = 0L)) }
+    }
+
+    @Test
+    fun `an old backup never takes the favorite mark away`() {
+        exportOnePuzzle()
+        for (strategy in ImportStrategy.entries) {
+            withClue(strategy) {
+                repository.exportBackup(path, BackupContent.AllFolders, "1.0.0")
+                makeBackupOld()
+                repository.importPuzzles(repository.openImportFile(file), importStrategy = strategy)
+                rows(driver).single().is_favorite shouldBe 1L
+            }
+        }
+    }
+
+    @Test
+    fun `other indexes are refused also under the name of an index of the app`() {
+        exportOnePuzzle()
+        changeBackup("CREATE INDEX puzzles_favorite_idx ON puzzles(abs(state))")
+        openFailure().isNewer shouldBe false
+    }
+
+    @Test
+    fun `backup of the favorites holds them with their own folders`() {
+        val first = repository.insertFolder("First", 1L)
+        val second = repository.insertFolder("Second", 2L)
+        repository.insertFolder("Third", 3L)
+        val id = repository.insertPuzzle(playedGame().apply { folderId = first.id })
+        repository.insertPuzzle(playedGame(otherPuzzle).apply { folderId = second.id; isFavorite = false })
+
+        repository.exportBackup(path, BackupContent.Virtual(VirtualFolder.FAVORITES), "1.0.0")
+        rows(openBackup()).map { it._id } shouldBe listOf(id)
+        OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("First")
     }
 }

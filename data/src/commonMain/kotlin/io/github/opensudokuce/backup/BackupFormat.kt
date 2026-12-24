@@ -14,6 +14,7 @@
 package io.github.opensudokuce.backup
 
 import io.github.opensudokuce.db.OpenSudokuDatabase
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.platform.openFileForReading
 
@@ -73,5 +74,8 @@ class UnreadableBackupException(val isNewer: Boolean = false, cause: Throwable? 
 sealed interface BackupContent {
     data object AllFolders : BackupContent
     data class Folder(val id: Long) : BackupContent
+
+    /** The puzzles of a virtual folder, with the folders they are in. */
+    data class Virtual(val folder: VirtualFolder) : BackupContent
     data class Puzzle(val id: Long) : BackupContent
 }

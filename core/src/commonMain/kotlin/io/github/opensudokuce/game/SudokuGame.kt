@@ -75,6 +75,8 @@ class SudokuGame {
 
     var userNote: String = ""
 
+    var isFavorite: Boolean = false
+
     var suid: String? = null
 
     var solution: String? = null

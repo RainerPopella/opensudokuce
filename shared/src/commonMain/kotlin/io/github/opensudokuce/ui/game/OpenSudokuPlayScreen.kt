@@ -53,6 +53,8 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import io.github.opensudokuce.ui.common.DropdownMenu
+import io.github.opensudokuce.ui.common.FavoriteMenuItem
+import io.github.opensudokuce.ui.common.favoriteChangedMessage
 import io.github.opensudokuce.ui.common.MenuItemLabel
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -267,6 +269,7 @@ fun OpenSudokuPlayScreen(
     onSettingsClicked: (() -> Unit)? = null,
     onExportPuzzle: ((SudokuGame) -> Unit)? = null,
     onSharePuzzleJson: ((SudokuGame) -> Unit)? = null,
+    onFavoriteChanged: ((SudokuGame) -> Unit)? = null,
     onToggleBell: ((Boolean) -> Unit)? = null,
     onInputMethodChanged: ((InputMethodMode) -> Unit)? = null,
     hasSeenLongTapTutorial: Boolean = true,
@@ -298,6 +301,7 @@ fun OpenSudokuPlayScreen(
     val isTv = LocalIsTv.current
     val boardRemote = rememberBoardRemote()
     var clearBoardDialogType by remember { mutableStateOf<ClearBoardDialogType?>(null) }
+    var isFavorite by remember(gameState) { mutableStateOf(gameState.game.isFavorite) }
     var currentBellEnabled by remember(bellEnabled) { mutableStateOf(bellEnabled) }
     var longTapTutorialSeen by remember(hasSeenLongTapTutorial) { mutableStateOf(hasSeenLongTapTutorial) }
     var isTutorialShown by remember(showTutorial) { mutableStateOf(showTutorial) }
@@ -583,8 +587,17 @@ fun OpenSudokuPlayScreen(
                                         showInfoDialog = true
                                     }
                                 )
+                                if (onFavoriteChanged != null) {
+                                    FavoriteMenuItem(isFavorite) {
+                                        showOptionsMenu = false
+                                        isFavorite = !isFavorite
+                                        gameState.game.isFavorite = isFavorite
+                                        onFavoriteChanged(gameState.game)
+                                        bannerMessage = favoriteChangedMessage(isFavorite)
+                                    }
+                                }
                                 DropdownMenuItem(
-                                    text = { MenuItemLabel(SudokuIcons.Star, stringResource(Res.string.difficulty_rating_details)) },
+                                    text = { MenuItemLabel(SudokuIcons.Difficulty, stringResource(Res.string.difficulty_rating_details)) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showRatingDialog = true

@@ -16,6 +16,7 @@ package io.github.opensudokuce.repository
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleSortField
+import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlDriver
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldHaveSize
@@ -26,6 +27,7 @@ import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
@@ -1480,5 +1482,94 @@ class SudokuRepositoryTest {
         val copyId = repository.insertPuzzle(copy)
         (copyId != id) shouldBe true
         repository.isDecemberChallengeSolved() shouldBe true
+    }
+
+    private val favoriteClues = "052006000160900004049803620400000800083201590001000002097305240200009056000100970"
+
+    private fun addPuzzle(folderId: Long, isFavorite: Boolean = false, setUp: SudokuGame.() -> Unit = {}): Long =
+        repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(favoriteClues, false)).apply {
+            this.folderId = folderId
+            this.isFavorite = isFavorite
+            created = 1L
+            setUp()
+        })
+
+    @Test
+    fun `the favorites list collects marked puzzles of all folders`() {
+        val favorites = VirtualFolder.FAVORITES.id
+        val first = repository.insertFolder("Favorites", 1L).id
+        val second = repository.insertFolder("Second", 2L).id
+        val a = addPuzzle(first)
+        val b = addPuzzle(second) { state = SudokuGame.GAME_STATE_PLAYING; mistakeCounter = 1 }
+        addPuzzle(first)
+        repository.getVirtualFolders() shouldHaveSize 0
+
+        repository.updateFavorite(a, true)
+        repository.updateFavorite(b, true)
+        repository.getPuzzlesForFolder(favorites, sortOption = PuzzleSortOption.NUMBER_ASC).map { it.id to it.folderId } shouldBe listOf(a to first, b to second)
+        repository.getPuzzlesForFolder(favorites, sortOption = PuzzleSortOption.NUMBER_DESC, limit = 1, offset = 1).map { it.id } shouldBe listOf(a)
+        repository.getPuzzlesForFolder(favorites, statusFilter = PuzzleStatusFilter.PLAYING).map { it.id } shouldBe listOf(b)
+        repository.getPuzzlesForFolder(favorites, withMistakes = true).map { it.id } shouldBe listOf(b)
+        repository.countPuzzlesForFolder(favorites) shouldBe 2L
+        repository.countPuzzlesForFolder(favorites, PuzzleStatusFilter.PLAYING) shouldBe 1L
+        with(repository.getVirtualFolders().single()) {
+            virtualFolder shouldBe VirtualFolder.FAVORITES
+            puzzleCount shouldBe 2
+            playingCount shouldBe 1
+        }
+        repository.getPuzzlesForFolder(first).associate { it.id to it.isFavorite }[a] shouldBe true
+
+        repository.deletePuzzle(a)
+        repository.updateFavorite(b, false)
+        repository.getVirtualFolders() shouldHaveSize 0
+    }
+
+    @Test
+    fun `saving and restarting a puzzle leaves its favorite mark alone`() {
+        val folderId = repository.insertFolder("F", 1L).id
+        val id = addPuzzle(folderId)
+        val openGame = repository.getPuzzle(id)!!
+        repository.updateFavorite(id, true)
+        repository.updatePuzzle(openGame)
+        repository.resetPuzzle(id)
+        repository.resetAllPuzzles(folderId)
+        repository.getPuzzle(id)!!.isFavorite shouldBe true
+    }
+
+    @Test
+    fun `an import adds the favorite mark to new and updated puzzles only`() {
+        fun importInto(existing: Boolean?, strategy: ImportStrategy, isPlayed: Boolean, isMarked: Boolean = true): Boolean {
+            val folderId = repository.insertFolder("F${repository.getFolderList().size}", 1L).id
+            repository.getPuzzlesForFolder(folderId - 1).forEach { repository.deletePuzzle(it.id) }
+            if (existing != null) addPuzzle(folderId, isFavorite = existing)
+            val puzzle = ParsedPuzzle(
+                originalValues = favoriteClues, created = 1L, isFavorite = isMarked,
+                state = if (isPlayed) SudokuGame.GAME_STATE_PLAYING else SudokuGame.GAME_STATE_NOT_STARTED, lastPlayed = if (isPlayed) 5L else 0L
+            )
+            repository.importPuzzles(ListPuzzleImportSource(listOf(puzzle)), targetFolderId = folderId, importStrategy = strategy)
+            return repository.getPuzzlesForFolder(folderId).single().isFavorite
+        }
+        for (strategy in ImportStrategy.entries) {
+            importInto(existing = null, strategy, isPlayed = false) shouldBe true
+            importInto(existing = true, strategy, isPlayed = true, isMarked = false) shouldBe true
+        }
+        importInto(existing = false, ImportStrategy.SYNCHRONIZE, isPlayed = false) shouldBe true
+        importInto(existing = false, ImportStrategy.NO_DUPLICATES, isPlayed = true) shouldBe true
+        importInto(existing = false, ImportStrategy.NO_DUPLICATES, isPlayed = false) shouldBe false
+    }
+
+    @Test
+    fun `the favorites are found with their own index`() {
+        for (query in listOf(
+            "SELECT _id FROM puzzles WHERE is_favorite = 1 AND ? = -101",
+            "SELECT state, COUNT(*) FROM puzzles WHERE _id IN (SELECT _id FROM puzzles WHERE is_favorite = 1 AND ? = -101) GROUP BY state"
+        )) {
+            val plan = driver.executeQuery(null, "EXPLAIN QUERY PLAN $query", { cursor ->
+                val lines = mutableListOf<String>()
+                while (cursor.next().value) lines += cursor.getString(3).orEmpty()
+                QueryResult.Value(lines)
+            }, 1) { bindLong(0, VirtualFolder.FAVORITES.id) }.value
+            plan.any { "puzzles_favorite_idx" in it } shouldBe true
+        }
     }
 }

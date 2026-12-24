@@ -157,7 +157,8 @@ object DatabaseSeeder {
                         solution = null,
                         rating_strategies = "",
                         rating_version = 0L,
-                        is_solver_used = 0L
+                        is_solver_used = 0L,
+                        is_favorite = 0L
                     )
                 }
             }

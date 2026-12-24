@@ -120,7 +120,7 @@ fun PuzzleRatingDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            IconLabel(SudokuIcons.Star, stringResource(Res.string.puzzle_difficulty_rating), fontWeight = FontWeight.Bold)
+            IconLabel(SudokuIcons.Difficulty, stringResource(Res.string.puzzle_difficulty_rating), fontWeight = FontWeight.Bold)
         },
         text = {
             Column(

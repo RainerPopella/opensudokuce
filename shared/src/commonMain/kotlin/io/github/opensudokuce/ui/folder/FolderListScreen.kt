@@ -88,6 +88,8 @@ import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.SortDirectionMenuItems
 import io.github.opensudokuce.ui.common.SortMenuItem
+import io.github.opensudokuce.ui.common.icon
+import io.github.opensudokuce.ui.common.title
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
@@ -118,6 +120,8 @@ import opensudoku.shared.generated.resources.sort_folders_order_added
 @Composable
 fun FolderListScreen(
     folders: List<FolderInfo>,
+    /** Listed before the folders, whatever their order. */
+    virtualFolders: List<FolderInfo> = emptyList(),
     isLoading: Boolean = false,
     initialSortOption: FolderSortOption = FolderSortOption.NAME_ASC,
     onSortOptionChanged: (FolderSortOption) -> Unit = {},
@@ -345,6 +349,16 @@ fun FolderListScreen(
                 contentPadding = listContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                items(virtualFolders, key = { it.id }) { folder ->
+                    val name = folder.virtualFolder?.let { stringResource(it.title) } ?: folder.name
+                    FolderCard(
+                        folder = folder,
+                        modifier = if (folder.id == openedFolderId) Modifier.remoteInitialFocus() else Modifier,
+                        onClick = { onFolderClicked(folder.id, name) },
+                        onExport = { onExportFolder(folder.id, name) }
+                    )
+                }
+
                 items(sortedFolders, key = { it.id }) { folder ->
                     FolderCard(
                         folder = folder,
@@ -559,9 +573,9 @@ private fun FolderCard(
     folder: FolderInfo,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    onRename: () -> Unit,
-    onReset: () -> Unit,
-    onDelete: () -> Unit,
+    onRename: () -> Unit = {},
+    onReset: () -> Unit = {},
+    onDelete: () -> Unit = {},
     onExport: () -> Unit = {},
     onImport: () -> Unit = {}
 ) {
@@ -569,6 +583,8 @@ private fun FolderCard(
     var showMenu by remember { mutableStateOf(false) }
     val remoteRow = rememberRemoteRow()
 
+    // The puzzles of a virtual folder are in other folders, so it offers nothing that would change them all.
+    val virtualFolder = folder.virtualFolder
     val total = folder.puzzleCount
     val solved = folder.solvedCount
     val playing = folder.playingCount
@@ -591,12 +607,24 @@ private fun FolderCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = folder.name,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.uiText
-                    )
+                    if (virtualFolder != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            EmojiSizedIcon(virtualFolder.icon, null, colors.activeModeBackground, 18.sp)
+                            Text(
+                                text = stringResource(virtualFolder.title),
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.uiText
+                            )
+                        }
+                    } else {
+                        Text(
+                            text = folder.name,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.uiText
+                        )
+                    }
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -640,13 +668,15 @@ private fun FolderCard(
                         onDismissRequest = { showMenu = false },
                         maxHeight = 280.dp
                     ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.rename_folder)) },
-                            onClick = {
-                                showMenu = false
-                                onRename()
-                            }
-                        )
+                        if (virtualFolder == null) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.rename_folder)) },
+                                onClick = {
+                                    showMenu = false
+                                    onRename()
+                                }
+                            )
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(Res.string.export_folder)) },
                             onClick = {
@@ -654,27 +684,29 @@ private fun FolderCard(
                                 onExport()
                             }
                         )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.import_title)) },
-                            onClick = {
-                                showMenu = false
-                                onImport()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.reset_all_puzzles)) },
-                            onClick = {
-                                showMenu = false
-                                onReset()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F)) },
-                            onClick = {
-                                showMenu = false
-                                onDelete()
-                            }
-                        )
+                        if (virtualFolder == null) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.import_title)) },
+                                onClick = {
+                                    showMenu = false
+                                    onImport()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.reset_all_puzzles)) },
+                                onClick = {
+                                    showMenu = false
+                                    onReset()
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F)) },
+                                onClick = {
+                                    showMenu = false
+                                    onDelete()
+                                }
+                            )
+                        }
                     }
                 }
             }

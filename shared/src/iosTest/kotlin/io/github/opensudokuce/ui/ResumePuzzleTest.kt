@@ -17,6 +17,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -114,5 +115,35 @@ class ResumePuzzleTest {
 
         onNodeWithContentDescription("Back").performClick()
         waitForText("Continue Game")
+    }
+
+    @Test
+    fun `a puzzle marked while playing is listed in the favorites and leaves them when unmarked`() = runComposeUiTest {
+        val puzzleId = addLastPlayedPuzzle(repository.insertFolder("My folder").id)
+        resume()
+        onNodeWithContentDescription("More options").performClick()
+        onNodeWithText("Add to Favorites").performClick()
+        waitForIdle()
+        repository.getPuzzle(puzzleId)!!.isFavorite shouldBe true
+
+        onNodeWithContentDescription("Back").performClick()
+        waitForText("Almost done")
+        onNodeWithContentDescription("Back").performClick()
+        waitForText("Browse Puzzles")
+        repository.getPuzzle(puzzleId)!!.isFavorite shouldBe true
+
+        onNodeWithText("Browse Puzzles", substring = true).performClick()
+        waitForText("Favorites")
+        onNodeWithText("Favorites").performClick()
+        waitForText("Almost done")
+        onNodeWithText("My folder").assertExists()
+        onAllNodesWithContentDescription("More options")[0].performClick()
+        onNodeWithText("Remove from Favorites").performClick()
+        waitForText("No favorite puzzles")
+        repository.getPuzzle(puzzleId)!!.isFavorite shouldBe false
+
+        onNodeWithContentDescription("Back").performClick()
+        waitForText("My folder")
+        onNodeWithText("Favorites").assertDoesNotExist()
     }
 }

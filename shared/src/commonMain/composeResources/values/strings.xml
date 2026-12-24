@@ -935,4 +935,10 @@ zatrit
     <string name="keep_my_colors">Keep My Colors</string>
     <string name="open_address_on_another_device">Open this address on another device, such as a phone or a computer:</string>
     <string name="no_file_picker">No app for choosing files was found on this device.</string>
+    <string name="favorites">Favorites</string>
+    <string name="add_to_favorites">Add to Favorites</string>
+    <string name="remove_from_favorites">Remove from Favorites</string>
+    <string name="added_to_favorites">Added to Favorites</string>
+    <string name="removed_from_favorites">Removed from Favorites</string>
+    <string name="no_favorite_puzzles">No favorite puzzles. You can add them from the ⋮ menu of a puzzle.</string>
 </resources>

@@ -48,7 +48,8 @@ class ParsedPuzzle(
     val title: String? = null,
     val definition: ByteArray? = null,
     val definitionHash: Long? = null,
-    private val isSolverUsed: Boolean? = null
+    private val isSolverUsed: Boolean? = null,
+    val isFavorite: Boolean = false
 ) {
     /** What was played in the puzzle. Text data is converted each time, so read it only for a puzzle that is really imported. */
     val progress: SavedProgress

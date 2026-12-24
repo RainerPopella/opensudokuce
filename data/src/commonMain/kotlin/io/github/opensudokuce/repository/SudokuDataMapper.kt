@@ -41,6 +41,7 @@ fun Puzzles.toSudokuGame(isEditMode: Boolean = false): SudokuGame {
         hintUsage = if (isEditMode) 0 else this@toSudokuGame.hint_usage?.toInt()
         playingDuration = if (isEditMode) 0L else this@toSudokuGame.time
         userNote = this@toSudokuGame.user_note ?: ""
+        isFavorite = this@toSudokuGame.is_favorite != 0L
         folderId = this@toSudokuGame.folder_id ?: 0L
         ratingVersion = this@toSudokuGame.rating_version.toInt()
         ratingLevel = this@toSudokuGame.rating_level.toInt()

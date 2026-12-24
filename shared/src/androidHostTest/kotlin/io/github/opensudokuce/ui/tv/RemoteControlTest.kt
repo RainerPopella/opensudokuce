@@ -561,4 +561,28 @@ class RemoteControlTest {
         back()
         exits() shouldBe 1
     }
+
+    @Test
+    fun `a puzzle is added to the favorites with the remote control and found there`() = runAndroidComposeUiTest<ComponentActivity> {
+        addPuzzles("My folder", "First")
+        showApp()
+        moveTo("Browse", Key.DirectionDown)
+        press(Key.DirectionCenter)
+        waitForText("My folder")
+        moveTo("My folder", Key.DirectionDown)
+        press(Key.DirectionCenter)
+        waitForText("First")
+        moveTo("First", Key.DirectionDown)
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        moveTo("Add to Favorites", Key.DirectionDown)
+        press(Key.DirectionCenter)
+        waitForIdle()
+        repository.getPuzzle(1L)!!.isFavorite shouldBe true
+        back()
+        waitForText("Favorites")
+        moveTo("Favorites", Key.DirectionUp)
+        press(Key.DirectionCenter)
+        waitForText("First")
+        moveTo("First", Key.DirectionDown)
+    }
 }

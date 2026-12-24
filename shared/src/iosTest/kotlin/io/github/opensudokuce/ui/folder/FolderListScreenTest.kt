@@ -14,7 +14,9 @@
 package io.github.opensudokuce.ui.folder
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -29,6 +31,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import kotlin.test.Test
@@ -86,5 +89,33 @@ class FolderListScreenTest {
         onNodeWithText("Settings").performClick()
         waitForIdle()
         opened shouldBe 1
+    }
+
+    @Test
+    fun `the favorites come first and can only be opened and exported`() = runComposeUiTest {
+        val opened = mutableListOf<Long>()
+        val exported = mutableListOf<Long>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                FolderListScreen(
+                    folders = folders,
+                    virtualFolders = listOf(FolderInfo(VirtualFolder.FAVORITES.id, "", 0L).apply { puzzleCount = 1 }),
+                    initialSortOption = FolderSortOption.NAME_ASC,
+                    onFolderClicked = { id, _ -> opened += id },
+                    onExportFolder = { id, _ -> exported += id },
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        val top = onNodeWithText("Favorites").getUnclippedBoundsInRoot().top
+        (top < onNodeWithText("Easy").getUnclippedBoundsInRoot().top) shouldBe true
+        onNodeWithText("Favorites").performClick()
+
+        onAllNodesWithContentDescription("More options")[0].performClick()
+        for (text in listOf("Rename", "Import", "Reset", "Delete")) onAllNodesWithText(text, substring = true).assertCountEquals(0)
+        onNodeWithText("Export", substring = true).performClick()
+        opened shouldBe listOf(VirtualFolder.FAVORITES.id)
+        exported shouldBe listOf(VirtualFolder.FAVORITES.id)
     }
 }

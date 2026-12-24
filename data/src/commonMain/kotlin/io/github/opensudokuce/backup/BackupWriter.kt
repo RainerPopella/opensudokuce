@@ -16,6 +16,7 @@ package io.github.opensudokuce.backup
 import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlDriver
 import io.github.opensudokuce.db.OpenSudokuDatabase
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.platform.deleteFileQuietly
 
@@ -35,6 +36,12 @@ internal class BackupWriter(private val driver: SqlDriver) {
                 val (puzzles, folders) = when (content) {
                     is BackupContent.AllFolders -> "folder_id IN (SELECT _id FROM main.folders)" to "1"
                     is BackupContent.Folder -> "folder_id = ${content.id}" to "_id = ${content.id}"
+                    is BackupContent.Virtual -> {
+                        val isMember = when (content.folder) {
+                            VirtualFolder.FAVORITES -> "is_favorite = 1"
+                        }
+                        isMember to "_id IN (SELECT folder_id FROM main.puzzles WHERE $isMember)"
+                    }
                     is BackupContent.Puzzle ->
                         "_id = ${content.id}" to "_id = (SELECT folder_id FROM main.puzzles WHERE _id = ${content.id})"
                 }

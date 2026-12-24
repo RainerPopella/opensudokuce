@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.repository.SudokuRepository
@@ -37,10 +38,11 @@ data class PuzzleListQuery(
 )
 
 /**
- * The opened folder's loaded rows and scroll position. Kept while the folder is on the back stack,
+ * The loaded rows and scroll position of the opened folder, which can be a virtual one. Kept while the folder is on the back stack,
  * so the list is where the user left it after a puzzle, the editor or Settings.
  */
 class PuzzleListSession(val folderId: Long) {
+    val virtualFolder: VirtualFolder? = VirtualFolder.of(folderId)
     var puzzles by mutableStateOf<List<SudokuGame>>(emptyList())
         private set
     var totalCount by mutableStateOf(0)
@@ -48,6 +50,9 @@ class PuzzleListSession(val folderId: Long) {
     var isLoading by mutableStateOf(true)
         private set
     var folderInfo by mutableStateOf<FolderInfo?>(null)
+        private set
+    /** The names of all folders by ID. Loaded only for a virtual folder. */
+    var folderNames by mutableStateOf<Map<Long, String>>(emptyMap())
         private set
     var listState by mutableStateOf(LazyListState())
         private set
@@ -79,6 +84,9 @@ class PuzzleListSession(val folderId: Long) {
     }
 
     suspend fun loadFolderInfo(repository: SudokuRepository) {
+        if (virtualFolder != null) {
+            folderNames = withContext(Dispatchers.Default) { repository.getFolderList().associate { it.id to it.name } }
+        }
         folderInfo = withContext(Dispatchers.Default) { repository.getFolderInfoWithCounts(folderId) }
     }
 

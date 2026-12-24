@@ -211,7 +211,13 @@ object SudokuIcons {
     /** A light bulb. */
     val Hint: ImageVector by lazy { outlineIcon("ic_hint", "M9,17C9,14.5 6,13 6,9A6,6 0 0 1 18,9C18,13 15,14.5 15,17ZM10,21H14") }
 
-    val Star: ImageVector by lazy { outlineIcon("ic_star", "M12,3L14.7,8.6L20.8,9.4L16.3,13.7L17.4,19.8L12,16.8L6.6,19.8L7.7,13.7L3.2,9.4L9.3,8.6Z") }
+    /** Marks favorites only: [StarFilled] for a puzzle that is one, this outline for one that can become one. */
+    val Star: ImageVector by lazy { outlineIcon("ic_star", STAR_PATH) }
+
+    val StarFilled: ImageVector by lazy { outlineIcon("ic_star_filled", STAR_PATH, isFilled = true) }
+
+    /** Bars of growing height for the difficulty rating. */
+    val Difficulty: ImageVector by lazy { outlineIcon("ic_difficulty", "M5,20V15M12,20V10M19,20V4", strokeWidth = 3f) }
 
     val Info: ImageVector by lazy { outlineIcon("ic_info", circle(12, 12, 9) + "M12,11V16M12,8h.01") }
 
@@ -374,10 +380,12 @@ object SudokuIcons {
     /** The overflow menu: three dots. It is narrower than the other icons, so that it takes little space in a top bar. */
     val More: ImageVector by lazy { outlineIcon("ic_more", "M5,5h.01M5,12h.01M5,19h.01", viewportWidth = 10f, strokeWidth = 3f) }
 
+    private const val STAR_PATH = "M12,3L14.7,8.6L20.8,9.4L16.3,13.7L17.4,19.8L12,16.8L6.6,19.8L7.7,13.7L3.2,9.4L9.3,8.6Z"
+
     private fun circle(x: Int, y: Int, radius: Int) =
         "M${x - radius},${y}A$radius,$radius 0 1 0 ${x + radius},${y}A$radius,$radius 0 1 0 ${x - radius},${y}Z"
 
-    private fun outlineIcon(name: String, path: String, viewportWidth: Float = 24f, strokeWidth: Float = 2f): ImageVector =
+    private fun outlineIcon(name: String, path: String, viewportWidth: Float = 24f, strokeWidth: Float = 2f, isFilled: Boolean = false): ImageVector =
         ImageVector.Builder(
             name = name,
             defaultWidth = viewportWidth.dp,
@@ -386,6 +394,7 @@ object SudokuIcons {
             viewportHeight = 24f
         ).addPath(
             pathData = PathParser().parsePathString(path).toNodes(),
+            fill = if (isFilled) SolidColor(Color.White) else null,
             stroke = SolidColor(Color.White),
             strokeLineWidth = strokeWidth,
             strokeLineCap = StrokeCap.Round,

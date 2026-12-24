@@ -17,7 +17,12 @@
  */
 package io.github.opensudokuce.game
 
+/** @property name empty for a virtual folder, whose name is a text of the app */
 class FolderInfo(val id: Long, val name: String, val created: Long) {
+    /** Null for a stored folder. */
+    val virtualFolder: VirtualFolder?
+        get() = VirtualFolder.of(id)
+
     /**
      * Total count of puzzles in the folder.
      */

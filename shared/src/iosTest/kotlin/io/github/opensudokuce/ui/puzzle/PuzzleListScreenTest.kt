@@ -34,6 +34,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -42,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import io.github.opensudokuce.gui.settings.PuzzleListItem
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
@@ -323,5 +326,64 @@ class PuzzleListScreenTest {
         onNode(hasText("Puzzle Details", substring = true)).performClick()
         waitForIdle()
         onNodeWithText("4").assertExists()
+    }
+
+    @Test
+    fun `the favorites show the folder of each puzzle and offer no commands for a folder`() = runComposeUiTest {
+        val changes = mutableListOf<Pair<Long, Boolean>>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Favorites",
+                    puzzles = listOf(listedGame().apply { folderId = 3L; isFavorite = true }),
+                    virtualFolder = VirtualFolder.FAVORITES,
+                    folderNames = mapOf(3L to "Hard ones"),
+                    onScanPuzzle = {},
+                    onFavoriteChanged = { id, isFavorite -> changes += id to isFavorite },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("Hard ones").assertExists()
+        onNodeWithContentDescription("Favorites").assertExists()
+
+        onAllNodesWithContentDescription("More options").onLast().performClick()
+        for (text in listOf("Paste", "Scan", "Import", "Reset All")) onAllNodesWithText(text, substring = true).assertCountEquals(0)
+        onNodeWithText("Export", substring = true).assertExists()
+        onNodeWithText("Customize List", substring = true).performClick()
+        onNodeWithText("OK").performClick()
+
+        onAllNodesWithContentDescription("More options")[0].performClick()
+        onNodeWithText("Delete", substring = true).performScrollTo().performClick()
+        onNodeWithText("\"Hard ones\"", substring = true).assertExists()
+        onNodeWithText("Cancel").performClick()
+
+        onAllNodesWithContentDescription("More options")[0].performClick()
+        onNodeWithText("Remove from Favorites").performClick()
+        changes shouldBe listOf(7L to false)
+        onNodeWithText("Removed from Favorites", substring = true).assertExists()
+    }
+
+    @Test
+    fun `a puzzle of an ordinary folder is added to the favorites`() = runComposeUiTest {
+        val changes = mutableListOf<Pair<Long, Boolean>>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    onFavoriteChanged = { id, isFavorite -> changes += id to isFavorite },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithContentDescription("Favorites").assertDoesNotExist()
+        onAllNodesWithContentDescription("More options")[0].performClick()
+        onNodeWithText("Add to Favorites").performClick()
+        changes shouldBe listOf(7L to true)
     }
 }

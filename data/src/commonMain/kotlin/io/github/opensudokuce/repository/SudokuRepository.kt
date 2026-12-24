@@ -16,6 +16,7 @@ package io.github.opensudokuce.repository
 import io.github.opensudokuce.backup.BackupContent
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
@@ -27,8 +28,13 @@ import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 
 interface SudokuRepository {
     fun getFolderList(withCounts: Boolean = false): List<FolderInfo>
+
+    /** The virtual folders that hold any puzzles, with their counts. */
+    fun getVirtualFolders(): List<FolderInfo>
     fun getFolderInfo(folderId: Long): FolderInfo?
     fun getFolderInfoByName(name: String): FolderInfo?
+
+    /** [folderId] can also be the ID of a [VirtualFolder]. */
     fun getFolderInfoWithCounts(folderId: Long): FolderInfo?
     fun insertFolder(name: String, created: Long = 0L): FolderInfo
     fun renameFolder(folderId: Long, name: String)
@@ -53,6 +59,7 @@ interface SudokuRepository {
     /** True when any copy of the December challenge puzzle is solved. */
     fun isDecemberChallengeSolved(): Boolean
 
+    /** [folderId] can also be the ID of a [VirtualFolder]. */
     fun getPuzzlesForFolder(
         folderId: Long,
         isEditMode: Boolean = false,
@@ -63,6 +70,8 @@ interface SudokuRepository {
         limit: Int = -1,
         offset: Int = 0
     ): List<SudokuGame>
+
+    /** [folderId] can also be the ID of a [VirtualFolder]. */
     fun countPuzzlesForFolder(
         folderId: Long,
         statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
@@ -83,6 +92,7 @@ interface SudokuRepository {
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
     fun updateTitle(puzzleId: Long, title: String?)
     fun updateUserNote(puzzleId: Long, userNote: String)
+    fun updateFavorite(puzzleId: Long, isFavorite: Boolean)
     fun resetAllPuzzles(folderId: Long)
     fun resetPuzzle(puzzleId: Long, isTimeKept: Boolean = false)
     fun deletePuzzle(puzzleId: Long)
