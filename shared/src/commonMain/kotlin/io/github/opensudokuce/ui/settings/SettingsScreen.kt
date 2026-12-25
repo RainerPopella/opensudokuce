@@ -20,14 +20,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,7 +43,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -81,7 +77,6 @@ import io.github.opensudokuce.ui.theme.BuiltInLightThemes
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.SudokuColorScheme
 import io.github.opensudokuce.ui.theme.getAvailableThemes
-import io.github.opensudokuce.ui.theme.getContrastingContentColor
 import io.github.opensudokuce.ui.tv.rememberRemoteRow
 import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.tv.remoteRow
@@ -452,7 +447,7 @@ fun SettingsScreen(
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
                     Spacer(modifier = Modifier.height(10.dp))
-                    HighlightOptionRow(
+                    OptionButtons(
                         options = listOf(
                             WrongValueHighlightMode.OFF to stringResource(Res.string.secondary_marks_off),
                             WrongValueHighlightMode.DIRECT to stringResource(Res.string.highlight_wrong_values_conflicts),
@@ -486,7 +481,7 @@ fun SettingsScreen(
                             color = colors.keypadButtonContent.copy(alpha = 0.7f)
                         )
                         Spacer(modifier = Modifier.height(10.dp))
-                        HighlightOptionRow(
+                        OptionButtons(
                             options = MistakeDelay.entries.map { delay ->
                                 delay to if (delay == MistakeDelay.OFF) stringResource(Res.string.secondary_marks_off)
                                 else stringResource(Res.string.mistake_delay_seconds, delay.seconds)
@@ -538,7 +533,7 @@ fun SettingsScreen(
                         color = colors.keypadButtonContent.copy(alpha = 0.7f)
                     )
                     Spacer(modifier = Modifier.height(10.dp))
-                    HighlightOptionRow(
+                    OptionButtons(
                         options = listOf(
                             TouchHighlight.OFF to stringResource(Res.string.secondary_marks_off),
                             TouchHighlight.ROW_COLUMN to stringResource(Res.string.touched_highlight_row_column),
@@ -622,7 +617,7 @@ fun SettingsScreen(
                             color = colors.keypadButtonContent.copy(alpha = 0.7f)
                         )
                         Spacer(modifier = Modifier.height(10.dp))
-                        HighlightOptionRow(
+                        OptionButtons(
                             options = listOf(
                                 false to stringResource(Res.string.values_only_2),
                                 true to stringResource(Res.string.values_and_pencil_marks)
@@ -645,7 +640,7 @@ fun SettingsScreen(
                                 color = colors.keypadButtonContent.copy(alpha = 0.7f)
                             )
                             Spacer(modifier = Modifier.height(10.dp))
-                            HighlightOptionRow(
+                            OptionButtons(
                                 options = listOf(
                                     SameValueHighlightMode.NUMBERS_AND_MARK_VALUES to stringResource(Res.string.values_only_2),
                                     SameValueHighlightMode.NUMBERS_AND_MARK_CELLS to stringResource(Res.string.whole_cells_2)
@@ -1234,45 +1229,7 @@ private fun <T> SegmentedPickerRow(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            for ((value, label) in options) {
-                val isSelected = selected == value
-                val isEnabled = isOptionEnabled(value)
-                val clickModifier = if (isEnabled) Modifier.clickable { onSelectedChange(value) } else Modifier
-                val selectedBg = colors.activeModeBackground
-                val selectedText = getContrastingContentColor(selectedBg)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .heightIn(min = 52.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .alpha(if (isEnabled) 1f else 0.4f)
-                        .background(if (isSelected) selectedBg else colors.background)
-                        .border(
-                            1.dp,
-                            if (isSelected) selectedBg else colors.gridLine,
-                            RoundedCornerShape(8.dp)
-                        )
-                        .then(clickModifier)
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = label,
-                        modifier = Modifier.fillMaxWidth(),
-                        fontSize = 12.sp,
-                        lineHeight = 14.sp,
-                        textAlign = TextAlign.Center,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) selectedText else colors.keypadButtonContent
-                    )
-                }
-            }
-        }
+        OptionButtons(options, selected, isOptionEnabled, onSelectedChange)
 
         if (selectedDescription != null) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -1318,53 +1275,6 @@ private fun HighlightCardDivider() {
     Spacer(modifier = Modifier.height(12.dp))
     SettingsDivider(horizontalInset = 0.dp)
     Spacer(modifier = Modifier.height(12.dp))
-}
-
-@Composable
-private fun <T> HighlightOptionRow(
-    options: List<Pair<T, String>>,
-    selected: T,
-    onSelect: (T) -> Unit
-) {
-    val colors = LocalSudokuColors.current
-    Row(
-        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        for ((value, label) in options) {
-            val isSelected = selected == value
-            val selectedBg = colors.activeModeBackground
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .heightIn(min = 52.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (isSelected) selectedBg else colors.background)
-                    .border(
-                        1.dp,
-                        if (isSelected) selectedBg else colors.gridLine,
-                        RoundedCornerShape(8.dp)
-                    )
-                    .clickable { onSelect(value) },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = label,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
-                    fontSize = 12.sp,
-                    lineHeight = 14.sp,
-                    textAlign = TextAlign.Center,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isSelected) {
-                        getContrastingContentColor(selectedBg)
-                    } else {
-                        colors.keypadButtonContent
-                    }
-                )
-            }
-        }
-    }
 }
 
 @Composable

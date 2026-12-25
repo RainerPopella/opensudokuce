@@ -34,13 +34,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.control.SudokuIcons
@@ -49,13 +47,8 @@ import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.navigate_back
 import opensudoku.shared.generated.resources.settings
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.ceil
 
 private const val MAX_TITLE_LINES = 2
-
-/** How small the title may get, as a part of its size with the font of the system. It is never smaller than with the ordinary font. */
-private const val MIN_TITLE_SCALE = 0.7f
-private const val TITLE_SCALE_STEP = 0.05f
 
 @Composable
 fun OpenSudokuTopBar(
@@ -134,9 +127,9 @@ private fun TopBarLayout(
         val lineInset = 10.dp.roundToPx()
         val spaceBelow = (width - 2 * lineInset).coerceAtLeast(0)
 
-        val scaleBetween = if (fontScale <= 1f || title.isBlank()) 1f else textMeasurer.fittingScale(title, titleStyle, spaceBetween, this)
+        val scaleBetween = if (fontScale <= 1f || title.isBlank()) 1f else textMeasurer.fittingScale(title, titleStyle, spaceBetween, this, MAX_TITLE_LINES)
         val isBelow = scaleBetween == null
-        val scale = scaleBetween ?: textMeasurer.fittingScale(title, titleStyle, spaceBelow, this) ?: smallestTitleScale(fontScale)
+        val scale = scaleBetween ?: textMeasurer.fittingScale(title, titleStyle, spaceBelow, this, MAX_TITLE_LINES) ?: smallestTextScale(fontScale)
         val text = subcompose("title") {
             Text(text = title, style = titleStyle.scaled(scale), maxLines = MAX_TITLE_LINES, overflow = TextOverflow.Ellipsis)
         }.single().measure(Constraints(maxWidth = if (isBelow) spaceBelow else spaceBetween))
@@ -151,18 +144,5 @@ private fun TopBarLayout(
             if (isBelow) text.placeRelative(lineInset, top + firstLine) else text.placeRelative(titleStart, centered(text.height))
             buttons.placeRelative(width - buttons.width, centered(buttons.height))
         }
-    }
-}
-
-private fun TextStyle.scaled(scale: Float) = if (scale == 1f) this else copy(fontSize = fontSize * scale, lineHeight = lineHeight * scale)
-
-private fun smallestTitleScale(fontScale: Float) = maxOf(MIN_TITLE_SCALE, 1f / fontScale)
-
-/** The largest scale with which [title] fits in [width] without broken words, or null if there is none. */
-private fun TextMeasurer.fittingScale(title: String, style: TextStyle, width: Int, density: Density): Float? {
-    val smallest = smallestTitleScale(density.fontScale)
-    return generateSequence(1f) { it - TITLE_SCALE_STEP }.takeWhile { it >= smallest }.firstOrNull { scale ->
-        val layout = measure(title, style.scaled(scale), constraints = Constraints(maxWidth = width), density = density)
-        layout.lineCount <= MAX_TITLE_LINES && ceil(layout.multiParagraph.minIntrinsicWidth) <= width
     }
 }
