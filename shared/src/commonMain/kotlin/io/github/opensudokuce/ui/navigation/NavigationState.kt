@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.opensudokuce.ui.settings.LicenseDocument
 
 /**
  * Available screen destinations in OpenSudoku.
@@ -28,6 +29,8 @@ sealed interface Screen {
     data class Play(val puzzleId: Long) : Screen
     data object Settings : Screen
     data object About : Screen
+    data object Licenses : Screen
+    data class LicenseText(val document: LicenseDocument) : Screen
     data class Edit(val puzzleId: Long? = null, val folderId: Long? = null, val initialValues: String? = null) : Screen
     data class CustomTheme(val isDark: Boolean) : Screen
 }
@@ -71,6 +74,8 @@ class NavigationController(initialScreen: Screen = Screen.Title) {
                         is Screen.Play -> listOf("Play", screen.puzzleId)
                         is Screen.Settings -> listOf("Settings")
                         is Screen.About -> listOf("About")
+                        is Screen.Licenses -> listOf("Licenses")
+                        is Screen.LicenseText -> listOf("LicenseText", screen.document.name)
                         is Screen.Edit -> listOf("Edit", screen.puzzleId, screen.folderId, screen.initialValues)
                         is Screen.CustomTheme -> listOf("CustomTheme", screen.isDark)
                     }
@@ -94,6 +99,11 @@ class NavigationController(initialScreen: Screen = Screen.Title) {
                         }
                         "Settings" -> Screen.Settings
                         "About" -> Screen.About
+                        "Licenses" -> Screen.Licenses
+                        "LicenseText" -> {
+                            val document = LicenseDocument.entries.find { it.name == item.getOrNull(1) } ?: return@mapNotNull null
+                            Screen.LicenseText(document)
+                        }
                         "Edit" -> {
                             val pId = (item.getOrNull(1) as? Number)?.toLong()
                             val fId = (item.getOrNull(2) as? Number)?.toLong()

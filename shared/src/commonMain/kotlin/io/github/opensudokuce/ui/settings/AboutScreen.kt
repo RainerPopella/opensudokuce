@@ -70,6 +70,7 @@ import opensudoku.shared.generated.resources.home_page_label
 import opensudoku.shared.generated.resources.homepage
 import opensudoku.shared.generated.resources.homepage_introduction
 import opensudoku.shared.generated.resources.licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0
+import opensudoku.shared.generated.resources.licenses
 import opensudoku.shared.generated.resources.localization_contributors_label
 import opensudoku.shared.generated.resources.old_developers_label
 import opensudoku.shared.generated.resources.oscar_garcia_amor_roman_masek
@@ -90,6 +91,7 @@ import opensudoku.shared.generated.resources.about_feature_more
 @Composable
 fun AboutScreen(
     onNavigateBack: () -> Unit,
+    onLicensesClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -106,6 +108,7 @@ fun AboutScreen(
     ) { paddingValues ->
         val scrollState = rememberScrollState()
         AboutContent(
+            onLicensesClicked = onLicensesClicked,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
@@ -120,6 +123,7 @@ fun AboutScreen(
 
 @Composable
 fun AboutContent(
+    onLicensesClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalSudokuColors.current
@@ -288,6 +292,14 @@ fun AboutContent(
             fontSize = 11.sp,
             color = colors.uiTextSecondary.copy(alpha = 0.8f),
             textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        ClickableLinkButton(
+            icon = SudokuIcons.File,
+            title = stringResource(Res.string.licenses),
+            onClick = onLicensesClicked
         )
 
         Spacer(modifier = Modifier.height(8.dp))

@@ -644,6 +644,8 @@ zatrit
 தமிழ்நேரம் (anishprabu.t)
 大王叫我来巡山</string>
     <string name="licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0">Licensed under the GNU General Public License v3.0 (GPL-3.0).</string>
+    <string name="licenses">Licenses</string>
+    <string name="third_party_components">Third-Party Components</string>
     <string name="features">Features</string>
     <string name="contributors_2">Contributors</string>
     <string name="same_value_highlighting">Same Value Highlighting</string>

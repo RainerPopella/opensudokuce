@@ -26,6 +26,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -69,6 +71,9 @@ import io.github.opensudokuce.ui.edit.PuzzleEditScreen
 import io.github.opensudokuce.ui.game.OpenSudokuPlayScreen
 import io.github.opensudokuce.ui.game.SudokuGameState
 import io.github.opensudokuce.ui.settings.AboutScreen
+import io.github.opensudokuce.ui.settings.LicenseDocument
+import io.github.opensudokuce.ui.settings.LicenseTextScreen
+import io.github.opensudokuce.ui.settings.LicensesScreen
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
@@ -493,7 +498,7 @@ class RemoteControlTest {
     @Test
     fun `a web address is shown instead of opened`() = runAndroidComposeUiTest<ComponentActivity> {
         setContent {
-            CompositionLocalProvider(LocalIsTv provides true) { OpenSudokuTheme { AboutScreen(onNavigateBack = {}) } }
+            CompositionLocalProvider(LocalIsTv provides true) { OpenSudokuTheme { AboutScreen(onNavigateBack = {}, onLicensesClicked = {}) } }
         }
         waitForIdle()
         moveTo("https", Key.DirectionDown)
@@ -501,6 +506,27 @@ class RemoteControlTest {
         onNodeWithText("Open this address", substring = true).assertExists()
         press(Key.DirectionCenter)
         onNodeWithText("Open this address", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the licences are opened and read with the arrows`() = runAndroidComposeUiTest<ComponentActivity> {
+        setContent {
+            var document by remember { mutableStateOf<LicenseDocument?>(null) }
+            CompositionLocalProvider(LocalIsTv provides true) {
+                OpenSudokuTheme {
+                    when (val opened = document) {
+                        null -> LicensesScreen(onNavigateBack = {}, onDocumentClicked = { document = it })
+                        else -> LicenseTextScreen(opened, onNavigateBack = {})
+                    }
+                }
+            }
+        }
+        waitForIdle()
+        moveTo("Apache", Key.DirectionDown)
+        press(Key.DirectionCenter)
+        waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Version 2.0", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        press(List(12) { Key.DirectionDown })
+        onAllNodesWithText("Version 2.0, January 2004", substring = true).fetchSemanticsNodes().size shouldBe 0
     }
 
     @Test

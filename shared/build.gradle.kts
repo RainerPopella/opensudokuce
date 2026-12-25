@@ -92,23 +92,32 @@ kotlin {
 }
 
 /**
+ * The translations and pictures of the app, with two additions.
+ *
+ * The licence texts come from the root of the repository, so that Android and iOS contain the same files and there is no second copy.
+ *
  * Indonesian and Hebrew have an old language code, which Weblate and Android use for the folder names, and a new one, which iOS and newer
  * Android versions report. Compose compares the reported code with the folder name literally, so it gets each translation under both codes.
  */
-val composeResourcesWithNewLanguageCodes = tasks.register<Sync>("composeResourcesWithNewLanguageCodes") {
+val completeComposeResources = tasks.register<Sync>("completeComposeResources") {
     val newLanguageCodes = mapOf("in" to "id", "iw" to "he")
     val translations = layout.projectDirectory.dir("src/commonMain/composeResources")
     from(translations)
     for ((oldCode, newCode) in newLanguageCodes) {
         from(translations.dir("values-$oldCode")) { into("values-$newCode") }
     }
-    into(layout.buildDirectory.dir("composeResourcesWithNewLanguageCodes"))
+    into("files/licenses") {
+        from(rootProject.file("LICENSE")) { rename { "GPL-3.0.txt" } }
+        from(rootProject.file("NOTICE")) { rename { "NOTICE.txt" } }
+        from(rootProject.file("licenses"))
+    }
+    into(layout.buildDirectory.dir("completeComposeResources"))
 }
 
 compose.resources {
     packageOfResClass = "opensudoku.shared.generated.resources"
     customDirectory(
         sourceSetName = "commonMain",
-        directoryProvider = layout.dir(composeResourcesWithNewLanguageCodes.map { it.destinationDir })
+        directoryProvider = layout.dir(completeComposeResources.map { it.destinationDir })
     )
 }

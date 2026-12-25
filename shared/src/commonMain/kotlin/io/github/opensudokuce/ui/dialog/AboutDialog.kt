@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.ui.dialog
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
@@ -33,7 +34,9 @@ import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 
 @Composable
 fun AboutDialog(
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onLicensesClicked: () -> Unit,
+    scrollState: ScrollState = rememberScrollState()
 ) {
     val colors = LocalSudokuColors.current
 
@@ -42,10 +45,11 @@ fun AboutDialog(
         containerColor = colors.background,
         text = {
             AboutContent(
+                onLicensesClicked = onLicensesClicked,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 480.dp)
-                    .verticalScrollWithIndicator()
+                    .verticalScrollWithIndicator(scrollState)
             )
         },
         confirmButton = {
