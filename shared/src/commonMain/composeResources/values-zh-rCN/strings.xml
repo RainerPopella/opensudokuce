@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources>
     <string name="app_name">开源数独</string>
-    <string name="current_developers_label">Open Sudoku 作者</string>
+    <string name="current_developers_label">开源数独作者</string>
     <string name="old_developers_label">先前作者</string>
     <string name="localization_contributors_label">本地化贡献者</string>
     <string name="close">关闭</string>
@@ -58,8 +58,8 @@
     <string name="show_hints_summary">显示引导你使用应用的提示。</string>
     <string name="show_time">显示时间</string>
     <string name="unknown_import_error">导入谜题时发生未知错误，导入已取消。</string>
-    <string name="backup_from_newer_version">此备份由更新版本的 Open Sudoku 创建。请更新应用后再导入。</string>
-    <string name="file_is_not_a_backup">此文件不是 Open Sudoku 备份，或已损坏。</string>
+    <string name="backup_from_newer_version">此备份由更新版本的“开源数独”创建。请更新应用后再导入。</string>
+    <string name="file_is_not_a_backup">此文件不是“开源数独”的备份，或已损坏。</string>
     <string name="no_puzzles_in_file">在此文件中未找到谜题。</string>
     <string name="export_folder">导出分类</string>
     <string name="export_all_folders">导出所有分类</string>
@@ -290,7 +290,7 @@
     <string name="hint_strategy_x_chain_start">⊞ 起始 ➠ %1$s</string>
     <string name="hint_strategy_x_chain_cells">⊞ 单元格 ➠ %1$s</string>
     <string name="home_page_label">主页</string>
-    <string name="short_app_description">Open Sudoku 是一款开源数独游戏。</string>
+    <string name="short_app_description">开源数独是一款开放源代码的数独游戏。</string>
     <string name="full_change_log">完整的历史版本变更日志可在在线 CHANGELOG.md 文件中查看：</string>
     <string name="play_random_puzzle">玩随机谜题</string>
     <string name="save_logs">保存调试日志</string>

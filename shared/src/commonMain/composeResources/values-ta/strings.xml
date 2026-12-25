@@ -150,8 +150,8 @@
     <string name="delete_folder">கோப்புறையை நீக்கு</string>
     <string name="undo_to_checkpoint_confirm">கடைசி சோதனைச் சாவடியிலிருந்து எல்லா செயல்களையும் செயல்தவிர்க்க விரும்புகிறீர்களா?</string>
     <string name="unknown_import_error">புதிர்களை இறக்குமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது. இறக்குமதி குறுக்கிடப்பட்டது.</string>
-    <string name="backup_from_newer_version">இந்தக் காப்புப்பிரதி Open Sudoku-இன் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
-    <string name="file_is_not_a_backup">இந்தக் கோப்பு Open Sudoku காப்புப்பிரதி அல்ல, அல்லது அது சேதமடைந்துள்ளது.</string>
+    <string name="backup_from_newer_version">இந்தக் காப்புப்பிரதி திறந்த சுடோகுவின் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
+    <string name="file_is_not_a_backup">இந்தக் கோப்பு திறந்த சுடோகுவின் காப்புப்பிரதி அல்ல, அல்லது அது சேதமடைந்துள்ளது.</string>
     <string name="no_puzzles_in_file">இந்தக் கோப்பில் புதிர்கள் எதுவும் இல்லை.</string>
     <string name="export_folder">ஏற்றுமதி கோப்புறை</string>
     <string name="export_all_folders">அனைத்து கோப்புறைகளையும் ஏற்றுமதி செய்</string>

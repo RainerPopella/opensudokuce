@@ -68,8 +68,8 @@
     <string name="show_time">إظهار الوقت</string>
     <string name="import_title">استيراد</string>
     <string name="unknown_import_error">حدث خطأ غير معروف أثناء استيراد الألغاز. تم مقاطعة الاستيراد.</string>
-    <string name="backup_from_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Open Sudoku. حدّث التطبيق لاستيرادها.</string>
-    <string name="file_is_not_a_backup">هذا الملف ليس نسخة احتياطية من Open Sudoku، أو أنه تالف.</string>
+    <string name="backup_from_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من «سودوكو مفتوح». حدّث التطبيق لاستيرادها.</string>
+    <string name="file_is_not_a_backup">هذا الملف ليس نسخة احتياطية من «سودوكو مفتوح»، أو أنه تالف.</string>
     <string name="no_puzzles_in_file">لم يُعثر على أي ألغاز في هذا الملف.</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
