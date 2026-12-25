@@ -45,7 +45,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.game.HintHighlight
 import io.github.opensudokuce.game.SudokuBoard
@@ -232,13 +231,14 @@ fun SudokuBoardCanvas(
 
             val cellWidth = size.width / 9f
             val cellHeight = size.height / 9f
-            val mainTextSizeSp = (cellHeight * 0.72f / density.density).sp
-            val markTextSizeSp = (cellHeight * 0.22f / density.density).sp
-            val primaryMarkMaxTextSize = markTextSizeSp * 1.6f
+            // Text sizes in pixels: they depend only on the cell, never on the font size chosen in the system.
+            val mainTextSize = cellHeight * 0.72f
+            val markTextSize = cellHeight * 0.22f
+            val primaryMarkMaxTextSize = markTextSize * 1.6f
             val primaryMarkWidth = if (doubleMarksMode == DoubleMarksMode.SINGLE) 0f else (1..9).maxOf { digit ->
                 textMeasurer.measure(
                     text = formatSudokuDigit(digit, selectedFont),
-                    style = TextStyle(fontSize = primaryMarkMaxTextSize, fontWeight = FontWeight.Bold)
+                    style = TextStyle(fontSize = primaryMarkMaxTextSize.toSp(), fontWeight = FontWeight.Bold)
                 ).size.width
             }.toFloat()
 
@@ -308,7 +308,7 @@ fun SudokuBoardCanvas(
                     val textLayout = textMeasurer.measure(
                         text = formatSudokuDigit(cell.value, selectedFont),
                         style = TextStyle(
-                            fontSize = mainTextSizeSp,
+                            fontSize = mainTextSize.toSp(),
                             color = cellColors.valueText,
                             fontWeight = fontWeight
                         )
@@ -334,7 +334,7 @@ fun SudokuBoardCanvas(
                         highlightInvalidPencilMarks = effectiveHighlightInvalidPencilMarks,
                         candidateMarks = activeHintCandidates[row to col],
                         isStrategyHighlightActive = isStrategyHighlightActive,
-                        markTextSizeSp = markTextSizeSp,
+                        markTextSize = markTextSize,
                         primaryMarkMaxTextSize = primaryMarkMaxTextSize,
                         primaryMarkWidth = primaryMarkWidth,
                         colors = colors,
@@ -696,8 +696,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     highlightInvalidPencilMarks: Boolean,
     candidateMarks: Set<Int>?,
     isStrategyHighlightActive: Boolean,
-    markTextSizeSp: androidx.compose.ui.unit.TextUnit,
-    primaryMarkMaxTextSize: androidx.compose.ui.unit.TextUnit,
+    markTextSize: Float,
+    primaryMarkMaxTextSize: Float,
     primaryMarkWidth: Float,
     colors: SudokuColorScheme,
     markTextColor: Color,
@@ -764,7 +764,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
             val layout = textMeasurer.measure(
                 text = formatSudokuDigit(value, selectedFont),
                 style = TextStyle(
-                    fontSize = markTextSizeSp * 1.6f,
+                    fontSize = (markTextSize * 1.6f).toSp(),
                     color = textColor,
                     fontWeight = if (isCandidate || isHighlighted) FontWeight.Bold else FontWeight.Normal
                 )
@@ -847,7 +847,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val layout = textMeasurer.measure(
                     text = formatSudokuDigit(value, selectedFont),
                     style = TextStyle(
-                        fontSize = primaryTextSize,
+                        fontSize = primaryTextSize.toSp(),
                         color = textColor,
                         fontWeight = FontWeight.Bold
                     )
@@ -863,7 +863,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
         // 2) Secondary marks: drawn in 1st row (5 cols) and 3rd row (4 cols)
         val secondaryValues = cell.secondaryMarks.marksValues
         if (secondaryValues.isNotEmpty()) {
-            val secondaryTextSize = (markTextSizeSp.value * 1.45f).sp
+            val secondaryTextSize = markTextSize * 1.45f
             val circleRadius = minOf(cellWidth / 10f, cellHeight / 7f) * 1.5f
 
             secondaryValues.forEachIndexed { index, value ->
@@ -909,7 +909,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val layout = textMeasurer.measure(
                     text = formatSudokuDigit(value, selectedFont),
                     style = TextStyle(
-                        fontSize = secondaryTextSize,
+                        fontSize = secondaryTextSize.toSp(),
                         color = textColor,
                         fontWeight = FontWeight.Normal
                     )
