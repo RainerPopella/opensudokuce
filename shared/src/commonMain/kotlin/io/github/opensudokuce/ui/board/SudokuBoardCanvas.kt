@@ -144,6 +144,7 @@ fun SudokuBoardCanvas(
 
     val colors = LocalSudokuColors.current
     val textMeasurer = rememberTextMeasurer()
+    val symbolCenter = rememberSymbolCenter(textMeasurer, selectedFont)
     val density = LocalDensity.current
 
     val thinLineWidth = with(density) { 1.dp.toPx() }
@@ -315,10 +316,7 @@ fun SudokuBoardCanvas(
 
                     drawText(
                         textLayoutResult = textLayout,
-                        topLeft = Offset(
-                            cellLeft + (cellWidth - textLayout.size.width) / 2f,
-                            cellTop + (cellHeight - textLayout.size.height) / 2f
-                        )
+                        topLeft = symbolCenter.topLeft(textLayout, Offset(cellLeft + cellWidth / 2f, cellTop + cellHeight / 2f), this)
                     )
                 } else {
                     // Draw cell pencil marks
@@ -341,7 +339,8 @@ fun SudokuBoardCanvas(
                         primaryMarkWidth = primaryMarkWidth,
                         colors = colors,
                         markTextColor = cellColors.markText,
-                        textMeasurer = textMeasurer
+                        textMeasurer = textMeasurer,
+                        symbolCenter = symbolCenter
                     )
                 }
             }
@@ -702,7 +701,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     primaryMarkWidth: Float,
     colors: SudokuColorScheme,
     markTextColor: Color,
-    textMeasurer: androidx.compose.ui.text.TextMeasurer
+    textMeasurer: androidx.compose.ui.text.TextMeasurer,
+    symbolCenter: SymbolCenter
 ) {
     val candidateHighlightColor = Color(0xFFFF9800)
     val candidateMarkTextColor = Color.Black
@@ -772,7 +772,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
             drawText(
                 textLayoutResult = layout,
-                topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
+                topLeft = symbolCenter.topLeft(layout, offset, this)
             )
         }
     } else {
@@ -855,7 +855,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 drawText(
                     textLayoutResult = layout,
-                    topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
+                    topLeft = symbolCenter.topLeft(layout, offset, this)
                 )
             }
         }
@@ -917,7 +917,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
 
                 drawText(
                     textLayoutResult = layout,
-                    topLeft = Offset(offset.x - layout.size.width / 2f, offset.y - layout.size.height / 2f)
+                    topLeft = symbolCenter.topLeft(layout, offset, this)
                 )
             }
         }

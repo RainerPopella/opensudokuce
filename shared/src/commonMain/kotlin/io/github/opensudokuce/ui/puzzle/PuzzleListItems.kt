@@ -66,6 +66,7 @@ import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import io.github.opensudokuce.gui.settings.PuzzleListItem
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
+import io.github.opensudokuce.ui.board.SymbolCenter
 import io.github.opensudokuce.ui.board.formatSudokuDigit
 import io.github.opensudokuce.ui.board.resolveCellColors
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
@@ -138,7 +139,7 @@ private fun loadThumbnail(game: SudokuGame): ThumbnailData? {
 
 /** A small picture of the board with its clues and entered values. Pencil marks and additional rules would be too small to read. */
 @Composable
-internal fun PuzzleThumbnail(game: SudokuGame, modifier: Modifier = Modifier) {
+internal fun PuzzleThumbnail(game: SudokuGame, symbolCenter: SymbolCenter, modifier: Modifier = Modifier) {
     val colors = LocalSudokuColors.current
     val textMeasurer = rememberTextMeasurer(cacheSize = 40)
     val symbols = LocalGameSettingsRepository.current?.selectedFont.orEmpty()
@@ -170,7 +171,7 @@ internal fun PuzzleThumbnail(game: SudokuGame, modifier: Modifier = Modifier) {
                 )
                 drawText(
                     textLayoutResult = digit,
-                    topLeft = topLeft + Offset((cellSize - digit.size.width) / 2f, (cellSize - digit.size.height) / 2f)
+                    topLeft = symbolCenter.topLeft(digit, topLeft + Offset(cellSize / 2f, cellSize / 2f), this)
                 )
             }
         }

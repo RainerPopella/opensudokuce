@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import io.github.opensudokuce.settings.LocalGameSettingsRepository
+import io.github.opensudokuce.ui.board.SymbolCenter
+import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.MenuItemLabel
 import io.github.opensudokuce.ui.common.horizontalScrollFade
@@ -89,6 +92,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -639,6 +643,11 @@ fun PuzzleListScreen(
                     }
                 }
 
+                val thumbnailSymbolCenter = if (PuzzleListItem.THUMBNAIL in visibleItems) {
+                    rememberSymbolCenter(rememberTextMeasurer(), LocalGameSettingsRepository.current?.selectedFont.orEmpty())
+                } else {
+                    null
+                }
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
@@ -653,6 +662,7 @@ fun PuzzleListScreen(
                             game = game,
                             stringResolver = stringResolver,
                             visibleItems = visibleItems,
+                            thumbnailSymbolCenter = thumbnailSymbolCenter,
                             folderName = if (virtualFolder == null) null else folderNames[game.folderId],
                             onSuidCalculated = { suid -> onUpdatePuzzleSuid?.invoke(game.id, suid) },
                             modifier = if (game.id == openedPuzzleId) Modifier.remoteInitialFocus() else Modifier,
@@ -984,6 +994,8 @@ private fun PuzzleRow(
     game: SudokuGame,
     stringResolver: StringResolver,
     visibleItems: Set<PuzzleListItem>,
+    /** Set when the thumbnails are shown. */
+    thumbnailSymbolCenter: SymbolCenter?,
     modifier: Modifier = Modifier,
     /** Shown when the list holds puzzles of several folders. */
     folderName: String? = null,
@@ -1056,9 +1068,10 @@ private fun PuzzleRow(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (PuzzleListItem.THUMBNAIL in visibleItems) {
+            if (thumbnailSymbolCenter != null) {
                 PuzzleThumbnail(
                     game = game,
+                    symbolCenter = thumbnailSymbolCenter,
                     modifier = Modifier.padding(end = 12.dp).size(72.dp)
                 )
             }
