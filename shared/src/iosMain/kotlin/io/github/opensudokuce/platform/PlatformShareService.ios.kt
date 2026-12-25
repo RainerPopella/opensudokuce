@@ -11,19 +11,7 @@
 
 package io.github.opensudokuce.platform
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.opensudokuce.ui.common.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,18 +21,32 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import io.github.opensudokuce.ui.control.SudokuIcons
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import io.github.opensudokuce.ui.dialog.CopyFileContentRow
+import io.github.opensudokuce.ui.dialog.ExportFileDialog
+import io.github.opensudokuce.ui.dialog.ExportOptionRow
+import io.github.opensudokuce.ui.dialog.FileExistsDialog
+import io.github.opensudokuce.ui.dialog.SavingFileDialog
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.copied_to_clipboard
+import opensudoku.shared.generated.resources.export_complete
+import opensudoku.shared.generated.resources.file_exists_in_folder
+import opensudoku.shared.generated.resources.file_save_failed
+import opensudoku.shared.generated.resources.file_saved_to_folder
+import opensudoku.shared.generated.resources.files_app
+import opensudoku.shared.generated.resources.ok
+import opensudoku.shared.generated.resources.save_to_files
+import opensudoku.shared.generated.resources.save_to_files_summary
+import opensudoku.shared.generated.resources.share_with_apps
+import opensudoku.shared.generated.resources.share_with_apps_ios_summary
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -187,42 +189,7 @@ actual fun rememberShareService(): PlatformShareService {
         }
     }
 
-    if (isSavingFile) {
-        val colors = LocalSudokuColors.current
-        AlertDialog(
-            onDismissRequest = {},
-            title = {
-                Text(
-                    text = "Saving File",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(32.dp),
-                        color = colors.activeModeBackground,
-                        strokeWidth = 3.dp
-                    )
-                    Text(
-                        text = "Saving export file, please wait…",
-                        fontSize = 14.sp,
-                        color = colors.uiText
-                    )
-                }
-            },
-            confirmButton = {},
-            containerColor = colors.surface
-        )
-    }
+    if (isSavingFile) SavingFileDialog()
 
     if (statusMessage != null) {
         val msg = statusMessage!!
@@ -231,7 +198,7 @@ actual fun rememberShareService(): PlatformShareService {
             onDismissRequest = { statusMessage = null },
             title = {
                 Text(
-                    text = "Export Complete",
+                    text = stringResource(Res.string.export_complete),
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = colors.uiText
@@ -247,7 +214,7 @@ actual fun rememberShareService(): PlatformShareService {
             confirmButton = {
                 TextButton(onClick = { statusMessage = null }) {
                     Text(
-                        text = "OK",
+                        text = stringResource(Res.string.ok),
                         fontWeight = FontWeight.Bold,
                         color = colors.activeModeBackground
                     )
@@ -257,240 +224,122 @@ actual fun rememberShareService(): PlatformShareService {
         )
     }
 
-    if (saveConflictState != null) {
-        val conflict = saveConflictState!!
-        val colors = LocalSudokuColors.current
-
-        AlertDialog(
-            onDismissRequest = {
+    saveConflictState?.let { conflict ->
+        FileExistsDialog(
+            message = stringResource(
+                Res.string.file_exists_in_folder,
+                conflict.pickedFileName,
+                conflict.folderDisplayName,
+                conflict.suffixedFileName
+            ),
+            onAddSuffix = {
+                saveConflictState = null
+                isSavingFile = true
+                coroutineScope.launch(Dispatchers.Default) {
+                    val success = resolveConflictWithSuffix(conflict)
+                    withContext(Dispatchers.Main) {
+                        isSavingFile = false
+                        statusMessage = if (success) {
+                            "✓ " + getString(Res.string.file_saved_to_folder, conflict.folderDisplayName, conflict.suffixedFileName)
+                        } else {
+                            getString(Res.string.file_save_failed, conflict.suffixedFileName)
+                        }
+                    }
+                }
+            },
+            onOverwrite = {
+                saveConflictState = null
+                isSavingFile = true
+                coroutineScope.launch(Dispatchers.Default) {
+                    discardStashedBackup(conflict.matchingStash)
+                    saveExportedFileBookmark(conflict.pickedUrl)
+                    withContext(Dispatchers.Main) {
+                        isSavingFile = false
+                        statusMessage =
+                            "✓ " + getString(Res.string.file_saved_to_folder, conflict.folderDisplayName, conflict.pickedFileName)
+                    }
+                }
+            },
+            onCancel = {
                 saveConflictState = null
                 coroutineScope.launch(Dispatchers.Default) {
                     restoreStashedFile(conflict.matchingStash)
                 }
-            },
-            title = {
-                Text(
-                    text = "File already exists",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Text(
-                    text = "A file named \"${conflict.pickedFileName}\" already exists in \"${conflict.folderDisplayName}\".\n\nDo you want to overwrite it or save with a sequential suffix as \"${conflict.suffixedFileName}\"?",
-                    fontSize = 14.sp,
-                    color = colors.uiText
-                )
-            },
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(
-                        onClick = {
-                            saveConflictState = null
-                            isSavingFile = true
-                            coroutineScope.launch(Dispatchers.Default) {
-                                val success = resolveConflictWithSuffix(conflict)
-                                withContext(Dispatchers.Main) {
-                                    isSavingFile = false
-                                    statusMessage = if (success) {
-                                        "✓ Saved to ${conflict.folderDisplayName}: ${conflict.suffixedFileName}"
-                                    } else {
-                                        "Failed to save ${conflict.suffixedFileName}"
-                                    }
-                                }
-                            }
-                        }
-                    ) {
-                        Text(
-                            text = "Add Suffix",
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            saveConflictState = null
-                            isSavingFile = true
-                            coroutineScope.launch(Dispatchers.Default) {
-                                discardStashedBackup(conflict.matchingStash)
-                                saveExportedFileBookmark(conflict.pickedUrl)
-                                withContext(Dispatchers.Main) {
-                                    isSavingFile = false
-                                    statusMessage = "✓ Saved to ${conflict.folderDisplayName}: ${conflict.pickedFileName}"
-                                }
-                            }
-                        }
-                    ) {
-                        Text(
-                            text = "Overwrite",
-                            fontWeight = FontWeight.Bold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        saveConflictState = null
-                        coroutineScope.launch(Dispatchers.Default) {
-                            restoreStashedFile(conflict.matchingStash)
-                        }
-                    }
-                ) {
-                    Text(
-                        text = "Cancel",
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
-            },
-            containerColor = colors.surface
+            }
         )
     }
 
-    if (exportTarget != null) {
-        val target = exportTarget!!
-        val colors = LocalSudokuColors.current
-
-        AlertDialog(
-            onDismissRequest = { exportTarget = null },
-            title = {
-                Text(
-                    text = "Export: ${target.fileName}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    IosExportOptionRow(
-                        icon = SudokuIcons.Folder,
-                        title = "Save to Files...",
-                        subtitle = "Save to Downloads, On My iPhone, or iCloud",
-                        onClick = {
-                            exportTarget = null
-                            coroutineScope.launch(Dispatchers.Default) {
-                                val stashedFiles = stashExistingFilesForExport(target.fileName)
-                                val initialDirUrl = resolveBookmarkedFolderUrl()
-                                withContext(Dispatchers.Main) {
-                                    presentExportDocumentPicker(
-                                        sourceFilePath = target.filePath,
-                                        initialDirectoryUrl = initialDirUrl,
-                                        onDocumentExported = { pickedUrl ->
-                                            coroutineScope.launch(Dispatchers.Default) {
-                                                val conflict = processExportedDocumentResult(
-                                                    pickedUrl = pickedUrl,
-                                                    fallbackFileName = target.fileName,
-                                                    stashedFiles = stashedFiles
-                                                )
-                                                withContext(Dispatchers.Main) {
-                                                    if (conflict != null) {
-                                                        saveConflictState = conflict
-                                                    } else {
-                                                        val savedName = pickedUrl.lastPathComponent ?: target.fileName
-                                                        val folderName = pickedUrl.URLByDeletingLastPathComponent?.lastPathComponent
-                                                            ?.takeIf { it.isNotBlank() } ?: "Files"
-                                                        statusMessage = "✓ Saved to $folderName: $savedName"
-                                                    }
-                                                }
-                                            }
-                                        },
-                                        onCancelled = {
-                                            coroutineScope.launch(Dispatchers.Default) {
-                                                stashedFiles.forEach { restoreStashedFile(it) }
+    exportTarget?.let { target ->
+        ExportFileDialog(fileName = target.fileName, onDismiss = { exportTarget = null }) {
+            ExportOptionRow(
+                icon = SudokuIcons.Folder,
+                title = stringResource(Res.string.save_to_files),
+                subtitle = stringResource(Res.string.save_to_files_summary),
+                onClick = {
+                    exportTarget = null
+                    coroutineScope.launch(Dispatchers.Default) {
+                        val stashedFiles = stashExistingFilesForExport(target.fileName)
+                        val initialDirUrl = resolveBookmarkedFolderUrl()
+                        withContext(Dispatchers.Main) {
+                            presentExportDocumentPicker(
+                                sourceFilePath = target.filePath,
+                                initialDirectoryUrl = initialDirUrl,
+                                onDocumentExported = { pickedUrl ->
+                                    coroutineScope.launch(Dispatchers.Default) {
+                                        val conflict = processExportedDocumentResult(
+                                            pickedUrl = pickedUrl,
+                                            fallbackFileName = target.fileName,
+                                            stashedFiles = stashedFiles
+                                        )
+                                        withContext(Dispatchers.Main) {
+                                            if (conflict != null) {
+                                                saveConflictState = conflict
+                                            } else {
+                                                val savedName = pickedUrl.lastPathComponent ?: target.fileName
+                                                val folderName = pickedUrl.URLByDeletingLastPathComponent?.lastPathComponent
+                                                    ?.takeIf { it.isNotBlank() } ?: getString(Res.string.files_app)
+                                                statusMessage = "✓ " + getString(Res.string.file_saved_to_folder, folderName, savedName)
                                             }
                                         }
-                                    )
+                                    }
+                                },
+                                onCancelled = {
+                                    coroutineScope.launch(Dispatchers.Default) {
+                                        stashedFiles.forEach { restoreStashedFile(it) }
+                                    }
                                 }
-                            }
+                            )
                         }
-                    )
-
-                    IosExportOptionRow(
-                        icon = SudokuIcons.Export,
-                        title = "Share with Apps",
-                        subtitle = "Send via AirDrop, Mail, or Messages",
-                        onClick = {
-                            exportTarget = null
-                            val fileUrl = NSURL.fileURLWithPath(target.filePath)
-                            dispatch_async(dispatch_get_main_queue()) {
-                                presentShareSheet(listOf(fileUrl), excludeSaveToFiles = true)
-                            }
-                        }
-                    )
-
-                    if (target.clipboardText != null) {
-                        IosExportOptionRow(
-                            icon = SudokuIcons.Copy,
-                            title = "Copy to Clipboard",
-                            subtitle = "Copy the content to clipboard",
-                            onClick = {
-                                exportTarget = null
-                                clipboardManager.setText(AnnotatedString(target.clipboardText))
-                                statusMessage = "✓ Copied to clipboard"
-                            }
-                        )
                     }
                 }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { exportTarget = null }) {
-                    Text(
-                        text = "Cancel",
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.activeModeBackground
-                    )
+            )
+
+            ExportOptionRow(
+                icon = SudokuIcons.Export,
+                title = stringResource(Res.string.share_with_apps),
+                subtitle = stringResource(Res.string.share_with_apps_ios_summary),
+                onClick = {
+                    exportTarget = null
+                    val fileUrl = NSURL.fileURLWithPath(target.filePath)
+                    dispatch_async(dispatch_get_main_queue()) {
+                        presentShareSheet(listOf(fileUrl), excludeSaveToFiles = true)
+                    }
                 }
-            },
-            containerColor = colors.surface
-        )
+            )
+
+            if (target.clipboardText != null) {
+                CopyFileContentRow {
+                    exportTarget = null
+                    clipboardManager.setText(AnnotatedString(target.clipboardText))
+                    coroutineScope.launch { statusMessage = "✓ " + getString(Res.string.copied_to_clipboard) }
+                }
+            }
+        }
     }
 
     return remember {
         IosPlatformShareService { fileName, filePath, clipboardText ->
             exportTarget = IosExportTargetData(fileName, filePath, clipboardText)
-        }
-    }
-}
-
-@Composable
-private fun IosExportOptionRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    val colors = LocalSudokuColors.current
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp, horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        EmojiSizedIcon(icon, null, colors.uiText, 20.sp)
-        Spacer(modifier = Modifier.width(12.dp))
-        Column {
-            Text(
-                text = title,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.uiText
-            )
-            Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-            )
         }
     }
 }
@@ -693,7 +542,7 @@ private fun discardStashedBackup(stash: StashedExistingFile) {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private fun processExportedDocumentResult(
+private suspend fun processExportedDocumentResult(
     pickedUrl: NSURL,
     fallbackFileName: String,
     stashedFiles: List<StashedExistingFile>
@@ -716,7 +565,7 @@ private fun processExportedDocumentResult(
 
     val pickedFileName = pickedUrl.lastPathComponent ?: fallbackFileName
     val parentUrl = pickedUrl.URLByDeletingLastPathComponent
-    val folderDisplayName = parentUrl?.lastPathComponent?.takeIf { it.isNotBlank() } ?: "Files"
+    val folderDisplayName = parentUrl?.lastPathComponent?.takeIf { it.isNotBlank() } ?: getString(Res.string.files_app)
     val fileManager = NSFileManager.defaultManager
 
     val suffixedFileName = buildNextSuffixedFileName(pickedFileName) { candidateName ->

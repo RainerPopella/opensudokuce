@@ -27,43 +27,44 @@ import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.vector.ImageVector
-import io.github.opensudokuce.ui.common.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
-import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import io.github.opensudokuce.ui.control.SudokuIcons
+import io.github.opensudokuce.ui.dialog.CopyFileContentRow
+import io.github.opensudokuce.ui.dialog.ExportFileDialog
+import io.github.opensudokuce.ui.dialog.ExportOptionRow
+import io.github.opensudokuce.ui.dialog.FileExistsDialog
+import io.github.opensudokuce.ui.dialog.SavingFileDialog
+import opensudoku.shared.generated.resources.Res
+import opensudoku.shared.generated.resources.copied_to_clipboard
+import opensudoku.shared.generated.resources.file_exists_choose_suffix_name
+import opensudoku.shared.generated.resources.file_exists_in_downloads
+import opensudoku.shared.generated.resources.file_overwrite_failed
+import opensudoku.shared.generated.resources.file_save_failed
+import opensudoku.shared.generated.resources.file_save_to_downloads_failed
+import opensudoku.shared.generated.resources.file_saved
+import opensudoku.shared.generated.resources.file_saved_to_downloads
+import opensudoku.shared.generated.resources.file_share_failed
+import opensudoku.shared.generated.resources.save_file_as
+import opensudoku.shared.generated.resources.save_file_as_summary
+import opensudoku.shared.generated.resources.save_to_downloads
+import opensudoku.shared.generated.resources.save_to_downloads_summary
+import opensudoku.shared.generated.resources.share_with_apps
+import opensudoku.shared.generated.resources.share_with_apps_android_summary
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import java.io.File
 import java.io.FileOutputStream
 
@@ -117,6 +118,8 @@ actual fun rememberShareService(): PlatformShareService {
     var saveAsConflictState by remember { mutableStateOf<SaveAsConflictData?>(null) }
     var isSavingFile by remember { mutableStateOf(false) }
 
+    fun showMessage(text: String, duration: Int = Toast.LENGTH_SHORT) = Toast.makeText(context, text, duration).show()
+
     fun performSaveToDownloads(target: ExportTargetData, overwriteExisting: Boolean) {
         isSavingFile = true
         coroutineScope.launch(Dispatchers.IO) {
@@ -130,15 +133,15 @@ actual fun rememberShareService(): PlatformShareService {
                 withContext(Dispatchers.Main) {
                     isSavingFile = false
                     if (savedFileName != null) {
-                        Toast.makeText(context, "✓ Saved to Downloads: $savedFileName", Toast.LENGTH_LONG).show()
+                        showMessage("✓ " + getString(Res.string.file_saved_to_downloads, savedFileName), Toast.LENGTH_LONG)
                     } else {
-                        Toast.makeText(context, "Failed to save to Downloads", Toast.LENGTH_SHORT).show()
+                        showMessage(getString(Res.string.file_save_to_downloads_failed))
                     }
                 }
             } catch (_: Throwable) {
                 withContext(Dispatchers.Main) {
                     isSavingFile = false
-                    Toast.makeText(context, "Failed to save to Downloads", Toast.LENGTH_SHORT).show()
+                    showMessage(getString(Res.string.file_save_to_downloads_failed))
                 }
             }
         }
@@ -159,15 +162,15 @@ actual fun rememberShareService(): PlatformShareService {
                 withContext(Dispatchers.Main) {
                     isSavingFile = false
                     if (success) {
-                        Toast.makeText(context, "✓ Saved: $displayFileName", Toast.LENGTH_SHORT).show()
+                        showMessage("✓ " + getString(Res.string.file_saved, displayFileName))
                     } else {
-                        Toast.makeText(context, "Failed to save: $displayFileName", Toast.LENGTH_SHORT).show()
+                        showMessage(getString(Res.string.file_save_failed, displayFileName))
                     }
                 }
-            } catch (e: Throwable) {
+            } catch (_: Throwable) {
                 withContext(Dispatchers.Main) {
                     isSavingFile = false
-                    Toast.makeText(context, "Failed to save: ${e.message}", Toast.LENGTH_SHORT).show()
+                    showMessage(getString(Res.string.file_save_failed, displayFileName))
                 }
             }
         }
@@ -205,351 +208,134 @@ actual fun rememberShareService(): PlatformShareService {
         }
     }
 
-    if (isSavingFile) {
-        val colors = LocalSudokuColors.current
-        AlertDialog(
-            onDismissRequest = {},
-            title = {
-                Text(
-                    text = "Saving File",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
+    if (isSavingFile) SavingFileDialog()
+
+    saveAsConflictState?.let { conflict ->
+        FileExistsDialog(
+            message = stringResource(Res.string.file_exists_choose_suffix_name, conflict.baseFileName, conflict.suffixedFileName),
+            onAddSuffix = {
+                saveAsConflictState = null
+                performSaveToDocumentUri(
+                    uri = conflict.suffixedUri,
+                    displayFileName = conflict.suffixedFileName,
+                    sourceFile = conflict.target.sourceFile
                 )
             },
-            text = {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(32.dp),
-                        color = colors.activeModeBackground,
-                        strokeWidth = 3.dp
+            onOverwrite = {
+                saveAsConflictState = null
+                isSavingFile = true
+                coroutineScope.launch(Dispatchers.IO) {
+                    val overwritten = overwriteExistingFromSaveAs(
+                        context = context,
+                        baseFileName = conflict.baseFileName,
+                        suffixedUri = conflict.suffixedUri,
+                        suffixedFileName = conflict.suffixedFileName,
+                        sourceFile = conflict.target.sourceFile
                     )
-                    Text(
-                        text = "Saving export file, please wait…",
-                        fontSize = 14.sp,
-                        color = colors.uiText
-                    )
+                    withContext(Dispatchers.Main) {
+                        isSavingFile = false
+                        showMessage(
+                            if (overwritten) {
+                                "✓ " + getString(Res.string.file_saved, conflict.baseFileName)
+                            } else {
+                                getString(Res.string.file_overwrite_failed, conflict.baseFileName)
+                            }
+                        )
+                    }
                 }
             },
-            confirmButton = {},
-            containerColor = colors.surface
-        )
-    }
-
-    if (saveAsConflictState != null) {
-        val conflict = saveAsConflictState!!
-        val colors = LocalSudokuColors.current
-
-        AlertDialog(
-            onDismissRequest = {
+            onCancel = {
                 saveAsConflictState = null
                 coroutineScope.launch(Dispatchers.IO) {
                     deleteDocumentUri(context, conflict.suffixedUri)
                 }
-            },
-            title = {
-                Text(
-                    text = "File already exists",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Text(
-                    text = "A file named \"${conflict.baseFileName}\" already exists.\n\nDo you want to overwrite it or save with a sequential suffix as \"${conflict.suffixedFileName}\"?",
-                    fontSize = 14.sp,
-                    color = colors.uiText
-                )
-            },
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(
-                        onClick = {
-                            saveAsConflictState = null
-                            performSaveToDocumentUri(
-                                uri = conflict.suffixedUri,
-                                displayFileName = conflict.suffixedFileName,
-                                sourceFile = conflict.target.sourceFile
-                            )
-                        }
-                    ) {
-                        Text(
-                            text = "Add Suffix",
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            saveAsConflictState = null
-                            isSavingFile = true
-                            coroutineScope.launch(Dispatchers.IO) {
-                                val overwritten = overwriteExistingFromSaveAs(
-                                    context = context,
-                                    baseFileName = conflict.baseFileName,
-                                    suffixedUri = conflict.suffixedUri,
-                                    suffixedFileName = conflict.suffixedFileName,
-                                    sourceFile = conflict.target.sourceFile
-                                )
-                                withContext(Dispatchers.Main) {
-                                    isSavingFile = false
-                                    if (overwritten) {
-                                        Toast.makeText(
-                                            context,
-                                            "✓ Saved: ${conflict.baseFileName}",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    } else {
-                                        Toast.makeText(
-                                            context,
-                                            "Failed to overwrite ${conflict.baseFileName}",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                    }
-                                }
-                            }
-                        }
-                    ) {
-                        Text(
-                            text = "Overwrite",
-                            fontWeight = FontWeight.Bold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        saveAsConflictState = null
-                        coroutineScope.launch(Dispatchers.IO) {
-                            deleteDocumentUri(context, conflict.suffixedUri)
-                        }
-                    }
-                ) {
-                    Text(
-                        text = "Cancel",
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
-            },
-            containerColor = colors.surface
+            }
         )
     }
 
-    if (overwriteDownloadsTarget != null) {
-        val target = overwriteDownloadsTarget!!
-        val colors = LocalSudokuColors.current
-
-        AlertDialog(
-            onDismissRequest = {
+    overwriteDownloadsTarget?.let { target ->
+        FileExistsDialog(
+            message = stringResource(Res.string.file_exists_in_downloads, target.fileName),
+            onAddSuffix = {
+                overwriteDownloadsTarget = null
+                performSaveToDownloads(target, overwriteExisting = false)
+            },
+            onOverwrite = {
+                overwriteDownloadsTarget = null
+                performSaveToDownloads(target, overwriteExisting = true)
+            },
+            onCancel = {
                 overwriteDownloadsTarget = null
                 exportTarget = target
-            },
-            title = {
-                Text(
-                    text = "File already exists",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Text(
-                    text = "A file named \"${target.fileName}\" already exists in Downloads.\n\nDo you want to overwrite it or save with a sequential suffix?",
-                    fontSize = 14.sp,
-                    color = colors.uiText
-                )
-            },
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(
-                        onClick = {
-                            overwriteDownloadsTarget = null
-                            performSaveToDownloads(target, overwriteExisting = false)
-                        }
-                    ) {
-                        Text(
-                            text = "Add Suffix",
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            overwriteDownloadsTarget = null
-                            performSaveToDownloads(target, overwriteExisting = true)
-                        }
-                    ) {
-                        Text(
-                            text = "Overwrite",
-                            fontWeight = FontWeight.Bold,
-                            color = colors.activeModeBackground
-                        )
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        overwriteDownloadsTarget = null
-                        exportTarget = target
-                    }
-                ) {
-                    Text(
-                        text = "Cancel",
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
-            },
-            containerColor = colors.surface
+            }
         )
     }
 
-    if (exportTarget != null) {
-        val target = exportTarget!!
-        val colors = LocalSudokuColors.current
-
-        AlertDialog(
-            onDismissRequest = { exportTarget = null },
-            title = {
-                Text(
-                    text = "Export: ${target.fileName}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    ExportOptionRow(
-                        icon = SudokuIcons.Disk,
-                        title = "Save to Downloads",
-                        subtitle = "Save directly into device Downloads folder",
-                        onClick = {
-                            exportTarget = null
-                            coroutineScope.launch(Dispatchers.IO) {
-                                val exists = downloadFileExists(context, target.fileName)
-                                withContext(Dispatchers.Main) {
-                                    if (exists) {
-                                        overwriteDownloadsTarget = target
-                                    } else {
-                                        performSaveToDownloads(target, overwriteExisting = false)
-                                    }
-                                }
-                            }
-                        }
-                    )
-
-                    ExportOptionRow(
-                        icon = SudokuIcons.Folder,
-                        title = "Save As...",
-                        subtitle = "Choose folder via system document picker",
-                        onClick = {
-                            pendingSaveAsTarget = target
-                            exportTarget = null
-                            try {
-                                createDocLauncher.launch(target.fileName)
-                            } catch (_: ActivityNotFoundException) {
-                                pendingSaveAsTarget = null
-                                coroutineScope.launch { showNoFilePickerMessage(context) }
-                            }
-                        }
-                    )
-
-                    ExportOptionRow(
-                        icon = SudokuIcons.Export,
-                        title = "Share with Apps",
-                        subtitle = "Send via Mail, Drive, or Messaging",
-                        onClick = {
-                            exportTarget = null
-                            val shareIntent = prepareShareFileIntent(context, target.fileName, target.sourceFile)
-                            if (shareIntent != null) {
-                                context.startActivity(shareIntent)
+    exportTarget?.let { target ->
+        ExportFileDialog(fileName = target.fileName, onDismiss = { exportTarget = null }) {
+            ExportOptionRow(
+                icon = SudokuIcons.Disk,
+                title = stringResource(Res.string.save_to_downloads),
+                subtitle = stringResource(Res.string.save_to_downloads_summary),
+                onClick = {
+                    exportTarget = null
+                    coroutineScope.launch(Dispatchers.IO) {
+                        val exists = downloadFileExists(context, target.fileName)
+                        withContext(Dispatchers.Main) {
+                            if (exists) {
+                                overwriteDownloadsTarget = target
                             } else {
-                                Toast.makeText(context, "Failed to prepare file for sharing", Toast.LENGTH_SHORT).show()
+                                performSaveToDownloads(target, overwriteExisting = false)
                             }
                         }
-                    )
-
-                    if (target.clipboardText != null) {
-                        ExportOptionRow(
-                            icon = SudokuIcons.Copy,
-                            title = "Copy to Clipboard",
-                            subtitle = "Copy the content to clipboard",
-                            onClick = {
-                                exportTarget = null
-                                clipboardManager.setText(AnnotatedString(target.clipboardText))
-                                Toast.makeText(context, "✓ Copied to clipboard", Toast.LENGTH_SHORT).show()
-                            }
-                        )
                     }
                 }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { exportTarget = null }) {
-                    Text(
-                        text = "Cancel",
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.activeModeBackground
-                    )
+            )
+
+            ExportOptionRow(
+                icon = SudokuIcons.Folder,
+                title = stringResource(Res.string.save_file_as),
+                subtitle = stringResource(Res.string.save_file_as_summary),
+                onClick = {
+                    pendingSaveAsTarget = target
+                    exportTarget = null
+                    try {
+                        createDocLauncher.launch(target.fileName)
+                    } catch (_: ActivityNotFoundException) {
+                        pendingSaveAsTarget = null
+                        coroutineScope.launch { showNoFilePickerMessage(context) }
+                    }
                 }
-            },
-            containerColor = colors.surface
-        )
+            )
+
+            ExportOptionRow(
+                icon = SudokuIcons.Export,
+                title = stringResource(Res.string.share_with_apps),
+                subtitle = stringResource(Res.string.share_with_apps_android_summary),
+                onClick = {
+                    exportTarget = null
+                    val shareIntent = prepareShareFileIntent(context, target.fileName, target.sourceFile)
+                    if (shareIntent != null) {
+                        context.startActivity(shareIntent)
+                    } else {
+                        coroutineScope.launch { showMessage(getString(Res.string.file_share_failed)) }
+                    }
+                }
+            )
+
+            if (target.clipboardText != null) {
+                CopyFileContentRow {
+                    exportTarget = null
+                    clipboardManager.setText(AnnotatedString(target.clipboardText))
+                    coroutineScope.launch { showMessage("✓ " + getString(Res.string.copied_to_clipboard)) }
+                }
+            }
+        }
     }
 
     return remember(context) {
         AndroidPlatformShareService(context) { fileName, sourceFile, clipboardText ->
             exportTarget = ExportTargetData(fileName, sourceFile, clipboardText)
-        }
-    }
-}
-
-@Composable
-private fun ExportOptionRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    val colors = LocalSudokuColors.current
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp, horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        EmojiSizedIcon(icon, null, colors.uiText, 20.sp)
-        Spacer(modifier = Modifier.width(12.dp))
-        Column {
-            Text(
-                text = title,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.uiText
-            )
-            Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-            )
         }
     }
 }
