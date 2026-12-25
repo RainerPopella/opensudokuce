@@ -43,11 +43,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.settings.GameSettingsRepository
+import io.github.opensudokuce.ui.board.ORDINARY_DIGITS
 import io.github.opensudokuce.ui.board.formatSudokuDigit
 import io.github.opensudokuce.ui.board.getCellTintColor
+import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.colorOnBackground
 import opensudoku.shared.generated.resources.Res
@@ -70,7 +73,8 @@ fun CellBackgroundColorsDialog(
     var editingDigit by remember { mutableIntStateOf(0) }
     var changeVersion by remember { mutableIntStateOf(0) }
 
-    val selectedFont = settingsRepository?.selectedFont ?: "123456789"
+    val selectedFont = settingsRepository?.selectedFont ?: ORDINARY_DIGITS
+    val symbolCenter = rememberSymbolCenter(rememberTextMeasurer(), selectedFont)
 
     BasicAlertDialog(
         onDismissRequest = onDismiss
@@ -128,6 +132,7 @@ fun CellBackgroundColorsDialog(
                             ) {
                                 Text(
                                     text = formatSudokuDigit(digit, selectedFont),
+                                    modifier = symbolCenter.center(20.sp),
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = colorOnBackground(currentColor)
