@@ -411,6 +411,7 @@
     <string name="resume_puzzle">Continue Game</string>
     <string name="select_target_folder">Select Target Folder</string>
     <string name="target_folder_defined_in_file">Folder defined in file</string>
+    <string name="target_folder_defined_in_text">Folder defined in text</string>
     <plurals name="import_puzzles_from_file">
         <item quantity="one">Importing 1 puzzle from %2$s</item>
         <item quantity="other">Importing %1$d puzzles from %2$s</item>

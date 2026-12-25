@@ -19,7 +19,9 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.io.ImportFile
@@ -110,5 +112,80 @@ class ImportPuzzlesDialogTest {
         pickNext("plain.txt")
         import("plain.txt")
         target() shouldBe (null to "Plain")
+    }
+
+    private fun runWithPaste(initialFolderId: Long? = 1L, block: ComposeUiTest.(target: () -> Pair<Long?, String?>?) -> Unit) = runComposeUiTest {
+        var target: Pair<Long?, String?>? = null
+        setContent {
+            OpenSudokuTheme {
+                ImportPuzzlesDialog(
+                    folders = listOf(FolderInfo(1L, "Easy", 1L), FolderInfo(2L, "Medium", 1L)),
+                    initialFolderId = initialFolderId,
+                    onDismiss = {},
+                    documentPicker = FakePicker("a.xml"),
+                    openFile = ::open,
+                    onImport = { folderId, newName, _, _, _ -> target = folderId to newName }
+                )
+            }
+        }
+        block { target }
+    }
+
+    /** XML with one puzzle in each of [folders]. */
+    private fun xml(vararg folders: String) = folders.joinToString("", "<opensudoku version=\"3\">", "</opensudoku>") {
+        "<folder name=\"$it\"><game data=\"$CLUES\" /></folder>"
+    }
+
+    private fun ComposeUiTest.paste(text: String, count: Int) {
+        onNode(hasSetTextAction()).performTextReplacement(text)
+        waitUntil(timeoutMillis = 10_000L) { onAllNodesWithText("Import ($count)").fetchSemanticsNodes().isNotEmpty() }
+        waitForIdle()
+    }
+
+    private fun ComposeUiTest.openFolders(shown: String) = onNode(hasText(shown) and hasClickAction()).performClick()
+
+    @Test
+    fun `pasted text with folders goes to its own folders also when a folder is open`() = runWithPaste(initialFolderId = 2L) { target ->
+        paste(xml("A"), 1)
+        onNodeWithText("<Folder defined in text>").assertExists()
+        onNodeWithText("Import (1)").performClick()
+        target() shouldBe (null to null)
+    }
+
+    @Test
+    fun `a folder chosen for pasted text stays when the text changes`() = runWithPaste { target ->
+        paste(xml("A"), 1)
+        openFolders("<Folder defined in text>")
+        onNodeWithText("Medium").performClick()
+        paste(xml("A", "B"), 2)
+        onNodeWithText("Import (2)").performClick()
+        target() shouldBe (2L to null)
+    }
+
+    @Test
+    fun `pasted text without folders goes to the open folder`() = runWithPaste(initialFolderId = 2L) { target ->
+        paste(xml("A"), 1)
+        paste("$CLUES\n${CLUES.reversed()}", 2)
+        openFolders("Medium")
+        onNodeWithText("<Folder defined in text>").assertDoesNotExist()
+        onNodeWithText("Easy").performClick()
+        onNodeWithText("Import (2)").performClick()
+        target() shouldBe (1L to null)
+    }
+
+    @Test
+    fun `a file picked after a folder was chosen for pasted text starts with its own folders`() = runWithPaste { target ->
+        paste(xml("A"), 1)
+        openFolders("<Folder defined in text>")
+        onNodeWithText("Medium").performClick()
+        onNodeWithText("From File").performClick()
+        waitForFile("a.xml")
+        onNodeWithText("<Folder defined in file>").assertExists()
+        import("a.xml")
+        target() shouldBe (null to null)
+    }
+
+    private companion object {
+        const val CLUES = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
     }
 }
