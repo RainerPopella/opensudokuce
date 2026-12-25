@@ -48,6 +48,7 @@ import io.github.opensudokuce.ui.startup.DatabaseStartupGate
 import io.github.opensudokuce.ui.tv.LocalIsTv
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -83,7 +84,7 @@ class MainActivity : ComponentActivity() {
             }
 
             val isTv = remember { isTelevision() }
-            val canScan = remember { !isTv || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+            val canScan = remember { hasScannerLibrary() && (!isTv || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) }
 
             CompositionLocalProvider(LocalIsTv provides isTv) {
                 DatabaseStartupGate(startup, settingsRepository) { repository ->
@@ -112,6 +113,9 @@ class MainActivity : ComponentActivity() {
     private fun isTelevision(): Boolean =
         getSystemService(UiModeManager::class.java)?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
             packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+
+    /** The build leaves OpenCV out for some processors. */
+    private fun hasScannerLibrary(): Boolean = File(applicationInfo.nativeLibraryDir, System.mapLibraryName("opencv_java5")).exists()
 
     private fun databaseStartup(settingsRepository: GameSettingsRepository): DatabaseStartup =
         processDatabaseStartup ?: DatabaseStartup(

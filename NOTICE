@@ -42,12 +42,12 @@ are in OpenCV.txt: libjpeg-turbo, libpng, libtiff, libwebp, OpenJPEG, HarfBuzz, 
 LAPACK, MSCR, OpenCL headers, Intel ITT API, Carotene and the Rubik font. Also under the Apache License 2.0: oneTBB
 (Copyright Intel Corporation), KleidiCV (Copyright Arm Limited), FlatBuffers (Copyright Google Inc.), DLPack
 (Copyright its contributors), cpufeatures (Copyright The Android Open Source Project) and Annoy (Copyright 2013
-Spotify AB).
+Spotify AB). The version of the app for x86_64 processors does not contain OpenCV.
+- The model that recognizes digits (mnist.tflite), from the TensorFlow Lite example "Digit Classifier"
+(https://github.com/tensorflow/examples), Copyright The TensorFlow Authors
 
 Other licenses:
 - LLVM libc++, Apache License 2.0 with LLVM Exceptions, see OpenCV.txt
-- Intel Integrated Performance Primitives, Copyright (C) 1997 Intel Corporation, Intel Simplified Software License, see
-OpenCV.txt. OpenCV contains it only in the version for x86_64 processors.
 
 
 iOS only
