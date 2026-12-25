@@ -91,6 +91,9 @@ interface SudokuRepository {
     fun updatePuzzleSuid(puzzleId: Long, suid: String)
     fun updatePuzzleSolution(puzzleId: Long, solution: String?)
     fun updateTitle(puzzleId: Long, title: String?)
+
+    /** Replaces the definition, which holds the author, of a puzzle with classic rules. [definition] must describe the digits of the puzzle. */
+    fun updateDefinition(puzzleId: Long, definition: ByteArray?)
     fun updateUserNote(puzzleId: Long, userNote: String)
     fun updateFavorite(puzzleId: Long, isFavorite: Boolean)
     fun resetAllPuzzles(folderId: Long)

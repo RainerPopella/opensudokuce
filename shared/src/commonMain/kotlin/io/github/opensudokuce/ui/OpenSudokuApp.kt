@@ -787,6 +787,7 @@ fun OpenSudokuApp(
                             repository?.insertPuzzle(game)
                         } else {
                             repository?.updatePuzzle(game)
+                            repository?.updateDefinition(screen.puzzleId, game.definitionData)
                         }
                         refreshTrigger++
                     },

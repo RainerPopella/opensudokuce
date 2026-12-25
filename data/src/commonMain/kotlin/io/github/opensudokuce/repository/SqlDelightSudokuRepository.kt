@@ -359,6 +359,10 @@ class SqlDelightSudokuRepository(
         puzzleQueries.updateTitle(title = title, id = puzzleId)
     }
 
+    override fun updateDefinition(puzzleId: Long, definition: ByteArray?) {
+        puzzleQueries.updateDefinition(definition = definition, id = puzzleId)
+    }
+
     override fun updateUserNote(puzzleId: Long, userNote: String) {
         puzzleQueries.updateUserNote(user_note = userNote, id = puzzleId)
     }

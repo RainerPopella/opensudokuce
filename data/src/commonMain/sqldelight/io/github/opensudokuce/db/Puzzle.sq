@@ -313,6 +313,10 @@ UPDATE puzzles SET solution = :solution WHERE _id = :id;
 updateTitle:
 UPDATE puzzles SET title = :title WHERE _id = :id;
 
+-- Variants cannot be edited, so their definition never changes.
+updateDefinition:
+UPDATE puzzles SET definition = :definition WHERE _id = :id AND definition_hash IS NULL;
+
 updateUserNote:
 UPDATE puzzles SET user_note = :user_note WHERE _id = :id;
 

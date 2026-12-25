@@ -30,6 +30,7 @@ import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.currentTimeMillis
+import io.github.opensudokuce.game.definition.PuzzleAttribution
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
@@ -353,6 +354,31 @@ class SudokuRepositoryTest {
             repository.getPuzzle(id)!!.title shouldBe title
             repository.getPuzzlesForFolder(folder.id).single().title shouldBe title
         }
+    }
+
+    @Test
+    fun theDefinitionOfAPuzzleWithClassicRulesCanBeReplaced() {
+        val folder = repository.insertFolder("Authors", 1L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        fun shared(author: String, digits: String) = SudokuImportExport.parse(
+            """{"format":"opensudoku-puzzle","version":1,"size":[9,9],"givens":[${digits.chunked(9).joinToString(",") { "\"${it.replace('0', '.')}\"" }}],"authors":[{"name":"$author"}]}"""
+        ).single()
+        repository.insertCopies(folder.id, listOf(shared("Bob", clues)))
+        val game = repository.getPuzzlesForFolder(folder.id).single().let { repository.getPuzzle(it.id)!! }
+        PuzzleAttribution.of(game.definitionData).authors shouldBe "Bob"
+
+        val definition = shared("Ann", clues.reversed()).definition
+        game.board = SudokuBoard.fromString(clues.reversed(), false)
+        repository.updatePuzzle(game)
+        repository.getPuzzle(game.id)!!.definitionData.shouldBeNull()
+        repository.updateDefinition(game.id, definition)
+        PuzzleAttribution.of(repository.getPuzzle(game.id)!!.definitionData).authors shouldBe "Ann"
+
+        val variant = SudokuImportExport.parse("""{"format":"opensudoku-puzzle","version":1,"size":[4,4],"givens":["1...","..2.",".3..","...4"],"antiking":true}""")
+        repository.insertCopies(folder.id, variant)
+        val variantId = repository.getPuzzlesForFolder(folder.id).single { !it.isPlayable }.id
+        repository.updateDefinition(variantId, null)
+        repository.getPuzzle(variantId)!!.definitionData.contentEquals(variant.single().definition) shouldBe true
     }
 
     @Test
