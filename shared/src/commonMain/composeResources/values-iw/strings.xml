@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>    <string name="resume_puzzle">המשך המשחק</string>
-    <string name="app_name">Open Sudoku</string>
+    <string name="app_name">סודוקו פתוח</string>
     <string name="edit">עריכה</string>
     <string name="homepage_introduction">מידע נוסף (כולל איך לדווח על רעיונות ותקלות) זמין בדף הבית של הפרויקט:</string>
-    <string name="current_developers_label">מחבר Open Sudoku</string>
+    <string name="current_developers_label">מחבר סודוקו פתוח</string>
     <string name="old_developers_label">מחברים קודמים</string>
     <string name="localization_contributors_label">תורמי תרגום</string>
     <string name="close">סגירה</string>
@@ -71,8 +71,8 @@
     <string name="show_time">הצגת שעון המשחק</string>
     <string name="import_title">ייבוא</string>
     <string name="unknown_import_error">אירעה שגיאה לא ידועה בזמן ייבוא החידות. הייבוא הופסק.</string>
-    <string name="backup_from_newer_version">הגיבוי הזה נוצר בגרסה חדשה יותר של Open Sudoku. יש לעדכן את היישום כדי לייבא אותו.</string>
-    <string name="file_is_not_a_backup">הקובץ הזה אינו גיבוי של Open Sudoku, או שהוא פגום.</string>
+    <string name="backup_from_newer_version">הגיבוי הזה נוצר בגרסה חדשה יותר של סודוקו פתוח. יש לעדכן את היישום כדי לייבא אותו.</string>
+    <string name="file_is_not_a_backup">הקובץ הזה אינו גיבוי של סודוקו פתוח, או שהוא פגום.</string>
     <string name="no_puzzles_in_file">לא נמצאו חידות בקובץ הזה.</string>
     <string name="export_folder">ייצוא תיקייה</string>
     <string name="export_all_folders">ייצוא כל התיקיות</string>
@@ -330,7 +330,7 @@
     <string name="xmas_challenge">אתגר חג המולד</string>
     <string name="challenge">אתגר</string>
     <string name="home_page_label">דף הבית</string>
-    <string name="short_app_description">Open Sudoku הוא משחק סודוקו בקוד פתוח.</string>
+    <string name="short_app_description">סודוקו פתוח הוא משחק סודוקו בקוד פתוח.</string>
     <string name="changes_in_v1_4_0">- השהיה אופציונלית לפני שטעויות מוצגות ונספרות\n- אפשרות לדחות ספרות מתנגשות\n- התחלת חידה מחדש תוך שמירת זמן המשחק\n- מצבי סימוני עיפרון ברורים יותר, סמלים חדשים ולחצן לדילוג על ההדרכה</string>
     <string name="changes_in_v1_3_0">- המשחק פועל ב-Android TV עם שלט רחוק\n- הפריסה מתאימה לטאבלטים ולמסכים גדולים אחרים, והלוח גדול יותר במסכים מרובעים\n- סימוני העיפרון כבר לא חופפים\n- חזרה מחידה שהמשיכו בה פותחת את התיקייה שלה</string>
     <string name="changes_in_v1_2_0">- אפשר לבצע מחדש מהלכים שבוטלו, במסך המשחק, בעורך ובמקלדת\n- פרטי החידה מציגים את המחבר, המקור והרישיון של חידות מיובאות\n- אפשר לשתף חידה כ-JSON בזמן המשחק, עם הפתרון המלא\n- "חזרה לנקודת הביקורת" כבר לא מבטל את כל המשחק</string>

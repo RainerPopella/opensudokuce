@@ -12,7 +12,7 @@
   ~ You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
   --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="localization_contributors_label">Переводчики</string>
-    <string name="app_name">Open Sudoku</string>
+    <string name="app_name">Открытое судоку</string>
     <string name="add_folder">Добавить папку</string>
     <string name="error">Ошибка</string>
     <string name="rename_folder">Переименовать папку</string>
@@ -21,7 +21,7 @@
     <string name="clear">Очистить</string>
     <string name="discard">Отмена</string>
     <string name="delete_folder">Удалить папку</string>
-    <string name="current_developers_label">Автор Open Sudoku</string>
+    <string name="current_developers_label">Автор «Открытого судоку»</string>
     <string name="old_developers_label">Предыдущие авторы</string>
     <string name="solved">Решено</string>
     <string name="settings">Настройки</string>
@@ -41,8 +41,8 @@
     <string name="show_time">Показывать время</string>
     <string name="import_title">Импорт</string>
     <string name="unknown_import_error">Произошла неизвестная ошибка при импорте пазлов. Импортирование было прервано.</string>
-    <string name="backup_from_newer_version">Эта резервная копия создана в более новой версии Open Sudoku. Обновите приложение, чтобы импортировать её.</string>
-    <string name="file_is_not_a_backup">Этот файл не является резервной копией Open Sudoku или повреждён.</string>
+    <string name="backup_from_newer_version">Эта резервная копия создана в более новой версии «Открытого судоку». Обновите приложение, чтобы импортировать её.</string>
+    <string name="file_is_not_a_backup">Этот файл не является резервной копией «Открытого судоку» или повреждён.</string>
     <string name="no_puzzles_in_file">В этом файле не найдено пазлов.</string>
     <string name="export_folder">Экспортировать папку</string>
     <string name="export_all_folders">Экспортировать все папки</string>

@@ -42,8 +42,8 @@
     <string name="show_time">Εμφάνιση χρόνου</string>
     <string name="import_title">Εισαγωγή</string>
     <string name="unknown_import_error">Παρουσιάστηκε άγνωστο σφάλμα κατά την εισαγωγή των παζλ. Η εισαγωγή διακόπηκε.</string>
-    <string name="backup_from_newer_version">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε από νεότερη έκδοση του Open Sudoku. Ενημερώστε την εφαρμογή για να το εισαγάγετε.</string>
-    <string name="file_is_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Open Sudoku ή είναι κατεστραμμένο.</string>
+    <string name="backup_from_newer_version">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε από νεότερη έκδοση του Ανοιχτού Sudoku. Ενημερώστε την εφαρμογή για να το εισαγάγετε.</string>
+    <string name="file_is_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Ανοιχτού Sudoku ή είναι κατεστραμμένο.</string>
     <string name="no_puzzles_in_file">Δεν βρέθηκαν παζλ σε αυτό το αρχείο.</string>
     <string name="export_folder">Φάκελος εξαγωγής</string>
     <string name="export_all_folders">Εξαγωγή όλων των φακέλων</string>
@@ -100,9 +100,9 @@
     <string name="hint_strategy_no_step_found">Δεν βρέθηκε επόμενο βήμα</string>
     <string name="hint_strategy_wrong_value">Λάθος τιμή</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Κελί ➠ %1$s</string>
-    <string name="app_name">Open Sudoku</string>
+    <string name="app_name">Ανοιχτό Sudoku</string>
     <string name="homepage_introduction">Περισσότερες πληροφορίες (συμπεριλαμβανομένου του πώς να αναφέρετε ιδέες και θέματα) μπορούν να βρεθούν στην αρχική σελίδα του έργου:</string>
-    <string name="current_developers_label">Kύριος προγραμματιστής Open Sudoku</string>
+    <string name="current_developers_label">Kύριος προγραμματιστής του Ανοιχτού Sudoku</string>
     <string name="old_developers_label">Προηγούμενοι προγραμματιστές</string>
     <string name="localization_contributors_label">Μεταφραστές</string>
     <string name="close">Κλείσιμο</string>
@@ -261,7 +261,7 @@
     <string name="challenge">Πρόκληση</string>
     <string name="xmas_challenge">Χριστουγεννιάτικη πρόκληση</string>
     <string name="home_page_label">Αρχική σελίδα</string>
-    <string name="short_app_description">Το Open Sudoku είναι ένα παιχνίδι Sudoku ανοιχτού κώδικα.</string>
+    <string name="short_app_description">Το Ανοιχτό Sudoku είναι ένα παιχνίδι Sudoku ανοιχτού κώδικα.</string>
     <string name="full_change_log">Η πλήρης έκδοση του αρχείου καταγραφής αλλαγών για τις προηγούμενες εκδόσεις είναι διαθέσιμη στο αρχείο CHANGELOG.md στο διαδίκτυο:</string>
     <string name="play_random_puzzle">Τυχαίο παζλ</string>
     <string name="save_logs">Αποθήκευση αρχείων καταγραφής σφαλμάτων</string>

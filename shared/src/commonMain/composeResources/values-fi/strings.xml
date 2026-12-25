@@ -20,7 +20,7 @@
     <string name="file_is_not_a_backup">Tämä tiedosto ei ole Open Sudokun varmuuskopio, tai se on vioittunut.</string>
     <string name="no_puzzles_in_file">Tästä tiedostosta ei löytynyt pulmia.</string>
     <string name="undo_to_checkpoint_confirm">Haluatko varmasti kumota kaikki viimeisimmän paluupisteen jälkeiset toimet?</string>
-    <string name="current_developers_label">Avoimen Sudokun tekijä</string>
+    <string name="current_developers_label">Open Sudokun tekijä</string>
     <string name="old_developers_label">Aiemmat tekijät</string>
     <string name="close">Sulje</string>
     <string name="clear">Tyhjennä</string>
@@ -83,7 +83,7 @@
     <string name="challenge">Haaste</string>
     <string name="home_page_label">Kotisivu</string>
     <string name="restart">Aloita alusta</string>
-    <string name="app_name">Avoin Sudoku</string>
+    <string name="app_name">Open Sudoku</string>
     <string name="well_done">Hyvin tehty!</string>
     <string name="theme_graph_paper_light">Valoisa kaavapaperi</string>
     <string name="localization_contributors_label">Lokalisoinnin toteuttajat</string>
@@ -143,7 +143,7 @@
     <string name="hint_strategy_locked_pair">Lukittu pari</string>
     <string name="hint_strategy_hidden_quad">Piilotetut neloset</string>
     <string name="hint_strategy_naked_quad">Alastomat neloset</string>
-    <string name="short_app_description">Avoin Sudoku on avoimen lähdekoodin sudokupeli.</string>
+    <string name="short_app_description">Open Sudoku on avoimen lähdekoodin sudokupeli.</string>
     <string name="first_run_hint">Käytettävissäsi on useita eri syöttömetodeja numeroiden kirjoittamiseen. Helpottaaksesi tutustumista niihin, vinkkejä tullaan näyttämään käytät niitä. Voit poistaa vinkit käytöstä peliasetuksista.</string>
     <string name="hint_strategy_fish_basic_3n">Miekkakala</string>
     <string name="hint_strategy_turbot_2_string_kite">Turbot - 2-narun leija</string>

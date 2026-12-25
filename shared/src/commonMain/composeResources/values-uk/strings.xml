@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Open Sudoku</string>
+    <string name="app_name">Відкрите судоку</string>
     <string name="resume_puzzle">Продовжити гру</string>
 
     <string name="edit_puzzle_2">Редагувати пазл</string>
     <string name="edit">Редагувати</string>
     <string name="homepage_introduction">Більше інформації (зокрема про те, як повідомити про ідеї та проблеми) можна знайти на домашній сторінці проєкту:</string>
-    <string name="current_developers_label">Автор Open Sudoku</string>
+    <string name="current_developers_label">Автор «Відкритого судоку»</string>
     <string name="old_developers_label">Попередні автори</string>
     <string name="localization_contributors_label">Учасники локалізації</string>
     <string name="close">Закрити</string>
@@ -72,8 +72,8 @@
     <string name="show_time">Показувати таймер гри</string>
     <string name="import_title">Імпорт</string>
     <string name="unknown_import_error">Під час імпорту пазлів сталася невідома помилка. Імпорт перервано.</string>
-    <string name="backup_from_newer_version">Цю резервну копію створено в новішій версії Open Sudoku. Оновіть застосунок, щоб імпортувати її.</string>
-    <string name="file_is_not_a_backup">Цей файл не є резервною копією Open Sudoku або його пошкоджено.</string>
+    <string name="backup_from_newer_version">Цю резервну копію створено в новішій версії «Відкритого судоку». Оновіть застосунок, щоб імпортувати її.</string>
+    <string name="file_is_not_a_backup">Цей файл не є резервною копією «Відкритого судоку» або його пошкоджено.</string>
     <string name="no_puzzles_in_file">У цьому файлі не знайдено пазлів.</string>
     <string name="export_folder">Експортувати папку</string>
     <string name="export_all_folders">Експортувати всі папки</string>
@@ -332,7 +332,7 @@
     <string name="xmas_challenge">Різдвяний виклик</string>
     <string name="challenge">Виклик</string>
     <string name="home_page_label">Домашня сторінка</string>
-    <string name="short_app_description">Open Sudoku – це гра судоку з відкритим кодом.</string>
+    <string name="short_app_description">«Відкрите судоку» – це гра судоку з відкритим кодом.</string>
     <string name="changes_in_v1_4_0">- Необов'язкова затримка перед показом і підрахунком помилок\n- Можливість відхиляти конфліктні цифри\n- Перезапуск судоку зі збереженням часу гри\n- Помітніші режими позначок, нові значки та кнопка пропуску навчання</string>
     <string name="changes_in_v1_3_0">- Гра працює на Android TV з пультом\n- Інтерфейс пристосовується до планшетів та інших великих екранів, а на квадратних екранах поле більше\n- Позначки більше не накладаються одна на одну\n- Повернення з продовженого пазла відкриває його папку</string>
     <string name="changes_in_v1_2_0">- Скасовані ходи можна повторити: у грі, у редакторі та з клавіатури\n- У відомостях про пазл показано автора, джерело та ліцензію імпортованих пазлів\n- Пазлом можна поділитися як JSON під час гри, разом із повним розв'язком\n- «Скасувати до контрольної точки» більше не скасовує всю гру</string>
