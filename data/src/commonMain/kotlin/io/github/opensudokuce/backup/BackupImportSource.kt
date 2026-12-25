@@ -16,6 +16,7 @@ package io.github.opensudokuce.backup
 import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.use
+import io.github.opensudokuce.db.Folders
 import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.db.Puzzles
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
@@ -35,17 +36,17 @@ internal class BackupImportSource private constructor(
     override fun <T> usePuzzles(block: (Sequence<ParsedPuzzle>) -> T): T = openBackup(file.path).use { block(puzzles(OpenSudokuDatabase(it))) }
 
     private fun puzzles(database: OpenSudokuDatabase): Sequence<ParsedPuzzle> = sequence {
-        val folderNames = database.folderQueries.selectAll().executeAsList().associate { it._id to it.name }
+        val folders = database.folderQueries.selectAll().executeAsList().associateBy { it._id }
         var lastId = Long.MIN_VALUE
         while (true) {
             val page = database.puzzleQueries.selectAfterId(lastId, PAGE_SIZE).executeAsList()
-            page.forEach { yield(it.toParsedPuzzle(folderNames[it.folder_id])) }
+            page.forEach { yield(it.toParsedPuzzle(folders[it.folder_id])) }
             if (page.size < PAGE_SIZE) break
             lastId = page.last()._id
         }
     }
 
-    private fun Puzzles.toParsedPuzzle(folderName: String?): ParsedPuzzle {
+    private fun Puzzles.toParsedPuzzle(folder: Folders?): ParsedPuzzle {
         val definitionHash = try {
             definition?.let { PuzzleDefinitionCodec.identityHash(PuzzleDefinitionCodec.decode(it)) }
         } catch (e: IllegalArgumentException) {
@@ -55,7 +56,7 @@ internal class BackupImportSource private constructor(
         val isClassic = definitionHash == null
         if (isClassic && !(original_values.length == 81 && original_values.all { it in '0'..'9' })) throw UnreadableBackupException()
         return ParsedPuzzle(
-            folderName = folderName,
+            folderName = folder?.name,
             originalValues = original_values,
             created = created,
             state = state.toInt(),
@@ -75,7 +76,8 @@ internal class BackupImportSource private constructor(
             definition = definition,
             definitionHash = definitionHash,
             isSolverUsed = is_solver_used != 0L,
-            isFavorite = is_favorite != 0L
+            isFavorite = is_favorite != 0L,
+            folderCreated = folder?.created
         )
     }
 

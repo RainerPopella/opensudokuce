@@ -21,6 +21,7 @@ import io.github.opensudokuce.game.suid.SuidGenerator3F
 /**
  * A puzzle read from a file or the clipboard.
  *
+ * @property folderCreated creation date of the folder [folderName], null if the source does not tell it
  * @property cellsData board in the text form used by XML files, with [commandStack] as its history
  * @property definition encoded puzzle definition, null if [originalValues] describe the puzzle completely
  * @property definitionHash set for puzzles with other than classic rules
@@ -49,7 +50,8 @@ class ParsedPuzzle(
     val definition: ByteArray? = null,
     val definitionHash: Long? = null,
     private val isSolverUsed: Boolean? = null,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val folderCreated: Long? = null
 ) {
     /** What was played in the puzzle. Text data is converted each time, so read it only for a puzzle that is really imported. */
     val progress: SavedProgress
@@ -172,6 +174,7 @@ object SudokuImportExport {
     private suspend fun SequenceScope<ParsedPuzzle>.yieldXmlPuzzles(cursor: TextCursor) {
         var inFolder = false
         var folderName: String? = null
+        var folderCreated: Long? = null
         var isLegacyNameRead = false
         var legacyName: String? = null
         var isLegacyCreatedRead = false
@@ -198,21 +201,24 @@ object SudokuImportExport {
                         cursor.pos = end + "</game>".length
                     }
                     val parsed = if (inFolder) {
-                        parseGameElement(attributesRaw, childContent, folderName, null)
+                        parseGameElement(attributesRaw, childContent, folderName, folderCreated, null)
                     } else {
-                        parseGameElement(attributesRaw, childContent, legacyName, legacyCreated)
+                        parseGameElement(attributesRaw, childContent, legacyName, legacyCreated, legacyCreated)
                     }
                     if (parsed != null) yield(parsed)
                 }
 
                 isStartTag(tag, "folder") -> {
                     inFolder = true
-                    folderName = parseAttributes(tag.substring(7))["name"]
+                    val attributes = parseAttributes(tag.substring(7))
+                    folderName = attributes["name"]
+                    folderCreated = attributes["created"]?.let { parseCreatedTimestamp(it) }
                 }
 
                 tag.trim() == "/folder" -> {
                     inFolder = false
                     folderName = null
+                    folderCreated = null
                 }
 
                 !isLegacyNameRead && tag.trim() == "name" -> {
@@ -242,6 +248,7 @@ object SudokuImportExport {
         attributesRaw: String,
         childContentRaw: String,
         folderName: String?,
+        folderCreated: Long?,
         defaultCreated: Long?
     ): ParsedPuzzle? {
         val gameAttrs = parseAttributes(attributesRaw).toMutableMap()
@@ -253,7 +260,7 @@ object SudokuImportExport {
                 gameAttrs["data"] = unescapeXml(extractedData)
             }
         }
-        return createParsedPuzzleFromAttributes(gameAttrs, folderName, defaultCreated)
+        return createParsedPuzzleFromAttributes(gameAttrs, folderName, folderCreated, defaultCreated)
     }
 
     /**
@@ -381,7 +388,8 @@ object SudokuImportExport {
     private fun createParsedPuzzleFromAttributes(
         attrs: Map<String, String>,
         folderName: String?,
-        defaultCreated: Long? = null
+        folderCreated: Long?,
+        defaultCreated: Long?
     ): ParsedPuzzle? {
         val cellsData = attrs["cells_data"] ?: attrs["data"] ?: return null
         val resolvedFolderName = folderName?.ifBlank { null }
@@ -425,7 +433,9 @@ object SudokuImportExport {
             suid = attrs["suid"],
             solution = attrs["solution"],
             ratingStrategies = attrs["rating_strategies"],
-            ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0
+            ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0,
+            // A folder named by the game itself is not the one with the date.
+            folderCreated = folderCreated.takeUnless { folderName.isNullOrBlank() }
         )
     }
 

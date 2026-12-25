@@ -296,6 +296,22 @@ class SudokuImportExportTest {
     }
 
     @Test
+    fun `puzzles know the creation date of their folder`() {
+        fun foldersIn(content: String) = SudokuImportExport.parse("<opensudoku>$content</opensudoku>").map { it.folderName to it.folderCreated }
+        val game = """<game data="$sampleSdm1" created="1700000000000" />"""
+
+        foldersIn(
+            """<folder name="A" created="1250000000000">$game$game</folder><folder name="B">$game</folder>""" +
+                """<folder name="C" created="">$game</folder><folder name="D" created="soon">$game</folder>"""
+        ) shouldBe listOf("A" to 1250000000000L, "A" to 1250000000000L, "B" to null, "C" to null, "D" to null)
+        // The first version of the format has the date of the file, which holds one folder.
+        foldersIn("<name>Old</name><created>2009-05-15</created>$game") shouldBe listOf("Old" to 1242345600000L)
+        foldersIn("<name>Old</name>$game") shouldBe listOf("Old" to null)
+        // The date does not belong to a folder that a game names by itself.
+        foldersIn("""<created>2009-05-15</created><game data="$sampleSdm1" folder="Own" />$game""") shouldBe listOf("Own" to null, null to null)
+    }
+
+    @Test
     fun parseCreatedTimestampTest() {
         SudokuImportExport.parseCreatedTimestamp("2009-05-15") shouldBe 1242345600000L
         SudokuImportExport.parseCreatedTimestamp("1242345600000") shouldBe 1242345600000L

@@ -122,7 +122,7 @@ class BackupTest {
 
         rows(restored).map(::content) shouldBe rows(driver).map(::content)
         val restoredRepository = SqlDelightSudokuRepository(restored)
-        restoredRepository.getFolderList().map { it.name }.sorted() shouldBe listOf("Other", "Played")
+        restoredRepository.getFolderList().map { it.name to it.created }.sortedBy { it.first } shouldBe listOf("Other" to 2L, "Played" to 1L)
 
         val game = restoredRepository.getPuzzle(1L).shouldNotBeNull()
         game.board.serialize() shouldBe playedGame().board.serialize()

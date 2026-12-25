@@ -547,8 +547,9 @@ class SqlDelightSudokuRepository(
             val name = getTargetFolderNameForPuzzle(puzzle)
             if (!name.isNullOrBlank()) {
                 return folderCache.getOrPut(name) {
-                    val f = insertFolder(name)
-                    f.id
+                    // The date in the file belongs to the folder of the file, not to one chosen for the import.
+                    val created = puzzle.folderCreated.takeIf { name == puzzle.folderName } ?: 0L
+                    insertFolder(name, created).id
                 }
             }
             if (targetFolderId > 0L) {

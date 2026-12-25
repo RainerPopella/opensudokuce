@@ -29,6 +29,7 @@ import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
+import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
@@ -1285,6 +1286,38 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun `a new folder gets its creation date from the file`() {
+        val first = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val second = "000200000007000309100308204040000038000905000750000060401709003509000700000004000"
+        val third = "000000010400000000020000000000050407008000300001090000300400200050100000000806000"
+        fun import(content: String, strategy: ImportStrategy = ImportStrategy.NO_DUPLICATES) = repository.importPuzzles(
+            source = ListPuzzleImportSource(SudokuImportExport.parse("<opensudoku>$content</opensudoku>")),
+            importStrategy = strategy
+        )
+        fun created(folder: String) = repository.getFolderInfoByName(folder)?.created
+        repository.insertFolder("Existing", 5_000_000_000_000L)
+        val importTime = currentTimeMillis()
+
+        import(
+            """<folder name="New" created="1250000000000"><game created="1700000000000" data="$first" /></folder>""" +
+                """<folder name="Existing" created="1250000000000"><game created="1700000000000" data="$second" /></folder>""" +
+                """<folder name="Only copies" created="1250000000000"><game created="1700000000000" data="$first" /></folder>""" +
+                """<folder name="Without date"><game created="1700000000000" data="$third" /></folder>"""
+        ).importedCount shouldBe 3
+        created("New") shouldBe 1250000000000L
+        created("Existing") shouldBe 5_000_000_000_000L
+        created("Only copies") shouldBe null
+        (created("Without date")!! >= importTime) shouldBe true
+
+        // A later import does not change the date of the folder.
+        import("""<folder name="New" created="1000000000000"><game data="$third" /></folder>""", ImportStrategy.SYNCHRONIZE).importedCount shouldBe 1
+        created("New") shouldBe 1250000000000L
+
+        import("""<name>Old</name><created>2009-05-15</created><game data="$first" />""", ImportStrategy.CLEAN).importedCount shouldBe 1
+        created("Old") shouldBe 1242345600000L
+    }
+
+    @Test
     fun syncImportOfProgressKeepsEarliestCreationDate() {
         val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
         repository.importPuzzles(
@@ -1596,7 +1629,7 @@ class SudokuRepositoryTest {
             """rating_version="1" rating_level="4" rating_value="71" rating_strategies="S5*3S64*1" /></folder></opensudoku>"""
         repository.importPuzzles(ListPuzzleImportSource(SudokuImportExport.parse(xml))).totalProcessed shouldBe 2
 
-        repository.getFolderList().single().name shouldBe "A & \"B\""
+        repository.getFolderList().single().let { it.name to it.created } shouldBe ("A & \"B\"" to 1765000000000L)
         val game = repository.getPuzzle(1L).shouldNotBeNull()
         game.board.serialize().replace("\n", "&#10;") shouldBe played
         listOf(game.created, game.playingDuration, game.lastPlayed) shouldBe listOf(1766000000001L, 61234L, 1766500000123L)
