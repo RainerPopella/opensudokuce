@@ -405,21 +405,24 @@ class SudokuRepositoryTest {
         val puzzle2 = "200080300060070084030500209000105408000000000402706000301007040720040060004010003"
         val puzzle3 = "590000007040010083008034900001402000069000820000109300004670200980040030700000016"
 
+        // Copies are matched by their creation date, so all of them have the same one.
+        val created = 1000L
+
         // Pre-insert puzzle 1 into folder
         val (board1, _) = SudokuBoard.deserialize(puzzle1, false)
-        repository.insertPuzzle(SudokuGame(board1).apply { folderId = folder.id ; userNote = "(0) New puzzle1"})
+        repository.insertPuzzle(SudokuGame(board1).apply { folderId = folder.id ; this.created = created ; userNote = "(0) New puzzle1"})
 
         val lastPlayedDefault = 10000L
         val lastPlayedLower = lastPlayedDefault - 1L
         val lastPlayedHigher = lastPlayedDefault + 1L
 
         val batchPuzzles = listOf(
-            ParsedPuzzle(originalValues = puzzle1, userNote = "(1) Duplicate of puzzle1, lastPlayed =="),
-            ParsedPuzzle(originalValues = puzzle2, userNote = "(2) New puzzle2"),
-            ParsedPuzzle(originalValues = puzzle2, userNote = "(3) Duplicate of puzzle2, lastPlayed equal"),
-            ParsedPuzzle(originalValues = puzzle3, userNote = "(4) New puzzle3", lastPlayed = lastPlayedDefault),
-            ParsedPuzzle(originalValues = puzzle3, userNote = "(5) Duplicate of puzzle3. import lastPlayed lower", lastPlayed = lastPlayedLower),
-            ParsedPuzzle(originalValues = puzzle3, userNote = "(6) Duplicate of puzzle3. import lastPlayed higher", lastPlayed = lastPlayedHigher)
+            ParsedPuzzle(originalValues = puzzle1, created = created, userNote = "(1) Duplicate of puzzle1, lastPlayed =="),
+            ParsedPuzzle(originalValues = puzzle2, created = created, userNote = "(2) New puzzle2"),
+            ParsedPuzzle(originalValues = puzzle2, created = created, userNote = "(3) Duplicate of puzzle2, lastPlayed equal"),
+            ParsedPuzzle(originalValues = puzzle3, created = created, userNote = "(4) New puzzle3", lastPlayed = lastPlayedDefault),
+            ParsedPuzzle(originalValues = puzzle3, created = created, userNote = "(5) Duplicate of puzzle3. import lastPlayed lower", lastPlayed = lastPlayedLower),
+            ParsedPuzzle(originalValues = puzzle3, created = created, userNote = "(6) Duplicate of puzzle3. import lastPlayed higher", lastPlayed = lastPlayedHigher)
         )
 
         var progressCount = 0
