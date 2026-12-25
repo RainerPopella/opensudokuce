@@ -68,7 +68,7 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.EmojiSizedIcon
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider

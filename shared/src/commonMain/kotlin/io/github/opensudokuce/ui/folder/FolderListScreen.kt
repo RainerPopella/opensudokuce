@@ -39,7 +39,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.MenuItemLabel
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold

@@ -50,7 +50,7 @@ import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.EmojiSizedIcon
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
@@ -364,14 +365,16 @@ private fun TitleTexts(isCompact: Boolean) {
             text = stringResource(Res.string.app_name),
             fontSize = if (isCompact) 24.sp else 30.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.uiText
+            color = colors.uiText,
+            textAlign = TextAlign.Center
         )
 
         Text(
             text = stringResource(Res.string.community_edition),
             fontSize = if (isCompact) 14.sp else 18.sp,
             fontWeight = FontWeight.SemiBold,
-            color = colors.uiText
+            color = colors.uiText,
+            textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.height(if (isCompact) 2.dp else 0.dp))
@@ -379,7 +382,8 @@ private fun TitleTexts(isCompact: Boolean) {
         Text(
             text = stringResource(Res.string.clean_open_source_sudoku),
             fontSize = if (isCompact) 12.sp else 14.sp,
-            color = colors.uiTextSecondary
+            color = colors.uiTextSecondary,
+            textAlign = TextAlign.Center
         )
     }
 }

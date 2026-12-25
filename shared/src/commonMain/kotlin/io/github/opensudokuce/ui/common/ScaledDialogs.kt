@@ -14,6 +14,7 @@
 package io.github.opensudokuce.ui.common
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,10 +24,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.BasicAlertDialog as MaterialBasicAlertDialog
 import androidx.compose.material3.DropdownMenu as MaterialDropdownMenu
+import androidx.compose.material3.DropdownMenuItem as MaterialDropdownMenuItem
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteWindow
 
@@ -84,6 +87,26 @@ internal fun DropdownMenu(
         ScaledContent { content() }
     }
 }
+
+/**
+ * Material menu item that keeps a space above and below a text of several lines. Items of one line have the ordinary height.
+ * Use it instead of the Material one.
+ */
+@Composable
+internal fun DropdownMenuItem(
+    text: @Composable () -> Unit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    enabled: Boolean = true
+) = MaterialDropdownMenuItem(
+    text = text,
+    onClick = onClick,
+    modifier = modifier,
+    trailingIcon = trailingIcon,
+    enabled = enabled,
+    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+)
 
 private fun Modifier.maxHeightPx(limit: Int): Modifier = layout { measurable, constraints ->
     val maxHeight = minOf(limit, constraints.maxHeight).coerceAtLeast(constraints.minHeight)

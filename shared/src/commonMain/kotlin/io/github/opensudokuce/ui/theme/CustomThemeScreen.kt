@@ -44,7 +44,7 @@ import io.github.opensudokuce.ui.common.listSidePadding
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.AlertDialog
 import io.github.opensudokuce.ui.common.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
