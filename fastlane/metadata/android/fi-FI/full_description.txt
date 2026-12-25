@@ -1,4 +1,4 @@
-Avoin Sudoku on avoimen lähdekoodin Sudokupeli.
+Open Sudoku on avoimen lähdekoodin Sudokupeli.
 Community Edition jatkaa peliä, jonka loi Roman Mašek ja jota Óscar García Amor ylläpiti monta vuotta.
 
 Ominaisuudet:

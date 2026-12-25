@@ -126,7 +126,7 @@
     <string name="puzzle_value_initial">Изначальные значения</string>
     <string name="puzzle_value_current">Текущие значения</string>
     <string name="hint_no_step_found">Не найдено следующего шага используя разработанные стратегии :(</string>
-    <string name="import_strategy_no_duplicates_name">Без дубликоватов</string>
+    <string name="import_strategy_no_duplicates_name">Без дубликатов</string>
     <string name="hint_strategy_hidden_pair">Скрытые пары</string>
     <string name="hint_strategy_hidden_quad">Скрытые четверки</string>
     <string name="theme_graph_paper_light">Свет из миллиметровой бумаги</string>
@@ -275,7 +275,7 @@
     <string name="input_mode_popup_dial_short">Всплывающее окно</string>
     <string name="input_your_note_here">Введите свою заметку</string>
     <string name="last_played">Дате последней игры</string>
-    <string name="no_duplicates">Без дубликоватов</string>
+    <string name="no_duplicates">Без дубликатов</string>
     <string name="no_solution_alert">У этого пазла нет решений.</string>
     <string name="pencil_marks_text_2">Текст пометок</string>
     <string name="play_random_puzzle_2">Случайная нерешённая головоломка</string>

@@ -1,1 +1,1 @@
-Avoin Sudoku on avoimen lähdekoodin Sudokupeli.
+Open Sudoku on avoimen lähdekoodin Sudokupeli.

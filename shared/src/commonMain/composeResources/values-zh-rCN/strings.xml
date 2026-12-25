@@ -387,7 +387,7 @@
     <string name="pencil_marks_background_2">候选数背景</string>
     <string name="pencil_marks_text_2">铅笔记号文本</string>
     <string name="play_random_puzzle_2">玩随机谜题</string>
-    <string name="popup_2">弹框：点击单元格，弹框选择数字</string>
+    <string name="popup_2">弹框</string>
     <string name="primary_pencil_marks">中间的注释</string>
     <string name="puzzle_not_started">未开始</string>
     <string name="puzzle_playing">游戏中</string>
