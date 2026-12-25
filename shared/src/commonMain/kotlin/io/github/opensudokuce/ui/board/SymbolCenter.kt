@@ -15,11 +15,15 @@ package io.github.opensudokuce.ui.board
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.TextLayoutResult
@@ -27,10 +31,14 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextPainter
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 /** Font size used for measuring, in pixels. */
 private const val MEASURED_FONT_SIZE = 100f
+
+internal const val ORDINARY_DIGITS = "123456789"
 
 /** How far the middle of the visible symbols lies above the baseline of the text, as a part of the font size. */
 internal class SymbolCenter(private val heightAboveBaseline: Float) {
@@ -41,6 +49,14 @@ internal class SymbolCenter(private val heightAboveBaseline: Float) {
     fun topLeft(layout: TextLayoutResult, center: Offset, density: Density): Offset {
         val fontSize = with(density) { layout.layoutInput.style.fontSize.toPx() }
         return Offset(center.x - layout.size.width / 2f, center.y - layout.firstBaseline + heightAboveBaseline * fontSize)
+    }
+
+    /** Moves a text of one line and the given [fontSize] vertically, so that its symbol is in the middle of the space the text takes. */
+    fun center(fontSize: TextUnit): Modifier = Modifier.layout { measurable, constraints ->
+        val text = measurable.measure(constraints)
+        val baseline = text[FirstBaseline]
+        val shift = if (baseline == AlignmentLine.Unspecified) 0f else text.height / 2f - baseline + heightAboveBaseline * fontSize.toPx()
+        layout(text.width, text.height) { text.place(0, shift.roundToInt()) }
     }
 }
 
