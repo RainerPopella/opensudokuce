@@ -315,6 +315,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
+    <string name="changes_in_v1_5_0">- Favoritpussel, samlade i en egen lista\n- Anpassade färgteman kan exporteras och importeras\n- Mappen som väljs i importfönstret får alla importerade pussel\n- Siffrorna är centrerade med alla systemtypsnitt och skärmarna passar större text</string>
     <string name="changes_in_v1_4_0">- Valfri fördröjning innan misstag visas och räknas\n- Möjlighet att avvisa motstridiga siffror\n- Starta om ett pussel och behåll speltiden\n- Tydligare lägen för blyertsmarkeringar, nya ikoner och en knapp som hoppar över introduktionen</string>
     <string name="changes_in_v1_3_0">- Spelet fungerar på Android TV med fjärrkontroll\n- Layouten anpassas till surfplattor och andra stora skärmar, och brädet är större på kvadratiska skärmar\n- Blyertsmarkeringar överlappar inte längre varandra\n- Att gå tillbaka från ett återupptaget pussel öppnar dess mapp</string>
     <string name="changes_in_v1_2_0">- Ångrade drag kan göras om, i spelet, i redigeraren och med tangentbordet\n- Pusseldetaljerna visar skapare, källa och licens för importerade pussel\n- Pusslet kan delas som JSON under spelet, med hela lösningen\n- ”Ångra till kontrollpunkt” ångrar inte längre hela spelet</string>

@@ -340,6 +340,7 @@
     <string name="challenge">Desafío</string>
     <string name="home_page_label">Páxina web</string>
     <string name="short_app_description">Open Sudoku é un xogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_5_0">- Partidas favoritas, reunidas nunha lista propia\n- Os temas de cores personalizados pódense exportar e importar\n- O cartafol escollido na xanela de importación recibe todas as partidas importadas\n- Os díxitos quedan centrados con calquera tipo de letra do sistema e as pantallas adáptanse a letras máis grandes</string>
     <string name="changes_in_v1_4_0">- Tempo de espera opcional antes de mostrar e contar os erros\n- Opción para rexeitar díxitos en conflito\n- Reiniciar un sudoku conservando o tempo xogado\n- Modos de marcas do lapis máis claros, iconas novas e un botón para omitir o titorial</string>
     <string name="changes_in_v1_3_0">- O xogo funciona en Android TV co mando a distancia\n- O deseño adáptase a tabletas e outras pantallas grandes, e o taboleiro é maior en pantallas cadradas\n- As marcas do lapis xa non se superpoñen\n- Ao volver dunha partida retomada ábrese o seu cartafol</string>
     <string name="changes_in_v1_2_0">- Os movementos desfeitos pódense refacer, na pantalla de xogo, no editor e co teclado\n- Os detalles da partida amosan o autor, a fonte e a licenza das partidas importadas\n- A partida pódese compartir como JSON mentres se xoga, coa solución completa\n- «Desfacer ata o punto de control» xa non desfai toda a partida</string>

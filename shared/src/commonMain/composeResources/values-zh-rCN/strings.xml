@@ -313,6 +313,7 @@
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
+    <string name="changes_in_v1_5_0">- 收藏谜题，并集中显示在单独的列表中\n- 自定义颜色主题可以导出和导入\n- 所有导入的谜题都会放入导入窗口中选择的文件夹\n- 使用任何系统字体时数字都会居中，界面也能适应更大的字体</string>
     <string name="changes_in_v1_4_0">- 可选择在显示并计入错误之前延迟一段时间\n- 可拒绝冲突的数字\n- 重新开始谜题时可保留已用时间\n- 铅笔标记模式更清晰，图标全新，并可一键跳过教程</string>
     <string name="changes_in_v1_3_0">- 游戏可在 Android TV 上使用遥控器游玩\n- 布局适应平板电脑和其他大屏幕，方形屏幕上的棋盘更大\n- 铅笔记号不再重叠\n- 从继续的谜题返回时会打开其所在文件夹</string>
     <string name="changes_in_v1_2_0">- 可以重做已撤销的操作：在游戏界面、编辑器中以及使用键盘\n- 谜题详情会显示导入谜题的作者、来源和许可证\n- 游戏时可以将谜题以 JSON 分享，并包含完整答案\n- “撤销到检查点”不再撤销整局游戏</string>
