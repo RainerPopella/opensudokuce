@@ -973,7 +973,6 @@ zatrit
     <string name="file_overwrite_failed">Failed to overwrite: %1$s</string>
     <string name="file_share_failed">Failed to prepare file for sharing</string>
     <string name="export_complete">Export Complete</string>
-    <string name="files_app">Files</string>
     <string name="file_already_exists">File already exists</string>
     <string name="file_exists_choose_suffix_name">A file named "%1$s" already exists.\n\nDo you want to overwrite it or save with a sequential suffix as "%2$s"?</string>
     <string name="file_exists_in_downloads">A file named "%1$s" already exists in Downloads.\n\nDo you want to overwrite it or save with a sequential suffix?</string>
