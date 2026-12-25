@@ -27,9 +27,15 @@ internal fun TextStyle.scaled(scale: Float) = if (scale == 1f) this else copy(fo
 
 internal fun smallestTextScale(fontScale: Float) = maxOf(MIN_TEXT_SCALE, 1f / fontScale)
 
-/** The largest scale with which [text] fits in [width] without broken words, or null if there is none. */
-internal fun TextMeasurer.fittingScale(text: String, style: TextStyle, width: Int, density: Density, maxLines: Int = Int.MAX_VALUE): Float? {
-    val smallest = smallestTextScale(density.fontScale)
+/** The largest scale, not below [smallest], with which [text] fits in [width] without broken words, or null if there is none. */
+internal fun TextMeasurer.fittingScale(
+    text: String,
+    style: TextStyle,
+    width: Int,
+    density: Density,
+    maxLines: Int = Int.MAX_VALUE,
+    smallest: Float = smallestTextScale(density.fontScale)
+): Float? {
     return generateSequence(1f) { it - TEXT_SCALE_STEP }.takeWhile { it >= smallest }.firstOrNull { scale ->
         val layout = measure(text, style.scaled(scale), constraints = Constraints(maxWidth = width.coerceAtLeast(0)), density = density)
         layout.lineCount <= maxLines && ceil(layout.multiParagraph.minIntrinsicWidth) <= width

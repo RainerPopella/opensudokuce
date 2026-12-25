@@ -55,8 +55,19 @@ private val BUTTON_GAP = 8.dp
 private val BUTTON_TEXT_INSET = 4.dp
 
 /**
- * Buttons of equal size in a row, of which one is selected. When a large system font would break a word in them, all labels get smaller,
- * and if that is not enough, the buttons are placed one below another.
+ * How small the labels may get with the ordinary or a smaller font of the system, as a part of their size with the ordinary one.
+ * It lets [fittingScale] make three steps, to 85% (about 10 sp).
+ */
+private const val MIN_LABEL_SCALE = 0.84f
+
+private fun smallestLabelScale(fontScale: Float) = if (fontScale > 1f) smallestTextScale(fontScale) else minOf(1f, MIN_LABEL_SCALE / fontScale)
+
+/** Chinese has no spaces between words, so its texts may continue in the next line after any character. */
+private fun isChinese(text: String) = text.any { it in '\u4E00'..'\u9FFF' }
+
+/**
+ * Buttons of equal size in a row, of which one is selected. When a word would be broken in them, all labels get smaller, and if that is not
+ * enough, the buttons are placed one below another.
  */
 @Composable
 internal fun <T> OptionButtons(
@@ -72,15 +83,20 @@ internal fun <T> OptionButtons(
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val labels = options.map { it.second }
         val (isRow, scale) = remember(labels, labelStyle, density, constraints.maxWidth, textMeasurer) {
+            val smallest = smallestLabelScale(density.fontScale)
             // Measured in bold, the widest, so that a new selection never changes the layout.
             fun scaleFor(buttonWidth: Float): Float? {
                 val textWidth = (buttonWidth - with(density) { BUTTON_TEXT_INSET.toPx() } * 2).toInt()
-                val scales = labels.map { textMeasurer.fittingScale(it, labelStyle.copy(fontWeight = FontWeight.Bold), textWidth, density) }
+                val boldStyle = labelStyle.copy(fontWeight = FontWeight.Bold)
+                val scales = labels.map {
+                    if (density.fontScale <= 1f && isChinese(it)) 1f
+                    else textMeasurer.fittingScale(it, boldStyle, textWidth, density, smallest = smallest)
+                }
                 return if (null in scales) null else scales.filterNotNull().minOrNull() ?: 1f
             }
             val gaps = with(density) { BUTTON_GAP.toPx() } * (labels.size - 1)
-            val rowScale = if (density.fontScale <= 1f) 1f else scaleFor((constraints.maxWidth - gaps) / labels.size)
-            (rowScale != null) to (rowScale ?: scaleFor(constraints.maxWidth.toFloat()) ?: smallestTextScale(density.fontScale))
+            val rowScale = scaleFor((constraints.maxWidth - gaps) / labels.size)
+            (rowScale != null) to (rowScale ?: scaleFor(constraints.maxWidth.toFloat()) ?: smallest)
         }
 
         val button = @Composable { value: T, label: String, modifier: Modifier ->

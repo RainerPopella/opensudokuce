@@ -23,6 +23,9 @@ import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.russhwolf.settings.MapSettings
+import io.github.opensudokuce.gui.settings.SameValueHighlightMode
+import io.github.opensudokuce.gui.settings.TapSafetyZone
+import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.GameSettingsRepository
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.withClue
@@ -42,7 +45,25 @@ class OptionButtonsTest {
         "sv", "ta", "tr", "uk"
     )
 
-    private class Label(val lines: List<String>, val fontSize: Float, val width: Int)
+    /** How many buttons are one below another with the ordinary font, because smaller labels are not enough for their words. */
+    private val buttonsBelowAnother = mapOf(
+        "de" to 7, "el" to 16, "es" to 4, "eu" to 4, "fr" to 4, "gl" to 4, "nl" to 3, "pl" to 4, "pt-BR" to 4, "pt-PT" to 4, "ru" to 7, "tr" to 4
+    )
+
+    private class Label(val lines: List<String>, val fontSize: Float, val width: Int) {
+        val text get() = lines.joinToString("")
+
+        /** Such a button is as wide as the card. */
+        val isBelowAnother get() = width > 200
+    }
+
+    /** Settings with which every row of buttons is shown. */
+    private fun settingsWithAllRows() = GameSettingsRepository(MapSettings()).apply {
+        highlightWrongValues = WrongValueHighlightMode.DIRECT
+        sameValueHighlightStyle = SameValueHighlightMode.NUMBERS_AND_MARK_VALUES
+        tapSafetyZone = TapSafetyZone.SMALL
+        isShowHints = true
+    }
 
     /** The labels of all buttons of the settings screen in [language]. */
     private fun labelsIn(language: String, fontScale: Float): List<Label> {
@@ -56,7 +77,7 @@ class OptionButtonsTest {
                 setContent {
                     OpenSudokuTheme {
                         CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
-                            SettingsScreen(settingsRepository = GameSettingsRepository(MapSettings()), onNavigateBack = {})
+                            SettingsScreen(settingsRepository = settingsWithAllRows(), onNavigateBack = {})
                         }
                     }
                 }
@@ -95,13 +116,25 @@ class OptionButtonsTest {
     }
 
     @Test
-    fun `the buttons stay in a row with the ordinary font`() {
-        for (language in listOf("en", "de", "el", "pl", "ta")) {
+    fun `no word of a button is broken with the ordinary font`() {
+        for (language in languages) {
+            val labels = labelsIn(language, 1f)
+            withClue(language) {
+                labels.map { it.lines }.filter { lines -> lines.dropLast(1).any { it.last().isLetterOrDigit() } }.shouldBeEmpty()
+                // 85% of the ordinary 12 sp.
+                labels.filter { it.fontSize < 10.19f }.map { it.lines }.shouldBeEmpty()
+                labels.count { it.isBelowAnother } shouldBe (buttonsBelowAnother[language] ?: 0)
+            }
+        }
+    }
+
+    @Test
+    fun `buttons whose words fit look the same as without shrinking`() {
+        for (language in listOf("en", "ar", "fi", "id", "he", "sv", "zh-CN", "zh-TW")) {
             val labels = labelsIn(language, 1f)
             withClue(language) {
                 labels.map { it.fontSize }.toSet() shouldBe setOf(12f)
-                // A button below another one is as wide as the card.
-                labels.filter { it.width > 200 }.map { it.lines }.shouldBeEmpty()
+                labels.filter { it.isBelowAnother }.map { it.text }.shouldBeEmpty()
             }
         }
     }
