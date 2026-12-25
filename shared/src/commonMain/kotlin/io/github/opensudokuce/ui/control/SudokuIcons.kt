@@ -368,7 +368,8 @@ object SudokuIcons {
     /** The December challenge. */
     val Tree: ImageVector by lazy { outlineIcon("ic_tree", "M12,3L7,9H9.5L5,16H19L14.5,9H17ZM12,16V21") }
 
-    val Back: ImageVector by lazy { outlineIcon("ic_back", "M20,12H4M11,5L4,12L11,19") }
+    /** Points to the start of the line, so in right-to-left languages to the right. */
+    val Back: ImageVector by lazy { outlineIcon("ic_back", "M20,12H4M11,5L4,12L11,19", isMirroredInRtl = true) }
 
     val Sort: ImageVector by lazy { outlineIcon("ic_sort", "M8,19V5M4.5,8.5L8,5L11.5,8.5M16,5V19M12.5,15.5L16,19L19.5,15.5") }
 
@@ -385,13 +386,21 @@ object SudokuIcons {
     private fun circle(x: Int, y: Int, radius: Int) =
         "M${x - radius},${y}A$radius,$radius 0 1 0 ${x + radius},${y}A$radius,$radius 0 1 0 ${x - radius},${y}Z"
 
-    private fun outlineIcon(name: String, path: String, viewportWidth: Float = 24f, strokeWidth: Float = 2f, isFilled: Boolean = false): ImageVector =
+    private fun outlineIcon(
+        name: String,
+        path: String,
+        viewportWidth: Float = 24f,
+        strokeWidth: Float = 2f,
+        isFilled: Boolean = false,
+        isMirroredInRtl: Boolean = false
+    ): ImageVector =
         ImageVector.Builder(
             name = name,
             defaultWidth = viewportWidth.dp,
             defaultHeight = 24.dp,
             viewportWidth = viewportWidth,
-            viewportHeight = 24f
+            viewportHeight = 24f,
+            autoMirror = isMirroredInRtl
         ).addPath(
             pathData = PathParser().parsePathString(path).toNodes(),
             fill = if (isFilled) SolidColor(Color.White) else null,
