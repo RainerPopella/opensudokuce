@@ -232,6 +232,8 @@ fun CustomThemeScreen(
         onSettingsChanged()
     }
 
+    SystemBarsBackground(currentScheme.background)
+
     val currentBaseThemeCode = settingsRepository?.getCustomBaseTheme(isDark) ?: (if (isDark) "amoled" else "opensudoku")
     val isEvenBoxEnabled = settingsRepository?.isEvenBoxColoringEnabled(isDark) ?: false
 
@@ -551,7 +553,8 @@ fun CustomThemeScreen(
                 onSettingsChanged()
                 showCopyThemeDialog = false
             },
-            onDismiss = { showCopyThemeDialog = false }
+            onDismiss = { showCopyThemeDialog = false },
+            themes = if (isDark) BuiltInDarkThemes else BuiltInLightThemes
         )
     }
 
@@ -590,7 +593,7 @@ fun CustomThemeScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        settingsRepository?.resetCustomThemeColors(isDark)
+                        settingsRepository?.resetCustomTheme(isDark)
                         themeUpdateVersion++
                         onSettingsChanged()
                         showResetConfirmDialog = false

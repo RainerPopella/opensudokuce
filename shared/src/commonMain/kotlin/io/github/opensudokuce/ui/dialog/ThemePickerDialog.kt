@@ -141,10 +141,10 @@ fun ThemePickerDialog(
     onThemeSelected: (String) -> Unit,
     onDismiss: () -> Unit,
     settingsRepository: GameSettingsRepository? = null,
+    themes: List<ThemeDefinition> = getAvailableThemes(isDark, settingsRepository),
     onEditCustomTheme: (() -> Unit)? = null
 ) {
     val colors = LocalSudokuColors.current
-    val themes: List<ThemeDefinition> = getAvailableThemes(isDark, settingsRepository)
     val title = stringResource(if (isDark) Res.string.select_dark_theme else Res.string.select_light_theme)
 
     BasicAlertDialog(

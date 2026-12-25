@@ -22,7 +22,12 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
 import io.github.opensudokuce.ui.common.ProvideWindowSizing
@@ -120,11 +125,14 @@ fun OpenSudokuTheme(
         }
     }
 
+    val screenBackground = remember { mutableStateOf<Color?>(null) }
+
     CompositionLocalProvider(
         LocalSudokuColors provides sudokuColors,
-        LocalGameSettingsRepository provides settingsRepository
+        LocalGameSettingsRepository provides settingsRepository,
+        LocalScreenBackground provides screenBackground
     ) {
-        SystemBarsAppearance(isDarkBackground = sudokuColors.background.luminance() < 0.5f)
+        SystemBarsAppearance(isDarkBackground = (screenBackground.value ?: sudokuColors.background).luminance() < 0.5f)
         MaterialTheme(
             colorScheme = materialColors,
             typography = proportionalTypography,
@@ -157,4 +165,17 @@ private val proportionalTypography: Typography = Typography().let { t ->
         labelMedium = t.labelMedium.proportional(),
         labelSmall = t.labelSmall.proportional(),
     )
+}
+
+/** Background of the shown screen, or null while it is that of the app theme. */
+private val LocalScreenBackground = compositionLocalOf<MutableState<Color?>?> { null }
+
+/** Keeps the system bar icons visible on a screen whose [background] is not that of the app theme, for as long as it is shown. */
+@Composable
+internal fun SystemBarsBackground(background: Color) {
+    val screenBackground = LocalScreenBackground.current ?: return
+    DisposableEffect(screenBackground, background) {
+        screenBackground.value = background
+        onDispose { screenBackground.value = null }
+    }
 }

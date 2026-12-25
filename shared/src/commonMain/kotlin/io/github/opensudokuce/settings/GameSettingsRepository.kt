@@ -537,9 +537,11 @@ class GameSettingsRepository(val settings: Settings) {
         }
     }
 
+    /** Everything the user changed in the custom theme, except its base theme, goes back to the default. */
     fun resetCustomTheme(isDark: Boolean) {
         resetCustomThemeColors(isDark)
         resetCustomCellColors(isDark)
+        setEvenBoxColoringEnabled(isDark, false)
     }
 
     fun copyCustomThemeFrom(isDark: Boolean, sourceThemeCode: String) {

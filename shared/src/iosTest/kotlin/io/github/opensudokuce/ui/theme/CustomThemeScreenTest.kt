@@ -22,6 +22,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -94,5 +96,48 @@ class CustomThemeScreenTest {
         waitForIdle()
         repository.getCustomColorScheme(isDark = false).textMarkHighlighted shouldBe Color.Black
         onNodeWithText("Fix Automatically").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a theme to copy can be any built-in one but not the custom one itself`() = runComposeUiTest {
+        repository.setCustomColor(false, "ValueText", Color.Blue)
+        showEditor()
+        onNodeWithContentDescription("More options").performClick()
+        onNodeWithText("Copy from Existing Theme", ignoreCase = true).performClick()
+        waitForIdle()
+
+        val list = onAllNodes(hasScrollToNodeAction()).onLast()
+        list.performScrollToNode(hasText("High Contrast"))
+        onNodeWithText("Custom", substring = true, ignoreCase = true).assertDoesNotExist()
+
+        list.performScrollToNode(hasText("Caramel Latte"))
+        onNode(hasText("Caramel Latte") and hasClickAction()).performClick()
+        waitForIdle()
+        repository.getCustomBaseTheme(isDark = false) shouldBe "latte"
+        repository.getCustomColorScheme(isDark = false).textValue shouldBe LatteSudokuColors.textValue
+    }
+
+    @Test
+    fun `reset brings back all colors and turns the shading off but keeps the base theme`() = runComposeUiTest {
+        repository.setCustomBaseTheme(isDark = false, themeCode = "latte")
+        val defaults = repository.getCustomColorScheme(isDark = false)
+        val defaultCellColor = repository.getCustomCellColor(1, isDark = false, fallback = Color.Unspecified)
+        repository.setCustomColor(false, "ValueText", Color.Blue)
+        repository.setCustomColor(false, "EvenBackground", Color.Yellow)
+        repository.setCustomCellColor(1, isDark = false, color = Color.Red)
+        repository.setCustomCellColor(1, isDark = true, color = Color.Green)
+        repository.setEvenBoxColoringEnabled(isDark = false, enabled = true)
+        showEditor()
+
+        onNodeWithContentDescription("More options").performClick()
+        onNodeWithText("Reset to default colors").performClick()
+        onNodeWithText("Reset").performClick()
+        waitForIdle()
+
+        repository.getCustomColorScheme(isDark = false) shouldBe defaults
+        repository.getCustomCellColor(1, isDark = false, fallback = Color.Unspecified) shouldBe defaultCellColor
+        repository.isEvenBoxColoringEnabled(isDark = false) shouldBe false
+        repository.getCustomBaseTheme(isDark = false) shouldBe "latte"
+        repository.getCustomCellColor(1, isDark = true, fallback = Color.Unspecified) shouldBe Color.Green
     }
 }
