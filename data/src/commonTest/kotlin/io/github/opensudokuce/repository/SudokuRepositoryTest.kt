@@ -1165,7 +1165,7 @@ class SudokuRepositoryTest {
         val puzzleStr1 = "123456789456789123789123456234567891567891234891234567345678912678912345912345678"
         val puzzleStr2 = "987654321654321987321987654876543219543219876219876543765432198432198765198765432"
 
-        // 1. Single puzzle with explicit folderName imported when targetFolderId > 0L
+        // 1. The chosen folder wins over the folder named in the file
         val result1 = repository.batchInsertPuzzles(
             targetFolderId = existingFolder.id,
             puzzles = listOf(
@@ -1178,11 +1178,8 @@ class SudokuRepositoryTest {
         )
 
         result1.importedCount shouldBe 1
-        repository.folderExists("Explicit XML Folder") shouldBe true
-        val xmlFolder = repository.getFolderInfoByName("Explicit XML Folder")
-        xmlFolder.shouldNotBeNull()
-        val xmlFolderPuzzles = repository.getPuzzlesForFolder(xmlFolder.id)
-        xmlFolderPuzzles shouldHaveSize 1
+        repository.folderExists("Explicit XML Folder") shouldBe false
+        repository.getPuzzlesForFolder(existingFolder.id) shouldHaveSize 1
 
         // 2. Mixed batch: puzzle without folderName uses targetFolderName fallback instead of "Imported"
         val result2 = repository.batchInsertPuzzles(
@@ -1315,6 +1312,52 @@ class SudokuRepositoryTest {
 
         import("""<name>Old</name><created>2009-05-15</created><game data="$first" />""", ImportStrategy.CLEAN).importedCount shouldBe 1
         created("Old") shouldBe 1242345600000L
+    }
+
+    @Test
+    fun `a folder chosen for the import takes the puzzles of all folders in the file`() {
+        val first = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val second = "000200000007000309100308204040000038000905000750000060401709003509000700000004000"
+        val xml = """<opensudoku><folder name="Alpha" created="1250000000000"><game created="1700000000000" data="$first" /></folder>""" +
+            """<folder name="Beta" created="1300000000000"><game created="1700000000000" data="$second" /></folder></opensudoku>"""
+        fun import(strategy: ImportStrategy, folderId: Long = 0L, folderName: String? = null) =
+            repository.importPuzzles(ListPuzzleImportSource(SudokuImportExport.parse(xml)), folderId, folderName, strategy)
+        fun folders() = repository.getFolderList().map { it.name }.toSet()
+        fun count(folderId: Long) = repository.getPuzzlesForFolder(folderId).size
+        val chosen = repository.insertFolder("Chosen", 5_000_000_000_000L)
+        val before = folders()
+
+        import(ImportStrategy.NO_DUPLICATES, folderId = chosen.id).affectedFolderIds shouldBe setOf(chosen.id)
+        folders() shouldBe before
+        count(chosen.id) shouldBe 2
+        repository.getFolderInfo(chosen.id)?.created shouldBe 5_000_000_000_000L
+
+        // Only copies: the chosen new folder is not created, nor are those of the file.
+        import(ImportStrategy.NO_DUPLICATES, folderName = "Alpha").duplicatesCount shouldBe 2
+        folders() shouldBe before
+
+        // A folder made by the choice gets the time of the import, even if the file has one with the same name.
+        val importTime = currentTimeMillis()
+        import(ImportStrategy.SYNCHRONIZE, folderName = "Alpha").importedCount shouldBe 2
+        folders() shouldBe before + "Alpha"
+        val alpha = repository.getFolderInfoByName("Alpha").shouldNotBeNull()
+        (alpha.created >= importTime) shouldBe true
+        count(alpha.id) shouldBe 2
+
+        // Copies are looked for in the chosen folder, not in the one named in the file.
+        val other = repository.insertFolder("Other", 1L)
+        for (strategy in listOf(ImportStrategy.SYNCHRONIZE, ImportStrategy.CLEAN)) {
+            repository.getPuzzlesForFolder(other.id).forEach { repository.deletePuzzle(it.id) }
+            import(strategy, folderId = other.id).importedCount shouldBe 2
+            import(strategy, folderId = other.id).updatedCount shouldBe 2
+            count(other.id) shouldBe 2
+            count(alpha.id) shouldBe 2
+        }
+
+        // Without a choice the folders of the file are used.
+        import(ImportStrategy.SYNCHRONIZE).importedCount shouldBe 1
+        folders() shouldBe before + setOf("Alpha", "Other", "Beta")
+        repository.getFolderInfoByName("Beta")?.created shouldBe 1300000000000L
     }
 
     @Test

@@ -66,6 +66,7 @@ import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
+import io.github.opensudokuce.platform.PlatformDocumentPicker
 import io.github.opensudokuce.platform.rememberDocumentPicker
 import io.github.opensudokuce.theme.ThemeSharing
 import io.github.opensudokuce.ui.common.localizedImportStrategySummary
@@ -116,12 +117,12 @@ fun ImportPuzzlesDialog(
     initialFolderId: Long? = null,
     currentStrategy: ImportStrategy = ImportStrategy.NO_DUPLICATES,
     onDismiss: () -> Unit,
+    documentPicker: PlatformDocumentPicker = rememberDocumentPicker(),
     openFile: (ImportFile) -> PuzzleImportSource?,
     onImport: (targetFolderId: Long?, newFolderName: String?, folderDisplayName: String, puzzles: PuzzleImportSource, strategy: ImportStrategy) -> Unit
 ) {
     val colors = LocalSudokuColors.current
     val clipboardManager = LocalClipboardManager.current
-    val documentPicker = rememberDocumentPicker()
     val folderDefinedInFileLabel = stringResource(Res.string.target_folder_defined_in_file)
 
     var activeTab by remember { mutableStateOf(ImportSourceTab.FROM_CLIPBOARD) }
@@ -177,7 +178,8 @@ fun ImportPuzzlesDialog(
     val puzzleCount = puzzleSource?.puzzleCount ?: 0
     val hasFolderNames = activeTab == ImportSourceTab.FROM_FILE && puzzleSource?.hasFolderNames == true
 
-    LaunchedEffect(hasFolderNames) {
+    // Runs for every loaded file: picking one selects a folder by the name of the file, even if the file has its own folders.
+    LaunchedEffect(puzzleSource) {
         if (hasFolderNames) {
             selectedFolderId = FOLDER_DEFINED_IN_FILE_ID
         } else if (selectedFolderId == FOLDER_DEFINED_IN_FILE_ID) {

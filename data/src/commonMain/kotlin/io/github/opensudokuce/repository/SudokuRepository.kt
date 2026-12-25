@@ -128,7 +128,11 @@ interface SudokuRepository {
         isCancelled = isCancelled
     )
 
-    /** Imports the puzzles of [source] in chunks, so a large file never has to be held in memory as a whole. */
+    /**
+     * Imports the puzzles of [source] in chunks, so a large file never has to be held in memory as a whole.
+     * [targetFolderName] or, without it, [targetFolderId] takes all puzzles, whatever folders the file names.
+     * With neither of them the puzzles go to the folders of the file, or to "Imported" if it names none.
+     */
     fun importPuzzles(
         source: PuzzleImportSource,
         targetFolderId: Long = 0L,

@@ -524,19 +524,16 @@ class SqlDelightSudokuRepository(
 
         val folderCache = mutableMapOf<String, Long>()
 
-        fun getTargetFolderNameForPuzzle(puzzle: ParsedPuzzle): String? {
-            if (!puzzle.folderName.isNullOrBlank()) {
-                return puzzle.folderName
-            }
-            if (!targetFolderName.isNullOrBlank()) {
-                return targetFolderName
-            }
-            return null
-        }
+        // A folder chosen for the import takes all puzzles; without one they go to the folders named in the file.
+        val chosenFolderName = targetFolderName?.takeIf { it.isNotBlank() }
+        val isFolderChosen = chosenFolderName != null || targetFolderId > 0L
+
+        fun getTargetFolderNameForPuzzle(puzzle: ParsedPuzzle): String? =
+            if (isFolderChosen) chosenFolderName else puzzle.folderName?.takeIf { it.isNotBlank() }
 
         fun findExistingFolderId(puzzle: ParsedPuzzle): Long? {
             val name = getTargetFolderNameForPuzzle(puzzle)
-            if (!name.isNullOrBlank()) {
+            if (name != null) {
                 // Existing folders are remembered too, so a large import looks each folder name up only once.
                 return folderCache[name] ?: getFolderInfoByName(name)?.id?.also { folderCache[name] = it }
             }
@@ -545,10 +542,10 @@ class SqlDelightSudokuRepository(
 
         fun resolveFolderIdOnDemand(puzzle: ParsedPuzzle): Long {
             val name = getTargetFolderNameForPuzzle(puzzle)
-            if (!name.isNullOrBlank()) {
+            if (name != null) {
                 return folderCache.getOrPut(name) {
                     // The date in the file belongs to the folder of the file, not to one chosen for the import.
-                    val created = puzzle.folderCreated.takeIf { name == puzzle.folderName } ?: 0L
+                    val created = puzzle.folderCreated.takeUnless { isFolderChosen } ?: 0L
                     insertFolder(name, created).id
                 }
             }
