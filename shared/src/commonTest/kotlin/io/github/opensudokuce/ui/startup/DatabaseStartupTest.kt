@@ -32,10 +32,10 @@ class DatabaseStartupTest {
 
     private fun start(
         folderNames: suspend () -> DefaultFolderNames = { DefaultFolderNames("Łatwe", "Średnie", "Trudne") },
-        createDriver: () -> SqlDriver = { driver }
+        createDriver: (onMigrate: () -> Unit) -> SqlDriver = { driver }
     ): DatabaseStartup {
         val factory = object : DatabaseDriverFactory {
-            override fun createDriver() = createDriver()
+            override fun createDriver(onMigrate: () -> Unit) = createDriver(onMigrate)
             override fun openBackup(path: String) = error("not used")
         }
         return DatabaseStartup(factory, { newInstallations++ }, folderNames)
@@ -99,5 +99,19 @@ class DatabaseStartupTest {
         val startup = start { error("broken") }
         startup.awaitEnd()
         startup.failure?.message shouldBe "broken"
+    }
+
+    @Test
+    fun isMigratingIsSetOnlyWhenMigrationRuns() {
+        val normal = start()
+        normal.awaitEnd()
+        normal.isMigrating shouldBe false
+
+        val migrating = start { onMigrate ->
+            onMigrate()
+            driver
+        }
+        migrating.awaitEnd()
+        migrating.isMigrating shouldBe true
     }
 }

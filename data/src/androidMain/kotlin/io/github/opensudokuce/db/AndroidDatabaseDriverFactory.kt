@@ -21,7 +21,8 @@ class AndroidDatabaseDriverFactory(
     private val context: Context,
     private val databaseName: String = "opensudoku"
 ) : DatabaseDriverFactory {
-    override fun createDriver(): SqlDriver = AndroidSqliteDriver(OpenSudokuDatabase.Schema, context, databaseName)
+    override fun createDriver(onMigrate: () -> Unit): SqlDriver =
+        AndroidSqliteDriver(OpenSudokuDatabase.Schema.withMigrationCallback(onMigrate), context, databaseName)
 
     override fun openBackup(path: String): SqlDriver = AndroidSqliteDriver(OpenSudokuDatabase.Schema, context, path)
 }

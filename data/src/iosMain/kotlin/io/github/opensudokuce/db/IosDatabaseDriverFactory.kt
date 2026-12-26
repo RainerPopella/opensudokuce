@@ -20,7 +20,8 @@ import co.touchlab.sqliter.JournalMode
 class IosDatabaseDriverFactory(
     private val databaseName: String = "opensudoku.db"
 ) : DatabaseDriverFactory {
-    override fun createDriver(): SqlDriver = NativeSqliteDriver(OpenSudokuDatabase.Schema, databaseName)
+    override fun createDriver(onMigrate: () -> Unit): SqlDriver =
+        NativeSqliteDriver(OpenSudokuDatabase.Schema.withMigrationCallback(onMigrate), databaseName)
 
     override fun openBackup(path: String): SqlDriver = openBackupDriver(path)
 }

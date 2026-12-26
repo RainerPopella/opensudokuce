@@ -13,12 +13,33 @@
 
 package io.github.opensudokuce.db
 
+import app.cash.sqldelight.db.AfterVersion
+import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlDriver
+import app.cash.sqldelight.db.SqlSchema
 
 interface DatabaseDriverFactory {
-    /** Opens the app's own database and creates it if it does not exist. */
-    fun createDriver(): SqlDriver
+    /**
+     * Opens the app's own database and creates it if it does not exist.
+     *
+     * @param onMigrate called when an existing database is being migrated to a newer schema version
+     */
+    fun createDriver(onMigrate: () -> Unit = {}): SqlDriver
 
     /** Opens the backup file at [path], whose header was already checked. */
     fun openBackup(path: String): SqlDriver
+}
+
+internal fun SqlSchema<QueryResult.Value<Unit>>.withMigrationCallback(
+    onMigrate: () -> Unit
+): SqlSchema<QueryResult.Value<Unit>> = object : SqlSchema<QueryResult.Value<Unit>> by this {
+    override fun migrate(
+        driver: SqlDriver,
+        oldVersion: Long,
+        newVersion: Long,
+        vararg callbacks: AfterVersion
+    ): QueryResult.Value<Unit> {
+        onMigrate()
+        return this@withMigrationCallback.migrate(driver, oldVersion, newVersion, *callbacks)
+    }
 }

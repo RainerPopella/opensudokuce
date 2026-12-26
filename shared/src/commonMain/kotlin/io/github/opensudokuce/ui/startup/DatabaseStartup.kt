@@ -57,13 +57,17 @@ class DatabaseStartup(
     var repository by mutableStateOf<SudokuRepository?>(null)
         private set
 
+    /** True while the database schema is being migrated to a newer version. */
+    var isMigrating by mutableStateOf(false)
+        private set
+
     /** Why the database could not be opened. */
     var failure by mutableStateOf<Throwable?>(null)
         private set
 
     private val job = CoroutineScope(Dispatchers.Default).launch {
         try {
-            val driver = driverFactory.createDriver()
+            val driver = driverFactory.createDriver { isMigrating = true }
             val database = OpenSudokuDatabase(driver)
             if (DatabaseSeeder.isEmpty(database)) {
                 val names = try {

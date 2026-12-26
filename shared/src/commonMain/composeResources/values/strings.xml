@@ -983,4 +983,5 @@ zatrit
     <string name="file_exists_in_folder">A file named "%1$s" already exists in "%2$s".\n\nDo you want to overwrite it or save with a sequential suffix as "%3$s"?</string>
     <string name="add_suffix">Add Suffix</string>
     <string name="overwrite">Overwrite</string>
+    <string name="updating_puzzle_database">Updating the puzzle database…</string>
 </resources>
