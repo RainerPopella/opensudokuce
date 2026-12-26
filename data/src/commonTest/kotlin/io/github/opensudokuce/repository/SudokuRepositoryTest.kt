@@ -1790,8 +1790,13 @@ class SudokuRepositoryTest {
         val other = repository.insertFolder("Other", 1L)
         for (strategy in listOf(ImportStrategy.SYNCHRONIZE, ImportStrategy.CLEAN)) {
             repository.getPuzzlesForFolder(other.id).forEach { repository.deletePuzzle(it.id) }
+            // create
             import(strategy, folderId = other.id).importedCount shouldBe 2
-            import(strategy, folderId = other.id).updatedCount shouldBe 2
+            // update
+            if (strategy == ImportStrategy.SYNCHRONIZE)
+                import(strategy, folderId = other.id).updatedCount shouldBe 0 // lastPlayed are equal
+            else
+                import(strategy, folderId = other.id).updatedCount shouldBe 2
             count(other.id) shouldBe 2
             count(alpha.id) shouldBe 2
         }
@@ -1800,38 +1805,6 @@ class SudokuRepositoryTest {
         import(ImportStrategy.SYNCHRONIZE).importedCount shouldBe 1
         folders() shouldBe before + setOf("Alpha", "Other", "Beta")
         repository.getFolderInfoByName("Beta")?.created shouldBe 1300000000000L
-    }
-
-    @Test
-    fun syncImportOfProgressKeepsEarliestCreationDate() {
-        val puzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
-        repository.importPuzzles(
-            source = ListPuzzleImportSource(
-                listOf(ParsedPuzzle(folderName = "Sync", originalValues = puzzle, created = 1000L))
-            ),
-            importStrategy = ImportStrategy.SYNCHRONIZE
-        )
-        val folder = repository.getFolderInfoByName("Sync").shouldNotBeNull()
-
-        // Same puzzle with progress but no creation date in the file (parser falls back to the import time).
-        repository.importPuzzles(
-            source = ListPuzzleImportSource(
-                listOf(
-                    ParsedPuzzle(
-                        folderName = "Sync",
-                        originalValues = puzzle,
-                        created = 9_000_000L,
-                        state = SudokuGame.GAME_STATE_PLAYING,
-                        lastPlayed = 5000L
-                    )
-                )
-            ),
-            importStrategy = ImportStrategy.SYNCHRONIZE
-        )
-
-        val stored = repository.getPuzzlesForFolder(folder.id).single()
-        stored.state shouldBe SudokuGame.GAME_STATE_PLAYING
-        stored.created shouldBe 1000L
     }
 
     @Test

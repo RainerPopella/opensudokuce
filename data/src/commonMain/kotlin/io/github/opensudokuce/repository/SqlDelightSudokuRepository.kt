@@ -600,7 +600,9 @@ class SqlDelightSudokuRepository(
                                 it.state != SudokuGame.GAME_STATE_COMPLETED && it.lastPlayed < puzzle.lastPlayed
                             }
                             // Puzzles are imported without progress, so a started puzzle is left alone.
-                            ImportStrategy.CLEAN -> sameCopy?.takeIf { it.state == SudokuGame.GAME_STATE_NOT_STARTED }
+                            ImportStrategy.CLEAN -> sameCopy?.takeIf {
+                                it.state == SudokuGame.GAME_STATE_NOT_STARTED
+                            }
                             // Only newer progress replaces the stored one, and never that of a solved puzzle.
                             ImportStrategy.SYNCHRONIZE -> sameCopy?.takeIf {
                                 it.state != SudokuGame.GAME_STATE_COMPLETED && it.lastPlayed < puzzle.lastPlayed
