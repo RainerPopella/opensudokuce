@@ -11,6 +11,7 @@
 
 package io.github.opensudokuce.game.io
 
+import io.kotest.assertions.withClue
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.Cell
@@ -19,6 +20,7 @@ import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.command.CommandStack
 import io.github.opensudokuce.game.command.SetCellValueCommand
+import io.github.opensudokuce.game.startOfLocalDay
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 import kotlin.test.Test
 
@@ -286,12 +288,12 @@ class SudokuImportExportTest {
         parsed shouldHaveSize 2
         parsed[0].folderName shouldBe "Legacy Easy Folder"
         parsed[0].userNote shouldBe "Legacy Note 1"
-        parsed[0].created shouldBe 1242345600000L
+        parsed[0].created shouldBe startOfLocalDay(1242345600000L)
         parsed[0].originalValues shouldBe sampleSdm1
 
         parsed[1].folderName shouldBe "Legacy Easy Folder"
         parsed[1].userNote shouldBe "Legacy Note 2"
-        parsed[1].created shouldBe 1242345600000L
+        parsed[1].created shouldBe startOfLocalDay(1242345600000L)
         parsed[1].originalValues shouldBe sampleSdm2
     }
 
@@ -305,7 +307,7 @@ class SudokuImportExportTest {
                 """<folder name="C" created="">$game</folder><folder name="D" created="soon">$game</folder>"""
         ) shouldBe listOf("A" to 1250000000000L, "A" to 1250000000000L, "B" to null, "C" to null, "D" to null)
         // The first version of the format has the date of the file, which holds one folder.
-        foldersIn("<name>Old</name><created>2009-05-15</created>$game") shouldBe listOf("Old" to 1242345600000L)
+        foldersIn("<name>Old</name><created>2009-05-15</created>$game") shouldBe listOf("Old" to startOfLocalDay(1242345600000L))
         foldersIn("<name>Old</name>$game") shouldBe listOf("Old" to null)
         // The date does not belong to a folder that a game names by itself.
         foldersIn("""<created>2009-05-15</created><game data="$sampleSdm1" folder="Own" />$game""") shouldBe listOf("Own" to null, null to null)
@@ -313,10 +315,43 @@ class SudokuImportExportTest {
 
     @Test
     fun parseCreatedTimestampTest() {
-        SudokuImportExport.parseCreatedTimestamp("2009-05-15") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("2009-05-15") shouldBe startOfLocalDay(1242345600000L)
         SudokuImportExport.parseCreatedTimestamp("1242345600000") shouldBe 1242345600000L
         SudokuImportExport.parseCreatedTimestamp("1242345600") shouldBe 1242345600000L
-        SudokuImportExport.parseCreatedTimestamp("") shouldBe null
+        for (text in listOf("", "soon", "2009-5-15", "2009/05/15", "2009-05-1x", "+009-05-15")) withClue(text) {
+            SudokuImportExport.parseCreatedTimestamp(text) shouldBe null
+        }
+    }
+
+    @Test
+    fun `a day starts at midnight of the time zone`() {
+        fun hoursFromUtcMidnight(date: String, zone: String) =
+            (SudokuImportExport.parseCreatedTimestamp(date, zone)!! - SudokuImportExport.parseCreatedTimestamp(date, "UTC")!!) / 3_600_000.0
+
+        SudokuImportExport.parseCreatedTimestamp("2009-05-15", "UTC") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("2009-05-15T10:30:00", "UTC") shouldBe 1242345600000L
+        SudokuImportExport.parseCreatedTimestamp("2024-02-29", "UTC") shouldBe 1709164800000L
+        val expected = listOf(
+            Triple("2009-05-15", "America/New_York", 4.0),
+            Triple("2009-01-15", "America/New_York", 5.0),
+            Triple("2009-05-15", "Asia/Tokyo", -9.0),
+            Triple("2009-05-15", "Asia/Kolkata", -5.5),
+            Triple("2009-05-15", "Pacific/Kiritimati", -14.0),
+            Triple("2009-05-15", "Pacific/Pago_Pago", 11.0),
+            // The clock is moved during the day, so the day still starts with the offset from before it.
+            Triple("2009-03-08", "America/New_York", 5.0),
+            Triple("2009-03-09", "America/New_York", 4.0),
+            Triple("2009-11-01", "America/New_York", 4.0),
+            Triple("2009-11-02", "America/New_York", 5.0),
+            Triple("2009-03-29", "Europe/Warsaw", -1.0),
+            Triple("2009-03-30", "Europe/Warsaw", -2.0),
+            Triple("2009-10-25", "Europe/Warsaw", -2.0),
+            Triple("2009-10-26", "Europe/Warsaw", -1.0),
+            // The clock is moved from 0:00 to 1:00, so the day starts at 1:00.
+            Triple("2009-10-18", "America/Sao_Paulo", 3.0),
+            Triple("2009-10-19", "America/Sao_Paulo", 2.0)
+        )
+        for ((date, zone, hours) in expected) withClue("$date, $zone") { hoursFromUtcMidnight(date, zone) shouldBe hours }
     }
 
     @Test

@@ -13,8 +13,10 @@ package io.github.opensudokuce.game.io
 
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.MILLIS_PER_DAY
 import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.io.json.PuzzleSharing
+import io.github.opensudokuce.game.startOfLocalDay
 import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 
@@ -67,6 +69,7 @@ object SudokuImportExport {
 
     /** How much text is looked at to tell XML from plain text / SDM input. */
     private const val FORMAT_DETECTION_WINDOW = 64 * 1024
+    private const val ISO_DATE_LENGTH = 10 // YYYY-MM-DD
 
     /**
      * Parses puzzles from input text.
@@ -349,9 +352,11 @@ object SudokuImportExport {
         }
     }
 
-    private val isoDateRegex = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
-
-    fun parseCreatedTimestamp(raw: String): Long? {
+    /**
+     * The moment given by [raw]: a number of seconds or milliseconds, or a day (YYYY-MM-DD, also with a time after it, which is left out),
+     * which starts at midnight in the time zone [timeZoneId], that of the device if null.
+     */
+    fun parseCreatedTimestamp(raw: String, timeZoneId: String? = null): Long? {
         val clean = raw.trim()
         if (clean.isEmpty()) return null
 
@@ -359,15 +364,22 @@ object SudokuImportExport {
             return if (num < 10_000_000_000L) num * 1000L else num
         }
 
-        val match = isoDateRegex.find(clean)
-        if (match != null) {
-            val year = match.groupValues[1].toIntOrNull() ?: return null
-            val month = match.groupValues[2].toIntOrNull() ?: return null
-            val day = match.groupValues[3].toIntOrNull() ?: return null
-            return epochMillisFromDate(year, month, day)
-        }
+        if (clean.length < ISO_DATE_LENGTH || clean[4] != '-' || clean[7] != '-') return null
+        val year = clean.digitsAt(0, 4) ?: return null
+        val month = clean.digitsAt(5, 7) ?: return null
+        val day = clean.digitsAt(8, ISO_DATE_LENGTH) ?: return null
+        return startOfLocalDay(epochMillisFromDate(year, month, day), timeZoneId)
+    }
 
-        return null
+    /** The number written from [start] to [end], or null if anything but a digit is there. */
+    private fun String.digitsAt(start: Int, end: Int): Int? {
+        var number = 0
+        for (index in start until end) {
+            val char = this[index]
+            if (char !in '0'..'9') return null
+            number = number * 10 + (char - '0')
+        }
+        return number
     }
 
     private fun epochMillisFromDate(year: Int, month: Int, day: Int): Long {
@@ -382,7 +394,7 @@ object SudokuImportExport {
         val doy = (153 * (m - 3) + 2) / 5 + day - 1
         val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
         val days = era * 146097L + doe - 719468L
-        return days * 86400_000L
+        return days * MILLIS_PER_DAY
     }
 
     private fun createParsedPuzzleFromAttributes(

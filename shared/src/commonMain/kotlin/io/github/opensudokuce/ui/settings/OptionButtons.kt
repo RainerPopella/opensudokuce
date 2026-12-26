@@ -44,7 +44,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.fittingScale
+import io.github.opensudokuce.ui.common.isChinese
 import io.github.opensudokuce.ui.common.scaled
+import io.github.opensudokuce.ui.common.smallestButtonTextScale
 import io.github.opensudokuce.ui.common.smallestTextScale
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
@@ -54,16 +56,7 @@ internal const val OPTION_LABEL_TAG = "option_label"
 private val BUTTON_GAP = 8.dp
 private val BUTTON_TEXT_INSET = 4.dp
 
-/**
- * How small the labels may get with the ordinary or a smaller font of the system, as a part of their size with the ordinary one.
- * It lets [fittingScale] make three steps, to 85% (about 10 sp).
- */
-private const val MIN_LABEL_SCALE = 0.84f
-
-private fun smallestLabelScale(fontScale: Float) = if (fontScale > 1f) smallestTextScale(fontScale) else minOf(1f, MIN_LABEL_SCALE / fontScale)
-
-/** Chinese has no spaces between words, so its texts may continue in the next line after any character. */
-private fun isChinese(text: String) = text.any { it in '\u4E00'..'\u9FFF' }
+private fun smallestLabelScale(fontScale: Float) = if (fontScale > 1f) smallestTextScale(fontScale) else smallestButtonTextScale(fontScale)
 
 /**
  * Buttons of equal size in a row, of which one is selected. When a word would be broken in them, all labels get smaller, and if that is not

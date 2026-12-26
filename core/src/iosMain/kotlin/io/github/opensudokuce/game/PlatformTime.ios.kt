@@ -18,8 +18,11 @@ import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterMediumStyle
 import platform.Foundation.NSDateFormatterShortStyle
 import platform.Foundation.NSLocale
+import platform.Foundation.NSTimeZone
 import platform.Foundation.dateWithTimeIntervalSince1970
+import platform.Foundation.localTimeZone
 import platform.Foundation.timeIntervalSince1970
+import platform.Foundation.timeZoneWithName
 
 actual fun currentTimeMillis(): Long = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
 
@@ -29,6 +32,11 @@ actual fun getTimestamp(): String {
     formatter.locale = NSLocale("en_US_POSIX")
     formatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
     return formatter.stringFromDate(NSDate())
+}
+
+actual fun utcOffsetMillis(atMillis: Long, timeZoneId: String?): Long {
+    val zone = timeZoneId?.let { NSTimeZone.timeZoneWithName(it) } ?: NSTimeZone.localTimeZone
+    return zone.secondsFromGMTForDate(NSDate.dateWithTimeIntervalSince1970(atMillis / 1000.0)) * 1000L
 }
 
 actual fun formatDateTime(millis: Long): String {

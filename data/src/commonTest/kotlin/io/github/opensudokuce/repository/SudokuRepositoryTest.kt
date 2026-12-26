@@ -39,6 +39,7 @@ import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.game.rating.ratingStrategiesDeserialize
 import io.github.opensudokuce.game.rating.ratingStrategiesSerialize
+import io.github.opensudokuce.game.startOfLocalDay
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -1337,7 +1338,7 @@ class SudokuRepositoryTest {
         created("New") shouldBe 1250000000000L
 
         import("""<name>Old</name><created>2009-05-15</created><game data="$first" />""", ImportStrategy.CLEAN).importedCount shouldBe 1
-        created("Old") shouldBe 1242345600000L
+        created("Old") shouldBe startOfLocalDay(1242345600000L)
     }
 
     @Test

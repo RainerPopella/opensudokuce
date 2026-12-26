@@ -109,6 +109,7 @@ import io.github.opensudokuce.ui.dialog.HintStrategiesDialog
 import io.github.opensudokuce.ui.dialog.SaveLogsDialog
 import io.github.opensudokuce.platform.BackHandler
 import io.github.opensudokuce.platform.KeepScreenOn
+import io.github.opensudokuce.platform.cleanFileName
 import io.github.opensudokuce.platform.rememberShareService
 import io.github.opensudokuce.ui.dialog.WhatsNewDialog
 import io.github.opensudokuce.ui.puzzle.PuzzleListScreen
@@ -1120,7 +1121,7 @@ private fun folderContent(folderId: Long): BackupContent = VirtualFolder.of(fold
 
 /** Name of an exported file. [puzzleId] is given if it holds only that puzzle. */
 private fun backupFileName(folderName: String, puzzleId: Long? = null): String {
-    val cleanName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
+    val cleanName = cleanFileName(folderName).ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
     val puzzlePart = if (puzzleId == null) "" else "-puzzle-$puzzleId"
     return "$cleanName$puzzlePart-${getTimestamp()}.opensudokuce"
 }

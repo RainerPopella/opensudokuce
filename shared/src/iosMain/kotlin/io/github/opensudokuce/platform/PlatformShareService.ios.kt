@@ -435,6 +435,9 @@ private fun findLocalFileProviderDirectories(): List<String> {
     return dirs
 }
 
+/** Compares names or paths of files. URLs give them with separate accents ("i" and "´" instead of "í"), whatever they were made from. */
+internal fun String?.isSameFileNameAs(other: String): Boolean = this != null && withComposedAccents() == other.withComposedAccents()
+
 @OptIn(ExperimentalForeignApi::class)
 private fun findExistingCandidateUrlsForFileName(fileName: String): List<NSURL> {
     val results = mutableListOf<NSURL>()
@@ -459,7 +462,7 @@ private fun findExistingCandidateUrlsForFileName(fileName: String): List<NSURL> 
     }
 
     for (url in resolveBookmarkedFileUrls()) {
-        if (url.lastPathComponent == fileName) {
+        if (url.lastPathComponent.isSameFileNameAs(fileName)) {
             addIfExists(url)
         }
         val sibling = url.URLByDeletingLastPathComponent?.URLByAppendingPathComponent(fileName)
@@ -581,7 +584,7 @@ private fun processExportedDocumentResult(
     var matchingStash: StashedExistingFile? = null
 
     for (stash in stashedFiles) {
-        if (pickedPath != null && stash.originalPath == pickedPath) {
+        if (pickedPath.isSameFileNameAs(stash.originalPath)) {
             matchingStash = stash
         } else {
             restoreStashedFile(stash)

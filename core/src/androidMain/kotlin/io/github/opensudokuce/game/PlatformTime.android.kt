@@ -20,6 +20,9 @@ actual fun getTimestamp(): String {
     return sdf.format(java.util.Date())
 }
 
+actual fun utcOffsetMillis(atMillis: Long, timeZoneId: String?): Long =
+    (timeZoneId?.let(java.util.TimeZone::getTimeZone) ?: java.util.TimeZone.getDefault()).getOffset(atMillis).toLong()
+
 actual fun formatDateTime(millis: Long): String {
     val df = java.text.DateFormat.getDateTimeInstance(
         java.text.DateFormat.MEDIUM,

@@ -14,7 +14,7 @@
 package io.github.opensudokuce.theme
 
 import io.github.opensudokuce.game.io.ImportFile
-import io.github.opensudokuce.game.io.json.cleanFileName
+import io.github.opensudokuce.platform.cleanFileName
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement

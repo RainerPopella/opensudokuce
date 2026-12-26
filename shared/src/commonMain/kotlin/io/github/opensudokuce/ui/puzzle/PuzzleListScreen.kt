@@ -921,10 +921,10 @@ private val PuzzleSortField.label: StringResource
         PuzzleSortField.STATUS -> Res.string.status
     }
 
-/** Chooses the one status to list. */
 /** Pasted puzzles waiting for the answer to the question about the [existing] ones, the first of which is in [firstFolder]. */
 private class PendingPaste(val puzzles: List<ParsedPuzzle>, val existing: Set<ParsedPuzzle>, val firstFolder: String)
 
+/** Chooses the one status to list. */
 @Composable
 private fun StatusChip(
     label: String,
