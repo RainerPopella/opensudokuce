@@ -984,4 +984,8 @@ zatrit
     <string name="add_suffix">Add Suffix</string>
     <string name="overwrite">Overwrite</string>
     <string name="updating_puzzle_database">Updating the puzzle database…</string>
+    <string name="sort_title">Title</string>
+    <string name="search_title_hint">Search by title…</string>
+    <string name="filter_author_hint">Filter by author…</string>
+    <string name="search_and_filter">Search and filter</string>
 </resources>

@@ -206,13 +206,14 @@ enum class PuzzleSortField {
     PLAY_TIME,
     LAST_PLAYED,
     DIFFICULTY,
-    STATUS;
+    STATUS,
+    TITLE;
 
     /** False when every puzzle shown by [filter] has the same value in this field, so sorting by it changes nothing. */
     fun isUsefulFor(filter: PuzzleStatusFilter): Boolean = when (this) {
         STATUS -> filter == PuzzleStatusFilter.ALL
         PLAY_TIME, LAST_PLAYED -> filter != PuzzleStatusFilter.NOT_STARTED
-        CREATED, NUMBER, DIFFICULTY -> true
+        CREATED, NUMBER, DIFFICULTY, TITLE -> true
     }
 }
 
@@ -231,7 +232,9 @@ enum class PuzzleSortOption(val field: PuzzleSortField, val isAscending: Boolean
     LAST_PLAYED_DESC(PuzzleSortField.LAST_PLAYED, false),
     LAST_PLAYED_ASC(PuzzleSortField.LAST_PLAYED, true),
     RATING_DESC(PuzzleSortField.DIFFICULTY, false),
-    RATING_ASC(PuzzleSortField.DIFFICULTY, true);
+    RATING_ASC(PuzzleSortField.DIFFICULTY, true),
+    TITLE_ASC(PuzzleSortField.TITLE, true),
+    TITLE_DESC(PuzzleSortField.TITLE, false);
 
     companion object {
         fun of(field: PuzzleSortField, isAscending: Boolean): PuzzleSortOption =

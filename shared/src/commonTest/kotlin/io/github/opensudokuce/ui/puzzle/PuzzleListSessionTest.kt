@@ -17,6 +17,11 @@ import app.cash.sqldelight.db.SqlDriver
 import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.definition.PuzzleAuthor
+import io.github.opensudokuce.game.definition.PuzzleBoard
+import io.github.opensudokuce.game.definition.PuzzleDefinition
+import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
+import io.github.opensudokuce.game.definition.PuzzleMetadata
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
@@ -56,5 +61,52 @@ class PuzzleListSessionTest {
         session.load(repository, byNumber.copy(sortOption = PuzzleSortOption.NUMBER_DESC))
         session.puzzles.map { it.id } shouldBe ids.reversed().take(100)
         (session.listState === position) shouldBe false
+    }
+
+    @Test
+    fun sortsByTitleWithUntitledLastAndFiltersByTitleAndAuthor(): Unit = runBlocking {
+        val folder = repository.insertFolder("Titles", 1700000000000L)
+        val clues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        fun insert(title: String?, author: String?): Long = repository.insertPuzzle(
+            SudokuGame(SudokuBoard.fromString(clues, false)).apply {
+                folderId = folder.id
+                this.title = title
+                if (author != null) {
+                    val metadata = PuzzleMetadata(authors = listOf(PuzzleAuthor(author)))
+                    definitionData = PuzzleDefinitionCodec.encode(
+                        PuzzleDefinition(
+                            board = PuzzleBoard.create(9, 9),
+                            givens = List(81) { 0 },
+                            metadata = metadata
+                        )
+                    )
+                }
+            }
+        )
+
+        val untitledId = insert(null, "Alice")
+        val betaId = insert("Beta", "Bob")
+        val alphaId = insert("alpha", "Alice")
+
+        val session = PuzzleListSession(folder.id)
+        val baseQuery = PuzzleListQuery(PuzzleStatusFilter.ALL, withMistakes = false, withHints = false, PuzzleSortOption.TITLE_ASC)
+
+        session.load(repository, baseQuery)
+        session.puzzles.map { it.id } shouldBe listOf(alphaId, betaId, untitledId)
+
+        session.load(repository, baseQuery.copy(sortOption = PuzzleSortOption.TITLE_DESC))
+        session.puzzles.map { it.id } shouldBe listOf(betaId, alphaId, untitledId)
+
+        session.load(repository, baseQuery.copy(titleQuery = "alp"))
+        session.puzzles.map { it.id } shouldBe listOf(alphaId)
+        session.totalCount shouldBe 1
+
+        session.load(repository, baseQuery.copy(authorFilter = "alice"))
+        session.puzzles.map { it.id } shouldBe listOf(alphaId, untitledId)
+        session.totalCount shouldBe 2
+
+        session.load(repository, baseQuery.copy(titleQuery = "beta", authorFilter = "alice"))
+        session.puzzles shouldBe emptyList()
+        session.totalCount shouldBe 0
     }
 }

@@ -604,9 +604,12 @@ fun OpenSudokuApp(
                 }
                 SideEffect { activeListSession = listSession }
 
+                var titleQuery by remember(screen.folderId) { mutableStateOf("") }
+                var authorFilter by remember(screen.folderId) { mutableStateOf("") }
+
                 // Puzzles that were not started have no mistakes or hints, so those filters are off for them.
                 val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED
-                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes && canHaveProgress, filterWithHints && canHaveProgress, sortOption)
+                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes && canHaveProgress, filterWithHints && canHaveProgress, sortOption, titleQuery, authorFilter)
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
                     if (repository != null) listSession.load(repository, listQuery)
                 }
@@ -638,6 +641,10 @@ fun OpenSudokuApp(
                         statusFilter = filter
                         settingsRepository?.puzzleStatusFilter = filter
                     },
+                    initialTitleQuery = titleQuery,
+                    onTitleQueryChanged = { titleQuery = it },
+                    initialAuthorFilter = authorFilter,
+                    onAuthorFilterChanged = { authorFilter = it },
                     initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->
                         filterWithMistakes = withMistakes

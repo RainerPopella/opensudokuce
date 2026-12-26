@@ -72,6 +72,8 @@ import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -153,6 +155,10 @@ import opensudoku.shared.generated.resources.some_pasted_puzzles_already_exist
 import opensudoku.shared.generated.resources.only_new_puzzles
 import opensudoku.shared.generated.resources.add_copies
 import opensudoku.shared.generated.resources.add_copy
+import opensudoku.shared.generated.resources.filter_author_hint
+import opensudoku.shared.generated.resources.search_and_filter
+import opensudoku.shared.generated.resources.search_title_hint
+import opensudoku.shared.generated.resources.sort_title
 import opensudoku.shared.generated.resources.do_you_want_to_add_copies
 import opensudoku.shared.generated.resources.do_you_want_to_add_a_copy
 import opensudoku.shared.generated.resources.puzzle_already_exists
@@ -219,6 +225,10 @@ fun PuzzleListScreen(
     onFilterWithMistakesChanged: (Boolean) -> Unit = {},
     initialFilterWithHints: Boolean = false,
     onFilterWithHintsChanged: (Boolean) -> Unit = {},
+    initialTitleQuery: String = "",
+    onTitleQueryChanged: (String) -> Unit = {},
+    initialAuthorFilter: String = "",
+    onAuthorFilterChanged: (String) -> Unit = {},
     visibleItems: Set<PuzzleListItem> = PuzzleListItem.entries.toSet(),
     onItemVisibilityChanged: (PuzzleListItem, Boolean) -> Unit = { _, _ -> },
     onPuzzleClicked: (Long) -> Unit,
@@ -255,6 +265,9 @@ fun PuzzleListScreen(
     var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
     var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
     var filterWithHints by remember(initialFilterWithHints) { mutableStateOf(initialFilterWithHints) }
+    var titleQuery by remember(initialTitleQuery) { mutableStateOf(initialTitleQuery) }
+    var authorFilter by remember(initialAuthorFilter) { mutableStateOf(initialAuthorFilter) }
+    var showSearchBar by remember { mutableStateOf(initialTitleQuery.isNotEmpty() || initialAuthorFilter.isNotEmpty()) }
 
     var sortOption by remember(initialSortOption) { mutableStateOf(initialSortOption) }
     var showSortMenu by remember { mutableStateOf(false) }
@@ -325,6 +338,23 @@ fun PuzzleListScreen(
                 title = folderName,
                 onNavigateBack = onNavigateBack,
                 actions = {
+                    // Search & Author Filter Toggle
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { showSearchBar = !showSearchBar }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val isSearchActive = showSearchBar || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
+                        EmojiSizedIcon(
+                            SudokuIcons.Search,
+                            stringResource(Res.string.search_and_filter),
+                            if (isSearchActive) colors.activeModeBackground else colors.keypadButtonContent,
+                            18.sp
+                        )
+                    }
+
                     Box {
                         Box(
                             modifier = Modifier
@@ -574,6 +604,57 @@ fun PuzzleListScreen(
                         }
                     )
                 }
+
+                if (showSearchBar) {
+                    Row(
+                        modifier = (if (LocalWindowSizing.current.isLarge) Modifier.align(Alignment.CenterHorizontally).widthIn(max = READABLE_WIDTH + 32.dp) else Modifier)
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedTextField(
+                            value = titleQuery,
+                            onValueChange = {
+                                titleQuery = it
+                                onTitleQueryChanged(it)
+                            },
+                            placeholder = { Text(stringResource(Res.string.search_title_hint), maxLines = 1) },
+                            singleLine = true,
+                            trailingIcon = if (titleQuery.isNotEmpty()) {
+                                {
+                                    IconButton(onClick = {
+                                        titleQuery = ""
+                                        onTitleQueryChanged("")
+                                    }) {
+                                        Text("✕", color = colors.keypadButtonContent, fontSize = 14.sp)
+                                    }
+                                }
+                            } else null,
+                            modifier = Modifier.weight(1f)
+                        )
+                        OutlinedTextField(
+                            value = authorFilter,
+                            onValueChange = {
+                                authorFilter = it
+                                onAuthorFilterChanged(it)
+                            },
+                            placeholder = { Text(stringResource(Res.string.filter_author_hint), maxLines = 1) },
+                            singleLine = true,
+                            trailingIcon = if (authorFilter.isNotEmpty()) {
+                                {
+                                    IconButton(onClick = {
+                                        authorFilter = ""
+                                        onAuthorFilterChanged("")
+                                    }) {
+                                        Text("✕", color = colors.keypadButtonContent, fontSize = 14.sp)
+                                    }
+                                }
+                            } else null,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
             }
 
             if (isLoading) {
@@ -600,7 +681,7 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
                     val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -618,9 +699,13 @@ fun PuzzleListScreen(
                                     statusFilter = PuzzleStatusFilter.ALL
                                     filterWithMistakes = false
                                     filterWithHints = false
+                                    titleQuery = ""
+                                    authorFilter = ""
                                     onStatusFilterChanged(PuzzleStatusFilter.ALL)
                                     onFilterWithMistakesChanged(false)
                                     onFilterWithHintsChanged(false)
+                                    onTitleQueryChanged("")
+                                    onAuthorFilterChanged("")
                                 }
                             ) {
                                 Text(stringResource(Res.string.clear_filters), color = colors.activeModeBackground)
@@ -919,6 +1004,7 @@ private val PuzzleSortField.label: StringResource
         PuzzleSortField.LAST_PLAYED -> Res.string.sort_last_played
         PuzzleSortField.DIFFICULTY -> Res.string.difficulty_rating
         PuzzleSortField.STATUS -> Res.string.status
+        PuzzleSortField.TITLE -> Res.string.sort_title
     }
 
 /** Pasted puzzles waiting for the answer to the question about the [existing] ones, the first of which is in [firstFolder]. */

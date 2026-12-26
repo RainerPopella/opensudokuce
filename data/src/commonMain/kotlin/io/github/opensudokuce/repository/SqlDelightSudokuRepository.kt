@@ -181,6 +181,8 @@ class SqlDelightSudokuRepository(
             PuzzleSortOption.LAST_PLAYED_ASC -> 9L
             PuzzleSortOption.RATING_DESC -> 10L
             PuzzleSortOption.RATING_ASC -> 11L
+            PuzzleSortOption.TITLE_ASC -> 12L
+            PuzzleSortOption.TITLE_DESC -> 13L
         }
         val rows = if (VirtualFolder.of(folderId) != null) {
             puzzleQueries.selectByVirtualFolderFiltered(

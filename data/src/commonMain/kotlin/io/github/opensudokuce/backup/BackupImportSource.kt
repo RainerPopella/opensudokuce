@@ -90,7 +90,10 @@ internal class BackupImportSource private constructor(
         private val TABLES = setOf("folders", "puzzles", BackupFormat.INFO_TABLE, "sqlite_sequence", "android_metadata")
 
         /** The indexes that the migrations add when a backup of an older version is opened. */
-        private val MIGRATION_INDEXES = setOf("CREATE INDEX puzzles_favorite_idx ON puzzles(state) WHERE is_favorite = 1")
+        private val MIGRATION_INDEXES = setOf(
+            "CREATE INDEX puzzles_favorite_idx ON puzzles(state) WHERE is_favorite = 1",
+            "CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash, title)"
+        )
 
         /** Checks [file]. Throws [UnreadableBackupException] if it is not a backup that this version of the app can read. */
         fun open(file: ImportFile, openBackup: (path: String) -> SqlDriver): BackupImportSource {

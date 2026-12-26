@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
+import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.repository.SudokuRepository
@@ -34,7 +35,9 @@ data class PuzzleListQuery(
     val statusFilter: PuzzleStatusFilter,
     val withMistakes: Boolean,
     val withHints: Boolean,
-    val sortOption: PuzzleSortOption
+    val sortOption: PuzzleSortOption,
+    val titleQuery: String = "",
+    val authorFilter: String = ""
 )
 
 /**
@@ -73,9 +76,24 @@ class PuzzleListSession(val folderId: Long) {
             listState = LazyListState()
         }
         val rowCount = maxOf(PAGE_SIZE, puzzles.size)
+        val trimmedTitle = query.titleQuery.trim()
+        val trimmedAuthor = query.authorFilter.trim()
         val (count, rows) = withContext(Dispatchers.Default) {
-            repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints).toInt() to
-                repository.loadRows(query, rowCount, offset = 0)
+            if (trimmedTitle.isEmpty() && trimmedAuthor.isEmpty()) {
+                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints).toInt() to
+                    repository.loadRows(query, rowCount, offset = 0)
+            } else {
+                val allRows = repository.loadRows(query, Int.MAX_VALUE, offset = 0)
+                val filtered = allRows.filter { game ->
+                    val matchesTitle = trimmedTitle.isEmpty() || game.title?.contains(trimmedTitle, ignoreCase = true) == true
+                    val matchesAuthor = trimmedAuthor.isEmpty() ||
+                        game.definitionData?.let { data ->
+                            PuzzleDefinitionCodec.decode(data).metadata.authors.any { it.name.contains(trimmedAuthor, ignoreCase = true) }
+                        } == true
+                    matchesTitle && matchesAuthor
+                }
+                filtered.size to filtered
+            }
         }
         totalCount = count
         puzzles = rows

@@ -1895,20 +1895,35 @@ class SudokuRepositoryTest {
         }
         val all = repository.getPuzzlesForFolder(folder.id)
         all shouldHaveSize 60
-        fun key(field: PuzzleSortField): List<(SudokuGame) -> Long> = when (field) {
-            PuzzleSortField.CREATED -> listOf { it.created }
-            PuzzleSortField.NUMBER -> listOf { it.id }
-            PuzzleSortField.PLAY_TIME -> listOf { it.playingDuration }
-            PuzzleSortField.LAST_PLAYED -> listOf { it.lastPlayed }
-            PuzzleSortField.DIFFICULTY -> listOf({ it.ratingLevel.toLong() }, { it.ratingValue.toLong() })
-            PuzzleSortField.STATUS -> listOf { it.state.toLong() }
-        }
         for (option in PuzzleSortOption.entries) {
             val sign = if (option.isAscending) 1 else -1
-            var keys = key(option.field).map { k -> { game: SudokuGame -> sign * k(game) } }
-            if (option == PuzzleSortOption.STATUS_UNSOLVED_FIRST) keys = keys + { game: SudokuGame -> -game.lastPlayed }
-            val order = Comparator<SudokuGame> { a, b ->
-                keys.map { it(a).compareTo(it(b)) }.firstOrNull { it != 0 } ?: a.id.compareTo(b.id)
+            val order = if (option.field == PuzzleSortField.TITLE) {
+                Comparator<SudokuGame> { a, b ->
+                    val aEmpty = a.title.isNullOrEmpty()
+                    val bEmpty = b.title.isNullOrEmpty()
+                    if (aEmpty && bEmpty) a.id.compareTo(b.id)
+                    else if (aEmpty) 1
+                    else if (bEmpty) -1
+                    else {
+                        val cmp = a.title!!.compareTo(b.title!!, ignoreCase = true)
+                        if (cmp != 0) sign * cmp else a.id.compareTo(b.id)
+                    }
+                }
+            } else {
+                fun key(field: PuzzleSortField): List<(SudokuGame) -> Long> = when (field) {
+                    PuzzleSortField.CREATED -> listOf { it.created }
+                    PuzzleSortField.NUMBER -> listOf { it.id }
+                    PuzzleSortField.PLAY_TIME -> listOf { it.playingDuration }
+                    PuzzleSortField.LAST_PLAYED -> listOf { it.lastPlayed }
+                    PuzzleSortField.DIFFICULTY -> listOf({ it.ratingLevel.toLong() }, { it.ratingValue.toLong() })
+                    PuzzleSortField.STATUS -> listOf { it.state.toLong() }
+                    PuzzleSortField.TITLE -> error("Handled separately")
+                }
+                var keys = key(option.field).map { k -> { game: SudokuGame -> sign * k(game) } }
+                if (option == PuzzleSortOption.STATUS_UNSOLVED_FIRST) keys = keys + { game: SudokuGame -> -game.lastPlayed }
+                Comparator<SudokuGame> { a, b ->
+                    keys.map { it(a).compareTo(it(b)) }.firstOrNull { it != 0 } ?: a.id.compareTo(b.id)
+                }
             }
             val paged = (0 until 60 step 25).flatMap { repository.getPuzzlesForFolder(folder.id, sortOption = option, limit = 25, offset = it) }
             paged.map { it.id } shouldBe all.sortedWith(order).map { it.id }
