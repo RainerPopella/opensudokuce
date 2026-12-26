@@ -20,8 +20,13 @@ import opensudoku.shared.generated.resources.puzzle_not_playable_yet
 import opensudoku.shared.generated.resources.puzzle_not_playable_yet_description
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import io.github.opensudokuce.maintenance.IdleMaintenanceRunner
+import io.github.opensudokuce.maintenance.UserActivityTracker
+import io.github.opensudokuce.platform.rememberIsPowerSaveMode
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import io.github.opensudokuce.ui.common.AlertDialog
@@ -310,6 +315,28 @@ fun OpenSudokuApp(
         settingsVersion = settingsVersion
     ) {
         val shareService = rememberShareService()
+        val activityTracker = remember { UserActivityTracker() }
+        val isPowerSaveMode = rememberIsPowerSaveMode()
+
+        LaunchedEffect(repository) {
+            val repo = repository ?: return@LaunchedEffect
+            val tasks = repo.createMaintenanceTasks {
+                activePlayPuzzleId ?: activeEditSession?.first?.puzzleId
+            }
+            if (tasks.isEmpty()) return@LaunchedEffect
+            val runner = IdleMaintenanceRunner(
+                tasks = tasks,
+                activity = activityTracker,
+                isBusy = {
+                    isExporting ||
+                        (importProgressState != null && importProgressState?.isComplete != true) ||
+                        isPowerSaveMode()
+                },
+            )
+            withContext(Dispatchers.Default) {
+                runner.run()
+            }
+        }
 
         // Runs an export in the background. Any failure is reported in a dialog: an uncaught
         // exception in this coroutine would otherwise terminate the app.
@@ -412,7 +439,8 @@ fun OpenSudokuApp(
             }
         }
 
-        when (val screen = navController.currentScreen) {
+        Box(modifier = Modifier.fillMaxSize().trackUserInput(activityTracker)) {
+            when (val screen = navController.currentScreen) {
             is Screen.Title -> {
                 val lastPuzzleId = settingsRepository?.lastGamePuzzleId ?: 0L
                 val lastPuzzle = if (lastPuzzleId > 0L) repository?.getPuzzle(lastPuzzleId) else null
@@ -1113,6 +1141,7 @@ fun OpenSudokuApp(
                 confirmButton = {},
                 containerColor = colors.surface
             )
+        }
         }
     }
 }

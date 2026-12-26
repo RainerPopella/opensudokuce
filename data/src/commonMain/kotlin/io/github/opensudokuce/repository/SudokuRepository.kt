@@ -115,6 +115,9 @@ interface SudokuRepository {
      */
     fun openImportFile(file: ImportFile): PuzzleImportSource
 
+    /** Creates background maintenance tasks for updating stored puzzles while idle. */
+    fun createMaintenanceTasks(openPuzzleId: () -> Long?): List<io.github.opensudokuce.maintenance.MaintenanceTask> = emptyList()
+
     fun batchInsertPuzzles(
         targetFolderId: Long = 0L,
         puzzles: List<ParsedPuzzle>,

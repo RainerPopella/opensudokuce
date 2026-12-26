@@ -638,6 +638,11 @@ class SqlDelightSudokuRepository(
         )
     }
 
+    override fun createMaintenanceTasks(
+        openPuzzleId: () -> Long?
+    ): List<io.github.opensudokuce.maintenance.MaintenanceTask> =
+        io.github.opensudokuce.maintenance.createPuzzleMaintenanceTasks(database, openPuzzleId)
+
     private companion object {
         const val DECEMBER_CHALLENGE = "690040013400792008000010000000409000004573200000020000000108000007000300041237890"
     }

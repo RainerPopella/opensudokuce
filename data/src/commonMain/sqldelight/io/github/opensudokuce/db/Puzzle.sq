@@ -307,8 +307,31 @@ WHERE _id = :id;
 updatePuzzleSuid:
 UPDATE puzzles SET suid = :suid WHERE _id = :id;
 
+updatePuzzleSuidIfNull:
+UPDATE puzzles SET suid = :suid WHERE _id = :id AND suid IS NULL;
+
 updatePuzzleSolution:
 UPDATE puzzles SET solution = :solution WHERE _id = :id;
+
+updatePuzzleSolutionIfNull:
+UPDATE puzzles SET solution = :solution WHERE _id = :id AND solution IS NULL;
+
+updatePuzzleRatingIfOutdated:
+UPDATE puzzles SET
+    rating_version = :rating_version,
+    rating_level = :rating_level,
+    rating_value = :rating_value,
+    rating_strategies = :rating_strategies
+WHERE _id = :id AND rating_version < :rating_version;
+
+selectNextMissingSuid:
+SELECT _id, original_values FROM puzzles WHERE suid IS NULL AND definition IS NULL AND _id != :excludeId LIMIT 1;
+
+selectNextMissingSolution:
+SELECT _id, original_values FROM puzzles WHERE solution IS NULL AND definition IS NULL AND _id != :excludeId LIMIT 1;
+
+selectNextOutdatedRating:
+SELECT _id, original_values FROM puzzles WHERE rating_version < :targetVersion AND definition IS NULL AND _id != :excludeId LIMIT 1;
 
 updateTitle:
 UPDATE puzzles SET title = :title WHERE _id = :id;
