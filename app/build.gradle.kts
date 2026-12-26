@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.opensudokuce"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20261225
-        versionName = "1.4.0"
+        versionCode = 20261226
+        versionName = "1.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -84,6 +84,9 @@ android {
     packaging {
         jniLibs {
             excludes += "META-INF/*"
+            // OpenCV for x86_64 contains Intel IPP, whose license does not fit the GPL. The app does not offer the scanner without this library.
+            excludes += "lib/x86_64/libopencv_java5.so"
+            // The libraries are unpacked at installation, so that MainActivity can see whether OpenCV is there.
             useLegacyPackaging = true
         }
         resources {

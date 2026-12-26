@@ -49,11 +49,15 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.game.Cell
+import io.github.opensudokuce.ui.board.ORDINARY_DIGITS
+import io.github.opensudokuce.ui.board.SymbolCenter
 import io.github.opensudokuce.ui.board.getCellTintColor
+import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.control.SudokuEditMode
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.control.drawMarksArea
@@ -91,6 +95,9 @@ fun SudokuPopupDial(
     onEraseClicked: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
+    val textMeasurer = rememberTextMeasurer()
+    val symbolCenter = rememberSymbolCenter(textMeasurer, selectedFont)
+    val countCenter = rememberSymbolCenter(textMeasurer, ORDINARY_DIGITS)
 
     BasicAlertDialog(
         onDismissRequest = onDismiss
@@ -223,6 +230,8 @@ fun SudokuPopupDial(
                                 DialButton(
                                     digit = digit,
                                     selectedFont = selectedFont,
+                                    symbolCenter = symbolCenter,
+                                    countCenter = countCenter,
                                     isSelected = isSelected,
                                     selectedColor = colors.modeColor(editMode),
                                     isCompleted = isCompleted,
@@ -335,6 +344,8 @@ private fun DialModeTab(
 private fun DialButton(
     digit: Int,
     selectedFont: String = "123456789",
+    symbolCenter: SymbolCenter,
+    countCenter: SymbolCenter,
     isSelected: Boolean,
     selectedColor: Color,
     isCompleted: Boolean,
@@ -391,6 +402,7 @@ private fun DialButton(
         ) {
             Text(
                 text = io.github.opensudokuce.ui.board.formatSudokuDigit(digit, selectedFont),
+                modifier = symbolCenter.center(25.sp),
                 fontSize = 25.sp,
                 lineHeight = 25.sp,
                 fontWeight = FontWeight.Bold,
@@ -399,6 +411,7 @@ private fun DialButton(
             if (digitCount != null && digitCount in 1..8) {
                 Text(
                     text = "$digitCount",
+                    modifier = countCenter.center(12.sp),
                     fontSize = 12.sp,
                     lineHeight = 13.sp,
                     color = textColor
@@ -406,6 +419,7 @@ private fun DialButton(
             } else if (isCompleted) {
                 Text(
                     text = "✓",
+                    modifier = countCenter.center(10.sp),
                     fontSize = 10.sp,
                     lineHeight = 11.sp,
                     fontWeight = FontWeight.Bold,

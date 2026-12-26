@@ -13,7 +13,6 @@
 
 package io.github.opensudokuce.ui.common
 
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.opensudokuce.game.VirtualFolder

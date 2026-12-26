@@ -13,14 +13,17 @@ package io.github.opensudokuce.game.io
 
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.MILLIS_PER_DAY
 import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.io.json.PuzzleSharing
+import io.github.opensudokuce.game.startOfLocalDay
 import io.github.opensudokuce.game.state.SavedProgress
 import io.github.opensudokuce.game.suid.SuidGenerator3F
 
 /**
  * A puzzle read from a file or the clipboard.
  *
+ * @property folderCreated creation date of the folder [folderName], null if the source does not tell it
  * @property cellsData board in the text form used by XML files, with [commandStack] as its history
  * @property definition encoded puzzle definition, null if [originalValues] describe the puzzle completely
  * @property definitionHash set for puzzles with other than classic rules
@@ -49,7 +52,8 @@ class ParsedPuzzle(
     val definition: ByteArray? = null,
     val definitionHash: Long? = null,
     private val isSolverUsed: Boolean? = null,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val folderCreated: Long? = null
 ) {
     /** What was played in the puzzle. Text data is converted each time, so read it only for a puzzle that is really imported. */
     val progress: SavedProgress
@@ -65,6 +69,7 @@ object SudokuImportExport {
 
     /** How much text is looked at to tell XML from plain text / SDM input. */
     private const val FORMAT_DETECTION_WINDOW = 64 * 1024
+    private const val ISO_DATE_LENGTH = 10 // YYYY-MM-DD
 
     /**
      * Parses puzzles from input text.
@@ -172,6 +177,7 @@ object SudokuImportExport {
     private suspend fun SequenceScope<ParsedPuzzle>.yieldXmlPuzzles(cursor: TextCursor) {
         var inFolder = false
         var folderName: String? = null
+        var folderCreated: Long? = null
         var isLegacyNameRead = false
         var legacyName: String? = null
         var isLegacyCreatedRead = false
@@ -198,21 +204,24 @@ object SudokuImportExport {
                         cursor.pos = end + "</game>".length
                     }
                     val parsed = if (inFolder) {
-                        parseGameElement(attributesRaw, childContent, folderName, null)
+                        parseGameElement(attributesRaw, childContent, folderName, folderCreated, null)
                     } else {
-                        parseGameElement(attributesRaw, childContent, legacyName, legacyCreated)
+                        parseGameElement(attributesRaw, childContent, legacyName, legacyCreated, legacyCreated)
                     }
                     if (parsed != null) yield(parsed)
                 }
 
                 isStartTag(tag, "folder") -> {
                     inFolder = true
-                    folderName = parseAttributes(tag.substring(7))["name"]
+                    val attributes = parseAttributes(tag.substring(7))
+                    folderName = attributes["name"]
+                    folderCreated = attributes["created"]?.let { parseCreatedTimestamp(it) }
                 }
 
                 tag.trim() == "/folder" -> {
                     inFolder = false
                     folderName = null
+                    folderCreated = null
                 }
 
                 !isLegacyNameRead && tag.trim() == "name" -> {
@@ -242,6 +251,7 @@ object SudokuImportExport {
         attributesRaw: String,
         childContentRaw: String,
         folderName: String?,
+        folderCreated: Long?,
         defaultCreated: Long?
     ): ParsedPuzzle? {
         val gameAttrs = parseAttributes(attributesRaw).toMutableMap()
@@ -253,7 +263,7 @@ object SudokuImportExport {
                 gameAttrs["data"] = unescapeXml(extractedData)
             }
         }
-        return createParsedPuzzleFromAttributes(gameAttrs, folderName, defaultCreated)
+        return createParsedPuzzleFromAttributes(gameAttrs, folderName, folderCreated, defaultCreated)
     }
 
     /**
@@ -342,9 +352,11 @@ object SudokuImportExport {
         }
     }
 
-    private val isoDateRegex = Regex("""^(\d{4})-(\d{2})-(\d{2})""")
-
-    fun parseCreatedTimestamp(raw: String): Long? {
+    /**
+     * The moment given by [raw]: a number of seconds or milliseconds, or a day (YYYY-MM-DD, also with a time after it, which is left out),
+     * which starts at midnight in the time zone [timeZoneId], that of the device if null.
+     */
+    fun parseCreatedTimestamp(raw: String, timeZoneId: String? = null): Long? {
         val clean = raw.trim()
         if (clean.isEmpty()) return null
 
@@ -352,15 +364,22 @@ object SudokuImportExport {
             return if (num < 10_000_000_000L) num * 1000L else num
         }
 
-        val match = isoDateRegex.find(clean)
-        if (match != null) {
-            val year = match.groupValues[1].toIntOrNull() ?: return null
-            val month = match.groupValues[2].toIntOrNull() ?: return null
-            val day = match.groupValues[3].toIntOrNull() ?: return null
-            return epochMillisFromDate(year, month, day)
-        }
+        if (clean.length < ISO_DATE_LENGTH || clean[4] != '-' || clean[7] != '-') return null
+        val year = clean.digitsAt(0, 4) ?: return null
+        val month = clean.digitsAt(5, 7) ?: return null
+        val day = clean.digitsAt(8, ISO_DATE_LENGTH) ?: return null
+        return startOfLocalDay(epochMillisFromDate(year, month, day), timeZoneId)
+    }
 
-        return null
+    /** The number written from [start] to [end], or null if anything but a digit is there. */
+    private fun String.digitsAt(start: Int, end: Int): Int? {
+        var number = 0
+        for (index in start until end) {
+            val char = this[index]
+            if (char !in '0'..'9') return null
+            number = number * 10 + (char - '0')
+        }
+        return number
     }
 
     private fun epochMillisFromDate(year: Int, month: Int, day: Int): Long {
@@ -375,13 +394,14 @@ object SudokuImportExport {
         val doy = (153 * (m - 3) + 2) / 5 + day - 1
         val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
         val days = era * 146097L + doe - 719468L
-        return days * 86400_000L
+        return days * MILLIS_PER_DAY
     }
 
     private fun createParsedPuzzleFromAttributes(
         attrs: Map<String, String>,
         folderName: String?,
-        defaultCreated: Long? = null
+        folderCreated: Long?,
+        defaultCreated: Long?
     ): ParsedPuzzle? {
         val cellsData = attrs["cells_data"] ?: attrs["data"] ?: return null
         val resolvedFolderName = folderName?.ifBlank { null }
@@ -425,7 +445,9 @@ object SudokuImportExport {
             suid = attrs["suid"],
             solution = attrs["solution"],
             ratingStrategies = attrs["rating_strategies"],
-            ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0
+            ratingVersion = attrs["rating_version"]?.toIntOrNull() ?: 0,
+            // A folder named by the game itself is not the one with the date.
+            folderCreated = folderCreated.takeUnless { folderName.isNullOrBlank() }
         )
     }
 

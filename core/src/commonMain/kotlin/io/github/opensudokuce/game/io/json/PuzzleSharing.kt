@@ -18,15 +18,10 @@ import io.github.opensudokuce.game.definition.PuzzleBoard
 import io.github.opensudokuce.game.definition.PuzzleDefinition
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import io.github.opensudokuce.game.io.ParsedPuzzle
+import io.github.opensudokuce.platform.cleanFileName
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
-
-private const val MAX_FILE_NAME_LENGTH = 60
-
-/** [title] as a file name without an extension. Empty if nothing usable is left. */
-internal fun cleanFileName(title: String): String =
-    title.map { if (it.isLetterOrDigit() || it in " -_()'") it else '_' }.joinToString("").take(MAX_FILE_NAME_LENGTH).trim(' ', '_')
 
 /** Single puzzles of any kind as text: the app's own JSON, and the JSON and links of f-puzzles.com. */
 object PuzzleSharing {

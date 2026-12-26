@@ -46,6 +46,17 @@ class ExportDialogsTest {
         onNodeWithText("Export: 50% off.json").assertDoesNotExist()
     }
 
+    @Test
+    fun `copying the content is not reported as a finished export`() = runComposeUiTest {
+        lateinit var service: PlatformShareService
+        show { service = rememberShareService() }
+        runOnIdle { service.shareFile("a.json", "content") }
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithTextCount("Copy to Clipboard") == 1 }
+        onNodeWithText("Copy to Clipboard").performClick()
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithTextCount("✓ Copied to clipboard") == 1 }
+        onNodeWithText("Export Complete").assertDoesNotExist()
+    }
+
     private fun ComposeUiTest.onAllNodesWithTextCount(text: String) =
         onAllNodes(hasText(text)).fetchSemanticsNodes().size
 

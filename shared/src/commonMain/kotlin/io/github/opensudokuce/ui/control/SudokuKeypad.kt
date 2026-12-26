@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -69,7 +70,10 @@ import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.Cell
 import io.github.opensudokuce.gui.settings.DigitCountMode
 import io.github.opensudokuce.gui.settings.InputMethodMode
+import io.github.opensudokuce.ui.board.ORDINARY_DIGITS
+import io.github.opensudokuce.ui.board.SymbolCenter
 import io.github.opensudokuce.ui.board.getCellTintColor
+import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.theme.calculateContrastRatio
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
@@ -221,6 +225,9 @@ fun SudokuKeypad(
     val isEraseEnabled = (!isNonModifiableCell || editMode == SudokuEditMode.COLOR) && !isPencilMarksModeOnFilledCell
 
     val columns = if (isNarrow) 3 else 5
+    val textMeasurer = rememberTextMeasurer()
+    val symbolCenter = rememberSymbolCenter(textMeasurer, selectedFont)
+    val countCenter = rememberSymbolCenter(textMeasurer, ORDINARY_DIGITS)
 
     BoxWithConstraints(
         modifier = modifier
@@ -286,6 +293,8 @@ fun SudokuKeypad(
                     DigitKeypadButton(
                         digit = digit,
                         selectedFont = selectedFont,
+                        symbolCenter = symbolCenter,
+                        countCenter = countCenter,
                         digitsPlacedCount = digitsPlacedCount,
                         digitCountMode = digitCountMode,
                         highlightCompletedValues = highlightCompletedValues,
@@ -434,6 +443,8 @@ private fun Modifier.reportTutorialBounds(
 private fun DigitKeypadButton(
     digit: Int,
     selectedFont: String = "123456789",
+    symbolCenter: SymbolCenter,
+    countCenter: SymbolCenter,
     digitsPlacedCount: Map<Int, Int>,
     digitCountMode: DigitCountMode,
     highlightCompletedValues: Boolean = true,
@@ -519,6 +530,7 @@ private fun DigitKeypadButton(
             }
             Text(
                 text = io.github.opensudokuce.ui.board.formatSudokuDigit(digit, selectedFont),
+                modifier = symbolCenter.center(digitFontSize),
                 fontSize = digitFontSize,
                 lineHeight = digitFontSize,
                 fontWeight = if (isSelected || isColorSelected) FontWeight.Bold else FontWeight.SemiBold,
@@ -526,18 +538,22 @@ private fun DigitKeypadButton(
             )
             if (isColorMode) {
                 if (isColorSelected) {
+                    val dotFontSize = if (buttonHeight < 45.dp) 7.sp else 9.sp * contentScale
                     Text(
                         text = "●",
-                        fontSize = if (buttonHeight < 45.dp) 7.sp else 9.sp * contentScale,
+                        modifier = countCenter.center(dotFontSize),
+                        fontSize = dotFontSize,
                         lineHeight = if (buttonHeight < 45.dp) 8.sp else 10.sp * contentScale,
                         fontWeight = FontWeight.Bold,
                         color = contentColor
                     )
                 }
             } else if (digitCountMode != DigitCountMode.OFF && placed > 0) {
+                val countFontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp * contentScale
                 Text(
                     text = if (isCompleted) "✓" else "${digitCountMode.countFor(placed)}",
-                    fontSize = if (buttonHeight < 45.dp) 10.sp else 12.sp * contentScale,
+                    modifier = countCenter.center(countFontSize),
+                    fontSize = countFontSize,
                     lineHeight = if (buttonHeight < 45.dp) 11.sp else 13.sp * contentScale,
                     fontWeight = FontWeight.Medium,
                     color = if (isCompleted) contentColor.copy(alpha = 0.7f) else contentColor

@@ -56,7 +56,7 @@ import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.FavoriteMenuItem
 import io.github.opensudokuce.ui.common.favoriteChangedMessage
 import io.github.opensudokuce.ui.common.MenuItemLabel
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface

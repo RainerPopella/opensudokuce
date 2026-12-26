@@ -39,7 +39,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.MenuItemLabel
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -54,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -568,6 +569,39 @@ fun FolderListScreen(
     }
 }
 
+/**
+ * The solved puzzles and, after a bullet, those in progress: in one line when it is wide enough, otherwise below each other without the bullet.
+ */
+@Composable
+private fun FolderCounts(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val parts = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val gap = 8.dp.roundToPx()
+        val lineWidth = parts.sumOf { it.width } + gap * (parts.size - 1)
+        // A part that is as wide as the space may have more lines, so the width it needs in one line decides.
+        val neededWidth = measurables.sumOf { it.maxIntrinsicWidth(constraints.maxHeight) } + gap * (parts.size - 1)
+        if (neededWidth <= constraints.maxWidth) {
+            val height = parts.maxOf { it.height }
+            layout(lineWidth, height) {
+                var x = 0
+                for (part in parts) {
+                    part.placeRelative(x, (height - part.height) / 2)
+                    x += part.width + gap
+                }
+            }
+        } else {
+            val lines = listOf(parts.first(), parts.last()).distinct()
+            layout(lines.maxOf { it.width }, lines.sumOf { it.height }) {
+                var y = 0
+                for (line in lines) {
+                    line.placeRelative(0, y)
+                    y += line.height
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun FolderCard(
     folder: FolderInfo,
@@ -626,11 +660,7 @@ private fun FolderCard(
                         )
                     }
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(top = 2.dp)
-                    ) {
+                    FolderCounts(modifier = Modifier.padding(top = 2.dp)) {
                         Text(
                             text = stringResource(Res.string.folder_progress_count, solved, total, percentText),
                             fontSize = 12.sp,

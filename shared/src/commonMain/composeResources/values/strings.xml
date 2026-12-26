@@ -373,6 +373,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_5_0">- Favorite puzzles, collected in a list of their own\n- Custom color themes can be exported and imported\n- The folder chosen in the import window takes all imported puzzles\n- Digits stay centered with every system font, and screens fit larger fonts</string>
     <string name="changes_in_v1_4_0">- Optional delay before mistakes are shown and counted\n- Option to reject clashing digits\n- Restart a puzzle and keep the time played\n- Clearer pencil marks modes, new icons and a button that skips the tutorial</string>
     <string name="changes_in_v1_3_0">- The app works on Android TV with a remote control\n- The layout fits tablets and other large screens, and the board is bigger on square screens\n- Pencil marks no longer overlap\n- Going back from a resumed puzzle opens its folder</string>
     <string name="changes_in_v1_2_0">- Undone moves can be redone, on the play screen, in the editor and with the keyboard\n- Puzzle Details shows the author, source and licence of imported puzzles\n- A puzzle can be shared as JSON while playing, with its complete solution\n- "Undo to Checkpoint" no longer undoes the whole game</string>
@@ -411,6 +412,7 @@
     <string name="resume_puzzle">Continue Game</string>
     <string name="select_target_folder">Select Target Folder</string>
     <string name="target_folder_defined_in_file">Folder defined in file</string>
+    <string name="target_folder_defined_in_text">Folder defined in text</string>
     <plurals name="import_puzzles_from_file">
         <item quantity="one">Importing 1 puzzle from %2$s</item>
         <item quantity="other">Importing %1$d puzzles from %2$s</item>
@@ -644,6 +646,8 @@ zatrit
 தமிழ்நேரம் (anishprabu.t)
 大王叫我来巡山</string>
     <string name="licensed_under_the_gnu_general_public_license_v3_0_gpl_3_0">Licensed under the GNU General Public License v3.0 (GPL-3.0).</string>
+    <string name="licenses">Licenses</string>
+    <string name="third_party_components">Third-Party Components</string>
     <string name="features">Features</string>
     <string name="contributors_2">Contributors</string>
     <string name="same_value_highlighting">Same Value Highlighting</string>
@@ -973,7 +977,6 @@ zatrit
     <string name="file_overwrite_failed">Failed to overwrite: %1$s</string>
     <string name="file_share_failed">Failed to prepare file for sharing</string>
     <string name="export_complete">Export Complete</string>
-    <string name="files_app">Files</string>
     <string name="file_already_exists">File already exists</string>
     <string name="file_exists_choose_suffix_name">A file named "%1$s" already exists.\n\nDo you want to overwrite it or save with a sequential suffix as "%2$s"?</string>
     <string name="file_exists_in_downloads">A file named "%1$s" already exists in Downloads.\n\nDo you want to overwrite it or save with a sequential suffix?</string>

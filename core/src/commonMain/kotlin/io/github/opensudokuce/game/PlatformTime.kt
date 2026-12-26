@@ -21,5 +21,23 @@ expect fun getTimestamp(): String
 /** Whether it is December in the device's time zone. */
 fun isDecember(timestamp: String = getTimestamp()): Boolean = timestamp.substring(5, 7) == "12"
 
+/** How far the time zone [timeZoneId] (that of the device if null) is ahead of UTC at [atMillis], in milliseconds. */
+expect fun utcOffsetMillis(atMillis: Long, timeZoneId: String? = null): Long
+
+/**
+ * The first moment of the day that starts at [utcMidnight] in UTC, in the time zone [timeZoneId] (that of the device if null).
+ * It is midnight, or later where the clock is moved forward at midnight.
+ */
+fun startOfLocalDay(utcMidnight: Long, timeZoneId: String? = null): Long {
+    // Local midnight is less than a day away from midnight in UTC, so only a change of the clock between these two can matter.
+    val before = utcOffsetMillis(utcMidnight - MILLIS_PER_DAY, timeZoneId)
+    val after = utcOffsetMillis(utcMidnight + MILLIS_PER_DAY, timeZoneId)
+    val earlier = utcMidnight - maxOf(before, after)
+    val later = utcMidnight - minOf(before, after)
+    return if (before == after || utcOffsetMillis(earlier, timeZoneId) == maxOf(before, after)) earlier else later
+}
+
+internal const val MILLIS_PER_DAY = 86_400_000L
+
 /** Formats epoch milliseconds as a localized date and time string. */
 expect fun formatDateTime(millis: Long): String

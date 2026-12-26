@@ -203,7 +203,7 @@ class SudokuGameState(
         pendingOverwrite = null
     }
 
-    // In pop-up mode the board highlight follows selectedKeypadDigit, so keep it on the value just placed or cleared.
+    // In pop-up mode the board highlight follows selectedKeypadDigit, so keep it on the value of the cell just changed.
     private fun syncPopupHighlightToCellValue(cell: Cell) {
         if (inputMethod != InputMethodMode.POPUP_DIAL || sameValueHighlightMode == SameValueHighlightMode.NONE) return
         highlightedKeypadDigit = 0
@@ -607,6 +607,7 @@ class SudokuGameState(
         step()?.let { changed ->
             selectedRow = changed.rowIndex
             selectedCol = changed.columnIndex
+            syncPopupHighlightToCellValue(changed)
         }
         boardVersion++
         isCompleted = game.board.isSolved

@@ -46,11 +46,14 @@ import io.github.opensudokuce.BuildKind
 import io.github.opensudokuce.ui.common.IconGap
 import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.MenuItemLabel
+import io.github.opensudokuce.ui.common.emojiSizedIconWidth
+import io.github.opensudokuce.ui.common.rememberFittingScale
 import io.github.opensudokuce.ui.common.verticalScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.DropdownMenu
 import io.github.opensudokuce.ui.common.EmojiSizedIcon
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +67,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
@@ -364,14 +368,16 @@ private fun TitleTexts(isCompact: Boolean) {
             text = stringResource(Res.string.app_name),
             fontSize = if (isCompact) 24.sp else 30.sp,
             fontWeight = FontWeight.Bold,
-            color = colors.uiText
+            color = colors.uiText,
+            textAlign = TextAlign.Center
         )
 
         Text(
             text = stringResource(Res.string.community_edition),
             fontSize = if (isCompact) 14.sp else 18.sp,
             fontWeight = FontWeight.SemiBold,
-            color = colors.uiText
+            color = colors.uiText,
+            textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.height(if (isCompact) 2.dp else 0.dp))
@@ -379,7 +385,8 @@ private fun TitleTexts(isCompact: Boolean) {
         Text(
             text = stringResource(Res.string.clean_open_source_sudoku),
             fontSize = if (isCompact) 12.sp else 14.sp,
-            color = colors.uiTextSecondary
+            color = colors.uiTextSecondary,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -479,120 +486,128 @@ private fun TitleActionButtonsSection(
     isCompact: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val colors = LocalSudokuColors.current
     val buttonSpacing = if (isCompact) 8.dp else 14.dp
     val randomRow = rememberRemoteRow()
 
-    StretchedColumn(
-        spacing = buttonSpacing,
-        maxExtraHeight = if (isCompact) MAX_EXTRA_ROW_HEIGHT else 0.dp,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        if (hasResumePuzzle) {
-            TitleActionButton(
-                icon = SudokuIcons.Play,
-                title = stringResource(Res.string.resume_puzzle),
-                subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
-                isPrimary = true,
-                onClick = onContinueClicked,
-                isCompact = isCompact
-            )
-        }
+    val filterIconSize = if (isCompact) 16.sp else 18.sp
+    val filterPadding = if (isCompact) 6.dp else 8.dp
 
-        TitleActionButton(
-            icon = SudokuIcons.Dice,
-            title = stringResource(Res.string.play_random_puzzle),
-            subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
-            isPrimary = !hasResumePuzzle,
-            onClick = onRandomClicked,
-            remoteRow = randomRow,
-            trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
-                { contentColor ->
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .remoteRowButton(randomRow)
-                            .clickable { onClickFilter() }
-                            .padding(if (isCompact) 6.dp else 8.dp)
-                    ) {
-                        EmojiSizedIcon(SudokuIcons.Filters, stringResource(Res.string.change_filters), contentColor, if (isCompact) 16.sp else 18.sp)
-                    }
-                }
-            },
-            isCompact = isCompact
-        )
-
-        if (onChallengeClicked != null) {
-            TitleActionButton(
-                icon = SudokuIcons.Tree,
-                title = stringResource(Res.string.xmas_challenge),
-                subtitle = null,
-                isPrimary = false,
-                onClick = onChallengeClicked,
-                isCompact = isCompact
-            )
-        }
-
-        TitleActionButton(
-            icon = SudokuIcons.Folder,
-            title = stringResource(Res.string.browse_puzzles),
-            subtitle = stringResource(Res.string.browse_puzzles_subtitle),
-            isPrimary = false,
-            onClick = onFoldersClicked,
-            isCompact = isCompact
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+    BoxWithConstraints(modifier = modifier.fillMaxWidth(), propagateMinConstraints = true) {
+        val width = maxWidth
+        StretchedColumn(
+            spacing = buttonSpacing,
+            maxExtraHeight = if (isCompact) MAX_EXTRA_ROW_HEIGHT else 0.dp,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
-                    .background(colors.keypadButtonBackground)
-                    .clickable { onWhatsNewClicked() }
-                    .padding(vertical = if (isCompact) 8.dp else 12.dp, horizontal = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    EmojiSizedIcon(SudokuIcons.News, null, colors.keypadButtonContent, if (isCompact) 14.sp else 15.sp)
-                    Text(
-                        text = stringResource(Res.string.whats_new),
-                        fontSize = if (isCompact) 12.sp else 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
+            if (hasResumePuzzle) {
+                TitleActionButton(
+                    icon = SudokuIcons.Play,
+                    title = stringResource(Res.string.resume_puzzle),
+                    subtitle = resumePuzzleTitle ?: stringResource(Res.string.resume_puzzle_subtitle),
+                    isPrimary = true,
+                    onClick = onContinueClicked,
+                    isCompact = isCompact,
+                    width = width
+                )
             }
 
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
-                    .background(colors.keypadButtonBackground)
-                    .clickable { onAboutClicked() }
-                    .padding(vertical = if (isCompact) 8.dp else 12.dp, horizontal = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    EmojiSizedIcon(SudokuIcons.Info, null, colors.keypadButtonContent, if (isCompact) 14.sp else 15.sp)
-                    Text(
-                        text = stringResource(Res.string.about),
-                        fontSize = if (isCompact) 12.sp else 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
+            TitleActionButton(
+                icon = SudokuIcons.Dice,
+                title = stringResource(Res.string.play_random_puzzle),
+                subtitle = stringResource(Res.string.play_random_puzzle_subtitle),
+                isPrimary = !hasResumePuzzle,
+                onClick = onRandomClicked,
+                remoteRow = randomRow,
+                trailingIcon = onRandomFilterClicked?.let { onClickFilter ->
+                    { contentColor ->
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .remoteRowButton(randomRow)
+                                .clickable { onClickFilter() }
+                                .padding(filterPadding)
+                        ) {
+                            EmojiSizedIcon(SudokuIcons.Filters, stringResource(Res.string.change_filters), contentColor, filterIconSize)
+                        }
+                    }
+                },
+                trailingWidth = if (onRandomFilterClicked != null) emojiSizedIconWidth(SudokuIcons.Filters, filterIconSize) + filterPadding * 2 else 0.dp,
+                isCompact = isCompact,
+                width = width
+            )
+
+            if (onChallengeClicked != null) {
+                TitleActionButton(
+                    icon = SudokuIcons.Tree,
+                    title = stringResource(Res.string.xmas_challenge),
+                    subtitle = null,
+                    isPrimary = false,
+                    onClick = onChallengeClicked,
+                    isCompact = isCompact,
+                    width = width
+                )
             }
+
+            TitleActionButton(
+                icon = SudokuIcons.Folder,
+                title = stringResource(Res.string.browse_puzzles),
+                subtitle = stringResource(Res.string.browse_puzzles_subtitle),
+                isPrimary = false,
+                onClick = onFoldersClicked,
+                isCompact = isCompact,
+                width = width
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                val smallButtonWidth = (width - 10.dp) / 2
+                TitleSmallButton(SudokuIcons.News, stringResource(Res.string.whats_new), onWhatsNewClicked, isCompact, smallButtonWidth, Modifier.weight(1f))
+                TitleSmallButton(SudokuIcons.Info, stringResource(Res.string.about), onAboutClicked, isCompact, smallButtonWidth, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TitleSmallButton(
+    icon: ImageVector,
+    text: String,
+    onClick: () -> Unit,
+    isCompact: Boolean,
+    /** The width that [modifier] gives. The text gets smaller when one of its words would be broken in it. */
+    width: Dp,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+    val horizontalPadding = 8.dp
+    val iconGap = 6.dp
+    val iconSize = if (isCompact) 14.sp else 15.sp
+    val fontSize = if (isCompact) 12.sp else 13.sp
+    val textStyle = LocalTextStyle.current.merge(fontSize = fontSize, fontWeight = FontWeight.SemiBold)
+    val scale = rememberFittingScale(text, textStyle, width - horizontalPadding * 2 - iconGap - emojiSizedIconWidth(icon, iconSize))
+
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(if (isCompact) 10.dp else 12.dp))
+            .background(colors.keypadButtonBackground)
+            .clickable(onClick = onClick)
+            .padding(vertical = if (isCompact) 8.dp else 12.dp, horizontal = horizontalPadding),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(iconGap)
+        ) {
+            EmojiSizedIcon(icon, null, colors.keypadButtonContent, iconSize)
+            Text(
+                text = text,
+                fontSize = fontSize * scale,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.keypadButtonContent
+            )
         }
     }
 }
@@ -607,7 +622,10 @@ private fun TitleActionButton(
     remoteRow: RemoteRow? = null,
     /** Gets the color of the texts in the button. */
     trailingIcon: (@Composable (contentColor: Color) -> Unit)? = null,
-    isCompact: Boolean = false
+    trailingWidth: Dp = 0.dp,
+    isCompact: Boolean = false,
+    /** The width of the button. Its texts get smaller when one of their words would be broken in it. */
+    width: Dp
 ) {
     val colors = LocalSudokuColors.current
     val primaryContentColor = getContrastingContentColor(colors.activeModeBackground)
@@ -634,6 +652,7 @@ private fun TitleActionButton(
     val horizontalPadding = if (isCompact) 16.dp else 20.dp
     val titleFontSize = if (isCompact) 15.sp else 17.sp
     val subtitleFontSize = if (isCompact) 11.sp else 12.sp
+    val textWidth = width - horizontalPadding * 2 - trailingWidth
 
     Box(
         modifier = Modifier
@@ -657,13 +676,15 @@ private fun TitleActionButton(
                     text = title,
                     fontSize = titleFontSize,
                     fontWeight = FontWeight.Bold,
-                    color = textCol
+                    color = textCol,
+                    width = textWidth
                 )
                 if (subtitle != null) {
                     Spacer(modifier = Modifier.height(if (isCompact) 1.dp else 2.dp))
+                    val subtitleStyle = LocalTextStyle.current.merge(fontSize = subtitleFontSize)
                     Text(
                         text = subtitle,
-                        fontSize = subtitleFontSize,
+                        fontSize = subtitleFontSize * rememberFittingScale(subtitle, subtitleStyle, textWidth),
                         color = subTextCol
                     )
                 }

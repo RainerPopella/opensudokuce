@@ -46,7 +46,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import io.github.opensudokuce.ui.common.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import io.github.opensudokuce.ui.common.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -185,16 +185,23 @@ fun PuzzleEditScreen(
     var unsavedValues by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
     var savedPickedFolderId by rememberSaveable(puzzleId) { mutableStateOf<Long?>(null) }
     var savedIsModified by rememberSaveable(puzzleId) { mutableStateOf(false) }
+    var unsavedTitle by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
+    var savedPastedClues by rememberSaveable(puzzleId) { mutableStateOf<String?>(null) }
+    var savedPastedDefinition by rememberSaveable(puzzleId) { mutableStateOf<ByteArray?>(null) }
 
     // Read before the session's unsaved edits are put on the board.
-    val savedClues = remember(puzzleId, initialGame) { initialGame?.takeIf { puzzleId != null && session.game == null }?.clues ?: session.savedClues }
-    SideEffect { session.savedClues = savedClues }
+    val savedPuzzle = remember(puzzleId, initialGame) {
+        initialGame?.takeIf { puzzleId != null && session.game == null }?.let { StoredPuzzle(it.clues, it.title, it.definitionData) } ?: session.savedPuzzle
+    }
+    SideEffect { session.savedPuzzle = savedPuzzle }
 
     val game = remember(session, initialGame) {
         session.game ?: (initialGame ?: SudokuGame.createEmptyGame(isEditMode = true).apply {
             if (initialFolderId != null) folderId = initialFolderId
         }).apply {
             unsavedValues?.let { board.setCells(SudokuBoard.fromString(it, isEditMode = true).cells) }
+            if (savedIsModified) title = unsavedTitle
+            session.pasted = savedPastedClues?.let { StoredPuzzle(it, unsavedTitle, savedPastedDefinition) }
             session.isModified = savedIsModified
             session.pickedFolderId = savedPickedFolderId
             session.game = this
@@ -217,6 +224,9 @@ fun PuzzleEditScreen(
         savedPickedFolderId = pickedFolderId
         if (isModified) {
             unsavedValues = game.clues
+            unsavedTitle = game.title
+            savedPastedClues = session.pasted?.clues
+            savedPastedDefinition = session.pasted?.definition?.takeIf { it.size <= MAX_SAVED_DEFINITION_SIZE }
         }
     }
 
@@ -284,7 +294,14 @@ fun PuzzleEditScreen(
         }
     }
 
+    /** Gives the puzzle the definition, with its author, that belongs to its present digits; other digits make a puzzle without one. */
+    fun updateDefinition() {
+        val clues = game.clues
+        game.definitionData = listOfNotNull(session.pasted, savedPuzzle).firstOrNull { it.clues == clues }?.definition
+    }
+
     fun saveToFolder() {
+        updateDefinition()
         game.folderId = selectedFolderId
         game.board.cells.forEach { row ->
             row.forEach { cell ->
@@ -311,7 +328,7 @@ fun PuzzleEditScreen(
     /** Asks first if another puzzle has the same clues, unless the clues of an existing puzzle did not change. */
     fun executeSave() {
         val clues = game.clues
-        val folderName = if (clues == savedClues) null else findFolderWithPuzzle(clues)
+        val folderName = if (clues == savedPuzzle?.clues) null else findFolderWithPuzzle(clues)
         if (folderName == null) savePuzzle() else folderWithSamePuzzle = folderName
     }
 
@@ -498,6 +515,7 @@ fun PuzzleEditScreen(
                                 text = { Text(stringResource(Res.string.copy_to_clipboard)) },
                                 onClick = {
                                     showOptionsMenu = false
+                                    updateDefinition()
                                     showCopyDialog = true
                                 }
                             )
@@ -983,7 +1001,9 @@ fun PuzzleEditScreen(
 
                         if (parsedBoard != null) {
                             game.board.setCells(parsedBoard.cells)
-                            if (isCreatingNew) game.title = sharedPuzzle?.title
+                            session.pasted = StoredPuzzle(game.clues, sharedPuzzle?.title, sharedPuzzle?.definition)
+                            // The title of an existing puzzle is the player's own and stays.
+                            game.title = savedPuzzle?.title ?: sharedPuzzle?.title
                             boardVersion++
                             isModified = true
                             showPasteDialog = false
@@ -1013,14 +1033,23 @@ fun PuzzleEditScreen(
 class PuzzleEditSession {
     var game: SudokuGame? = null
 
-    /** The clues of an existing puzzle as they are stored, without the unsaved edits. */
-    var savedClues: String? = null
+    /** An existing puzzle as it is stored, without the unsaved edits. */
+    internal var savedPuzzle: StoredPuzzle? = null
+
+    /** The puzzle pasted last. */
+    internal var pasted: StoredPuzzle? = null
     var isModified by mutableStateOf(false)
     var pickedFolderId by mutableStateOf<Long?>(null)
     var selectedRow by mutableStateOf(-1)
     var selectedCol by mutableStateOf(-1)
     var highlightedValue by mutableStateOf(0)
 }
+
+/** What the editor needs to know about a stored or pasted puzzle. [definition] holds its author and belongs only to these [clues]. */
+internal class StoredPuzzle(val clues: String, val title: String?, val definition: ByteArray?)
+
+/** Android closes the app when much more than this is saved with the state of a screen. */
+private const val MAX_SAVED_DEFINITION_SIZE = 100_000
 
 private val SudokuGame.clues: String
     get() = board.cells.joinToString("") { row -> row.joinToString("") { it.value.toString() } }

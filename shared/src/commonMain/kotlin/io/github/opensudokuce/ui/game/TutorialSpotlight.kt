@@ -21,12 +21,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.ui.common.AlertDialog
@@ -237,6 +241,14 @@ fun TutorialSpotlight(
             }
         }
     }
+    // The spotlighted area lies between the system bars, so only the other sides of the card can reach them.
+    val cardInsets = WindowInsets.safeDrawing.only(
+        when (cardPlacement.first) {
+            Alignment.BottomCenter -> WindowInsetsSides.Top
+            Alignment.TopCenter -> WindowInsetsSides.Bottom
+            else -> WindowInsetsSides.Vertical
+        }
+    )
     ReturnRemoteFocusWhenGone()
     DimTvMargins(dimColor)
     Box(
@@ -273,6 +285,7 @@ fun TutorialSpotlight(
             modifier = Modifier
                 .align(cardPlacement.first)
                 .padding(cardPlacement.second)
+                .windowInsetsPadding(cardInsets)
                 .fillMaxWidth()
                 .widthIn(max = 560.dp)
                 .padding(horizontal = 24.dp)
@@ -286,9 +299,11 @@ fun TutorialSpotlight(
                 modifier = Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                // The label goes below a title that leaves no space for it.
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(text = title, fontWeight = FontWeight.Bold)
                     if (showNewBadge) {

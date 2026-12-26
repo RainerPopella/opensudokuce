@@ -13,26 +13,40 @@
 
 package io.github.opensudokuce.ui.title
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runSkikoComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import io.github.opensudokuce.BuildKind
 import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
+import io.kotest.assertions.withClue
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.floats.plusOrMinus
 import io.kotest.matchers.floats.shouldBeGreaterThan
 import io.kotest.matchers.floats.shouldBeLessThan
 import io.kotest.matchers.shouldBe
+import platform.Foundation.NSArgumentDomain
+import platform.Foundation.NSUserDefaults
 import kotlin.test.Test
 
 /** The density of the tests is 1, so pixels are dp. */
@@ -159,5 +173,87 @@ class TitleScreenTest {
         }
         waitForIdle()
         onNodeWithText("Close").performScrollTo().assertIsDisplayed()
+    }
+
+    private class ShownText(val lines: List<String>, val fontSize: Float)
+
+    /** All texts below the top bar on a phone [width] dp wide. */
+    private fun textsIn(language: String, width: Float, fontScale: Float): List<ShownText> {
+        var texts = emptyList<ShownText>()
+        val defaults = NSUserDefaults.standardUserDefaults
+        val arguments = defaults.volatileDomainForName(NSArgumentDomain)
+        defaults.setVolatileDomain(arguments + ("AppleLanguages" to listOf(language)), NSArgumentDomain)
+        try {
+            runSkikoComposeUiTest(size = Size(width, 667f)) {
+                setContent {
+                    OpenSudokuTheme {
+                        CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
+                            TitleScreen(
+                                onContinueClicked = {},
+                                onRandomClicked = {},
+                                onRandomFilterClicked = {},
+                                onFoldersClicked = {},
+                                onSettingsClicked = {},
+                                onAboutClicked = {},
+                                onChallengeClicked = {},
+                                hasResumePuzzle = true
+                            )
+                        }
+                    }
+                }
+                waitForIdle()
+                texts = onAllNodes(hasClickAction() and hasAnyDescendant(hasTextLayout), useUnmergedTree = true).fetchSemanticsNodes()
+                    .flatMap { button -> button.textLayouts() }
+                    .map { layout ->
+                        val text = layout.layoutInput.text.text
+                        ShownText(
+                            lines = (0 until layout.lineCount).map { text.substring(layout.getLineStart(it), layout.getLineEnd(it)) },
+                            fontSize = layout.layoutInput.style.fontSize.value
+                        )
+                    }
+            }
+        } finally {
+            defaults.setVolatileDomain(arguments, NSArgumentDomain)
+        }
+        // Four large buttons, three of them with a second text, and two small ones.
+        withClue(language) { texts.size shouldBe 9 }
+        return texts
+    }
+
+    private val hasTextLayout = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+
+    private fun SemanticsNode.textLayouts(): List<TextLayoutResult> {
+        val results = mutableListOf<TextLayoutResult>()
+        config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+        return results + children.flatMap { it.textLayouts() }
+    }
+
+    /** Chinese is left out, because its words have no spaces and may continue in the next line. */
+    private val languages = listOf(
+        "en", "ar", "ca", "cs", "de", "el", "es", "eu", "fi", "fr", "gl", "hu", "id", "it", "he", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru",
+        "sv", "ta", "tr", "uk"
+    )
+
+    @Test
+    fun `no word of a button is broken with a large font`() {
+        val broken = mutableListOf<String>()
+        for (language in languages) {
+            for ((width, fontScale) in listOf(360f to 1f, 360f to 1.3f, 360f to 2f, 375f to 2f)) {
+                textsIn(language, width, fontScale).filter { text -> text.lines.dropLast(1).any { it.last().isLetterOrDigit() } }
+                    .mapTo(broken) { "$language $width $fontScale: ${it.lines}" }
+            }
+        }
+        withClue(broken.joinToString("\n")) { broken.shouldBeEmpty() }
+    }
+
+    @Test
+    fun `buttons whose words fit keep the size of their texts`() {
+        val shrunk = mutableListOf<String>()
+        for (language in languages + listOf("zh-CN", "zh-TW")) {
+            textsIn(language, 360f, 1f).filter { it.fontSize !in listOf(17f, 12f, 13f) }.mapTo(shrunk) { "$language: ${it.lines.joinToString("")}" }
+        }
+        shrunk shouldBe listOf("de: Weihnachtsherausforderung")
+        // The buttons are compact with a large font.
+        textsIn("en", 375f, 2f).map { it.fontSize }.toSet() shouldBe setOf(15f, 11f, 12f)
     }
 }

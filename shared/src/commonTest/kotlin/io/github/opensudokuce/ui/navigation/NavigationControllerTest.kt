@@ -14,6 +14,7 @@
 package io.github.opensudokuce.ui.navigation
 
 import androidx.compose.runtime.saveable.SaverScope
+import io.github.opensudokuce.ui.settings.LicenseDocument
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import kotlin.test.Test
@@ -126,6 +127,8 @@ class NavigationControllerTest {
         original.navigateTo(Screen.About)
         original.navigateTo(Screen.Edit(puzzleId = 12L, folderId = 3L, initialValues = "123"))
         original.navigateTo(Screen.CustomTheme(isDark = true))
+        original.navigateTo(Screen.Licenses)
+        original.navigateTo(Screen.LicenseText(LicenseDocument.NOTICE))
 
         val saver = NavigationController.Saver
         val scope = SaverScope { true }
@@ -138,13 +141,15 @@ class NavigationControllerTest {
             listOf("Settings"),
             listOf("About"),
             listOf("Edit", 12L, 3L, "123"),
-            listOf("CustomTheme", true)
+            listOf("CustomTheme", true),
+            listOf("Licenses"),
+            listOf("LicenseText", "NOTICE")
         )
 
         val restored = saver.restore(saved!!)
         restored shouldNotBe null
         restored!!.backStack.size shouldBe original.backStack.size
         restored.backStack shouldBe original.backStack
-        restored.currentScreen shouldBe Screen.CustomTheme(isDark = true)
+        restored.currentScreen shouldBe Screen.LicenseText(LicenseDocument.NOTICE)
     }
 }

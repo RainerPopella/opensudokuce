@@ -21,6 +21,7 @@ import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.nextstep.HintLevels
 import io.github.opensudokuce.game.nextstep.NextStepStates
 import io.github.opensudokuce.gui.settings.InputMethodMode
+import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.ui.board.shouldHighlightAsInvalid
 import kotlin.time.Duration.Companion.seconds
@@ -552,6 +553,82 @@ class SudokuGameStateTest {
         // Editable cell triggers popup
         gameState.onCellClicked(0, 0)
         gameState.showPopupDial shouldBe true
+    }
+
+    private fun usePopupDialOnEmptyCell() {
+        gameState.inputMethod = InputMethodMode.POPUP_DIAL
+        gameState.onCellClicked(0, 0)
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
+    fun `in pop-up mode the highlight follows the value changed in the dial`() {
+        usePopupDialOnEmptyCell()
+        gameState.inputDigit(3)
+        gameState.highlightedValue shouldBe 3
+
+        // Asks before a value is replaced; until then nothing changes.
+        gameState.inputDigit(7)
+        gameState.highlightedValue shouldBe 3
+        gameState.confirmOverwrite()
+        game.board.getCell(0, 0).value shouldBe 7
+        gameState.highlightedValue shouldBe 7
+
+        gameState.eraseSelectedCell()
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
+    fun `in pop-up mode tapping a filled cell highlights its value and never turns it off`() {
+        usePopupDialOnEmptyCell()
+        gameState.inputDigit(3)
+        gameState.onKeypadDigitClicked(8)
+        gameState.highlightedValue shouldBe 8
+        repeat(2) {
+            gameState.onCellClicked(0, 0)
+            gameState.highlightedValue shouldBe 3
+        }
+    }
+
+    @Test
+    fun `in pop-up mode the highlight follows the cell changed by undo and redo`() {
+        usePopupDialOnEmptyCell()
+        gameState.inputDigit(3)
+        gameState.eraseSelectedCell()
+        gameState.onKeypadDigitClicked(8)
+
+        gameState.undo()
+        gameState.highlightedValue shouldBe 3
+        gameState.undo()
+        gameState.highlightedValue shouldBe 0
+        gameState.redo()
+        gameState.highlightedValue shouldBe 3
+        gameState.redo()
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
+    fun `in pop-up mode undo and redo keep the highlighted digit when board highlighting is off`() {
+        usePopupDialOnEmptyCell()
+        gameState.inputDigit(3)
+        gameState.sameValueHighlightMode = SameValueHighlightMode.NONE
+        gameState.onKeypadDigitClicked(8)
+        gameState.undo()
+        gameState.highlightedValue shouldBe 8
+        gameState.redo()
+        gameState.highlightedValue shouldBe 8
+    }
+
+    @Test
+    fun `undo and redo keep the armed digit in insert on tap mode`() {
+        gameState.inputMethod = InputMethodMode.INSERT_ON_TAP
+        gameState.onKeypadDigitClicked(3)
+        gameState.onCellClicked(0, 0)
+        gameState.onKeypadDigitClicked(8)
+        gameState.undo()
+        gameState.selectedKeypadDigit shouldBe 8
+        gameState.redo()
+        gameState.selectedKeypadDigit shouldBe 8
     }
 
     @Test

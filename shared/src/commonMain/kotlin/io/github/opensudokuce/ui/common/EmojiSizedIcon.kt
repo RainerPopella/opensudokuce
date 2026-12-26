@@ -16,6 +16,7 @@ package io.github.opensudokuce.ui.common
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.min
 
 /** Any emoji does: all of them have the same width. */
@@ -78,6 +80,11 @@ internal fun EmojiSizedIcon(
     modifier: Modifier = Modifier
 ) = IconInSpace(icon, contentDescription, tint, rememberEmojiMetrics(LocalTextStyle.current.merge(fontSize = fontSize)).size, modifier)
 
+/** The width of an [EmojiSizedIcon] with this [icon] and [fontSize]. */
+@Composable
+internal fun emojiSizedIconWidth(icon: ImageVector, fontSize: TextUnit): Dp =
+    rememberEmojiMetrics(LocalTextStyle.current.merge(fontSize = fontSize)).size.width * (icon.viewportWidth / icon.viewportHeight)
+
 @Composable
 private fun IconInSpace(icon: ImageVector, contentDescription: String?, tint: Color, space: DpSize, modifier: Modifier = Modifier) {
     val widthToHeight = icon.viewportWidth / icon.viewportHeight
@@ -92,7 +99,10 @@ private fun IconInSpace(icon: ImageVector, contentDescription: String?, tint: Co
     }
 }
 
-/** A text with a drawn icon before its first line. Both have the same color. The icon is only decoration for a screen reader. */
+/**
+ * A text with a drawn icon before its first line. Both have the same color. The icon is only decoration for a screen reader.
+ * In a given [width] of the whole label the text gets smaller when one of its words would be broken.
+ */
 @Composable
 internal fun IconLabel(
     icon: ImageVector,
@@ -105,17 +115,21 @@ internal fun IconLabel(
     textAlign: TextAlign = TextAlign.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
-    gap: IconGap = IconGap.NARROW
+    gap: IconGap = IconGap.NARROW,
+    width: Dp = Dp.Unspecified
 ) {
     val style = LocalTextStyle.current.merge(fontSize = fontSize, lineHeight = lineHeight)
     val contentColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
     val metrics = rememberEmojiMetrics(style, gap)
+    val scale = if (width.isSpecified) rememberFittingScale(text, style.merge(fontWeight = fontWeight), width - metrics.textStart) else 1f
     Row(modifier) {
         Box(Modifier.width(metrics.textStart)) { IconInSpace(icon, contentDescription = null, tint = contentColor, space = metrics.size) }
         Text(
             text = text,
+            // Keeps the first line of a smaller text beside the middle of the icon.
+            modifier = if (scale == 1f) Modifier else Modifier.padding(top = metrics.size.height * ((1f - scale) / 2)),
             color = contentColor,
-            fontSize = fontSize,
+            fontSize = if (scale == 1f) fontSize else style.fontSize * scale,
             lineHeight = lineHeight,
             fontWeight = fontWeight,
             textAlign = textAlign,

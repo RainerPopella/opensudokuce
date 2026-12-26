@@ -13,6 +13,9 @@
 
 package io.github.opensudokuce.ui.folder
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
@@ -29,6 +32,10 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.runSkikoComposeUiTest
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.height
+import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.VirtualFolder
@@ -117,5 +124,34 @@ class FolderListScreenTest {
         onNodeWithText("Export", substring = true).performClick()
         opened shouldBe listOf(VirtualFolder.FAVORITES.id)
         exported shouldBe listOf(VirtualFolder.FAVORITES.id)
+    }
+
+    @Test
+    fun `the counts of a folder share a line only when both fit`() {
+        for (fontScale in listOf(1f, 1.3f, 2f)) withClue("font scale $fontScale") {
+            runSkikoComposeUiTest(size = Size(360f, 740f)) {
+                setContent {
+                    CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
+                        OpenSudokuTheme(darkTheme = false) {
+                            FolderListScreen(
+                                folders = listOf(FolderInfo(1L, "Easy", 0L).apply { puzzleCount = 30; solvedCount = 13; playingCount = 4 }),
+                                initialSortOption = FolderSortOption.ID_ASC,
+                                onFolderClicked = { _, _ -> },
+                                onNavigateBack = {},
+                                onSettingsClicked = {}
+                            )
+                        }
+                    }
+                }
+                // The card is one button, so its texts are found only in the unmerged tree.
+                val solved = onNodeWithText("13", substring = true, useUnmergedTree = true).getUnclippedBoundsInRoot()
+                val playing = onNodeWithText("in progress", substring = true, useUnmergedTree = true).getUnclippedBoundsInRoot()
+                val isBelow = playing.top > solved.top + solved.height / 2
+                if (fontScale == 1f) isBelow shouldBe false
+                if (fontScale == 2f) isBelow shouldBe true
+                // A text broken into several lines would be higher than the other one.
+                (playing.height < solved.height * 1.5f) shouldBe true
+            }
+        }
     }
 }

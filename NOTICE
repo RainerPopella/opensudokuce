@@ -1,0 +1,68 @@
+Open Sudoku: Community Edition
+
+Copyright (C) 2009-2026 by Open Sudoku authors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version (see LICENSE).
+
+The source code is available at https://github.com/opensudokuce/opensudoku
+
+
+Third-party components
+
+The released apps contain the libraries listed below. Their full license texts are in the folder "licenses" of the
+source code and in the app: About, Licenses.
+
+
+Android and iOS
+
+Apache License 2.0 (Apache-2.0.txt):
+- Kotlin standard library, Copyright JetBrains s.r.o. and Kotlin Programming Language contributors. It contains parts of
+other projects, see Kotlin.txt.
+- kotlinx.coroutines and kotlinx.serialization, Copyright JetBrains s.r.o. and contributors
+- Compose Multiplatform, Copyright JetBrains s.r.o. and contributors
+- AndroidX with Jetpack Compose, Copyright The Android Open Source Project
+- SQLDelight, Copyright Square, Inc.
+- Multiplatform Settings, Copyright Russell Wolf
+
+
+Android only
+
+Apache License 2.0 (Apache-2.0.txt):
+- Material Components for Android, Copyright The Android Open Source Project
+- Guava, Copyright The Guava Authors
+- Error Prone annotations, Copyright The Error Prone Authors
+- J2ObjC annotations, Copyright Google Inc.
+- JSpecify annotations, Copyright The JSpecify Authors
+- JetBrains Java annotations, Copyright JetBrains s.r.o.
+- LiteRT, Copyright The TensorFlow Authors and Google LLC. It contains parts of other projects, see LiteRT.txt.
+- OpenCV 5, Copyright OpenCV Foundation and others. The full list and the licenses of the other projects it contains
+are in OpenCV.txt: libjpeg-turbo, libpng, libtiff, libwebp, OpenJPEG, HarfBuzz, Protocol Buffers, MLAS, SoftFloat,
+LAPACK, MSCR, OpenCL headers, Intel ITT API, Carotene and the Rubik font. Also under the Apache License 2.0: oneTBB
+(Copyright Intel Corporation), KleidiCV (Copyright Arm Limited), FlatBuffers (Copyright Google Inc.), DLPack
+(Copyright its contributors), cpufeatures (Copyright The Android Open Source Project) and Annoy (Copyright 2013
+Spotify AB). The version of the app for x86_64 processors does not contain OpenCV.
+- The model that recognizes digits (mnist.tflite), from the TensorFlow Lite example "Digit Classifier"
+(https://github.com/tensorflow/examples), Copyright The TensorFlow Authors
+
+Other licenses:
+- LLVM libc++, Apache License 2.0 with LLVM Exceptions, see OpenCV.txt
+
+
+iOS only
+
+Apache License 2.0 (Apache-2.0.txt):
+- kotlinx-datetime and kotlinx-atomicfu, Copyright JetBrains s.r.o. and contributors
+- Skiko, Copyright JetBrains s.r.o. and contributors
+- SQLiter and Stately, Copyright Touchlab, Inc.
+- Piex, Copyright Google Inc. (part of Skia)
+- Wuffs, Copyright The Wuffs Authors (part of Skia)
+
+Other licenses:
+- Skia, Copyright (c) 2011 Google Inc., BSD 3-Clause License, see Skia.txt. It contains Expat, HarfBuzz, ICU,
+libjpeg-turbo, libpng, libwebp, zlib and the Adobe DNG SDK.
+- This product includes DNG technology under license by Adobe Systems Incorporated.
+- Parts of the Kotlin/Native runtime, see Kotlin.txt
+
+SQLite, which stores the puzzles, belongs to the operating system and is in the public domain.

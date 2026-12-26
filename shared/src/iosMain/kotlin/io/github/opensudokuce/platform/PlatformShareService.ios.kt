@@ -36,10 +36,11 @@ import io.github.opensudokuce.ui.dialog.SavingFileDialog
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.copied_to_clipboard
 import opensudoku.shared.generated.resources.export_complete
+import opensudoku.shared.generated.resources.file_exists_choose_suffix_name
 import opensudoku.shared.generated.resources.file_exists_in_folder
 import opensudoku.shared.generated.resources.file_save_failed
+import opensudoku.shared.generated.resources.file_saved
 import opensudoku.shared.generated.resources.file_saved_to_folder
-import opensudoku.shared.generated.resources.files_app
 import opensudoku.shared.generated.resources.ok
 import opensudoku.shared.generated.resources.save_to_files
 import opensudoku.shared.generated.resources.save_to_files_summary
@@ -93,6 +94,9 @@ private data class IosExportTargetData(
 
 private const val MAX_CLIPBOARD_LENGTH = 500_000
 
+/** Internal name of the main folder of iCloud Drive. */
+private const val ICLOUD_DRIVE = "com~apple~CloudDocs"
+
 private data class StashedExistingFile(
     val originalUrl: NSURL,
     val originalPath: String,
@@ -100,10 +104,14 @@ private data class StashedExistingFile(
     val hasSecurityScope: Boolean
 )
 
+/** What the user is told after an export. Only a file that was saved gets the title about a finished export. */
+private data class IosExportMessage(val text: String, val isFileSaved: Boolean)
+
 private data class IosSaveConflictData(
     val pickedUrl: NSURL,
     val pickedFileName: String,
-    val folderDisplayName: String,
+    /** Null when the folder has no name that the user knows. */
+    val folderName: String?,
     val suffixedFileName: String,
     val matchingStash: StashedExistingFile
 )
@@ -180,7 +188,7 @@ actual fun rememberShareService(): PlatformShareService {
     var exportTarget by remember { mutableStateOf<IosExportTargetData?>(null) }
     var saveConflictState by remember { mutableStateOf<IosSaveConflictData?>(null) }
     var isSavingFile by remember { mutableStateOf(false) }
-    var statusMessage by remember { mutableStateOf<String?>(null) }
+    var statusMessage by remember { mutableStateOf<IosExportMessage?>(null) }
 
     LaunchedEffect(statusMessage) {
         if (statusMessage != null) {
@@ -196,17 +204,19 @@ actual fun rememberShareService(): PlatformShareService {
         val colors = LocalSudokuColors.current
         AlertDialog(
             onDismissRequest = { statusMessage = null },
-            title = {
-                Text(
-                    text = stringResource(Res.string.export_complete),
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = colors.uiText
-                )
-            },
+            title = if (msg.isFileSaved) {
+                {
+                    Text(
+                        text = stringResource(Res.string.export_complete),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = colors.uiText
+                    )
+                }
+            } else null,
             text = {
                 Text(
-                    text = msg,
+                    text = msg.text,
                     fontSize = 14.sp,
                     color = colors.uiText
                 )
@@ -226,12 +236,11 @@ actual fun rememberShareService(): PlatformShareService {
 
     saveConflictState?.let { conflict ->
         FileExistsDialog(
-            message = stringResource(
-                Res.string.file_exists_in_folder,
-                conflict.pickedFileName,
-                conflict.folderDisplayName,
-                conflict.suffixedFileName
-            ),
+            message = if (conflict.folderName != null) {
+                stringResource(Res.string.file_exists_in_folder, conflict.pickedFileName, conflict.folderName, conflict.suffixedFileName)
+            } else {
+                stringResource(Res.string.file_exists_choose_suffix_name, conflict.pickedFileName, conflict.suffixedFileName)
+            },
             onAddSuffix = {
                 saveConflictState = null
                 isSavingFile = true
@@ -240,9 +249,9 @@ actual fun rememberShareService(): PlatformShareService {
                     withContext(Dispatchers.Main) {
                         isSavingFile = false
                         statusMessage = if (success) {
-                            "✓ " + getString(Res.string.file_saved_to_folder, conflict.folderDisplayName, conflict.suffixedFileName)
+                            fileSavedMessage(conflict.folderName, conflict.suffixedFileName)
                         } else {
-                            getString(Res.string.file_save_failed, conflict.suffixedFileName)
+                            IosExportMessage(getString(Res.string.file_save_failed, conflict.suffixedFileName), isFileSaved = false)
                         }
                     }
                 }
@@ -255,8 +264,7 @@ actual fun rememberShareService(): PlatformShareService {
                     saveExportedFileBookmark(conflict.pickedUrl)
                     withContext(Dispatchers.Main) {
                         isSavingFile = false
-                        statusMessage =
-                            "✓ " + getString(Res.string.file_saved_to_folder, conflict.folderDisplayName, conflict.pickedFileName)
+                        statusMessage = fileSavedMessage(conflict.folderName, conflict.pickedFileName)
                     }
                 }
             },
@@ -296,9 +304,8 @@ actual fun rememberShareService(): PlatformShareService {
                                                 saveConflictState = conflict
                                             } else {
                                                 val savedName = pickedUrl.lastPathComponent ?: target.fileName
-                                                val folderName = pickedUrl.URLByDeletingLastPathComponent?.lastPathComponent
-                                                    ?.takeIf { it.isNotBlank() } ?: getString(Res.string.files_app)
-                                                statusMessage = "✓ " + getString(Res.string.file_saved_to_folder, folderName, savedName)
+                                                val folderPath = pickedUrl.URLByDeletingLastPathComponent?.path
+                                                statusMessage = fileSavedMessage(folderPath?.let(::knownFolderName), savedName)
                                             }
                                         }
                                     }
@@ -331,7 +338,9 @@ actual fun rememberShareService(): PlatformShareService {
                 CopyFileContentRow {
                     exportTarget = null
                     clipboardManager.setText(AnnotatedString(target.clipboardText))
-                    coroutineScope.launch { statusMessage = "✓ " + getString(Res.string.copied_to_clipboard) }
+                    coroutineScope.launch {
+                        statusMessage = IosExportMessage("✓ " + getString(Res.string.copied_to_clipboard), isFileSaved = false)
+                    }
                 }
             }
         }
@@ -342,6 +351,27 @@ actual fun rememberShareService(): PlatformShareService {
             exportTarget = IosExportTargetData(fileName, filePath, clipboardText)
         }
     }
+}
+
+private suspend fun fileSavedMessage(folderName: String?, fileName: String): IosExportMessage {
+    val text = if (folderName != null) {
+        getString(Res.string.file_saved_to_folder, folderName, fileName)
+    } else {
+        getString(Res.string.file_saved, fileName)
+    }
+    return IosExportMessage("✓ $text", isFileSaved = true)
+}
+
+/**
+ * The name of the folder at [path], or null when the Files app shows it under another name, which the system does not tell:
+ * "On My iPhone", iCloud Drive and the folders of apps.
+ */
+internal fun knownFolderName(path: String): String? {
+    val names = path.split('/').filter { it.isNotBlank() }
+    val name = names.lastOrNull() ?: return null
+    val isAppFolder = name == "Documents" && names.getOrNull(names.size - 2) != ICLOUD_DRIVE &&
+        names.getOrNull(names.size - 3) in setOf("Application", "Mobile Documents")
+    return name.takeUnless { isAppFolder || it == "File Provider Storage" || it == ICLOUD_DRIVE }
 }
 
 @OptIn(BetaInteropApi::class)
@@ -405,6 +435,9 @@ private fun findLocalFileProviderDirectories(): List<String> {
     return dirs
 }
 
+/** Compares names or paths of files. URLs give them with separate accents ("i" and "´" instead of "í"), whatever they were made from. */
+internal fun String?.isSameFileNameAs(other: String): Boolean = this != null && withComposedAccents() == other.withComposedAccents()
+
 @OptIn(ExperimentalForeignApi::class)
 private fun findExistingCandidateUrlsForFileName(fileName: String): List<NSURL> {
     val results = mutableListOf<NSURL>()
@@ -429,7 +462,7 @@ private fun findExistingCandidateUrlsForFileName(fileName: String): List<NSURL> 
     }
 
     for (url in resolveBookmarkedFileUrls()) {
-        if (url.lastPathComponent == fileName) {
+        if (url.lastPathComponent.isSameFileNameAs(fileName)) {
             addIfExists(url)
         }
         val sibling = url.URLByDeletingLastPathComponent?.URLByAppendingPathComponent(fileName)
@@ -542,7 +575,7 @@ private fun discardStashedBackup(stash: StashedExistingFile) {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private suspend fun processExportedDocumentResult(
+private fun processExportedDocumentResult(
     pickedUrl: NSURL,
     fallbackFileName: String,
     stashedFiles: List<StashedExistingFile>
@@ -551,7 +584,7 @@ private suspend fun processExportedDocumentResult(
     var matchingStash: StashedExistingFile? = null
 
     for (stash in stashedFiles) {
-        if (pickedPath != null && stash.originalPath == pickedPath) {
+        if (pickedPath.isSameFileNameAs(stash.originalPath)) {
             matchingStash = stash
         } else {
             restoreStashedFile(stash)
@@ -565,7 +598,6 @@ private suspend fun processExportedDocumentResult(
 
     val pickedFileName = pickedUrl.lastPathComponent ?: fallbackFileName
     val parentUrl = pickedUrl.URLByDeletingLastPathComponent
-    val folderDisplayName = parentUrl?.lastPathComponent?.takeIf { it.isNotBlank() } ?: getString(Res.string.files_app)
     val fileManager = NSFileManager.defaultManager
 
     val suffixedFileName = buildNextSuffixedFileName(pickedFileName) { candidateName ->
@@ -576,7 +608,7 @@ private suspend fun processExportedDocumentResult(
     return IosSaveConflictData(
         pickedUrl = pickedUrl,
         pickedFileName = pickedFileName,
-        folderDisplayName = folderDisplayName,
+        folderName = parentUrl?.path?.let(::knownFolderName),
         suffixedFileName = suffixedFileName,
         matchingStash = matchingStash
     )

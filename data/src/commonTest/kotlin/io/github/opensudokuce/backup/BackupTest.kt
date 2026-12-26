@@ -122,7 +122,7 @@ class BackupTest {
 
         rows(restored).map(::content) shouldBe rows(driver).map(::content)
         val restoredRepository = SqlDelightSudokuRepository(restored)
-        restoredRepository.getFolderList().map { it.name }.sorted() shouldBe listOf("Other", "Played")
+        restoredRepository.getFolderList().map { it.name to it.created }.sortedBy { it.first } shouldBe listOf("Other" to 2L, "Played" to 1L)
 
         val game = restoredRepository.getPuzzle(1L).shouldNotBeNull()
         game.board.serialize() shouldBe playedGame().board.serialize()
@@ -147,6 +147,22 @@ class BackupTest {
         repository.exportBackup(path, BackupContent.Puzzle(id), "1.0.0")
         rows(openBackup()).map { it.original_values } shouldBe listOf(otherPuzzle)
         OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("Second")
+    }
+
+    @Test
+    fun `a chosen folder takes the puzzles of all folders of a backup`() {
+        val first = repository.insertFolder("First", 1L)
+        val second = repository.insertFolder("Second", 2L)
+        repository.insertPuzzle(playedGame().apply { folderId = first.id })
+        repository.insertPuzzle(playedGame(otherPuzzle).apply { folderId = second.id })
+        repository.exportBackup(path, BackupContent.AllFolders, "1.0.0")
+
+        val target = SqlDelightSudokuRepository(newDriver(), ::openTestBackup)
+        target.importPuzzles(target.openImportFile(file), targetFolderName = "First").importedCount shouldBe 2
+        val folder = target.getFolderList().single()
+        folder.name shouldBe "First"
+        (folder.created > 2L) shouldBe true
+        target.getPuzzlesForFolder(folder.id).size shouldBe 2
     }
 
     private fun openBackup() = openTestBackup(path).also { drivers.add(it) }

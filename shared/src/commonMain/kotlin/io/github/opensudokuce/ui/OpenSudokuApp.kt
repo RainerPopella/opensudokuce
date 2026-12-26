@@ -28,6 +28,7 @@ import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -108,12 +109,15 @@ import io.github.opensudokuce.ui.dialog.HintStrategiesDialog
 import io.github.opensudokuce.ui.dialog.SaveLogsDialog
 import io.github.opensudokuce.platform.BackHandler
 import io.github.opensudokuce.platform.KeepScreenOn
+import io.github.opensudokuce.platform.cleanFileName
 import io.github.opensudokuce.platform.rememberShareService
 import io.github.opensudokuce.ui.dialog.WhatsNewDialog
 import io.github.opensudokuce.ui.puzzle.PuzzleListScreen
 import io.github.opensudokuce.ui.puzzle.PuzzleListQuery
 import io.github.opensudokuce.ui.puzzle.PuzzleListSession
 import io.github.opensudokuce.ui.settings.AboutScreen
+import io.github.opensudokuce.ui.settings.LicenseTextScreen
+import io.github.opensudokuce.ui.settings.LicensesScreen
 import io.github.opensudokuce.ui.settings.SettingsScreen
 import io.github.opensudokuce.settings.SHARED_THEME_COLORS
 import io.github.opensudokuce.theme.SharedTheme
@@ -784,6 +788,7 @@ fun OpenSudokuApp(
                             repository?.insertPuzzle(game)
                         } else {
                             repository?.updatePuzzle(game)
+                            repository?.updateDefinition(screen.puzzleId, game.definitionData)
                         }
                         refreshTrigger++
                     },
@@ -851,6 +856,23 @@ fun OpenSudokuApp(
                     onNavigateBack = {
                         navController.popBackStack()
                     },
+                    onLicensesClicked = { navController.navigateTo(Screen.Licenses) },
+                    modifier = modifier
+                )
+            }
+
+            is Screen.Licenses -> {
+                LicensesScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onDocumentClicked = { navController.navigateTo(Screen.LicenseText(it)) },
+                    modifier = modifier
+                )
+            }
+
+            is Screen.LicenseText -> {
+                LicenseTextScreen(
+                    document = screen.document,
+                    onNavigateBack = { navController.popBackStack() },
                     modifier = modifier
                 )
             }
@@ -1016,7 +1038,16 @@ fun OpenSudokuApp(
         }
 
         if (showAboutDialog) {
-            AboutDialog(onDismiss = { showAboutDialog = false })
+            // The licenses are opened from this window, which is shown again after going back from them.
+            val aboutScrollState = rememberScrollState()
+            val isReadingLicenses = navController.backStack.any { it is Screen.Licenses }
+            if (!isReadingLicenses) {
+                AboutDialog(
+                    onDismiss = { showAboutDialog = false },
+                    onLicensesClicked = { navController.navigateTo(Screen.Licenses) },
+                    scrollState = aboutScrollState
+                )
+            }
         }
 
         if (showHintStrategiesDialog) {
@@ -1090,7 +1121,7 @@ private fun folderContent(folderId: Long): BackupContent = VirtualFolder.of(fold
 
 /** Name of an exported file. [puzzleId] is given if it holds only that puzzle. */
 private fun backupFileName(folderName: String, puzzleId: Long? = null): String {
-    val cleanName = folderName.replace(Regex("[^a-zA-Z0-9_-]"), "_").trim('_').ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
+    val cleanName = cleanFileName(folderName).ifEmpty { if (puzzleId == null) "folder" else "puzzle" }
     val puzzlePart = if (puzzleId == null) "" else "-puzzle-$puzzleId"
     return "$cleanName$puzzlePart-${getTimestamp()}.opensudokuce"
 }
