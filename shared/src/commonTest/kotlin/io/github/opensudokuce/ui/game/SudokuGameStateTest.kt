@@ -608,6 +608,33 @@ class SudokuGameStateTest {
     }
 
     @Test
+    fun `in pop-up mode the highlight follows undo to checkpoint`() {
+        usePopupDialOnEmptyCell()
+        gameState.inputDigit(3)
+        gameState.setCheckpoint()
+        gameState.onCellClicked(0, 3)
+        gameState.inputDigit(1)
+        gameState.highlightedValue shouldBe 1
+
+        gameState.undoToCheckpoint()
+        gameState.selectedCell shouldBe game.board.getCell(0, 0)
+        gameState.highlightedValue shouldBe 3
+    }
+
+    @Test
+    fun `in pop-up mode the highlight ends when undo to before mistake leaves no move`() {
+        game.board.solutionCount
+        usePopupDialOnEmptyCell()
+        val wrong = if (game.board.getCell(0, 0).solution == 1) 2 else 1
+        gameState.inputDigit(wrong)
+        gameState.highlightedValue shouldBe wrong
+
+        gameState.undoToBeforeMistake()
+        game.board.getCell(0, 0).value shouldBe 0
+        gameState.highlightedValue shouldBe 0
+    }
+
+    @Test
     fun `in pop-up mode undo and redo keep the highlighted digit when board highlighting is off`() {
         usePopupDialOnEmptyCell()
         gameState.inputDigit(3)

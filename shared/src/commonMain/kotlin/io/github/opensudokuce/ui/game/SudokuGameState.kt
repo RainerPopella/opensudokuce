@@ -856,13 +856,21 @@ class SudokuGameState(
         onStateChanged?.invoke()
     }
 
+    /** After several moves were undone at once: selects the cell of the last move left, and updates the pop-up highlight. */
+    private fun followLastMove() {
+        val lastCell = game.lastCommandCell
+        if (lastCell != null) {
+            selectedRow = lastCell.rowIndex
+            selectedCol = lastCell.columnIndex
+        }
+        // With no move left the selection stays, but the value of the selected cell may have been undone.
+        (lastCell ?: selectedCell?.takeIf { it.isEditable })?.let(::syncPopupHighlightToCellValue)
+    }
+
     fun undoToCheckpoint() {
         clearHintHighlights()
         game.undoToCheckpoint()
-        game.lastCommandCell?.let {
-            selectedRow = it.rowIndex
-            selectedCol = it.columnIndex
-        }
+        followLastMove()
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()
@@ -872,10 +880,7 @@ class SudokuGameState(
         if (!checkSolvable()) return
         clearHintHighlights()
         game.undoToBeforeMistake()
-        game.lastCommandCell?.let {
-            selectedRow = it.rowIndex
-            selectedCol = it.columnIndex
-        }
+        followLastMove()
         boardVersion++
         isCompleted = game.board.isSolved
         onStateChanged?.invoke()
