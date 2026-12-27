@@ -98,6 +98,8 @@
     <string name="unknown_import_error">Unknown error occurred while importing puzzles. Import was interrupted.</string>
     <string name="backup_from_newer_version">This backup was made by a newer version of Open Sudoku. Update the app to import it.</string>
     <string name="file_is_not_a_backup">This file is not an Open Sudoku backup, or it is damaged.</string>
+    <string name="puzzles_in_newer_format">These puzzles are in a newer format than this version of the app can read. Check whether there is an update of the app.</string>
+    <string name="puzzles_damaged">These puzzles cannot be read, because the file or text is damaged or incomplete.</string>
     <string name="no_puzzles_in_file">No puzzles were found in this file.</string>
     <string name="export_folder">Export folder</string>
     <string name="export_all_folders">Export all folders</string>

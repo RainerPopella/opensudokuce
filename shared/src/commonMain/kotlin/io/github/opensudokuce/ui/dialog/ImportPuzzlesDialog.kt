@@ -66,6 +66,7 @@ import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.SudokuImportExport
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.platform.PlatformDocumentPicker
 import io.github.opensudokuce.platform.rememberDocumentPicker
@@ -87,6 +88,8 @@ import opensudoku.shared.generated.resources.from_clipboard
 import opensudoku.shared.generated.resources.from_file
 import opensudoku.shared.generated.resources.import_puzzles
 import opensudoku.shared.generated.resources.no_puzzles_in_file
+import opensudoku.shared.generated.resources.puzzles_damaged
+import opensudoku.shared.generated.resources.puzzles_in_newer_format
 import opensudoku.shared.generated.resources.paste
 import opensudoku.shared.generated.resources.paste_puzzle_data_here
 import opensudoku.shared.generated.resources.select_file
@@ -107,11 +110,11 @@ private const val CREATE_NEW_FOLDER_ID = -1L
 /** The folders named in the file or the pasted text. */
 private const val FOLDER_DEFINED_IN_SOURCE_ID = -2L
 
-/** The message for a file that could not be imported. */
-internal fun importErrorMessage(error: Throwable): StringResource = when {
-    error !is UnreadableBackupException -> Res.string.unknown_import_error
-    error.isNewer -> Res.string.backup_from_newer_version
-    else -> Res.string.file_is_not_a_backup
+/** The message for a file or text that could not be imported. */
+internal fun importErrorMessage(error: Throwable): StringResource = when (error) {
+    is UnreadableBackupException -> if (error.isNewer) Res.string.backup_from_newer_version else Res.string.file_is_not_a_backup
+    is UnreadableImportFileException -> if (error.isNewer) Res.string.puzzles_in_newer_format else Res.string.puzzles_damaged
+    else -> Res.string.unknown_import_error
 }
 
 @Composable
@@ -146,13 +149,13 @@ fun ImportPuzzlesDialog(
 
     var isScanning by remember { mutableStateOf(false) }
     var puzzleSource by remember { mutableStateOf<PuzzleImportSource?>(null) }
-    var fileError by remember { mutableStateOf<StringResource?>(null) }
+    var sourceError by remember { mutableStateOf<StringResource?>(null) }
 
     // Files are scanned in a streaming pass for the count only; their puzzles are read again while importing.
     LaunchedEffect(activeTab, inputText, selectedFile) {
         val file = selectedFile
         val text = inputText.trim()
-        fileError = null
+        sourceError = null
         if (activeTab == ImportSourceTab.FROM_FILE && file == null || activeTab == ImportSourceTab.FROM_CLIPBOARD && text.isEmpty()) {
             puzzleSource = null
             isScanning = false
@@ -164,14 +167,14 @@ fun ImportPuzzlesDialog(
                 if (activeTab == ImportSourceTab.FROM_FILE && file != null) {
                     openFile(file).also {
                         if (it?.puzzleCount == 0) {
-                            fileError = if (ThemeSharing.isTheme(file)) Res.string.file_is_a_theme else Res.string.no_puzzles_in_file
+                            sourceError = if (ThemeSharing.isTheme(file)) Res.string.file_is_a_theme else Res.string.no_puzzles_in_file
                         }
                     }
                 } else {
                     ListPuzzleImportSource(SudokuImportExport.parse(text))
                 }
             } catch (e: Exception) {
-                if (activeTab == ImportSourceTab.FROM_FILE) fileError = importErrorMessage(e)
+                if (activeTab == ImportSourceTab.FROM_FILE || e is UnreadableImportFileException) sourceError = importErrorMessage(e)
                 null
             }
         }
@@ -626,7 +629,7 @@ fun ImportPuzzlesDialog(
                         color = colors.activeModeBackground
                     )
                 } else {
-                    fileError?.let { error ->
+                    sourceError?.let { error ->
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(text = stringResource(error), fontSize = 13.sp, color = colors.textInvalid)
                     }

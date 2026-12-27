@@ -14,16 +14,33 @@ package io.github.opensudokuce.platform
 import android.content.Context
 import android.net.Uri
 import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import java.io.File
 import java.io.FileInputStream
+import java.io.IOException
 import java.io.InputStream
+import java.util.zip.GZIPInputStream
 
 private class InputStreamByteSource(private val stream: InputStream) : ByteSource {
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int = stream.read(buffer, offset, length)
     override fun close() = stream.close()
 }
 
+private class GzipByteSource(private val file: InputStream) : ByteSource {
+    private var content: InputStream? = null
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int = try {
+        (content ?: GZIPInputStream(file, 64 * 1024).also { content = it }).read(buffer, offset, length)
+    } catch (e: IOException) {
+        throw UnreadableImportFileException(cause = e)
+    }
+
+    override fun close() = file.close()
+}
+
 actual fun openFileForReading(path: String): ByteSource = InputStreamByteSource(FileInputStream(path))
+
+actual fun openGzipFileForReading(path: String): ByteSource = GzipByteSource(FileInputStream(path))
 
 actual fun deleteFileQuietly(path: String) {
     try {

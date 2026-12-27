@@ -22,6 +22,7 @@ import io.github.opensudokuce.ui.game.resolveLargeLandscapeLayout
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.dialog.PuzzleTitleField
 import io.github.opensudokuce.game.io.SudokuImportExport
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import opensudoku.shared.generated.resources.more_options
 import opensudoku.shared.generated.resources.puzzle_not_playable_yet
 import androidx.compose.foundation.background
@@ -952,7 +953,11 @@ fun PuzzleEditScreen(
                     onClick = {
                         val trimmed = pasteInputText.trim()
                         val isSharedPuzzle = trimmed.startsWith("{") || trimmed.startsWith("http", ignoreCase = true)
-                        val sharedPuzzle = if (isSharedPuzzle) SudokuImportExport.parse(trimmed).firstOrNull() else null
+                        val sharedPuzzle = if (!isSharedPuzzle) null else try {
+                            SudokuImportExport.parse(trimmed).firstOrNull()
+                        } catch (_: UnreadableImportFileException) {
+                            null
+                        }
                         val parsedBoard: SudokuBoard? = if (isSharedPuzzle) {
                             sharedPuzzle?.takeIf { it.definitionHash == null }?.let { SudokuBoard.fromString(it.originalValues, isEditMode = true) }
                         } else if (trimmed.startsWith("SUID:", ignoreCase = true)) {

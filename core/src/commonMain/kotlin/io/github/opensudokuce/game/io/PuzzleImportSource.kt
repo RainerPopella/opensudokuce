@@ -11,9 +11,11 @@
 
 package io.github.opensudokuce.game.io
 
+import io.github.opensudokuce.game.io.json.OpenSudokuJson
 import io.github.opensudokuce.platform.ByteSource
 import io.github.opensudokuce.platform.deleteFileQuietly
 import io.github.opensudokuce.platform.openFileForReading
+import io.github.opensudokuce.platform.openGzipFileForReading
 
 /** Text input delivered in chunks, so large files never have to be held in memory as a whole. */
 interface TextChunkReader : AutoCloseable {
@@ -83,15 +85,30 @@ class Utf8TextChunkReader(private val source: ByteSource, bufferSize: Int = 64 *
 
 /** A puzzle file copied to local app storage, read in streaming passes. */
 class ImportFile(val path: String, val fileName: String?, val sizeBytes: Long) {
-    fun openText(): TextChunkReader = Utf8TextChunkReader(openFileForReading(path))
+    /** Opens the text of the file, also when it is compressed with gzip. */
+    fun openText(): TextChunkReader = Utf8TextChunkReader(if (isGzip()) openGzipFileForReading(path) else openFileForReading(path))
+
     fun delete() = deleteFileQuietly(path)
+
+    private fun isGzip(): Boolean = openFileForReading(path).use { source ->
+        val start = ByteArray(2)
+        source.read(start, 0, 2) == 2 && start[0] == 0x1F.toByte() && start[1] == 0x8B.toByte()
+    }
 }
+
+/**
+ * Thrown for a file or text that is known to be of a supported format, but cannot be read.
+ *
+ * @property isNewer made in a newer version of the format; otherwise it is damaged
+ */
+class UnreadableImportFileException(val isNewer: Boolean = false, cause: Throwable? = null) :
+    IllegalArgumentException(if (isNewer) "The file has a newer version of the format" else "The file is damaged", cause)
 
 /** Puzzles to import, with what the import dialogs need to know before importing them. */
 interface PuzzleImportSource {
     val puzzleCount: Int
 
-    /** True when the puzzles name their own folders (only `.opensudoku` XML with `<folder>` elements does). */
+    /** True when the puzzles name their own folders (only `.opensudoku` files, as JSON or as XML with `<folder>` elements, and backups do). */
     val hasFolderNames: Boolean
 
     /** Provides the puzzles for one pass; resources are released when [block] returns. */
@@ -111,18 +128,27 @@ class ListPuzzleImportSource(val puzzles: List<ParsedPuzzle>) : PuzzleImportSour
 /** Puzzles read from [file] on demand; only one puzzle is held in memory at a time. */
 class FilePuzzleImportSource private constructor(
     val file: ImportFile,
+    private val openSudokuJson: OpenSudokuJson.Outline?,
     override val puzzleCount: Int,
     override val hasFolderNames: Boolean
 ) : PuzzleImportSource {
 
     override fun <T> usePuzzles(block: (Sequence<ParsedPuzzle>) -> T): T =
-        file.openText().use { reader -> block(SudokuImportExport.parseSequence(reader)) }
+        file.openText().use { reader ->
+            block(if (openSudokuJson != null) OpenSudokuJson.puzzles(reader, openSudokuJson) else SudokuImportExport.parseSequence(reader))
+        }
 
     override fun dispose() = file.delete()
 
     companion object {
-        /** Reads [file] once to count its puzzles and check whether it defines folders. */
+        /**
+         * Reads through [file] to count its puzzles and check whether it defines folders.
+         * Throws [UnreadableImportFileException] for a damaged or too new file of the original Open Sudoku.
+         */
         fun scan(file: ImportFile): FilePuzzleImportSource {
+            file.openText().use(OpenSudokuJson::readOutline)?.let {
+                return FilePuzzleImportSource(file, it, it.puzzleCount, it.hasFolderNames)
+            }
             var count = 0
             var hasFolderNames = false
             file.openText().use { reader ->
@@ -131,7 +157,7 @@ class FilePuzzleImportSource private constructor(
                     if (!hasFolderNames && !puzzle.folderName.isNullOrBlank()) hasFolderNames = true
                 }
             }
-            return FilePuzzleImportSource(file, count, hasFolderNames)
+            return FilePuzzleImportSource(file, null, count, hasFolderNames)
         }
     }
 }

@@ -153,6 +153,19 @@ class ImportPuzzlesDialogTest {
     }
 
     @Test
+    fun `pasted puzzles that cannot be read are explained`() = runWithPaste { _ ->
+        val field = onNode(hasSetTextAction())
+        field.performTextReplacement("""{"format":"opensudoku","version":5}""")
+        waitUntil(timeoutMillis = 10_000L) {
+            onAllNodesWithText("newer format", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        field.performTextReplacement("""{"format":"opensudoku","version":4,"folders":[""")
+        waitUntil(timeoutMillis = 10_000L) {
+            onAllNodesWithText("damaged or incomplete", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test
     fun `a folder chosen for pasted text stays when the text changes`() = runWithPaste { target ->
         paste(xml("A"), 1)
         openFolders("<Folder defined in text>")

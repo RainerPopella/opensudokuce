@@ -20,5 +20,11 @@ interface ByteSource : AutoCloseable {
 /** Opens the local file at [path] for reading. Throws if it cannot be opened. */
 expect fun openFileForReading(path: String): ByteSource
 
+/**
+ * Opens the local file at [path], compressed with gzip, for reading its decompressed content. Throws if it cannot be opened;
+ * reading damaged data throws [UnreadableImportFileException][io.github.opensudokuce.game.io.UnreadableImportFileException].
+ */
+expect fun openGzipFileForReading(path: String): ByteSource
+
 /** Deletes the local file at [path], ignoring failures. */
 expect fun deleteFileQuietly(path: String)

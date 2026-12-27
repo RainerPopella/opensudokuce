@@ -22,6 +22,7 @@ import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import java.io.File
+import java.util.zip.GZIPOutputStream
 import kotlin.concurrent.thread
 import kotlin.test.Test
 
@@ -128,6 +129,48 @@ class LargeFolderExportImportStressTest {
         } finally {
             heap.stop()
             exportFile.delete()
+            driver.close()
+        }
+    }
+
+    /** A file of the original Open Sudoku, every tenth puzzle played. */
+    @Test
+    fun import400kPuzzlesOfTheOriginalApp() {
+        if (System.getenv("OPENSUDOKU_STRESS_TEST") != "1") {
+            println("LargeFolderExportImportStressTest skipped (set OPENSUDOKU_STRESS_TEST=1 to run)")
+            return
+        }
+        val heap = HeapSampler()
+        val driver = createTestDriver()
+        val file = File.createTempFile("stress-original", ".opensudoku")
+        try {
+            GZIPOutputStream(file.outputStream()).bufferedWriter().use { out ->
+                out.write("""{"format":"opensudoku","version":4,"folders":[{"name":"Stress Folder","puzzles":[""")
+                for (i in 0 until total) {
+                    if (i > 0) out.write(",")
+                    out.write("""{"givens":"${generatePuzzle(i)}","created":"2026-01-01T00:00:00Z"""")
+                    if (i % 10 == 0) {
+                        out.write(""","game":{"state":"playing","timeMs":$i,"entries":"0010${"0".repeat(77)}","history":{"moves":[""")
+                        out.write((1..100).joinToString(",") { """{"do":"begin"},{"do":"marks","cell":"r1c4","marks":[${it % 9 + 1}],"was":[]}""" })
+                        out.write("""]}}""")
+                    }
+                    out.write("}")
+                }
+                out.write("]}]}")
+            }
+            println("Import file size: ${file.length() / MB} MB")
+            val repository = SqlDelightSudokuRepository(driver, ::openTestBackup)
+            lateinit var source: PuzzleImportSource
+            heap.phase("check of an original file for import dialog") {
+                source = repository.openImportFile(ImportFile(file.path, file.name, file.length()))
+                source.puzzleCount shouldBe total
+            }
+            heap.phase("import of an original file") {
+                repository.importPuzzles(source, importStrategy = ImportStrategy.SYNCHRONIZE).importedCount shouldBe total
+            }
+        } finally {
+            heap.stop()
+            file.delete()
             driver.close()
         }
     }

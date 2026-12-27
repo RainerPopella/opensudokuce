@@ -104,6 +104,7 @@ import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.formatDateTime
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import io.github.opensudokuce.ui.dialog.PuzzleDetailsDialog
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.game.nextstep.StrategyLevelIds
@@ -202,6 +203,8 @@ import opensudoku.shared.generated.resources.reset_all_puzzles_in_folder_confirm
 import opensudoku.shared.generated.resources.solved_items_count
 import opensudoku.shared.generated.resources.clipboard_empty_puzzle_hint
 import opensudoku.shared.generated.resources.clipboard_unrecognized_puzzle_hint
+import opensudoku.shared.generated.resources.puzzles_damaged
+import opensudoku.shared.generated.resources.puzzles_in_newer_format
 
 @Composable
 fun PuzzleListScreen(
@@ -261,6 +264,8 @@ fun PuzzleListScreen(
     val clipboardManager = LocalClipboardManager.current
     val emptyClipboardMessage = stringResource(Res.string.clipboard_empty_puzzle_hint)
     val unrecognizedClipboardMessage = stringResource(Res.string.clipboard_unrecognized_puzzle_hint)
+    val newerFormatMessage = stringResource(Res.string.puzzles_in_newer_format)
+    val damagedPuzzlesMessage = stringResource(Res.string.puzzles_damaged)
 
     var statusFilter by remember(initialStatusFilter) { mutableStateOf(initialStatusFilter) }
     var filterWithMistakes by remember(initialFilterWithMistakes) { mutableStateOf(initialFilterWithMistakes) }
@@ -443,8 +448,16 @@ fun PuzzleListScreen(
                                         if (clipText.isEmpty()) {
                                             pasteAlertDialogMessage = emptyClipboardMessage
                                         } else {
-                                            val parsed = SudokuImportExport.parse(clipText)
-                                            if (parsed.isEmpty()) {
+                                            var parseError: UnreadableImportFileException? = null
+                                            val parsed = try {
+                                                SudokuImportExport.parse(clipText)
+                                            } catch (e: UnreadableImportFileException) {
+                                                parseError = e
+                                                emptyList()
+                                            }
+                                            if (parseError != null) {
+                                                pasteAlertDialogMessage = if (parseError.isNewer) newerFormatMessage else damagedPuzzlesMessage
+                                            } else if (parsed.isEmpty()) {
                                                 pasteAlertDialogMessage = unrecognizedClipboardMessage
                                             } else {
                                                 val existing = parsed.mapNotNull { findFolderWithPuzzle(it)?.let { folder -> it to folder } }

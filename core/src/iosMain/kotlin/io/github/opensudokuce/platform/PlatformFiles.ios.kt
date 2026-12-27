@@ -12,11 +12,17 @@
 package io.github.opensudokuce.platform
 
 import io.github.opensudokuce.game.io.ImportFile
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.IntVar
 import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.alloc
 import kotlinx.cinterop.convert
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
 import kotlinx.cinterop.usePinned
+import kotlinx.cinterop.value
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSFileSize
 import platform.Foundation.NSNumber
@@ -27,6 +33,12 @@ import platform.posix.fclose
 import platform.posix.fopen
 import platform.posix.fread
 import platform.posix.remove
+import platform.zlib.Z_OK
+import platform.zlib.gzFile
+import platform.zlib.gzclose
+import platform.zlib.gzerror
+import platform.zlib.gzopen
+import platform.zlib.gzread
 
 @OptIn(ExperimentalForeignApi::class)
 private class PosixByteSource(private val file: CPointer<FILE>) : ByteSource {
@@ -47,6 +59,34 @@ private class PosixByteSource(private val file: CPointer<FILE>) : ByteSource {
 actual fun openFileForReading(path: String): ByteSource {
     val file = fopen(path, "rb") ?: throw IllegalStateException("Cannot open file: $path")
     return PosixByteSource(file)
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private class GzipByteSource(private val file: gzFile) : ByteSource {
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        if (length == 0) return 0
+        val count = buffer.usePinned { pinned -> gzread(file, pinned.addressOf(offset), length.convert()) }
+        if (count > 0) return count
+        // A file that ends too early also gives 0, and only the error tells it from a complete one.
+        if (count < 0 || errorCode() != Z_OK) throw UnreadableImportFileException()
+        return -1
+    }
+
+    private fun errorCode(): Int = memScoped {
+        val code = alloc<IntVar>()
+        gzerror(file, code.ptr)
+        code.value
+    }
+
+    override fun close() {
+        gzclose(file)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+actual fun openGzipFileForReading(path: String): ByteSource {
+    val file = gzopen(path, "rb") ?: throw IllegalStateException("Cannot open file: $path")
+    return GzipByteSource(file)
 }
 
 actual fun deleteFileQuietly(path: String) {

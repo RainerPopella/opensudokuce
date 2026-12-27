@@ -15,6 +15,7 @@ import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.MILLIS_PER_DAY
 import io.github.opensudokuce.game.currentTimeMillis
+import io.github.opensudokuce.game.io.json.OpenSudokuJson
 import io.github.opensudokuce.game.io.json.PuzzleSharing
 import io.github.opensudokuce.game.startOfLocalDay
 import io.github.opensudokuce.game.state.SavedProgress
@@ -25,6 +26,7 @@ import io.github.opensudokuce.game.suid.SuidGenerator3F
  *
  * @property folderCreated creation date of the folder [folderName], null if the source does not tell it
  * @property cellsData board in the text form used by XML files, with [commandStack] as its history
+ * @property readProgress reads what was played, in place of [cellsData]
  * @property definition encoded puzzle definition, null if [originalValues] describe the puzzle completely
  * @property definitionHash set for puzzles with other than classic rules
  * @property isSolverUsed null if the source does not tell
@@ -41,6 +43,7 @@ class ParsedPuzzle(
     private val cellsData: String? = null,
     private val commandStack: String? = null,
     private val storedProgress: SavedProgress? = null,
+    private val readProgress: (() -> SavedProgress)? = null,
     val userNote: String = "",
     val ratingLevel: Int = 0,
     val ratingValue: Int = 0,
@@ -55,9 +58,9 @@ class ParsedPuzzle(
     val isFavorite: Boolean = false,
     val folderCreated: Long? = null
 ) {
-    /** What was played in the puzzle. Text data is converted each time, so read it only for a puzzle that is really imported. */
+    /** What was played in the puzzle. It is converted from the source each time, so read it only for a puzzle that is really imported. */
     val progress: SavedProgress
-        get() = storedProgress ?: SavedProgress.fromText(cellsData, commandStack)
+        get() = storedProgress ?: readProgress?.invoke() ?: SavedProgress.fromText(cellsData, commandStack)
 
     val usedSolver: Boolean
         get() = isSolverUsed ?: (state == SudokuGame.GAME_STATE_COMPLETED && time == 0L)
@@ -77,17 +80,23 @@ object SudokuImportExport {
      * - OpenSudoku XML (v1, v2, v3 or single game elements)
      * - SUID: encoded format
      * - SDM / 81-character puzzle strings (one or multiple lines)
+     * - JSON of the original Open Sudoku, with folders
      * - JSON with one puzzle, and f-puzzles links
+     *
+     * Throws [UnreadableImportFileException] for JSON of the original Open Sudoku that is damaged or too new.
      */
     fun parse(text: String): List<ParsedPuzzle> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
+        StringChunkReader(trimmed).use(OpenSudokuJson::readOutline)?.let { outline ->
+            return StringChunkReader(trimmed).use { reader -> OpenSudokuJson.puzzles(reader, outline).toList() }
+        }
         return StringChunkReader(trimmed).use { reader -> parseSequence(reader).toList() }
     }
 
     /**
-     * Parses puzzles lazily from [reader], in the same formats as [parse], holding only a small window of the
-     * input in memory. The sequence can be iterated once, while [reader] is open.
+     * Parses puzzles lazily from [reader], in the formats of [parse] except the JSON of the original Open Sudoku, holding only
+     * a small window of the input in memory. The sequence can be iterated once, while [reader] is open.
      */
     fun parseSequence(reader: TextChunkReader): Sequence<ParsedPuzzle> = sequence {
         val head = StringBuilder()

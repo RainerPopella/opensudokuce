@@ -112,6 +112,8 @@ interface SudokuRepository {
     /**
      * Prepares the import of a backup or text file. The returned source owns [file].
      * Throws [UnreadableBackupException][io.github.opensudokuce.backup.UnreadableBackupException] if a backup cannot be read.
+     * Throws [UnreadableImportFileException][io.github.opensudokuce.game.io.UnreadableImportFileException] if a file of the original
+     * Open Sudoku is damaged or too new.
      */
     fun openImportFile(file: ImportFile): PuzzleImportSource
 

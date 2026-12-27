@@ -88,6 +88,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.PuzzleImportSource
+import io.github.opensudokuce.game.io.UnreadableImportFileException
 import io.github.opensudokuce.ui.dialog.ImportProgressDialog
 import io.github.opensudokuce.ui.dialog.ImportProgressState
 import io.github.opensudokuce.ui.dialog.ImportPuzzlesDialog
@@ -430,7 +431,8 @@ fun OpenSudokuApp(
                 } catch (e: Throwable) {
                     withContext(Dispatchers.Main) {
                         importProgressState = null
-                        operationError = importErrorMessage(e) to if (e is UnreadableBackupException) "" else e.message.orEmpty()
+                        val isExplained = e is UnreadableBackupException || e is UnreadableImportFileException
+                        operationError = importErrorMessage(e) to if (isExplained) "" else e.message.orEmpty()
                     }
                 } finally {
                     source.dispose()
