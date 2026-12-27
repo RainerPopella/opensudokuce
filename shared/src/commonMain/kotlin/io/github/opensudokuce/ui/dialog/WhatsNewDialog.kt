@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -75,17 +76,24 @@ fun WhatsNewDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.background,
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // The version goes to its own line when it does not fit beside the title.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                EmojiSizedIcon(SudokuIcons.News, null, colors.uiText, 22.sp)
-                Text(
-                    text = stringResource(Res.string.whats_new),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.uiText
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    EmojiSizedIcon(SudokuIcons.News, null, colors.uiText, 22.sp)
+                    Text(
+                        text = stringResource(Res.string.whats_new),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.uiText
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
