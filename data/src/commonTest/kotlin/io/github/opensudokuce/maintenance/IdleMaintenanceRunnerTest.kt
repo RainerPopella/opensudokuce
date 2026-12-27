@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.maintenance
 
+import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
@@ -44,7 +45,7 @@ class IdleMaintenanceRunnerTest {
     }
 
     @Test
-    fun `failing step does not stop the runner`() {
+    fun `failing task waits and does not stop the others`() {
         var calls = 0
         val failing = object : MaintenanceTask {
             override fun runStep(): Boolean {
@@ -52,10 +53,22 @@ class IdleMaintenanceRunnerTest {
                 error("database is locked")
             }
         }
-        val runner = IdleMaintenanceRunner(listOf(failing), UserActivityTracker())
+        var stepsLeft = 2
+        var passes = 0
+        val working = object : MaintenanceTask {
+            override fun startPass() {
+                passes++
+            }
+
+            override fun runStep(): Boolean = stepsLeft-- > 0
+        }
+        val runner = IdleMaintenanceRunner(listOf(failing, working), UserActivityTracker())
 
         runner.runOneStep().shouldBeTrue()
         runner.runOneStep().shouldBeTrue()
-        calls shouldBe 2
+        passes shouldBe 0
+        runner.runOneStep().shouldBeFalse()
+        passes shouldBe 1
+        calls shouldBe 3
     }
 }

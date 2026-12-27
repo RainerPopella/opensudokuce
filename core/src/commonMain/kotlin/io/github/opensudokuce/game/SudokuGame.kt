@@ -79,7 +79,11 @@ class SudokuGame {
 
     var suid: String? = null
 
+    /** The stored solution, "none" if there is none, null if it is not known or there are several. An empty text counts as not known. */
     var solution: String? = null
+        set(value) {
+            field = value?.ifEmpty { null }
+        }
 
     // rating of the puzzle
     var ratingVersion: Int = 0

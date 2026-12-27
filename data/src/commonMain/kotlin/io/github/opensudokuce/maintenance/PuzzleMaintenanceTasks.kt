@@ -23,6 +23,7 @@ import io.github.opensudokuce.game.rating.PuzzleRating
 import io.github.opensudokuce.game.rating.RatingResultState
 import io.github.opensudokuce.game.rating.ratingStrategiesSerialize
 import io.github.opensudokuce.game.suid.SuidGenerator3F
+import kotlinx.coroutines.CancellationException
 
 /**
  * Creates the ordered list of idle maintenance tasks for classic 9x9 puzzles:
@@ -39,49 +40,93 @@ fun createPuzzleMaintenanceTasks(
     OutdatedRatingTask(database, openPuzzleId),
 )
 
+/**
+ * A task that goes through the stored puzzles one by one in the order of their IDs.
+ * A puzzle whose step fails is passed over, so it never holds up the others, and gets another try in the next pass.
+ */
+internal abstract class PuzzleMaintenanceTask(private val openPuzzleId: () -> Long?) : MaintenanceTask {
+    private var lastId = Long.MIN_VALUE
+
+    override fun startPass() {
+        lastId = Long.MIN_VALUE
+    }
+
+    override fun runStep(): Boolean {
+        val puzzle = selectNext(afterId = lastId, excludeId = openPuzzleId() ?: -1L) ?: return false
+        lastId = puzzle.id
+        try {
+            update(puzzle)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Unreadable digits or a locked database.
+        }
+        return true
+    }
+
+    /** The first puzzle after [afterId] that needs this task. */
+    protected abstract fun selectNext(afterId: Long, excludeId: Long): StoredPuzzle?
+
+    protected abstract fun update(puzzle: StoredPuzzle)
+}
+
+internal class StoredPuzzle(val id: Long, private val originalValues: String) {
+    fun readBoard(): SudokuBoard = SudokuBoard.deserialize(originalValues, false).first
+}
+
 internal class MissingSuidTask(
     private val database: OpenSudokuDatabase,
-    private val openPuzzleId: () -> Long?,
-) : MaintenanceTask {
-    override fun runStep(): Boolean {
-        val excludeId = openPuzzleId() ?: -1L
-        val row = database.puzzleQueries.selectNextMissingSuid(excludeId).executeAsOneOrNull() ?: return false
-        val (board, _) = SudokuBoard.deserialize(row.original_values, false)
-        val suid = SuidGenerator3F().encode(board)
-        database.puzzleQueries.updatePuzzleSuidIfNull(suid = suid, id = row._id)
-        return true
+    openPuzzleId: () -> Long?,
+) : PuzzleMaintenanceTask(openPuzzleId) {
+    override fun selectNext(afterId: Long, excludeId: Long) =
+        database.puzzleQueries.selectNextMissingSuid(afterId = afterId, excludeId = excludeId, mapper = ::StoredPuzzle).executeAsOneOrNull()
+
+    override fun update(puzzle: StoredPuzzle) {
+        val board = puzzle.readBoard()
+        when (board.solutionCount) {
+            1 -> database.puzzleQueries.updatePuzzleSuidIfNull(suid = SuidGenerator3F().encode(board), id = puzzle.id)
+            else -> database.storeNoUniqueSolution(puzzle.id, board)
+        }
     }
 }
 
 internal class MissingSolutionTask(
     private val database: OpenSudokuDatabase,
-    private val openPuzzleId: () -> Long?,
-) : MaintenanceTask {
-    override fun runStep(): Boolean {
-        val excludeId = openPuzzleId() ?: -1L
-        val row = database.puzzleQueries.selectNextMissingSolution(excludeId).executeAsOneOrNull() ?: return false
-        val (board, _) = SudokuBoard.deserialize(row.original_values, false)
-        val solution = if (board.solutionCount == 1) {
-            board.cells.flatten().joinToString("") { it.solution.toString() }
-        } else {
-            ""
+    openPuzzleId: () -> Long?,
+) : PuzzleMaintenanceTask(openPuzzleId) {
+    override fun selectNext(afterId: Long, excludeId: Long) =
+        database.puzzleQueries.selectNextMissingSolution(afterId = afterId, excludeId = excludeId, mapper = ::StoredPuzzle).executeAsOneOrNull()
+
+    override fun update(puzzle: StoredPuzzle) {
+        val board = puzzle.readBoard()
+        when (board.solutionCount) {
+            1 -> database.puzzleQueries.updatePuzzleSolutionIfNull(solution = board.serializeSolution(), id = puzzle.id)
+            else -> database.storeNoUniqueSolution(puzzle.id, board)
         }
-        database.puzzleQueries.updatePuzzleSolutionIfNull(solution = solution, id = row._id)
-        return true
     }
+}
+
+/**
+ * Marks a puzzle that has no solution or several with an empty SUID, so that it is not solved again in every pass.
+ * With several solutions the column `solution` stays NULL.
+ */
+private fun OpenSudokuDatabase.storeNoUniqueSolution(id: Long, board: SudokuBoard) = transaction {
+    if (board.solutionCount == 0) puzzleQueries.updatePuzzleSolutionIfNull(solution = "none", id = id)
+    puzzleQueries.updatePuzzleSuidIfNull(suid = "", id = id)
 }
 
 internal class OutdatedRatingTask(
     private val database: OpenSudokuDatabase,
-    private val openPuzzleId: () -> Long?,
-) : MaintenanceTask {
-    override fun runStep(): Boolean {
-        val excludeId = openPuzzleId() ?: -1L
-        val targetVersion = StrategyIds.RATING_VERSION.toLong()
-        val row = database.puzzleQueries.selectNextOutdatedRating(targetVersion, excludeId).executeAsOneOrNull()
-            ?: return false
-        val (board, _) = SudokuBoard.deserialize(row.original_values, false)
-        val game = SudokuGame(board)
+    openPuzzleId: () -> Long?,
+) : PuzzleMaintenanceTask(openPuzzleId) {
+    private val targetVersion = StrategyIds.RATING_VERSION.toLong()
+
+    override fun selectNext(afterId: Long, excludeId: Long) = database.puzzleQueries.selectNextOutdatedRating(
+        afterId = afterId, excludeId = excludeId, targetVersion = targetVersion, mapper = ::StoredPuzzle
+    ).executeAsOneOrNull()
+
+    override fun update(puzzle: StoredPuzzle) {
+        val game = SudokuGame(puzzle.readBoard())
         val puzzleRating = PuzzleRating(game, DefaultStringResolver)
         val state = puzzleRating.startRatingOriginal()
         val (level, value, strategies) = when (state) {
@@ -102,8 +147,7 @@ internal class OutdatedRatingTask(
             rating_level = level,
             rating_value = value,
             rating_strategies = strategies,
-            id = row._id,
+            id = puzzle.id,
         )
-        return true
     }
 }

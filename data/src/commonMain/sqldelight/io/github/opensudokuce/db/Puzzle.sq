@@ -340,14 +340,22 @@ UPDATE puzzles SET
     rating_strategies = :rating_strategies
 WHERE _id = :id AND rating_version < :rating_version;
 
+-- The idle maintenance goes through the puzzles in the order of their IDs.
 selectNextMissingSuid:
-SELECT _id, original_values FROM puzzles WHERE suid IS NULL AND definition IS NULL AND _id != :excludeId LIMIT 1;
+SELECT _id, original_values FROM puzzles
+WHERE _id > :afterId AND _id != :excludeId AND suid IS NULL AND definition IS NULL
+ORDER BY _id LIMIT 1;
 
+-- An empty SUID tells that the puzzle does not have exactly one solution, so there is nothing to look for.
 selectNextMissingSolution:
-SELECT _id, original_values FROM puzzles WHERE solution IS NULL AND definition IS NULL AND _id != :excludeId LIMIT 1;
+SELECT _id, original_values FROM puzzles
+WHERE _id > :afterId AND _id != :excludeId AND solution IS NULL AND suid IS NOT '' AND definition IS NULL
+ORDER BY _id LIMIT 1;
 
 selectNextOutdatedRating:
-SELECT _id, original_values FROM puzzles WHERE rating_version < :targetVersion AND definition IS NULL AND _id != :excludeId LIMIT 1;
+SELECT _id, original_values FROM puzzles
+WHERE _id > :afterId AND _id != :excludeId AND rating_version < :targetVersion AND definition IS NULL
+ORDER BY _id LIMIT 1;
 
 updateTitle:
 UPDATE puzzles SET title = :title WHERE _id = :id;

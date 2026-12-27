@@ -44,7 +44,7 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
                 if (cachedSolution != null) {
                     if (cachedSolution == "none") {
                         field = 0
-                    } else {
+                    } else if (isReadableSolution(cachedSolution)) {
                         deserializeSolution(cachedSolution)
                         field = 1
                     }
@@ -62,6 +62,9 @@ class SudokuBoard private constructor(val cells: Array<Array<Cell>>, val isEditM
         private set
 
     internal var game: SudokuGame? = null
+
+    private fun isReadableSolution(solutionData: String): Boolean =
+        solutionData.length == SUDOKU_SIZE * SUDOKU_SIZE && solutionData.all { it in '0'..'9' }
 
     private fun deserializeSolution(solutionData: String) {
         var pos = 0

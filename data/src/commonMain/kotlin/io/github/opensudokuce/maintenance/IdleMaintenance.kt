@@ -38,9 +38,12 @@ class UserActivityTracker(private val timeSource: TimeSource = TimeSource.Monoto
 
 /** One kind of background update of stored puzzles. */
 interface MaintenanceTask {
+    /** Called when no task has anything left to do. Work that was passed over is tried again from now on. */
+    fun startPass() {}
+
     /**
      * Does one small piece of work (at most one puzzle row written).
-     * Returns false when there is nothing left to do for now.
+     * Returns false when there is nothing left to do in this pass.
      */
     fun runStep(): Boolean
 }
@@ -77,7 +80,10 @@ class IdleMaintenanceRunner(
     /** How long to wait before a step may run; zero or less when it may run now. */
     internal fun timeUntilIdle(): Duration = if (isBusy()) idleThreshold else idleThreshold - activity.idleTime
 
-    /** Runs one step of the first task that still has work. Returns false if no task had any. */
+    /**
+     * Runs one step of the first task that still has work. If no task had any, returns false and the next step starts a new pass.
+     * A task whose step fails (e.g. because the database is locked) counts as one without work, so it waits and the others go on.
+     */
     internal fun runOneStep(): Boolean {
         for (task in tasks) {
             val didWork = try {
@@ -85,11 +91,11 @@ class IdleMaintenanceRunner(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // A failing step (e.g. a locked database) is retried later; it must never crash the app.
-                true
+                false
             }
             if (didWork) return true
         }
+        tasks.forEach { it.startPass() }
         return false
     }
 }
