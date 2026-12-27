@@ -891,4 +891,9 @@
     <string name="navigate_back">Tillbaka</string>
     <string name="pause">Pausa</string>
     <string name="sort">Sortera</string>
+    <string name="updating_puzzle_database">Uppdaterar pusseldatabas…</string>
+    <string name="sort_title">Titel</string>
+    <string name="search_title_hint">Sök efter titel…</string>
+    <string name="filter_author_hint">Filtrera efter skapare…</string>
+    <string name="search_and_filter">Sök och filtrera</string>
 </resources>
