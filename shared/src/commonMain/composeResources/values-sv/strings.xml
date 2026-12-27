@@ -896,4 +896,5 @@
     <string name="search_title_hint">Sök efter titel…</string>
     <string name="filter_author_hint">Filtrera efter skapare…</string>
     <string name="search_and_filter">Sök och filtrera</string>
+    <string name="secondary_pencil_marks_text">Sekundär penna markerar text</string>
 </resources>
