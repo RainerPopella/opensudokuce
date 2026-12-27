@@ -88,18 +88,33 @@ enum class ContrastCheck(
     /** The color seen behind the text: the background may be partly transparent. */
     private fun visibleBackground(scheme: SudokuColorScheme): Color = background(scheme).compositeOver(scheme.cellBackground)
 
-    fun isLow(scheme: SudokuColorScheme): Boolean =
-        calculateContrastRatio(text(scheme), visibleBackground(scheme)) < MIN_TEXT_CONTRAST
+    /** Every color the text is read on: secondary pencil marks keep their color in shaded boxes without an own marks color. */
+    private fun visibleBackgrounds(scheme: SudokuColorScheme): List<Color> = listOfNotNull(
+        visibleBackground(scheme),
+        scheme.cellEvenBoxBackground.takeIf {
+            this == SECONDARY_PENCIL_MARKS && scheme.isEvenBoxShaded && scheme.textEvenBoxMark == scheme.textMark
+        }
+    )
 
-    /** Black or white, whichever is easier to read on the background. */
+    private fun isReadable(color: Color, scheme: SudokuColorScheme): Boolean =
+        visibleBackgrounds(scheme).all { calculateContrastRatio(color, it) >= MIN_TEXT_CONTRAST }
+
+    fun isLow(scheme: SudokuColorScheme): Boolean = !isReadable(text(scheme), scheme)
+
+    /**
+     * Black or white, whichever is easier to read on the background. If that one is hard to read in shaded boxes,
+     * the other one or the color of the primary marks, when it is readable on both backgrounds.
+     */
     fun readableTextColor(scheme: SudokuColorScheme): Color {
         val background = visibleBackground(scheme)
-        return listOf(Color.Black, Color.White).maxBy { calculateContrastRatio(it, background) }
+        val blackAndWhite = listOf(Color.Black, Color.White).sortedByDescending { calculateContrastRatio(it, background) }
+        return (blackAndWhite + scheme.textMark).firstOrNull { isReadable(it, scheme) } ?: blackAndWhite.first()
     }
 
     /** True when the custom theme color stored under [suffix] changes the result of this check. */
     fun dependsOn(suffix: String): Boolean =
-        suffix == textSuffix || suffix == backgroundSuffix || (hasTranslucentBackground && suffix == "Background")
+        suffix == textSuffix || suffix == backgroundSuffix || (hasTranslucentBackground && suffix == "Background") ||
+                (this == SECONDARY_PENCIL_MARKS && (suffix == "EvenBackground" || suffix == "EvenMarksText"))
 }
 
 /** Text colors that are hard to read. Even box colors count only while alternating boxes are shaded. */

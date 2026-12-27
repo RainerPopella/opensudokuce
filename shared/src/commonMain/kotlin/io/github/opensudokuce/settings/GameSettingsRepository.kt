@@ -488,7 +488,8 @@ class GameSettingsRepository(val settings: Settings) {
 
     /** Replaces the hard to read text colors of the custom theme with readable ones. */
     fun fixLowContrast(isDark: Boolean, checks: Collection<ContrastCheck>) {
-        for (check in checks) {
+        // Secondary marks come last, because the marks color of even boxes decides whether they are drawn there.
+        for (check in checks.sortedBy { it == ContrastCheck.SECONDARY_PENCIL_MARKS }) {
             // Read again for every color: an unset even box color follows the ordinary one, which may be fixed by now.
             val scheme = getCustomColorScheme(isDark)
             if (check.isLow(scheme)) setCustomColor(isDark, check.textSuffix, check.readableTextColor(scheme))

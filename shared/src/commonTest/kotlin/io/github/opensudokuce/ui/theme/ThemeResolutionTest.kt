@@ -347,6 +347,51 @@ class ThemeResolutionTest {
         }
     }
 
+    private fun repositoryWithShadedBoxes(vararg colors: Pair<String, Color>) =
+        repositoryWithColors(*colors).apply { setEvenBoxColoringEnabled(isDark = false, true) }
+
+    @Test
+    fun secondaryMarksAreCheckedInShadedBoxesToo() {
+        val repo = repositoryWithShadedBoxes(
+            "Background" to Color.White, "EvenBackground" to Color(0xFF808080),
+            "MarksText" to Color.Black, "SecondaryMarksText" to Color(0xFF707070), "TouchedMarksText" to Color.Black
+        )
+        val secondary = ContrastCheck.SECONDARY_PENCIL_MARKS
+        (secondary in repo.getLowContrastChecks(isDark = false)) shouldBe true
+        secondary.dependsOn("EvenBackground") shouldBe true
+
+        repo.setEvenBoxColoringEnabled(isDark = false, false)
+        (secondary in repo.getLowContrastChecks(isDark = false)) shouldBe false
+        repo.setEvenBoxColoringEnabled(isDark = false, true)
+
+        repo.fixLowContrast(isDark = false, listOf(secondary))
+        (secondary in repo.getLowContrastChecks(isDark = false)) shouldBe false
+
+        // With an own marks color, shaded boxes draw both kinds of marks in it.
+        repo.setCustomColor(isDark = false, "SecondaryMarksText", Color(0xFF707070))
+        repo.setCustomColor(isDark = false, "EvenMarksText", Color.White)
+        (secondary in repo.getLowContrastChecks(isDark = false)) shouldBe false
+    }
+
+    @Test
+    fun fixedSecondaryMarksAreReadableOnBothBackgrounds() {
+        // Neither black nor white can be read on both, but the color of the primary marks can.
+        val gray = Color(0xFF767676)
+        val repo = repositoryWithShadedBoxes(
+            "Background" to Color.White, "EvenBackground" to Color.Black, "MarksText" to gray, "SecondaryMarksText" to Color.Black
+        )
+        repo.fixLowContrast(isDark = false, listOf(ContrastCheck.SECONDARY_PENCIL_MARKS))
+        repo.getCustomColorScheme(isDark = false).textSecondaryMark shouldBe gray
+
+        // The primary marks get another color in shaded boxes first, so the secondary ones need to fit only the ordinary cells.
+        val dark = repositoryWithShadedBoxes(
+            "Background" to Color.Black, "EvenBackground" to Color.White, "MarksText" to Color.White, "SecondaryMarksText" to Color.Black
+        )
+        dark.fixLowContrast(isDark = false, dark.getLowContrastChecks(isDark = false))
+        dark.getCustomColorScheme(isDark = false).textEvenBoxMark shouldBe Color.Black
+        dark.getCustomColorScheme(isDark = false).textSecondaryMark shouldBe Color.White
+    }
+
     @Test
     fun partlyTransparentBackgroundIsCheckedOverTheCell() {
         val repo = repositoryWithColors(
