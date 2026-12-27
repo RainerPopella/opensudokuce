@@ -25,6 +25,7 @@ import opensudoku.shared.generated.resources.even_box_value_text
 import opensudoku.shared.generated.resources.highlighted_pencil_marks_text
 import opensudoku.shared.generated.resources.highlighted_value_text
 import opensudoku.shared.generated.resources.pencil_marks_text_2
+import opensudoku.shared.generated.resources.secondary_pencil_marks_text
 import opensudoku.shared.generated.resources.touched_pencil_marks_text
 import opensudoku.shared.generated.resources.touched_value_text
 import org.jetbrains.compose.resources.StringResource
@@ -45,6 +46,10 @@ enum class ContrastCheck(
 ) {
     VALUE(Res.string.editable_cell_value_text, "ValueText", "Background", { it.textValue }, { it.cellBackground }),
     PENCIL_MARKS(Res.string.pencil_marks_text_2, "MarksText", "Background", { it.textMark }, { it.cellBackground }),
+    SECONDARY_PENCIL_MARKS(
+        Res.string.secondary_pencil_marks_text, "SecondaryMarksText", "Background",
+        { it.textSecondaryMark }, { it.cellBackground }
+    ),
     CLUE(Res.string.clue_value_text, "GivenValueText", "GivenValueBackground", { it.textGivenValue }, { it.cellGivenBackground }),
     HIGHLIGHTED_VALUE(
         Res.string.highlighted_value_text, "HighlightedText", "HighlightedBackground",

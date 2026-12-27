@@ -339,6 +339,7 @@ fun SudokuBoardCanvas(
                         primaryMarkWidth = primaryMarkWidth,
                         colors = colors,
                         markTextColor = cellColors.markText,
+                        secondaryMarkTextColor = cellColors.secondaryMarkText,
                         textMeasurer = textMeasurer,
                         symbolCenter = symbolCenter
                     )
@@ -622,13 +623,17 @@ internal fun getCellMarkXY(
 internal data class CellColors(
     val background: Color,
     val valueText: Color,
-    val markText: Color
+    val markText: Color,
+    val secondaryMarkText: Color
 )
 
 /**
  * Chooses the colors of one board cell. Errors and hints come first, then the touched row and column,
  * then same-value highlighting, then the user's cell color. A partly transparent touched color is blended with the
  * color the cell would have otherwise.
+ *
+ * Secondary pencil marks have their own color only on an ordinary background. On any other one, and in even boxes with
+ * their own marks color, they look like the primary ones, because a softer shade would be hard to read there.
  */
 internal fun resolveCellColors(
     colors: SudokuColorScheme,
@@ -659,6 +664,12 @@ internal fun resolveCellColors(
         cellTint != null -> cellTint
         else -> ordinaryBackground
     }
+    val markText = when {
+        isTouched -> colors.textMarkTouched
+        isEvenBox -> colors.textEvenBoxMark
+        else -> colors.textMark
+    }
+    val isOrdinaryBackground = !isError && hintHighlight == HintHighlight.NONE && !isTouched && !isSameValue && !isSameMark && cellTint == null
     return CellColors(
         background = when {
             isError -> colors.cellInvalidBackground
@@ -674,11 +685,8 @@ internal fun resolveCellColors(
             isSameValue -> colors.textHighlighted
             else -> ordinaryValueText
         },
-        markText = when {
-            isTouched -> colors.textMarkTouched
-            isEvenBox -> colors.textEvenBoxMark
-            else -> colors.textMark
-        }
+        markText = markText,
+        secondaryMarkText = if (isOrdinaryBackground && markText == colors.textMark) colors.textSecondaryMark else markText
     )
 }
 
@@ -701,6 +709,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
     primaryMarkWidth: Float,
     colors: SudokuColorScheme,
     markTextColor: Color,
+    secondaryMarkTextColor: Color,
     textMeasurer: androidx.compose.ui.text.TextMeasurer,
     symbolCenter: SymbolCenter
 ) {
@@ -903,7 +912,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCellMarks(
                 val textColor = when {
                     isInvalid -> colors.textInvalid
                     isHighlighted -> colors.textMarkHighlighted
-                    else -> markTextColor
+                    else -> secondaryMarkTextColor
                 }
 
                 val layout = textMeasurer.measure(

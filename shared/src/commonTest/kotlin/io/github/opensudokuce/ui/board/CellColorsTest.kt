@@ -16,6 +16,7 @@ package io.github.opensudokuce.ui.board
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import io.kotest.matchers.shouldBe
+import io.github.opensudokuce.game.HintHighlight
 import io.github.opensudokuce.ui.theme.LightSudokuColors
 import kotlin.test.Test
 
@@ -33,7 +34,7 @@ class CellColorsTest {
     @Test
     fun `touched row and column win over same value but not over errors`() {
         resolveCellColors(colors, isTouched = true, isSameValue = true, isSameMark = true, cellTint = Color.Gray) shouldBe
-                CellColors(colors.cellTouchedBackground, colors.textTouched, Color.Red)
+                CellColors(colors.cellTouchedBackground, colors.textTouched, Color.Red, Color.Red)
         resolveCellColors(colors, isError = true, isTouched = true).let {
             it.background shouldBe colors.cellInvalidBackground
             it.valueText shouldBe colors.textInvalid
@@ -54,8 +55,22 @@ class CellColorsTest {
 
     @Test
     fun `even boxes use their own colors`() {
-        resolveCellColors(colors, isEvenBox = true) shouldBe CellColors(Color.Magenta, Color.Green, Color.Blue)
-        resolveCellColors(colors, isEvenBox = true, isGiven = true) shouldBe CellColors(Color.Cyan, Color.Yellow, Color.Blue)
-        resolveCellColors(colors) shouldBe CellColors(colors.cellBackground, colors.textValue, colors.textMark)
+        resolveCellColors(colors, isEvenBox = true) shouldBe CellColors(Color.Magenta, Color.Green, Color.Blue, Color.Blue)
+        resolveCellColors(colors, isEvenBox = true, isGiven = true) shouldBe CellColors(Color.Cyan, Color.Yellow, Color.Blue, Color.Blue)
+        resolveCellColors(colors) shouldBe CellColors(colors.cellBackground, colors.textValue, colors.textMark, colors.textSecondaryMark)
+    }
+
+    @Test
+    fun `secondary marks have their own color only on an ordinary background`() {
+        val scheme = LightSudokuColors.copy(textSecondaryMark = Color.Blue)
+        resolveCellColors(scheme).secondaryMarkText shouldBe Color.Blue
+        resolveCellColors(scheme, isEvenBox = true).secondaryMarkText shouldBe Color.Blue
+        listOf(
+            resolveCellColors(scheme, isError = true),
+            resolveCellColors(scheme, hintHighlight = HintHighlight.REGION),
+            resolveCellColors(scheme, isTouched = true),
+            resolveCellColors(scheme, isSameMark = true),
+            resolveCellColors(scheme, cellTint = Color.Gray)
+        ).forEach { it.secondaryMarkText shouldBe it.markText }
     }
 }

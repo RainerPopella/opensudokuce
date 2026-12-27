@@ -217,6 +217,7 @@ fun generateThemeFromPrimaryColor(primaryColor: Color, isDark: Boolean): Map<Str
         "SectorLine" to colorTertiary,
         "ValueText" to colorValueText,
         "MarksText" to colorValueText,
+        "SecondaryMarksText" to secondaryMarksColor(colorValueText, colorBackground),
         "Background" to colorBackground,
         "GivenValueText" to colorGivenValueText,
         "GivenValueBackground" to colorGivenValueBackground,

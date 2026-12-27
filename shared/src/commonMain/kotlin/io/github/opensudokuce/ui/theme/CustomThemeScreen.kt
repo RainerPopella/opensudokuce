@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.platform.rememberDocumentPicker
+import io.github.opensudokuce.gui.settings.DoubleMarksMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.GameSettingsRepository
@@ -122,6 +123,7 @@ import opensudoku.shared.generated.resources.highlighted_value_text
 import opensudoku.shared.generated.resources.matching_number_highlights
 import opensudoku.shared.generated.resources.pencil_marks_background_2
 import opensudoku.shared.generated.resources.pencil_marks_text_2
+import opensudoku.shared.generated.resources.secondary_pencil_marks_text
 import opensudoku.shared.generated.resources.primary_base_theme
 import opensudoku.shared.generated.resources.export_theme
 import opensudoku.shared.generated.resources.import_theme_from_file
@@ -174,6 +176,9 @@ internal fun createThemePreviewBoard(): SudokuBoard {
             cell.value = 0
             cell.isEditable = true
         }
+    }
+    for (row in b.cells) {
+        for (cell in row) cell.secondaryMarks = cell.primaryMarks
     }
     b.validateAllCells()
     return b
@@ -349,6 +354,7 @@ fun CustomThemeScreen(
                                 highlightInvalidPencilMarks = true,
                                 isEvenBoxColoringEnabled = isEvenBoxEnabled,
                                 isBackgroundColorEnabled = true,
+                                doubleMarksMode = DoubleMarksMode.WITH_CORNER,
                                 onCellClicked = { r, c ->
                                     selectedRow = r
                                     selectedCol = c
@@ -425,6 +431,7 @@ fun CustomThemeScreen(
                                 highlightInvalidPencilMarks = true,
                                 isEvenBoxColoringEnabled = isEvenBoxEnabled,
                                 isBackgroundColorEnabled = true,
+                                doubleMarksMode = DoubleMarksMode.WITH_CORNER,
                                 onCellClicked = { r, c ->
                                     selectedRow = r
                                     selectedCol = c
@@ -704,6 +711,11 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                 onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.pencil_marks_text_2, "MarksText")) }
             )
             ColorSettingRow(
+                title = stringResource(Res.string.secondary_pencil_marks_text),
+                color = settingsRepository?.getCustomColor(isDark, "SecondaryMarksText", currentScheme.textSecondaryMark) ?: currentScheme.textSecondaryMark,
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.secondary_pencil_marks_text, "SecondaryMarksText")) }
+            )
+            ColorSettingRow(
                 title = stringResource(Res.string.cell_background),
                 color = settingsRepository?.getCustomColor(isDark, "Background", currentScheme.cellBackground) ?: currentScheme.cellBackground,
                 onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.cell_background, "Background")) }
@@ -967,6 +979,7 @@ private fun getFallbackColorForSuffix(suffix: String, fallback: SudokuColorSchem
         "SectorLine" -> fallback.sectorLine
         "ValueText" -> fallback.textValue
         "MarksText" -> fallback.textMark
+        "SecondaryMarksText" -> fallback.textSecondaryMark
         "Background" -> fallback.cellBackground
         "GivenValueText" -> fallback.textGivenValue
         "GivenValueBackground" -> fallback.cellGivenBackground

@@ -551,6 +551,7 @@ class GameSettingsRepository(val settings: Settings) {
         setCustomColor(isDark, "SectorLine", baseScheme.sectorLine)
         setCustomColor(isDark, "ValueText", baseScheme.textValue)
         setCustomColor(isDark, "MarksText", baseScheme.textMark)
+        setCustomColor(isDark, "SecondaryMarksText", baseScheme.textSecondaryMark)
         setCustomColor(isDark, "Background", baseScheme.cellBackground)
         setCustomColor(isDark, "GivenValueText", baseScheme.textGivenValue)
         setCustomColor(isDark, "GivenValueBackground", baseScheme.cellGivenBackground)
@@ -648,6 +649,7 @@ internal fun customColorScheme(
         textInvalid = color("TextError", fallback.textInvalid),
         textMark = markText,
         textMarkHighlighted = color("HighlightedMarksText", fallback.textMarkHighlighted),
+        textSecondaryMark = color("SecondaryMarksText", markText),
         keypadButtonBackground = fallback.keypadButtonBackground,
         keypadButtonContent = fallback.keypadButtonContent,
         activeModeBackground = fallback.activeModeBackground,
@@ -667,6 +669,7 @@ val ALL_CUSTOM_COLOR_SUFFIXES = listOf(
     "SectorLine",
     "ValueText",
     "MarksText",
+    "SecondaryMarksText",
     "Background",
     "GivenValueText",
     "GivenValueBackground",

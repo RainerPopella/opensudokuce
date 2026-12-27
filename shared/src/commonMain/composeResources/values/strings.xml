@@ -760,6 +760,7 @@ zatrit
     <string name="cell_value_text">Cell Value Text</string>
     <string name="editable_cell_value_text">Editable Cell Value Text</string>
     <string name="pencil_marks_text_2">Pencil Marks Text</string>
+    <string name="secondary_pencil_marks_text">Secondary Pencil Marks Text</string>
     <string name="cell_background">Cell Background</string>
     <string name="given_clue_digits">Given Clue Digits</string>
     <string name="clue_value_text">Clue Value Text</string>

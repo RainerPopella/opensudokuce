@@ -297,12 +297,34 @@ class ThemeResolutionTest {
     @Test
     fun lowContrastIsReportedButColorsAreKept() {
         val repo = repositoryWithColors("MarksText" to Color.White, "TouchedMarksText" to Color.Black, "Background" to Color.White)
-        repo.getLowContrastChecks(isDark = false) shouldBe listOf(ContrastCheck.PENCIL_MARKS)
+        repo.getLowContrastChecks(isDark = false) shouldBe listOf(ContrastCheck.PENCIL_MARKS, ContrastCheck.SECONDARY_PENCIL_MARKS)
         repo.getCustomColorScheme(isDark = false).textMark shouldBe Color.White
 
         repo.fixLowContrast(isDark = false, repo.getLowContrastChecks(isDark = false))
         repo.getCustomColorScheme(isDark = false).textMark shouldBe Color.Black
+        repo.getCustomColorScheme(isDark = false).textSecondaryMark shouldBe Color.Black
         repo.getLowContrastChecks(isDark = false) shouldBe emptyList()
+    }
+
+    @Test
+    fun secondaryMarksFollowThePrimaryOnesUntilTheyHaveAColor() {
+        val repo = repositoryWithColors("MarksText" to Color.Gray)
+        repo.getCustomColorScheme(isDark = false).textSecondaryMark shouldBe Color.Gray
+        repo.setCustomColor(isDark = false, "SecondaryMarksText", Color.Blue)
+        repo.getCustomColorScheme(isDark = false).textSecondaryMark shouldBe Color.Blue
+        repo.getCustomColorScheme(isDark = false).textMark shouldBe Color.Gray
+    }
+
+    @Test
+    fun secondaryMarksOfBuiltInThemesAreSofterButReadable() {
+        for (theme in BuiltInLightThemes + BuiltInDarkThemes) {
+            val scheme = resolveSudokuColors(darkTheme = theme in BuiltInDarkThemes, themeVariant = theme.code)
+            (scheme.textSecondaryMark != scheme.textMark) shouldBe true
+            ContrastCheck.SECONDARY_PENCIL_MARKS.isLow(scheme) shouldBe false
+            if (scheme.isEvenBoxShaded) {
+                ContrastCheck.SECONDARY_PENCIL_MARKS.isLow(scheme.copy(cellBackground = scheme.cellEvenBoxBackground)) shouldBe false
+            }
+        }
     }
 
     @Test

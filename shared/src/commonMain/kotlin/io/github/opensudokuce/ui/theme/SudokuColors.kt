@@ -16,7 +16,15 @@ package io.github.opensudokuce.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+
+/** How much of the marks color stays in the softer shade for secondary pencil marks. */
+private const val SECONDARY_MARKS_STRENGTH = 0.65f
+
+/** A softer shade of [textMark] for secondary pencil marks, blended with [cellBackground]. */
+fun secondaryMarksColor(textMark: Color, cellBackground: Color): Color =
+    textMark.copy(alpha = textMark.alpha * SECONDARY_MARKS_STRENGTH).compositeOver(cellBackground)
 
 @Immutable
 data class SudokuColorScheme(
@@ -39,6 +47,8 @@ data class SudokuColorScheme(
     val textInvalid: Color,
     val textMark: Color,
     val textMarkHighlighted: Color,
+    /** Secondary pencil marks on an ordinary cell background; see `resolveCellColors` for the other cells. */
+    val textSecondaryMark: Color = secondaryMarksColor(textMark, cellBackground),
     val keypadButtonBackground: Color,
     val keypadButtonContent: Color,
     val activeModeBackground: Color,
@@ -284,6 +294,8 @@ val BeigePaperSudokuColors = SudokuColorScheme(
     textInvalid = Color(0xFFB71C1C),
     textMark = Color(0xFF6D4C41),
     textMarkHighlighted = Color(0xFF000000),
+    // Darker than the usual softer shade, to be readable in the shaded boxes too.
+    textSecondaryMark = Color(0xFF91776B),
     keypadButtonBackground = Color(0xFFEFE0C2),
     keypadButtonContent = Color(0xFF3E2723),
     activeModeBackground = Color(0xFFD7CCC8),

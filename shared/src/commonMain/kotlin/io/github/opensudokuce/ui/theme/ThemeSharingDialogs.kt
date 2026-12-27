@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.opensudokuce.gui.settings.DoubleMarksMode
 import io.github.opensudokuce.gui.settings.SameValueHighlightMode
 import io.github.opensudokuce.gui.settings.WrongValueHighlightMode
 import io.github.opensudokuce.settings.builtInThemeCode
@@ -152,6 +153,7 @@ private fun ThemePreview(theme: SharedTheme, baseTheme: String) {
             highlightInvalidPencilMarks = true,
             isEvenBoxColoringEnabled = theme.isEvenBoxShaded,
             cellColors = cellColors,
+            doubleMarksMode = DoubleMarksMode.WITH_CORNER,
             modifier = Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f).testTag(THEME_PREVIEW_TAG)
         )
     }
