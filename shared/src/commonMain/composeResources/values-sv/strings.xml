@@ -897,4 +897,6 @@
     <string name="filter_author_hint">Filtrera efter skapare…</string>
     <string name="search_and_filter">Sök och filtrera</string>
     <string name="secondary_pencil_marks_text">Sekundär penna markerar text</string>
+    <string name="puzzles_in_newer_format">Dessa pussel har ett nyare format än vad den här versionen av appen kan läsa. Kontrollera om det finns en uppdatering av appen.</string>
+    <string name="puzzles_damaged">Dessa pussel går inte att läsa, eftersom filen eller texten är skadad eller ofullständig.</string>
 </resources>
