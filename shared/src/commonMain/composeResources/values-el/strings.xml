@@ -253,7 +253,7 @@
     <string name="hint_strategy_unique_rectangle_type_1">Μοναδικό ορθογώνιο Τύπου 1 (μοναδική γωνία)</string>
     <string name="hint_strategy_unique_rectangle_type_3">Μοναδικό ορθογώνιο Τύπου 3 (μοναδικό υποσύνολο)</string>
     <string name="hint_strategy_unique_rectangle_type_4">Μοναδικό ορθογώνιο Τύπου 4 (μοναδικό υποσύνολο)</string>
-    <string name="hint_strategy_unique_rectangle_type_4m">Μοναδικό ορθογώνιο Τύπου 4 (ατελές μοναδικό υποσύνολο)</string>
+    <string name="hint_strategy_unique_rectangle_type_4m">Μοναδικό ορθογώνιο Τύπου 4- (ατελές μοναδικό υποσύνολο)</string>
     <string name="hint_strategy_unique_rectangle_type_5">Μοναδικό ορθογώνιο Τύπου 5 (μοναδική διαγώνιος)</string>
     <string name="hint_strategy_unique_rectangle_type_5p">Μοναδικό ορθογώνιο Τύπου 5+ (μοναδική τριπλέτα)</string>
     <string name="hint_strategy_unique_rectangle_type_6">Μοναδικό ορθογώνιο Τύπου 6 (μοναδική γωνία)</string>
