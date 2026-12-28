@@ -14,22 +14,27 @@
 
 package io.github.opensudokuce.ui.common
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
@@ -97,5 +102,36 @@ class EmojiSizedIconTest {
         val textStart = onNodeWithText("Settings").fetchSemanticsNode().positionInRoot.x
         textStart shouldBe (emojiItem!!.getHorizontalPosition("💡  ".length, true) plusOrMinus 1f)
         sizeOf("icon").height.toFloat() shouldBe (sizeOf("emoji").height.toFloat() plusOrMinus 1f)
+    }
+
+    /** Where the upper half of the link arrow, which holds its head, has most of its dark pixels. */
+    private fun isLinkArrowHeadOnTheRight(direction: LayoutDirection): Boolean {
+        var left = 0
+        var right = 0
+        runComposeUiTest {
+            setContent {
+                OpenSudokuTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                        Box(Modifier.testTag("link").background(Color.White)) { EmojiSizedIcon(SudokuIcons.OpenLink, null, Color.Black, 48.sp) }
+                    }
+                }
+            }
+            val pixels = onNodeWithTag("link").captureToImage().toPixelMap()
+            for (y in 0 until pixels.height / 2) {
+                for (x in 0 until pixels.width) {
+                    if (pixels[x, y].red < 0.5f) {
+                        if (x < pixels.width / 2) left++ else right++
+                    }
+                }
+            }
+        }
+        (left + right) shouldBeGreaterThan 0
+        return right > left
+    }
+
+    @Test
+    fun linkArrowPointsToTheEndOfTheLine() {
+        isLinkArrowHeadOnTheRight(LayoutDirection.Ltr) shouldBe true
+        isLinkArrowHeadOnTheRight(LayoutDirection.Rtl) shouldBe false
     }
 }

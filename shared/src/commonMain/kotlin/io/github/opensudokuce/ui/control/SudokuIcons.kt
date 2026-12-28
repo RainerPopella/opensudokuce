@@ -375,8 +375,8 @@ object SudokuIcons {
 
     val Add: ImageVector by lazy { outlineIcon("ic_add", "M12,5V19M5,12H19") }
 
-    /** An arrow out to a web page. */
-    val OpenLink: ImageVector by lazy { outlineIcon("ic_open_link", "M7,17L17,7M9,7H17V15") }
+    /** An arrow out to a web page, at the end of the line. In right-to-left languages it points up and to the left. */
+    val OpenLink: ImageVector by lazy { outlineIcon("ic_open_link", "M7,17L17,7M9,7H17V15", isMirroredInRtl = true) }
 
     /** The overflow menu: three dots. It is narrower than the other icons, so that it takes little space in a top bar. */
     val More: ImageVector by lazy { outlineIcon("ic_more", "M5,5h.01M5,12h.01M5,19h.01", viewportWidth = 10f, strokeWidth = 3f) }
