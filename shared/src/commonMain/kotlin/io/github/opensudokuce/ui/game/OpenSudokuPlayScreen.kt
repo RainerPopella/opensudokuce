@@ -259,7 +259,7 @@ fun OpenSudokuPlayScreen(
     enabledInputMethods: List<InputMethodMode> = InputMethodMode.entries,
     touchHighlight: TouchHighlight = TouchHighlight.ROW_COLUMN,
     isTouchHighlightKept: Boolean = false,
-    /** Stops the clock without the pause screen, e.g. while a question covers the board. */
+    /** Stops the clock without the pause screen, while a window that this screen does not open itself covers the game. */
     isClockStopped: Boolean = false,
     /** Shown for a moment when the puzzle opens. */
     openingMessage: LocalizedUiMessage? = null,
@@ -443,26 +443,6 @@ fun OpenSudokuPlayScreen(
         }
     }
 
-    // The clock only runs while the app is in the foreground and active: on Android the activity is
-    // resumed, on iOS the app is active (leaving it, e.g. to answer a message, stops the clock).
-    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val isAppActive = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-
-    // Active timer loop
-    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed, isAppActive, isClockStopped) {
-        if (isAppActive && !isClockStopped && !gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
-            gameState.resume()
-            while (true) {
-                // Wake up right after the next whole second of playing time, so the header never lags
-                // behind the real duration (which the completion dialog shows) by up to a second.
-                delay(1000L - gameState.game.playingDuration % 1000L)
-                gameState.tick()
-            }
-        } else {
-            gameState.pause()
-        }
-    }
-
     // Dialog states
     var showOptionsMenu by remember { mutableStateOf(false) }
     var showInfoDialog by remember { mutableStateOf(false) }
@@ -479,6 +459,33 @@ fun OpenSudokuPlayScreen(
     var activeHint by remember { mutableStateOf<NextStep?>(null) }
     var currentHintLevel by remember(defaultHintLevel) { mutableStateOf(gameState.getActiveHintLevel(defaultHintLevel)) }
     var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
+
+    // The clock only runs while the app is in the foreground and active: on Android the activity is
+    // resumed, on iOS the app is active (leaving it, e.g. to answer a message, stops the clock).
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val isAppActive = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+
+    // Everything that covers the game stops the clock. The pop-up keypad and the question before overwriting a value do not:
+    // they belong to entering a digit, and SudokuGameState.pause() would take the question back.
+    val isGameCovered = isClockStopped || showOptionsMenu || showInfoDialog || showRatingDialog || showEditNoteDialog || showEditTitleDialog ||
+        showCopyDialog || showResetDialog || showClearPencilMarksDialog || showSolvePuzzleDialog || showHelpDialog ||
+        showUndoToCheckpointDialog || showUndoToBeforeMistakeDialog || clearBoardDialogType != null || activeHint != null ||
+        currentTutorialStep != null || gameState.solvabilityAlert != null
+
+    // Active timer loop
+    LaunchedEffect(gameState.isPaused, gameState.isCompleted, gameState.isSolverUsed, isAppActive, isGameCovered) {
+        if (isAppActive && !isGameCovered && !gameState.isPaused && !gameState.isCompleted && !gameState.isSolverUsed) {
+            gameState.resume()
+            while (true) {
+                // Wake up right after the next whole second of playing time, so the header never lags
+                // behind the real duration (which the completion dialog shows) by up to a second.
+                delay(1000L - gameState.game.playingDuration % 1000L)
+                gameState.tick()
+            }
+        } else {
+            gameState.pause()
+        }
+    }
 
     LaunchedEffect(bannerMessage) {
         if (bannerMessage != null) {

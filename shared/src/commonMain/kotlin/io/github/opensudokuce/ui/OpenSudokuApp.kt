@@ -750,6 +750,8 @@ fun OpenSudokuApp(
                     isFolderAnnounced = announcedPuzzleId == screen.puzzleId,
                     onFolderAnnounced = { announcedPuzzleId = null },
                     isCustomTheme = themeVariant == (if (isDark) "custom_dark" else "custom_light"),
+                    isCoveredByWindow = isExporting || operationError != null || pendingExternalImport != null || pendingTheme != null ||
+                        importProgressState != null,
                     modifier = modifier
                 )
             }
@@ -1181,6 +1183,7 @@ private fun PlayScreenContainer(
     isFolderAnnounced: Boolean,
     onFolderAnnounced: () -> Unit,
     isCustomTheme: Boolean,
+    isCoveredByWindow: Boolean,
     modifier: Modifier = Modifier
 ) {
     @Suppress("UNUSED_EXPRESSION")
@@ -1440,7 +1443,7 @@ private fun PlayScreenContainer(
         enabledInputMethods = enabledInputMethods,
         touchHighlight = touchHighlight,
         isTouchHighlightKept = isTouchHighlightKept,
-        isClockStopped = isLowContrastNoticeOpen,
+        isClockStopped = isLowContrastNoticeOpen || isCoveredByWindow,
         openingMessage = if (isFolderAnnounced) {
             LocalizedUiMessage(
                 Res.string.playing_random_puzzle_toast,
