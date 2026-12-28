@@ -1,0 +1,2 @@
+DROP INDEX IF EXISTS puzzles_list_idx;
+CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash, title, rating_strategies);

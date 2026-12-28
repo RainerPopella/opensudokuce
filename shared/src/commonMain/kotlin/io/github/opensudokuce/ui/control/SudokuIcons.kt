@@ -375,6 +375,8 @@ object SudokuIcons {
 
     val Add: ImageVector by lazy { outlineIcon("ic_add", "M12,5V19M5,12H19") }
 
+    val Close: ImageVector by lazy { outlineIcon("ic_close", "M6,6L18,18M18,6L6,18") }
+
     /** An arrow out to a web page, at the end of the line. In right-to-left languages it points up and to the left. */
     val OpenLink: ImageVector by lazy { outlineIcon("ic_open_link", "M7,17L17,7M9,7H17V15", isMirroredInRtl = true) }
 

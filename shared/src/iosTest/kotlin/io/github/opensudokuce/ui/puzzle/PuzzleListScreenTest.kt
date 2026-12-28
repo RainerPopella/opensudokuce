@@ -21,6 +21,9 @@ import androidx.compose.ui.test.performTextReplacement
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.FolderRatingDetails
+import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.ui.dialog.FolderRatingProgress
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.ComposeUiTest
@@ -385,5 +388,76 @@ class PuzzleListScreenTest {
         onAllNodesWithContentDescription("More options")[0].performClick()
         onNodeWithText("Add to Favorites").performClick()
         changes shouldBe listOf(7L to true)
+    }
+
+    @Test
+    fun `strategy filter is chosen by level and cleared`() = runComposeUiTest {
+        var strategy by mutableStateOf<StrategyIds?>(null)
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    folderInfo = FolderInfo(1L, "Folder", 0L).apply { puzzleCount = 1 },
+                    strategyFilter = strategy,
+                    onStrategyFilterChanged = { strategy = it },
+                    onGetFolderRatingDetails = { FolderRatingDetails(9, 4, 5, 20, 10, mapOf(StrategyIds.XY_WING to 3)) },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("Filter by Strategy").performScrollTo().performClick()
+        onNodeWithText("Only rated puzzles can be found. Rated: 4 / 9").assertExists()
+        for (level in listOf("Basic", "Intermediate", "Advanced", "Master")) onAllNodesWithText(level).assertCountEquals(1)
+        onNode(hasSetTextAction()).performTextReplacement("x-wing")
+        onNodeWithText("Swordfish", substring = true).assertDoesNotExist()
+        onNode(hasText("X-Wing", substring = true) and hasClickAction() and !hasSetTextAction()).performClick()
+        waitForIdle()
+        strategy shouldBe StrategyIds.BASIC_FISH_2N_X_WING
+        onNodeWithContentDescription("Clear").assertIsDisplayed().performClick()
+        waitForIdle()
+        strategy shouldBe null
+    }
+
+    @Test
+    fun `folder ratings are shown again after rating the puzzles`() = runComposeUiTest {
+        var details = FolderRatingDetails(2, 0, 2, 0, 0, emptyMap())
+        var progress by mutableStateOf<FolderRatingProgress?>(null)
+        var strategy: StrategyIds? = null
+        var isCancelled = false
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = emptyList(),
+                    onStrategyFilterChanged = { strategy = it },
+                    onGetFolderRatingDetails = { details },
+                    folderRatingProgress = progress,
+                    onRateFolder = { count -> progress = FolderRatingProgress(1, count) },
+                    onCancelRating = { isCancelled = true },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithContentDescription("More options").performClick()
+        onNode(hasText("Difficulty Ratings", substring = true)).performClick()
+        onNodeWithText("No rated puzzles in this folder yet").assertExists()
+        onNodeWithText("Rate 2 Puzzles").performClick()
+        onNodeWithText("Rating puzzles: 1 / 2 (50%)").assertExists()
+        onNodeWithText("Cancel").performClick()
+        isCancelled shouldBe true
+
+        details = FolderRatingDetails(2, 2, 0, 30, 20, mapOf(StrategyIds.XY_WING to 1))
+        progress = null
+        waitForIdle()
+        onNodeWithText("Rated Puzzles: 2 / 2").assertExists()
+        onNodeWithText("1 (50%)", substring = true).performClick()
+        waitForIdle()
+        strategy shouldBe StrategyIds.XY_WING
+        onNodeWithText("Rated Puzzles: 2 / 2").assertDoesNotExist()
     }
 }

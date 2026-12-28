@@ -28,6 +28,7 @@ import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.CellMarks
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.FolderRatingDetails
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.definition.PuzzleAttribution
@@ -2125,5 +2126,105 @@ class SudokuRepositoryTest {
         listOf(notStarted.ratingVersion, notStarted.ratingLevel, notStarted.ratingValue) shouldBe listOf(1, 4, 71)
         notStarted.ratingStrategies shouldBe mapOf(StrategyIds.NAKED_SINGLE to 3, StrategyIds.DYNAMIC_FORCING_CHAIN to 1)
         notStarted.hasSomethingToUndo() shouldBe false
+    }
+
+    private val easyClues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+
+    private fun insertRated(folderId: Long, title: String, value: Int, vararg strategies: StrategyIds, version: Int = StrategyIds.RATING_VERSION): Long =
+        repository.insertPuzzle(
+            SudokuGame(SudokuBoard.fromString(easyClues, false)).also {
+                it.folderId = folderId
+                it.title = title
+                it.ratingVersion = version
+                it.ratingLevel = 2
+                it.ratingValue = value
+                it.ratingStrategies = strategies.associateWith { 2 }
+            }
+        )
+
+    @Test
+    fun `strategy filter finds only the puzzles that need the strategy`() {
+        val folderId = repository.insertFolder("Strategies").id
+        insertRated(folderId, "single", 30, StrategyIds.NAKED_SINGLE, StrategyIds.HIDDEN_SINGLE)
+        // The ID of the triple ends with that of the single.
+        val tripleId = insertRated(folderId, "triple", 70, StrategyIds.POINTING_TRIPLE)
+        repository.updateFavorite(tripleId, true)
+
+        fun titles(folder: Long, strategy: StrategyIds) =
+            repository.getPuzzlesForFolder(folder, strategyFilter = strategy).map { it.title }.also {
+                repository.countPuzzlesForFolder(folder, strategyFilter = strategy) shouldBe it.size.toLong()
+            }
+        titles(folderId, StrategyIds.NAKED_SINGLE) shouldBe listOf("single")
+        titles(folderId, StrategyIds.POINTING_TRIPLE) shouldBe listOf("triple")
+        titles(folderId, StrategyIds.BASIC_FISH_2N_X_WING) shouldBe emptyList()
+        titles(VirtualFolder.FAVORITES.id, StrategyIds.POINTING_TRIPLE) shouldBe listOf("triple")
+        titles(VirtualFolder.FAVORITES.id, StrategyIds.NAKED_SINGLE) shouldBe emptyList()
+    }
+
+    @Test
+    fun `folder ratings count rated and pending puzzles`() {
+        val folderId = repository.insertFolder("Ratings").id
+        repository.getFolderRatingDetails(folderId) shouldBe FolderRatingDetails(0, 0, 0, 0, 0, emptyMap())
+        insertRated(folderId, "current", 30, StrategyIds.NAKED_SINGLE, StrategyIds.HIDDEN_SINGLE)
+        insertRated(folderId, "outdated", 71, StrategyIds.NAKED_SINGLE, StrategyIds.NO_NEXT_STEP_FOUND, version = 1)
+        repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(easyClues, false)).also { it.folderId = folderId })
+
+        repository.getFolderRatingDetails(folderId) shouldBe FolderRatingDetails(
+            totalPuzzles = 3,
+            ratedPuzzles = 2,
+            pendingPuzzles = 2,
+            maxRatingValue = 71,
+            avgRatingValue = 50,
+            strategyCounts = mapOf(StrategyIds.NAKED_SINGLE to 2, StrategyIds.HIDDEN_SINGLE to 1)
+        )
+    }
+
+    @Test
+    fun `folder ratings are read over several pages`() {
+        val folderId = repository.insertFolder("Large").id
+        insertRated(folderId, "first", 10, StrategyIds.NAKED_SINGLE)
+        driver.execute(
+            null,
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 2499) " +
+                "INSERT INTO puzzles (folder_id, original_values, rating_level, rating_value, rating_strategies, rating_version) " +
+                "SELECT folder_id, original_values, rating_level, rating_value, rating_strategies, rating_version FROM puzzles, n",
+            0
+        )
+        val details = repository.getFolderRatingDetails(folderId)
+        details.totalPuzzles shouldBe 2500
+        details.strategyCounts shouldBe mapOf(StrategyIds.NAKED_SINGLE to 2500)
+    }
+
+    @Test
+    fun `rating a folder leaves other folders alone and can be cancelled`() {
+        val folderId = repository.insertFolder("Rated").id
+        val otherId = repository.insertFolder("Other").id
+        fun insert(folder: Long, clues: String = easyClues) =
+            repository.insertPuzzle(SudokuGame(SudokuBoard.fromString(clues, false)).also { it.folderId = folder })
+        repeat(3) { insert(folderId) }
+        val emptyBoardId = insert(folderId, "0".repeat(81))
+        val unreadableId = insert(folderId)
+        driver.execute(null, "UPDATE puzzles SET original_values = '' WHERE _id = $unreadableId", 0)
+        val favoriteId = insert(otherId)
+        repository.updateFavorite(favoriteId, true)
+        insert(otherId)
+
+        var done = 0
+        repository.rateFolder(folderId, onProgress = { done = it }, isCancelled = { done == 1 })
+        done shouldBe 1
+        repository.getFolderRatingDetails(folderId).ratedPuzzles shouldBe 1
+
+        repository.rateFolder(folderId, onProgress = { done = it })
+        done shouldBe 4
+        val details = repository.getFolderRatingDetails(folderId)
+        // The empty board has many solutions, so it is done without a rating. The unreadable one stays pending.
+        listOf(details.totalPuzzles, details.ratedPuzzles, details.pendingPuzzles) shouldBe listOf(5, 3, 1)
+        details.strategyCounts.values.toSet() shouldBe setOf(3)
+        repository.getPuzzle(emptyBoardId).shouldNotBeNull().ratingVersion shouldBe StrategyIds.RATING_VERSION
+        repository.getFolderRatingDetails(otherId).ratedPuzzles shouldBe 0
+
+        repository.rateFolder(VirtualFolder.FAVORITES.id)
+        repository.getFolderRatingDetails(VirtualFolder.FAVORITES.id).ratedPuzzles shouldBe 1
+        repository.getFolderRatingDetails(otherId).ratedPuzzles shouldBe 1
     }
 }

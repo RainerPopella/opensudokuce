@@ -21,6 +21,7 @@ import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
+import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.repository.SudokuRepository
@@ -37,7 +38,8 @@ data class PuzzleListQuery(
     val withHints: Boolean,
     val sortOption: PuzzleSortOption,
     val titleQuery: String = "",
-    val authorFilter: String = ""
+    val authorFilter: String = "",
+    val strategyFilter: StrategyIds? = null
 )
 
 /**
@@ -60,6 +62,9 @@ class PuzzleListSession(val folderId: Long) {
     var listState by mutableStateOf(LazyListState())
         private set
 
+    /** Shows only the puzzles that need this strategy. It stays while one of them is played. */
+    var strategyFilter by mutableStateOf<StrategyIds?>(null)
+
     /** The puzzle opened last from this list. */
     var openedPuzzleId: Long? = null
 
@@ -80,7 +85,7 @@ class PuzzleListSession(val folderId: Long) {
         val trimmedAuthor = query.authorFilter.trim()
         val (count, rows) = withContext(Dispatchers.Default) {
             if (trimmedTitle.isEmpty() && trimmedAuthor.isEmpty()) {
-                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints).toInt() to
+                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints, query.strategyFilter).toInt() to
                     repository.loadRows(query, rowCount, offset = 0)
             } else {
                 val allRows = repository.loadRows(query, Int.MAX_VALUE, offset = 0)
@@ -123,6 +128,7 @@ class PuzzleListSession(val folderId: Long) {
         statusFilter = query.statusFilter,
         withMistakes = query.withMistakes,
         withHints = query.withHints,
+        strategyFilter = query.strategyFilter,
         sortOption = query.sortOption,
         limit = limit,
         offset = offset

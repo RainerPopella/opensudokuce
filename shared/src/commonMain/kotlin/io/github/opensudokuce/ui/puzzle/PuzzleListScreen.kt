@@ -33,10 +33,8 @@ import opensudoku.shared.generated.resources.sort
 import opensudoku.shared.generated.resources.title_updated
 import opensudoku.shared.generated.resources.share_as_json
 import kotlin.math.roundToInt
-import kotlinx.coroutines.flow.filterNotNull
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.boundsInParent
-import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Rect
@@ -99,13 +97,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.FolderRatingDetails
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.formatDateTime
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.game.io.UnreadableImportFileException
+import io.github.opensudokuce.ui.dialog.FolderRatingDialog
+import io.github.opensudokuce.ui.dialog.FolderRatingProgress
 import io.github.opensudokuce.ui.dialog.PuzzleDetailsDialog
+import io.github.opensudokuce.ui.dialog.StrategyFilterDialog
+import opensudoku.shared.generated.resources.clear
+import opensudoku.shared.generated.resources.filter_by_strategy
+import opensudoku.shared.generated.resources.filter_strategy_chip
+import opensudoku.shared.generated.resources.folder_rating_details_title
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.gui.settings.PuzzleListItem
@@ -228,6 +234,13 @@ fun PuzzleListScreen(
     onFilterWithMistakesChanged: (Boolean) -> Unit = {},
     initialFilterWithHints: Boolean = false,
     onFilterWithHintsChanged: (Boolean) -> Unit = {},
+    strategyFilter: StrategyIds? = null,
+    onStrategyFilterChanged: (StrategyIds?) -> Unit = {},
+    onGetFolderRatingDetails: (suspend () -> FolderRatingDetails)? = null,
+    /** Set while the puzzles of the folder are being rated. */
+    folderRatingProgress: FolderRatingProgress? = null,
+    onRateFolder: (count: Int) -> Unit = {},
+    onCancelRating: () -> Unit = {},
     initialTitleQuery: String = "",
     onTitleQueryChanged: (String) -> Unit = {},
     initialAuthorFilter: String = "",
@@ -288,9 +301,19 @@ fun PuzzleListScreen(
     var copyingPuzzle by remember { mutableStateOf<SudokuGame?>(null) }
     var showCustomizeListDialog by remember { mutableStateOf(false) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
+    var showStrategyFilterDialog by remember { mutableStateOf(false) }
+    var showFolderRatingDialog by remember { mutableStateOf(false) }
+    var folderRatingDetails by remember { mutableStateOf<FolderRatingDetails?>(null) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
     var pendingPaste by remember { mutableStateOf<PendingPaste?>(null) }
     var bannerMessage by remember { mutableStateOf<LocalizedUiMessage?>(null) }
+
+    // Read again after the puzzles have been rated. The old numbers stay meanwhile.
+    val isRatingFolder = folderRatingProgress != null
+    val areRatingsShown = showFolderRatingDialog || showStrategyFilterDialog
+    LaunchedEffect(areRatingsShown, isRatingFolder) {
+        if (!areRatingsShown) folderRatingDetails = null else if (!isRatingFolder) folderRatingDetails = onGetFolderRatingDetails?.invoke()
+    }
 
     fun folderNameOf(game: SudokuGame): String = if (virtualFolder == null) folderName else folderNames[game.folderId].orEmpty()
 
@@ -319,20 +342,23 @@ fun PuzzleListScreen(
     val filteredAndSortedPuzzles = puzzles
     val filterScrollState = rememberScrollState()
 
-    // The last active filter in the row is scrolled into view when the folder opens.
+    // The last active filter in the row is scrolled into view when the folder opens, and when a strategy was chosen in a dialog.
     // This waits for the folder's counts, because they change the widths of the buttons.
     var activeFilterBounds by remember { mutableStateOf<Rect?>(null) }
     val activeFilterModifier = Modifier.onPlaced { activeFilterBounds = it.boundsInParent() }
     val rowPadding = with(LocalDensity.current) { 16.dp.toPx() }
     val areCountsLoaded = folderInfo != null
-    LaunchedEffect(areCountsLoaded) {
-        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints
+    LaunchedEffect(areCountsLoaded, strategyFilter) {
+        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || strategyFilter != null
         if (!areCountsLoaded || !isFiltered) return@LaunchedEffect
         withFrameNanos { } // lets buttons that are already shown get their new widths
-        val bounds = snapshotFlow { activeFilterBounds.takeIf { filterScrollState.viewportSize > 0 } }.filterNotNull().first()
-        // The bounds do not include the row's start padding; the same space is left after the button.
-        val scrollToShowEnd = bounds.right + 2 * rowPadding - filterScrollState.viewportSize
-        if (scrollToShowEnd > filterScrollState.value) filterScrollState.scrollTo(scrollToShowEnd.roundToInt())
+        // A button grows in an animation when it becomes active, so its bounds are followed. They do not change when the user scrolls the row.
+        snapshotFlow { activeFilterBounds.takeIf { filterScrollState.viewportSize > 0 } to filterScrollState.maxValue }.collect { (bounds, _) ->
+            if (bounds == null) return@collect
+            // The bounds do not include the row's start padding; the same space is left after the button.
+            val scrollToShowEnd = bounds.right + 2 * rowPadding - filterScrollState.viewportSize
+            if (scrollToShowEnd > filterScrollState.value) filterScrollState.scrollTo(scrollToShowEnd.roundToInt())
+        }
     }
 
     Scaffold(
@@ -496,6 +522,15 @@ fun PuzzleListScreen(
                                     onExportFolder()
                                 }
                             )
+                            if (onGetFolderRatingDetails != null) {
+                                DropdownMenuItem(
+                                    text = { MenuItemLabel(SudokuIcons.Difficulty, stringResource(Res.string.folder_rating_details_title)) },
+                                    onClick = {
+                                        showTopOptionsMenu = false
+                                        showFolderRatingDialog = true
+                                    }
+                                )
+                            }
                             if (virtualFolder == null) {
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                                 DropdownMenuItem(
@@ -567,7 +602,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.not_started_items_count, notStartedCount),
                         selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED) activeFilterModifier else Modifier,
+                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && strategyFilter == null) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.NOT_STARTED
                             onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
@@ -576,7 +611,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.playing_items_count, playingCount),
                         selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.PLAYING
                             onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
@@ -585,7 +620,7 @@ fun PuzzleListScreen(
                     StatusChip(
                         label = stringResource(Res.string.solved_items_count, solvedCount),
                         selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
                         onClick = {
                             statusFilter = PuzzleStatusFilter.SOLVED
                             onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
@@ -598,7 +633,7 @@ fun PuzzleListScreen(
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
                         enabled = canHaveProgress,
-                        modifier = if (canHaveProgress && filterWithMistakes && !filterWithHints) activeFilterModifier else Modifier,
+                        modifier = if (canHaveProgress && filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithMistakes
                             filterWithMistakes = next
@@ -609,12 +644,21 @@ fun PuzzleListScreen(
                         label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
                         enabled = canHaveProgress,
-                        modifier = if (canHaveProgress && filterWithHints) activeFilterModifier else Modifier,
+                        modifier = if (canHaveProgress && filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithHints
                             filterWithHints = next
                             onFilterWithHintsChanged(next)
                         }
+                    )
+
+                    StrategyChip(
+                        label = strategyFilter?.let { stringResource(Res.string.filter_strategy_chip, it.getStrategyName(stringResolver)) }
+                            ?: stringResource(Res.string.filter_by_strategy),
+                        selected = strategyFilter != null,
+                        modifier = if (strategyFilter != null) activeFilterModifier else Modifier,
+                        onClick = { showStrategyFilterDialog = true },
+                        onClear = { onStrategyFilterChanged(null) }
                     )
                 }
 
@@ -694,7 +738,7 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
+                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || strategyFilter != null || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
                     val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -717,6 +761,7 @@ fun PuzzleListScreen(
                                     onStatusFilterChanged(PuzzleStatusFilter.ALL)
                                     onFilterWithMistakesChanged(false)
                                     onFilterWithHintsChanged(false)
+                                    onStrategyFilterChanged(null)
                                     onTitleQueryChanged("")
                                     onAuthorFilterChanged("")
                                 }
@@ -1007,6 +1052,30 @@ fun PuzzleListScreen(
             onUpdatePuzzleSuid = onUpdatePuzzleSuid
         )
     }
+
+    if (showStrategyFilterDialog) {
+        StrategyFilterDialog(
+            selectedStrategy = strategyFilter,
+            ratingDetails = folderRatingDetails,
+            onStrategySelected = onStrategyFilterChanged,
+            onShowRatings = {
+                showStrategyFilterDialog = false
+                showFolderRatingDialog = true
+            },
+            onDismiss = { showStrategyFilterDialog = false }
+        )
+    }
+
+    if (showFolderRatingDialog) {
+        FolderRatingDialog(
+            ratingDetails = folderRatingDetails,
+            progress = folderRatingProgress,
+            onStrategySelected = onStrategyFilterChanged,
+            onRate = onRateFolder,
+            onCancelRating = onCancelRating,
+            onDismiss = { showFolderRatingDialog = false }
+        )
+    }
 }
 
 private val PuzzleSortField.label: StringResource
@@ -1045,6 +1114,43 @@ private fun StatusChip(
             selectedLabelColor = getContrastingContentColor(colors.activeModeBackground)
         ),
         shape = RoundedCornerShape(16.dp)
+    )
+}
+
+/** Opens the choice of a strategy. When one is chosen, it can be cleared with the cross. */
+@Composable
+private fun StrategyChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    onClear: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSudokuColors.current
+    val selectedContentColor = getContrastingContentColor(colors.activeModeBackground)
+
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier,
+        label = { Text(text = label, fontSize = 12.sp) },
+        trailingIcon = if (!selected) null else {
+            {
+                Box(
+                    modifier = Modifier.clip(RoundedCornerShape(4.dp)).clickable(onClick = onClear).padding(6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    EmojiSizedIcon(SudokuIcons.Close, stringResource(Res.string.clear), selectedContentColor, 14.sp)
+                }
+            }
+        },
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = colors.keypadButtonBackground,
+            labelColor = colors.uiText,
+            selectedContainerColor = colors.activeModeBackground,
+            selectedLabelColor = selectedContentColor
+        ),
+        shape = RoundedCornerShape(4.dp)
     )
 }
 

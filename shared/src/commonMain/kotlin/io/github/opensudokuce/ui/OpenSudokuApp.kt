@@ -84,11 +84,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.io.UnreadableImportFileException
+import io.github.opensudokuce.ui.dialog.FolderRatingProgress
 import io.github.opensudokuce.ui.dialog.ImportProgressDialog
 import io.github.opensudokuce.ui.dialog.ImportProgressState
 import io.github.opensudokuce.ui.dialog.ImportPuzzlesDialog
@@ -213,6 +215,8 @@ fun OpenSudokuApp(
     var importProgressState by remember { mutableStateOf<ImportProgressState?>(null) }
     var isImportCancelled by remember { mutableStateOf(false) }
     var isExporting by remember { mutableStateOf(false) }
+    var folderRatingProgress by remember { mutableStateOf<FolderRatingProgress?>(null) }
+    var isRatingCancelled by remember { mutableStateOf(false) }
     // Failed export or import: the message resource and the error details.
     var operationError by remember { mutableStateOf<Pair<StringResource, String>?>(null) }
     var pendingExternalImport by remember { mutableStateOf<Pair<PuzzleImportSource, String?>?>(null) }
@@ -330,6 +334,7 @@ fun OpenSudokuApp(
                 activity = activityTracker,
                 isBusy = {
                     isExporting ||
+                        folderRatingProgress != null ||
                         (importProgressState != null && importProgressState?.isComplete != true) ||
                         isPowerSaveMode()
                 },
@@ -355,6 +360,31 @@ fun OpenSudokuApp(
                 } finally {
                     withContext(NonCancellable + Dispatchers.Main) {
                         isExporting = false
+                    }
+                }
+            }
+        }
+
+        // Rates the [count] puzzles of a folder that have no current rating, in the background and showing progress.
+        fun rateFolder(folderId: Long, count: Int) {
+            if (repository == null || folderRatingProgress != null) return
+            isRatingCancelled = false
+            folderRatingProgress = FolderRatingProgress(done = 0, total = count)
+            coroutineScope.launch(Dispatchers.Default) {
+                try {
+                    repository.rateFolder(
+                        folderId = folderId,
+                        onProgress = { done -> folderRatingProgress = FolderRatingProgress(done, maxOf(count, done)) },
+                        isCancelled = { isRatingCancelled || !isActive }
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    withContext(Dispatchers.Main) { operationError = Res.string.error to e.message.orEmpty() }
+                } finally {
+                    withContext(NonCancellable + Dispatchers.Main) {
+                        folderRatingProgress = null
+                        refreshTrigger++
                     }
                 }
             }
@@ -611,7 +641,15 @@ fun OpenSudokuApp(
 
                 // Puzzles that were not started have no mistakes or hints, so those filters are off for them.
                 val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED
-                val listQuery = PuzzleListQuery(statusFilter, filterWithMistakes && canHaveProgress, filterWithHints && canHaveProgress, sortOption, titleQuery, authorFilter)
+                val listQuery = PuzzleListQuery(
+                    statusFilter = statusFilter,
+                    withMistakes = filterWithMistakes && canHaveProgress,
+                    withHints = filterWithHints && canHaveProgress,
+                    sortOption = sortOption,
+                    titleQuery = titleQuery,
+                    authorFilter = authorFilter,
+                    strategyFilter = listSession.strategyFilter
+                )
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
                     if (repository != null) listSession.load(repository, listQuery)
                 }
@@ -657,6 +695,14 @@ fun OpenSudokuApp(
                         filterWithHints = withHints
                         settingsRepository?.isShowWithHints = withHints
                     },
+                    strategyFilter = listSession.strategyFilter,
+                    onStrategyFilterChanged = { listSession.strategyFilter = it },
+                    onGetFolderRatingDetails = repository?.let {
+                        { withContext(Dispatchers.Default) { it.getFolderRatingDetails(screen.folderId) } }
+                    },
+                    folderRatingProgress = folderRatingProgress,
+                    onRateFolder = { count -> rateFolder(screen.folderId, count) },
+                    onCancelRating = { isRatingCancelled = true },
                     visibleItems = visibleItems,
                     onItemVisibilityChanged = { item, isVisible ->
                         visibleItems = if (isVisible) visibleItems + item else visibleItems - item

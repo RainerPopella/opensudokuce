@@ -23,6 +23,9 @@ fun ratingStrategiesSerialize(ratingStrategies: Map<StrategyIds, Int>): String {
     return sb.toString()
 }
 
+/** The SQL `LIKE` pattern of the serialized strategies that contain [strategy]. */
+fun ratingStrategyPattern(strategy: StrategyIds): String = "%S${strategy.id}*%"
+
 fun ratingStrategiesDeserialize(ratingStrategiesTxt: String): Map<StrategyIds, Int> {
     val ratingStrategies = mutableMapOf<StrategyIds, Int>()
     if (ratingStrategiesTxt.length < 4) return ratingStrategies

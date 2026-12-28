@@ -16,6 +16,7 @@ package io.github.opensudokuce.maintenance
 import io.github.opensudokuce.db.OpenSudokuDatabase
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.nextstep.DefaultStringResolver
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.game.nextstep.StrategyLevelIds
@@ -125,29 +126,53 @@ internal class OutdatedRatingTask(
         afterId = afterId, excludeId = excludeId, targetVersion = targetVersion, mapper = ::StoredPuzzle
     ).executeAsOneOrNull()
 
-    override fun update(puzzle: StoredPuzzle) {
-        val game = SudokuGame(puzzle.readBoard())
-        val puzzleRating = PuzzleRating(game, DefaultStringResolver)
-        val state = puzzleRating.startRatingOriginal()
-        val (level, value, strategies) = when (state) {
-            RatingResultState.RATING_FINISHED -> Triple(
-                puzzleRating.getRatingLevel().toLong(),
-                puzzleRating.getRatingValue().toLong(),
-                ratingStrategiesSerialize(puzzleRating.getStrategyUsedMap()),
-            )
-            RatingResultState.RATING_INCOMPLETE -> Triple(
-                StrategyLevelIds.MASTER.getStrategyLevelId().toLong(),
-                999L,
-                ratingStrategiesSerialize(puzzleRating.getStrategyUsedMap()),
-            )
-            else -> Triple(0L, 0L, null)
-        }
-        database.puzzleQueries.updatePuzzleRatingIfOutdated(
-            rating_version = targetVersion,
-            rating_level = level,
-            rating_value = value,
-            rating_strategies = strategies,
-            id = puzzle.id,
+    override fun update(puzzle: StoredPuzzle) = database.storeRating(puzzle)
+}
+
+private fun OpenSudokuDatabase.storeRating(puzzle: StoredPuzzle) {
+    val puzzleRating = PuzzleRating(SudokuGame(puzzle.readBoard()), DefaultStringResolver)
+    val (level, value, strategies) = when (puzzleRating.startRatingOriginal()) {
+        RatingResultState.RATING_FINISHED -> Triple(
+            puzzleRating.getRatingLevel().toLong(),
+            puzzleRating.getRatingValue().toLong(),
+            ratingStrategiesSerialize(puzzleRating.getStrategyUsedMap()),
         )
+        RatingResultState.RATING_INCOMPLETE -> Triple(
+            StrategyLevelIds.MASTER.getStrategyLevelId().toLong(),
+            999L,
+            ratingStrategiesSerialize(puzzleRating.getStrategyUsedMap()),
+        )
+        else -> Triple(0L, 0L, null)
+    }
+    puzzleQueries.updatePuzzleRatingIfOutdated(
+        rating_version = StrategyIds.RATING_VERSION.toLong(),
+        rating_level = level,
+        rating_value = value,
+        rating_strategies = strategies,
+        id = puzzle.id,
+    )
+}
+
+/** See [SudokuRepository.rateFolder][io.github.opensudokuce.repository.SudokuRepository.rateFolder]. A puzzle that cannot be read is passed over. */
+internal fun rateOutdatedPuzzles(database: OpenSudokuDatabase, folderId: Long, onProgress: (done: Int) -> Unit, isCancelled: () -> Boolean) {
+    val isVirtual = VirtualFolder.of(folderId) != null
+    val targetVersion = StrategyIds.RATING_VERSION.toLong()
+    var afterId = Long.MIN_VALUE
+    var done = 0
+    while (!isCancelled()) {
+        val puzzle = if (isVirtual) {
+            database.puzzleQueries.selectNextOutdatedRatingInVirtualFolder(folderId, afterId, targetVersion, ::StoredPuzzle).executeAsOneOrNull()
+        } else {
+            database.puzzleQueries.selectNextOutdatedRatingInFolder(folderId, afterId, targetVersion, ::StoredPuzzle).executeAsOneOrNull()
+        } ?: return
+        afterId = puzzle.id
+        try {
+            database.storeRating(puzzle)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Unreadable digits or a locked database.
+        }
+        onProgress(++done)
     }
 }

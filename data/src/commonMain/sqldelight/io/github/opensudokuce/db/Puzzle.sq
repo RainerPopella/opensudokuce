@@ -34,7 +34,7 @@ CREATE INDEX puzzles_original_values_idx ON puzzles(original_values);
 CREATE INDEX puzzles_definition_hash_idx ON puzzles(definition_hash) WHERE definition_hash IS NOT NULL;
 -- Holds every column the puzzle list filters and sorts by, so a folder is sorted and counted without reading its rows.
 -- With definition_hash it also serves the choice of a random puzzle.
-CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash, title);
+CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash, title, rating_strategies);
 -- Holds only the favorites. It is used only by conditions written exactly as here.
 CREATE INDEX puzzles_favorite_idx ON puzzles(state) WHERE is_favorite = 1;
 
@@ -82,6 +82,7 @@ WHERE _id IN (
     AND (:statusState < 0 OR state = :statusState)
     AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
     AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+    AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
   ORDER BY
     CASE
       WHEN :sortOption = 0 THEN _id
@@ -142,10 +143,11 @@ SELECT COUNT(*) FROM puzzles
 WHERE folder_id = :folderId
   AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
-  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0));
+  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern);
 
 -- The same for virtual folders, whose puzzles come from all folders. The number is VirtualFolder.id.
--- Another virtual folder needs its own SELECT, joined with UNION ALL, in each of these three queries.
+-- Another virtual folder needs its own SELECT, joined with UNION ALL, in each query that takes a virtualFolderId.
 -- SQLite checks the number first, so only the SELECT of the wanted virtual folder reads anything.
 selectByVirtualFolderFiltered:
 SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
@@ -161,6 +163,7 @@ WHERE _id IN (
     AND (:statusState < 0 OR state = :statusState)
     AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
     AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+    AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
   ORDER BY
     CASE
       WHEN :sortOption = 0 THEN _id
@@ -223,7 +226,23 @@ WHERE _id IN (
   )
   AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
-  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0));
+  AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
+  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern);
+
+-- The ratings of a folder, page by page. A pending puzzle has no rating, or one of an older version, and can be rated.
+selectRatingsByFolder:
+SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition IS NULL) AS is_pending
+FROM puzzles
+WHERE folder_id = :folderId AND _id > :afterId
+ORDER BY _id LIMIT :limit;
+
+selectRatingsByVirtualFolder:
+SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition IS NULL) AS is_pending
+FROM puzzles
+WHERE _id IN (
+  SELECT _id FROM puzzles WHERE is_favorite = 1 AND :virtualFolderId = -101
+) AND _id > :afterId
+ORDER BY _id LIMIT :limit;
 
 countPuzzlesByStateForVirtualFolder:
 SELECT state, COUNT(*) AS count FROM puzzles
@@ -355,6 +374,18 @@ ORDER BY _id LIMIT 1;
 selectNextOutdatedRating:
 SELECT _id, original_values FROM puzzles
 WHERE _id > :afterId AND _id != :excludeId AND rating_version < :targetVersion AND definition IS NULL
+ORDER BY _id LIMIT 1;
+
+selectNextOutdatedRatingInFolder:
+SELECT _id, original_values FROM puzzles
+WHERE folder_id = :folderId AND _id > :afterId AND rating_version < :targetVersion AND definition IS NULL
+ORDER BY _id LIMIT 1;
+
+selectNextOutdatedRatingInVirtualFolder:
+SELECT _id, original_values FROM puzzles
+WHERE _id IN (
+  SELECT _id FROM puzzles WHERE is_favorite = 1 AND :virtualFolderId = -101
+) AND _id > :afterId AND rating_version < :targetVersion AND definition IS NULL
 ORDER BY _id LIMIT 1;
 
 updateTitle:

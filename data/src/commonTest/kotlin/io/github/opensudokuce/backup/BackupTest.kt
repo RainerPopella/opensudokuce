@@ -313,6 +313,17 @@ class BackupTest {
     }
 
     @Test
+    fun `a backup of every older version is imported`() {
+        exportOnePuzzle()
+        for (version in 2 until OpenSudokuDatabase.Schema.version) {
+            withClue(version) {
+                changeBackup("PRAGMA user_version = $version")
+                rows(restoreOnNewDevice()).map(::content) shouldBe rows(driver).map(::content)
+            }
+        }
+    }
+
+    @Test
     fun `an old backup never takes the favorite mark away`() {
         exportOnePuzzle()
         for (strategy in ImportStrategy.entries) {

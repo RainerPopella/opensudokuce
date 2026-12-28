@@ -15,6 +15,7 @@ package io.github.opensudokuce.repository
 
 import io.github.opensudokuce.backup.BackupContent
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.FolderRatingDetails
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.io.ImportFile
@@ -36,6 +37,15 @@ interface SudokuRepository {
 
     /** [folderId] can also be the ID of a [VirtualFolder]. */
     fun getFolderInfoWithCounts(folderId: Long): FolderInfo?
+
+    /** [folderId] can also be the ID of a [VirtualFolder]. */
+    fun getFolderRatingDetails(folderId: Long): FolderRatingDetails
+
+    /**
+     * Rates the puzzles of a folder that have no rating or an outdated one. [folderId] can also be the ID of a [VirtualFolder].
+     * Every rating is stored at once, so nothing is lost when [isCancelled] stops the work. [onProgress] gets the number of puzzles done.
+     */
+    fun rateFolder(folderId: Long, onProgress: (done: Int) -> Unit = {}, isCancelled: () -> Boolean = { false })
     fun insertFolder(name: String, created: Long = 0L): FolderInfo
     fun renameFolder(folderId: Long, name: String)
     fun deleteFolder(folderId: Long)
@@ -66,6 +76,7 @@ interface SudokuRepository {
         statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
         withHints: Boolean = false,
+        strategyFilter: StrategyIds? = null,
         sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
         limit: Int = -1,
         offset: Int = 0
@@ -76,7 +87,8 @@ interface SudokuRepository {
         folderId: Long,
         statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
-        withHints: Boolean = false
+        withHints: Boolean = false,
+        strategyFilter: StrategyIds? = null
     ): Long
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)
