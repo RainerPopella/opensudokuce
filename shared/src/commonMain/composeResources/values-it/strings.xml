@@ -177,7 +177,7 @@
     <string name="hint_strategy_turbot_crane_candidate">⊞ Candidato ➠ %1$s</string>
     <string name="hint_strategy_empty_rectangle_candidate">⊞ Candidato ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_candidates">⊞ Candidati ➠ %1$s</string>
-    <string name="hint_strategy_bug1">ERRORE</string>
+    <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Candidato ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_candidates">⊞ Candidati ➠ %1$s</string>
     <string name="import_strategy_sync">Sincronizza: usalo per salvare i puzzle, lo stato di avanzamento e la cronologia</string>

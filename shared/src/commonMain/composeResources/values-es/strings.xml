@@ -211,7 +211,7 @@
     <string name="hint_strategy_unique_rectangle_type_3_extra_text">⊞ Subconjunto ➠ %1$s ➠ Celdas ➠ %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_7">Rectángulo único de tipo 7 (rectángulo oculto)</string>
     <string name="hint_strategy_unique_rectangle_type_6_extra_text">⊞ Candidato restringido ➠ %1$s</string>
-    <string name="hint_strategy_bug1">ERROR</string>
+    <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="save_logs">Guardar registros de depuración</string>
     <string name="hint_strategy_wxyz_wing_candidates">⊞ Candidatos Pivote , Z ➠ %1$s</string>
     <string name="hint_strategy_wxyz_wing_wing_w">⊞ Wing W ➠ %1$s ➠ %2$s</string>
@@ -266,9 +266,9 @@
     <string name="hint_strategy_pointing_group">Candidato bloqueado tipo 1 - Grupo apuntador con tamaño %1$s</string>
     <string name="hint_strategy_claiming_group">Candidato bloqueado tipo 2 - Grupo demandante con tamaño %1$s</string>
     <string name="hint_strategy_fish_basic_group">Grupo básico de peces con tamaño %1$s</string>
-    <string name="hint_strategy_unique_rectangle_type_1m">Rectángulo único de tipo 1 (esquina única incompleta)</string>
+    <string name="hint_strategy_unique_rectangle_type_1m">Rectángulo único de tipo 1- (esquina única incompleta)</string>
     <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Celda de esquina ➠ %1$s</string>
-    <string name="hint_strategy_unique_rectangle_type_4m">Rectángulo único de tipo 4 (subconjunto único incompleto)</string>
+    <string name="hint_strategy_unique_rectangle_type_4m">Rectángulo único de tipo 4- (subconjunto único incompleto)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Celdas del subconjunto ➠ %1$s</string>
     <string name="hint_strategy_chute_remote_pair_unknown">Parejas remotas en el canal (desconocido)</string>
     <string name="hint_strategy_chute_remote_pair_single">Parejas remotas en el canal (sencillo)</string>

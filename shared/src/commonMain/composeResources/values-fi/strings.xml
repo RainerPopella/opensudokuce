@@ -188,7 +188,7 @@
     <string name="hint_strategy_remote_pair_chain">⊞ Ketjusolut ➠ %1$s</string>
     <string name="hint_strategy_remote_pair_cells">⊞ Kaukainen pari ➠ %1$s</string>
     <string name="play_random_puzzle">Pelaa satunnainen ratkaisematon pulma</string>
-    <string name="hint_strategy_bug1">BUGI</string>
+    <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_bug1_candidate">⊞ Kandidaatti ➠ %1$s</string>
     <string name="hint_strategy_bug1_cell">⊞ Solu ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_candidates">⊞ US-Kandidaatit ➠ %1$s</string>

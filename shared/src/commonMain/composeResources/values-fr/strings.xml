@@ -224,7 +224,7 @@
     <string name="hint_strategy_unique_rectangle_cells">⊞ Cellules-UR ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">Rectangle Unique Type 1 (coin unique)</string>
     <string name="hint_strategy_unique_rectangle_type_1_extra_text">⊞ Cellule-Coin ➠ %1$s</string>
-    <string name="hint_strategy_unique_rectangle_type_1m">Rectangle Unique Type 1 (coin unique incomplet)</string>
+    <string name="hint_strategy_unique_rectangle_type_1m">Rectangle Unique Type 1- (coin unique incomplet)</string>
     <string name="hint_strategy_unique_rectangle_type_1m_extra_text">⊞ Cellule-Coin ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_2">Rectangle Unique Type 2 (côté unique)</string>
     <string name="hint_strategy_unique_rectangle_type_2_extra_text">⊞ Cellules-Côté ➠ %1$s</string>
@@ -232,7 +232,7 @@
     <string name="hint_strategy_unique_rectangle_type_3_extra_text">⊞ Sous-ensemble ➠ %1$s ➠ Cellules ➠ %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_4">Rectangle Unique Type 4 (sous-ensemble unique)</string>
     <string name="hint_strategy_unique_rectangle_type_4_extra_text">⊞ Cellules-Sous-ensemble ➠ %1$s</string>
-    <string name="hint_strategy_unique_rectangle_type_4m">Rectangle Unique Type 4 (sous-ensemble unique incomplet)</string>
+    <string name="hint_strategy_unique_rectangle_type_4m">Rectangle Unique Type 4- (sous-ensemble unique incomplet)</string>
     <string name="hint_strategy_unique_rectangle_type_4m_extra_text">⊞ Cellules-Sous-ensemble ➠ %1$s</string>
     <string name="hint_strategy_unique_rectangle_type_5">Rectangle unique Type 5 (diagonale unique)</string>
     <string name="hint_strategy_unique_rectangle_type_5_extra_text">⊞ Cellules-Diagonale ➠ %1$s</string>

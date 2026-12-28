@@ -245,7 +245,7 @@
     <string name="hint_strategy_pointing_extra">⊞ பெட்டி %1$s ➠ வரி %2$s</string>
     <string name="hint_strategy_unique_rectangle_type_1">தனித்துவமான செவ்வக வகை 1 (தனித்துவமான மூலையில்)</string>
     <string name="hint_strategy_unique_rectangle_type_6">தனித்துவமான செவ்வக வகை 6 (தனித்துவமான மூலையில்)</string>
-    <string name="hint_strategy_bug1">வண்டு</string>
+    <string name="hint_strategy_bug1">BUG +1 (Binary/Bi-Value Universal Grave)</string>
     <string name="hint_strategy_unique_rectangle_type_3">தனித்துவமான செவ்வக வகை 3 (தனிப்பட்ட துணைக்குழு)</string>
     <string name="hint_strategy_unique_rectangle_type_4_extra_text">⊞ துணைக்குழு-அறைகள் ➠ %1$s</string>
     <string name="play_random_puzzle">சீரற்ற தீர்க்கப்படாத புதிரை விளையாடுங்கள்</string>
