@@ -49,4 +49,12 @@ class PortraitKeypadLayoutTest {
     fun noHintRowWhenHintsAreOff() {
         layout(392.dp, 820.dp, showHints = false).isHintAbove shouldBe false
     }
+
+    @Test
+    fun theHeaderHasMoreHeightOnTallScreens() {
+        val short = layout(360.dp, 580.dp).heightForHeader(360.dp, 580.dp)
+        val tall = layout(360.dp, 740.dp).heightForHeader(360.dp, 740.dp)
+        tall.value shouldBeGreaterThan short.value
+        tall.value shouldBeGreaterThan 60f
+    }
 }

@@ -23,22 +23,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.ui.common.IconLabel
+import io.github.opensudokuce.ui.common.fittingScale
+import io.github.opensudokuce.ui.common.scaled
+import io.github.opensudokuce.ui.common.smallestTextScale
 import opensudoku.shared.generated.resources.navigate_back
 import opensudoku.shared.generated.resources.pause
 import opensudoku.shared.generated.resources.resume
@@ -55,6 +68,9 @@ import opensudoku.shared.generated.resources.undo
 import opensudoku.shared.generated.resources.sudoku_title
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 
+private val VERTICAL_PADDING = 2.dp
+
+/** With a header up to [heightForFullBoard] high the board has its full size. The title is left out when it would take more. */
 @Composable
 fun SudokuHeader(
     title: String? = null,
@@ -70,6 +86,7 @@ fun SudokuHeader(
     canRedo: Boolean = false,
     onRedoClicked: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    heightForFullBoard: Dp = Dp.Infinity,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
     actions: @Composable (() -> Unit)? = null,
@@ -77,11 +94,30 @@ fun SudokuHeader(
 ) {
     val colors = LocalSudokuColors.current
     val displayTitle = title ?: stringResource(Res.string.sudoku_title)
+    val counters = if (showMistakes) {
+        val mistakes = mistakesCount ?: 0
+        listOf(
+            buildAnnotatedString {
+                withStyle(SpanStyle(color = if (mistakes > 0) colors.textInvalid else colors.uiTextSecondary)) {
+                    append(stringResource(Res.string.mistakes_counter, mistakes))
+                }
+                withStyle(SpanStyle(color = colors.uiTextSecondary.copy(alpha = 0.7f))) { append("  •") }
+            },
+            AnnotatedString(stringResource(Res.string.hints_counter, hintsCount ?: 0))
+        )
+    } else {
+        emptyList()
+    }
 
     HeaderLayout(
+        title = displayTitle,
+        titleStyle = LocalTextStyle.current.merge(fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.uiText),
+        counters = counters,
+        counterStyle = LocalTextStyle.current.merge(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.uiTextSecondary),
+        heightForFullBoard = heightForFullBoard - VERTICAL_PADDING * 2,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 2.dp)
+            .padding(horizontal = 4.dp, vertical = VERTICAL_PADDING)
     ) {
         if (onNavigateBack != null) {
             Box(
@@ -94,46 +130,6 @@ fun SudokuHeader(
             ) {
                 EmojiSizedIcon(SudokuIcons.Back, stringResource(Res.string.navigate_back), colors.keypadButtonContent, 18.sp)
             }
-        }
-
-        Text(
-            text = displayTitle,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            color = colors.uiText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.layoutId(HeaderPart.TITLE)
-        )
-        if (showMistakes) {
-            val count = mistakesCount ?: 0
-            val hints = hintsCount ?: 0
-            Row(
-                modifier = Modifier.layoutId(HeaderPart.MISTAKES),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(Res.string.mistakes_counter, count),
-                    fontSize = 11.sp,
-                    color = if (count > 0) colors.textInvalid else colors.uiTextSecondary,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1
-                )
-                Text(
-                    text = "•",
-                    fontSize = 11.sp,
-                    color = colors.uiTextSecondary.copy(alpha = 0.7f)
-                )
-            }
-            Text(
-                text = stringResource(Res.string.hints_counter, hints),
-                fontSize = 11.sp,
-                color = colors.uiTextSecondary,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                modifier = Modifier.layoutId(HeaderPart.HINTS)
-            )
         }
 
         Row(
@@ -229,48 +225,134 @@ fun SudokuHeader(
     }
 }
 
-private enum class HeaderPart { BACK, TITLE, MISTAKES, HINTS, CONTROLS }
+private const val COUNTER_SCALE_STEP = 0.05f
+
+private enum class HeaderPart { BACK, CONTROLS }
 
 /**
- * The title and the counters at the start, the controls at the end. The title gets only the space that the controls leave.
- * The counters are below the title, in one line or in two. When one of them is wider than the space beside the controls, both go below
- * the controls, where they can use the whole width.
+ * Where the title and the counters go, measured from the end of the back button. [rowHeight] is the height of the line with the controls.
+ * [title] is null when the title is not shown.
+ */
+private class HeaderArrangement(val height: Int, val rowHeight: Int, val title: IntOffset?, val counters: List<IntOffset>)
+
+/** Title and counters in one line beside the controls, or null if they do not fit there. */
+private fun arrangeInOneLine(title: IntSize, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, gap: Int): HeaderArrangement? {
+    if (title.width + gap + counters.sumOf { it.width + gap } > besideWidth) return null
+    val height = maxOf(controlsHeight, title.height, counters.maxOfOrNull { it.height } ?: 0)
+    var x = title.width + 2 * gap
+    val places = counters.map { counter -> IntOffset(x, (height - counter.height) / 2).also { x += counter.width + gap } }
+    return HeaderArrangement(height, height, IntOffset(0, (height - title.height) / 2), places)
+}
+
+/**
+ * The title with the counters below it, in one line or in two. A title that is wider than [besideWidth] goes below the controls, with
+ * the counters in the same line if there is space. Counters wider than [besideWidth] go below the controls too.
+ */
+private fun arrangeInLines(
+    title: IntSize?, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, wholeWidth: Int, gap: Int
+): HeaderArrangement {
+    val isTitleBeside = title == null || title.width <= besideWidth
+    val titleHeight = title?.height ?: 0
+    val areBeside = isTitleBeside && counters.all { it.width <= besideWidth }
+    val countersWidth = counters.sumOf { it.width } + gap * (counters.size - 1)
+    val inOneLine = countersWidth <= if (areBeside) besideWidth else wholeWidth
+    val countersHeight = if (inOneLine) counters.maxOfOrNull { it.height } ?: 0 else counters.sumOf { it.height }
+    val isTitleInCounterLine = title != null && !isTitleBeside && counters.isNotEmpty() && inOneLine &&
+        title.width + 2 * gap + countersWidth <= wholeWidth
+
+    val besideHeight = (if (isTitleBeside) titleHeight else 0) + if (areBeside) countersHeight else 0
+    val rowHeight = maxOf(besideHeight, controlsHeight)
+    val belowHeight = when {
+        isTitleInCounterLine -> maxOf(titleHeight, countersHeight)
+        else -> (if (isTitleBeside) 0 else titleHeight) + if (areBeside) 0 else countersHeight
+    }
+    val titleTop = when {
+        isTitleBeside -> (rowHeight - besideHeight) / 2
+        isTitleInCounterLine -> rowHeight + (belowHeight - titleHeight) / 2
+        else -> rowHeight
+    }
+    var x = if (isTitleInCounterLine) title.width + 2 * gap else 0
+    var y = when {
+        isTitleInCounterLine -> rowHeight + (belowHeight - countersHeight) / 2
+        isTitleBeside && !areBeside -> rowHeight
+        else -> titleTop + titleHeight
+    }
+    val places = counters.map { counter ->
+        IntOffset(x, y).also { if (inOneLine) x += counter.width + gap else y += counter.height }
+    }
+    return HeaderArrangement(rowHeight + belowHeight, rowHeight, title?.let { IntOffset(0, titleTop) }, places)
+}
+
+/**
+ * The title and the counters at the start, the controls at the end.
+ *
+ * The title is shown only when the header stays within [heightForFullBoard] or is not higher than its controls. Without it the counters
+ * take its place, and when they are still too high there, their font shrinks, but never below its size with the ordinary system font.
  */
 @Composable
-private fun HeaderLayout(modifier: Modifier, content: @Composable () -> Unit) {
-    Layout(content, modifier) { measurables, constraints ->
-        fun part(part: HeaderPart) = measurables.find { it.layoutId == part }
+private fun HeaderLayout(
+    title: String,
+    titleStyle: TextStyle,
+    counters: List<AnnotatedString>,
+    counterStyle: TextStyle,
+    heightForFullBoard: Dp,
+    modifier: Modifier,
+    content: @Composable () -> Unit
+) {
+    val textMeasurer = rememberTextMeasurer()
+    SubcomposeLayout(modifier) { constraints ->
+        val parts = subcompose("content", content)
         val gap = 6.dp.roundToPx()
         val whole = constraints.copy(minWidth = 0, minHeight = 0)
-
-        val back = part(HeaderPart.BACK)?.measure(whole)
+        val back = parts.find { it.layoutId == HeaderPart.BACK }?.measure(whole)
         val start = if (back == null) 0 else back.width + gap
         val afterBack = whole.offset(horizontal = -start)
-        val controls = part(HeaderPart.CONTROLS)!!.measure(afterBack)
-        val besideControls = afterBack.offset(horizontal = -controls.width - 12.dp.roundToPx())
-        val title = part(HeaderPart.TITLE)!!.measure(besideControls)
+        val controls = parts.first { it.layoutId == HeaderPart.CONTROLS }.measure(afterBack)
+        val besideWidth = afterBack.offset(horizontal = -controls.width - 12.dp.roundToPx()).maxWidth
+        val controlsHeight = maxOf(controls.height, back?.height ?: 0)
+        val allowedHeight = maxOf(controlsHeight, if (heightForFullBoard == Dp.Infinity) Int.MAX_VALUE else heightForFullBoard.roundToPx())
 
-        val counters = listOfNotNull(part(HeaderPart.MISTAKES), part(HeaderPart.HINTS))
-        val areBeside = counters.all { it.maxIntrinsicWidth(Constraints.Infinity) <= besideControls.maxWidth }
-        val counterSpace = if (areBeside) besideControls else afterBack
-        val counterLines = counters.map { it.measure(counterSpace) }
-        val inOneLine = counterLines.sumOf { it.width } + gap <= counterSpace.maxWidth
-        val countersHeight = if (inOneLine) counterLines.maxOfOrNull { it.height } ?: 0 else counterLines.sumOf { it.height }
+        fun counterSizes(scale: Float) = counters.map {
+            textMeasurer.measure(it, counterStyle.scaled(scale), maxLines = 1, softWrap = false, density = this).size
+        }
 
-        val titleHeight = title.height + if (areBeside) countersHeight else 0
-        val rowHeight = maxOf(titleHeight, controls.height, back?.height ?: 0)
-        val titleTop = (rowHeight - titleHeight) / 2
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else start + title.width + controls.width
-        layout(width, constraints.constrainHeight(rowHeight + if (areBeside) 0 else countersHeight)) {
-            back?.placeRelative(0, (rowHeight - back.height) / 2)
-            title.placeRelative(start, titleTop)
-            controls.placeRelative(width - controls.width, (rowHeight - controls.height) / 2)
-            var x = start
-            var y = if (areBeside) titleTop + title.height else rowHeight
-            for (counter in counterLines) {
-                counter.placeRelative(x, y)
-                if (inOneLine) x += counter.width + gap else y += counter.height
-            }
+        fun titleScale(width: Int) = textMeasurer.fittingScale(title, titleStyle, width, this, maxLines = 1)
+        val scaleBeside = titleScale(besideWidth)
+        val shownTitleStyle = titleStyle.scaled(scaleBeside ?: titleScale(afterBack.maxWidth) ?: smallestTextScale(fontScale))
+        val titleWidth = if (scaleBeside != null) besideWidth else afterBack.maxWidth
+        var counterScale = 1f
+        var arrangement: HeaderArrangement? = null
+        if (title.isNotBlank() && titleWidth > 0) {
+            val titleSize = textMeasurer.measure(
+                title, shownTitleStyle, TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = titleWidth), density = this
+            ).size
+            val sizes = counterSizes(1f)
+            arrangement = arrangeInLines(titleSize, sizes, controlsHeight, besideWidth, afterBack.maxWidth, gap)
+                .takeIf { it.height <= allowedHeight }
+                ?: arrangeInOneLine(titleSize, sizes, controlsHeight, besideWidth, gap)?.takeIf { it.height <= allowedHeight }
+        }
+        val shown = arrangement ?: run {
+            val scales = generateSequence(1f) { it - COUNTER_SCALE_STEP }.takeWhile { it > 1f / fontScale } + (1f / fontScale).coerceAtMost(1f)
+            fun arranged(scale: Float) = arrangeInLines(null, counterSizes(scale), controlsHeight, besideWidth, afterBack.maxWidth, gap)
+            counterScale = scales.firstOrNull { arranged(it).height <= allowedHeight } ?: scales.last()
+            arranged(counterScale)
+        }
+
+        val titleText = shown.title?.let {
+            subcompose("title") {
+                Text(text = title, style = shownTitleStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }.single().measure(Constraints(maxWidth = titleWidth))
+        }
+        val counterTexts = subcompose("counters") {
+            for (counter in counters) Text(text = counter, style = counterStyle.scaled(counterScale), maxLines = 1, softWrap = false)
+        }.map { it.measure(afterBack) }
+
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else start + (titleText?.width ?: 0) + controls.width
+        layout(width, constraints.constrainHeight(shown.height)) {
+            back?.placeRelative(0, (shown.rowHeight - back.height) / 2)
+            controls.placeRelative(width - controls.width, (shown.rowHeight - controls.height) / 2)
+            shown.title?.let { titleText?.placeRelative(start + it.x, it.y) }
+            counterTexts.forEachIndexed { index, text -> text.placeRelative(start + shown.counters[index].x, shown.counters[index].y) }
         }
     }
 }

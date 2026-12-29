@@ -537,8 +537,9 @@ fun OpenSudokuPlayScreen(
                 showOptionsMenu = false
             }
 
-            val headerContent = @Composable {
+            val headerContent = @Composable { heightForFullBoard: Dp ->
                 SudokuHeader(
+                    heightForFullBoard = heightForFullBoard,
                     title = localizedPuzzleTitle,
                     elapsedSeconds = gameState.elapsedSeconds,
                     mistakesCount = gameState.mistakesCount,
@@ -964,7 +965,7 @@ fun OpenSudokuPlayScreen(
                     verticalArrangement = Arrangement.Top,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    headerContent()
+                    headerContent(screenMaxHeight - 8.dp - (fixedLayout?.boardSize ?: (screenMaxWidth / 2f - 6.dp)))
 
                     Row(
                         modifier = Modifier
@@ -1019,7 +1020,7 @@ fun OpenSudokuPlayScreen(
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    headerContent()
+                    headerContent(portraitLayout.heightForHeader(screenMaxWidth, screenMaxHeight))
 
                     PlayBoardView(
                         gameState = gameState,

@@ -28,12 +28,13 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.assertSoftly
@@ -49,6 +50,7 @@ import opensudoku.shared.generated.resources.solver_used
 import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSArgumentDomain
 import platform.Foundation.NSUserDefaults
+import kotlin.math.abs
 import kotlin.test.Test
 
 /** The density of the tests is 1, so pixels are dp. */
@@ -78,7 +80,8 @@ class SudokuHeaderTest {
         }
     }
 
-    private fun ComposeUiTest.nodesWithText(text: String): List<SemanticsNode> = onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
+    private fun ComposeUiTest.nodesWithText(text: String): List<SemanticsNode> =
+        onAllNodes(hasText(text) or hasText("$text  •"), useUnmergedTree = true).fetchSemanticsNodes()
 
     /** Not cut to the bounds of the parents, unlike `boundsInRoot`. */
     private val SemanticsNode.bounds: Rect
@@ -96,7 +99,13 @@ class SudokuHeaderTest {
     }
 
     @Test
-    fun `both counters are whole on a narrow phone in every language`() = assertSoftly {
+    fun `both counters and the title are whole on a narrow phone in every language`() = checkInEveryLanguage(Dp.Infinity)
+
+    @Test
+    fun `without space above the board the counters are whole on a narrow phone in every language`() = checkInEveryLanguage(0.dp)
+
+    /** With no limit of the height the title must be there too, with the limit 0 it must not. */
+    private fun checkInEveryLanguage(heightForFullBoard: Dp) = assertSoftly {
         for (language in languages) inLanguage(language) {
             runSkikoComposeUiTest(size = Size(headerWidth, 2000f)) {
                 var mistakes = ""
@@ -112,7 +121,7 @@ class SudokuHeaderTest {
                                 CompositionLocalProvider(LocalDensity provides Density(1f, case.fontScale)) {
                                     SudokuHeader(
                                         title = "Puzzle #62", elapsedSeconds = 4225, mistakesCount = 12, hintsCount = 34,
-                                        isSolverUsed = case.isSolverUsed, onUndoClicked = {}, onRedoClicked = {}, onNavigateBack = {},
+                                        isSolverUsed = case.isSolverUsed, heightForFullBoard = heightForFullBoard, onUndoClicked = {}, onRedoClicked = {}, onNavigateBack = {},
                                         actions = { Box(Modifier.size(24.dp).testTag("menu")) }, modifier = Modifier.requiredWidth(headerWidth.dp)
                                     )
                                 }
@@ -123,6 +132,7 @@ class SudokuHeaderTest {
                 waitForIdle()
                 val mistakesNodes = nodesWithText(mistakes).also { it shouldHaveSize cases.size }
                 val hintsNodes = nodesWithText(hints).also { it shouldHaveSize cases.size }
+                val titles = nodesWithText("Puzzle #62").also { it shouldHaveSize if (heightForFullBoard == 0.dp) 0 else cases.size }
                 val timers = nodesWithText("1:10:25")
                 val solvers = nodesWithText(solver)
                 val menus = onAllNodesWithTag("menu").fetchSemanticsNodes()
@@ -136,6 +146,12 @@ class SudokuHeaderTest {
                                 node.shouldShowItsWholeText()
                                 node.bounds.overlaps(pill) shouldBe false
                             }
+                        }
+                        if (titles.isNotEmpty()) withClue("title") {
+                            titles[index].shouldShowItsWholeText()
+                            titles[index].bounds.overlaps(pill) shouldBe false
+                            titles[index].bounds.overlaps(mistakesNodes[index].bounds) shouldBe false
+                            titles[index].bounds.overlaps(hintsNodes[index].bounds) shouldBe false
                         }
                         menus[index].size.width shouldBe 24
                         menus[index].bounds.right shouldBeLessThanOrEqual headerWidth
@@ -165,5 +181,45 @@ class SudokuHeaderTest {
         hints.top shouldBe mistakes.top
         hints.left shouldBeGreaterThanOrEqual mistakes.right
         onNodeWithTag("header").fetchSemanticsNode().size.height.toFloat() shouldBeLessThanOrEqual title.height + mistakes.height + 5f
+    }
+
+    private fun ComposeUiTest.showHeader(fontScale: Float, heightForFullBoard: Dp, width: Dp) = setContent {
+        OpenSudokuTheme {
+            CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
+                SudokuHeader(
+                    title = "Puzzle #62", elapsedSeconds = 57, mistakesCount = 3, hintsCount = 0, heightForFullBoard = heightForFullBoard,
+                    onUndoClicked = {}, onRedoClicked = {}, onNavigateBack = {}, modifier = Modifier.requiredWidth(width).testTag("header")
+                )
+            }
+        }
+    }
+
+    private fun counterHeight(fontScale: Float, heightForFullBoard: Dp): Int {
+        var height = 0
+        runSkikoComposeUiTest(size = Size(headerWidth, 400f)) {
+            showHeader(fontScale, heightForFullBoard, headerWidth.dp)
+            waitForIdle()
+            height = nodesWithText("Hints: 0").single().size.height
+        }
+        return height
+    }
+
+    @Test
+    fun `the counters shrink to their ordinary size only when the height is short`() {
+        val ordinary = counterHeight(1f, 0.dp)
+        // Rounding can make one pixel of difference.
+        (abs(counterHeight(2f, 0.dp) - ordinary) <= 1) shouldBe true
+        (counterHeight(2f, 300.dp) > ordinary) shouldBe true
+    }
+
+    @Test
+    fun `a wide header without height for two lines shows the title and the counters in one`() = runSkikoComposeUiTest(size = Size(700f, 200f)) {
+        showHeader(1f, 0.dp, 700.dp)
+        waitForIdle()
+        val title = nodesWithText("Puzzle #62").single().bounds
+        val mistakes = nodesWithText("Mistakes: 3").single().bounds
+        mistakes.left shouldBeGreaterThanOrEqual title.right
+        mistakes.top shouldBeGreaterThanOrEqual title.top
+        mistakes.bottom shouldBeLessThanOrEqual title.bottom
     }
 }

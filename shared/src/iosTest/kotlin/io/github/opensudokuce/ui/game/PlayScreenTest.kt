@@ -296,9 +296,10 @@ class PlayScreenTest {
             }
         }
         waitForIdle()
-        val mistakes = onNodeWithText("Mistakes: 12").getBoundsInRoot()
+        val mistakes = onNodeWithText("Mistakes: 12", substring = true).getBoundsInRoot()
         val hints = onNodeWithText("Hints: 34").getBoundsInRoot()
-        hints.top shouldBeGreaterThanOrEqualTo mistakes.bottom
+        (hints.top >= mistakes.bottom || hints.left >= mistakes.right) shouldBe true
+        (hints.right <= 360.dp) shouldBe true
         (hints.right - hints.left) shouldBeGreaterThan 40.dp
     }
 }
