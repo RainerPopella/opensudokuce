@@ -21,7 +21,7 @@
     <string name="delete_folder">Видалити папку</string>
     <string name="solved">Розв'язано</string>
     <string name="last_played_at">Остання гра: %1$s</string>
-    <string name="undo">Скасувати</string>
+    <string name="undo">Відкотити</string>
     <string name="redo">Повторити</string>
     <string name="restart">Почати пазл заново</string>
     <string name="congrats">Вітаємо, ви розв'язали пазл!</string>
@@ -84,7 +84,7 @@
     <string name="ok">OK</string>
     <string name="show_number_totals">Показувати кількість цифр</string>
     <string name="show_number_totals_summary">Клавіатура показує, скільки разів кожна цифра стоїть на полі</string>
-    <string name="undo_to_checkpoint_confirm">Ви впевнені, що хочете скасувати всі дії після останньої контрольної точки?</string>
+    <string name="undo_to_checkpoint_confirm">Ви впевнені, що хочете відкотити всі дії після останньої контрольної точки?</string>
     <string name="theme_light">Світла</string>
     <string name="theme_paper_light">Світлий папір</string>
     <string name="theme_graph_paper_light">Світлий папір у клітинку</string>
@@ -491,8 +491,8 @@
     <string name="export_to_file">Експортувати у файл</string>
     <string name="hint_next_step">Підказка / Наступний крок</string>
     <string name="set_checkpoint_2">Встановити контрольну точку</string>
-    <string name="undo_to_checkpoint_2">Скасувати до контрольної точки</string>
-    <string name="undo_to_before_mistake_2">Скасувати до помилки</string>
+    <string name="undo_to_checkpoint_2">Відкотити до контрольної точки</string>
+    <string name="undo_to_before_mistake_2">Відкотити до помилки</string>
     <string name="fill_valid_pencil_marks">Заповнити правильні позначки</string>
     <string name="fill_all_pencil_marks_19">Заповнити всі позначки (1–9)</string>
     <string name="clear_all_pencil_marks">Очистити всі позначки</string>
@@ -508,7 +508,7 @@
     <string name="solve_puzzle_2">Розв'язати пазл</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Ви впевнені, що хочете автоматично розв'язати весь пазл? Це завершить гру.</string>
     <string name="solve_entire_board">Розв'язати все поле</string>
-    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Ви впевнені, що хочете скасувати всі ходи після першої помилки?</string>
+    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Ви впевнені, що хочете відкотити всі ходи після першої помилки?</string>
     <string name="continue">Продовжити</string>
     <string name="play_again">Грати ще раз</string>
     <string name="game_paused">Гру призупинено</string>
@@ -701,7 +701,7 @@
     <string name="filled_valid_pencil_marks">Правильні позначки заповнено</string>
     <string name="filled_all_pencil_marks">Усі позначки заповнено</string>
     <string name="solved_selected_cell">Вибрану клітинку розв'язано</string>
-    <string name="undone_before_mistake">Скасовано до помилки</string>
+    <string name="undone_before_mistake">Відкочено до помилки</string>
     <string name="hint_strategy_banner">Підказка: %1$s</string>
     <string name="logical_deduction_available">Можливий логічний висновок за допомогою стратегії %1$s.</string>
     <string name="puzzle_has_no_solution_cannot_assign_suid">Цей пазл не має розв'язку, тому йому не можна призначити SUID.</string>
