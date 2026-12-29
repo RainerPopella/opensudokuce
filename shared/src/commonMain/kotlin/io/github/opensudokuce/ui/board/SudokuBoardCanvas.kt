@@ -189,8 +189,14 @@ fun SudokuBoardCanvas(
                         val down = awaitFirstDown()
                         val cellWidth = size.width / 9f
                         val cellHeight = size.height / 9f
-                        activeTouchedRow = (down.position.y / cellHeight).toInt().coerceIn(0, 8)
-                        activeTouchedCol = (down.position.x / cellWidth).toInt().coerceIn(0, 8)
+                        // No cell is touched while the finger is outside the board, unless a tap only slipped over its edge.
+                        fun updateTouchedCell(position: Offset) {
+                            val isInside = position.x >= 0f && position.x < size.width && position.y >= 0f && position.y < size.height
+                            val isTouching = isInside || (position - down.position).getDistance() <= viewConfiguration.touchSlop
+                            activeTouchedRow = if (isTouching) (position.y / cellHeight).toInt().coerceIn(0, 8) else -1
+                            activeTouchedCol = if (isTouching) (position.x / cellWidth).toInt().coerceIn(0, 8) else -1
+                        }
+                        updateTouchedCell(down.position)
                         var lastPosition = down.position
 
                         var isClick = true
@@ -199,14 +205,14 @@ fun SudokuBoardCanvas(
                             val change = event.changes.firstOrNull() ?: break
                             lastPosition = change.position
                             if (change.changedToUp()) {
+                                updateTouchedCell(change.position)
                                 break
                             }
                             if (change.isConsumed) {
                                 isClick = false
                                 break
                             }
-                            activeTouchedRow = (change.position.y / cellHeight).toInt().coerceIn(0, 8)
-                            activeTouchedCol = (change.position.x / cellWidth).toInt().coerceIn(0, 8)
+                            updateTouchedCell(change.position)
                         }
                         val finalRow = activeTouchedRow
                         val finalCol = activeTouchedCol
