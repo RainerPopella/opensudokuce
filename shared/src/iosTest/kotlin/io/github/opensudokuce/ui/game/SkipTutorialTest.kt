@@ -143,6 +143,8 @@ class SkipTutorialTest {
         showPlayScreen()
         countOf("Welcome") shouldBe 1
         tap("Got it")
+        countOf("Sudoku rules") shouldBe 1
+        tap("Got it")
 
         var cards = 0
         for (method in InputMethodMode.entries) {
@@ -160,6 +162,40 @@ class SkipTutorialTest {
 
         openNewGame()
         assertNoCardForAnyInputMethod()
+    }
+
+    @Test
+    fun `the tutorial can be skipped on the card with the rules too`() = runComposeUiTest {
+        showPlayScreen()
+        tap("Got it")
+        onNodeWithText("Sudoku rules").assertIsDisplayed()
+        tap("Skip tutorial")
+        assertNoCardForAnyInputMethod()
+    }
+
+    @Test
+    fun `someone who already knows an input method does not get the rules`() = runComposeUiTest {
+        settings.markTutorialStepSeen("welcome")
+        settings.markTutorialStepSeen(InputMethodMode.CONTROL_PANEL.name)
+        settings.hasSeenLongTapTutorial = true
+        showPlayScreen()
+        for (method in InputMethodMode.entries) {
+            gameState.inputMethod = method
+            waitForIdle()
+            while (countOf("Got it") > 0) {
+                countOf("Sudoku rules") shouldBe 0
+                tap("Got it")
+            }
+        }
+    }
+
+    @Test
+    fun `the rules follow when the app was closed after the first card`() = runComposeUiTest {
+        showPlayScreen()
+        tap("Got it")
+        openNewGame()
+        countOf("Welcome") shouldBe 0
+        onNodeWithText("Sudoku rules").assertIsDisplayed()
     }
 
     @Test

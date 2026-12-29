@@ -89,11 +89,13 @@ import opensudoku.shared.generated.resources.pencil_marks_title
 import opensudoku.shared.generated.resources.popup
 import opensudoku.shared.generated.resources.select_on_tap
 import opensudoku.shared.generated.resources.skip_tutorial
+import opensudoku.shared.generated.resources.sudoku_rules
 import opensudoku.shared.generated.resources.that_is_all
 import opensudoku.shared.generated.resources.tutorial_color_button
 import opensudoku.shared.generated.resources.tutorial_explore_features
 import opensudoku.shared.generated.resources.tutorial_hint_button
 import opensudoku.shared.generated.resources.tutorial_pencil_marks_button
+import opensudoku.shared.generated.resources.tutorial_sudoku_rules
 import opensudoku.shared.generated.resources.tutorial_switch_input_method
 import opensudoku.shared.generated.resources.welcome
 import org.jetbrains.compose.resources.StringResource
@@ -113,6 +115,9 @@ import io.github.opensudokuce.ui.tv.remoteInitialFocus
 sealed class TutorialStep(val key: String) {
     data object Welcome : TutorialStep("welcome")
 
+    /** The rules of classic sudoku. */
+    data object Rules : TutorialStep("rules")
+
     /** Describes [method] with the digit keypad spotlighted; [withLongTap] also explains long-press highlighting. */
     data class InputMethod(val method: InputMethodMode, val withLongTap: Boolean) : TutorialStep(method.name)
     data object PencilMarks : TutorialStep("pencil_marks_note")
@@ -128,7 +133,7 @@ enum class TutorialTarget { DIGITS, PRIMARY_MARKS, SECONDARY_MARKS, COLOR, INPUT
 
 /** The keypad parts the step points at; their union is spotlighted. */
 fun TutorialStep.targets(): List<TutorialTarget> = when (this) {
-    TutorialStep.Welcome, TutorialStep.ThatIsAll -> emptyList()
+    TutorialStep.Welcome, TutorialStep.Rules, TutorialStep.ThatIsAll -> emptyList()
     is TutorialStep.InputMethod ->
         if (method == InputMethodMode.POPUP_DIAL) emptyList() else listOf(TutorialTarget.DIGITS)
     TutorialStep.LongTap -> listOf(TutorialTarget.DIGITS)
@@ -138,7 +143,7 @@ fun TutorialStep.targets(): List<TutorialTarget> = when (this) {
     TutorialStep.HintButton -> listOf(TutorialTarget.HINT)
 }
 
-/** Shows the card of [step]. Only the first card, Welcome, offers [onSkipTutorial]. */
+/** Shows the card of [step]. Only the first two cards, Welcome and Rules, offer [onSkipTutorial]. */
 @Composable
 fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Rect>, onDismiss: () -> Unit, onSkipTutorial: () -> Unit) {
     val spotlight = step.targets()
@@ -153,6 +158,10 @@ fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Re
         TutorialStep.Welcome -> {
             title = Res.string.welcome
             paragraphs += stringResource(Res.string.first_run_hint)
+        }
+        TutorialStep.Rules -> {
+            title = Res.string.sudoku_rules
+            paragraphs += stringResource(Res.string.tutorial_sudoku_rules)
         }
         is TutorialStep.InputMethod -> {
             val (methodTitle, message) = inputMethodTexts(step.method)
@@ -194,7 +203,7 @@ fun TutorialStepOverlay(step: TutorialStep, targetBounds: Map<TutorialTarget, Re
         showNewBadge = isNew,
         paragraphs = paragraphs.map(::styledTutorialText),
         onDismiss = onDismiss,
-        onSkipTutorial = onSkipTutorial.takeIf { step == TutorialStep.Welcome }
+        onSkipTutorial = onSkipTutorial.takeIf { step == TutorialStep.Welcome || step == TutorialStep.Rules }
     )
 }
 

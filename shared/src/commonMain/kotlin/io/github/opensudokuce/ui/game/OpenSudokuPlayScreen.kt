@@ -324,6 +324,10 @@ fun OpenSudokuPlayScreen(
         var longTapExplained = tutorialQueue.any { it is TutorialStep.InputMethod && it.withLongTap }
         if (isTutorialShown) {
             if (!isTutorialStepSeen(TutorialStep.Welcome.key)) enqueueTutorialStep(TutorialStep.Welcome)
+            // Someone who has got past the beginning of the tutorial does not need the rules.
+            if (!isTutorialStepSeen(TutorialStep.Rules.key) && InputMethodMode.entries.none { isTutorialStepSeen(it.name) }) {
+                enqueueTutorialStep(TutorialStep.Rules)
+            }
             if (!isTutorialStepSeen(method.name)) {
                 val withLongTap = longTapApplies && !longTapExplained
                 enqueueTutorialStep(TutorialStep.InputMethod(method, withLongTap))
