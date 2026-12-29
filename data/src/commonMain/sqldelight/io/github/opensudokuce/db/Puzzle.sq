@@ -229,15 +229,15 @@ WHERE _id IN (
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
   AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern);
 
--- The ratings of a folder, page by page. A pending puzzle has no rating, or one of an older version, and can be rated.
+-- The ratings of a folder, page by page. A pending puzzle has classic rules and no rating, or one of an older version, and can be rated.
 selectRatingsByFolder:
-SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition IS NULL) AS is_pending
+SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition_hash IS NULL) AS is_pending
 FROM puzzles
 WHERE folder_id = :folderId AND _id > :afterId
 ORDER BY _id LIMIT :limit;
 
 selectRatingsByVirtualFolder:
-SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition IS NULL) AS is_pending
+SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition_hash IS NULL) AS is_pending
 FROM puzzles
 WHERE _id IN (
   SELECT _id FROM puzzles WHERE is_favorite = 1 AND :virtualFolderId = -101
@@ -359,33 +359,33 @@ UPDATE puzzles SET
     rating_strategies = :rating_strategies
 WHERE _id = :id AND rating_version < :rating_version;
 
--- The idle maintenance goes through the puzzles in the order of their IDs.
+-- The idle maintenance goes through the puzzles with classic rules in the order of their IDs.
 selectNextMissingSuid:
 SELECT _id, original_values FROM puzzles
-WHERE _id > :afterId AND _id != :excludeId AND suid IS NULL AND definition IS NULL
+WHERE _id > :afterId AND _id != :excludeId AND suid IS NULL AND definition_hash IS NULL
 ORDER BY _id LIMIT 1;
 
 -- An empty SUID tells that the puzzle does not have exactly one solution, so there is nothing to look for.
 selectNextMissingSolution:
 SELECT _id, original_values FROM puzzles
-WHERE _id > :afterId AND _id != :excludeId AND solution IS NULL AND suid IS NOT '' AND definition IS NULL
+WHERE _id > :afterId AND _id != :excludeId AND solution IS NULL AND suid IS NOT '' AND definition_hash IS NULL
 ORDER BY _id LIMIT 1;
 
 selectNextOutdatedRating:
 SELECT _id, original_values FROM puzzles
-WHERE _id > :afterId AND _id != :excludeId AND rating_version < :targetVersion AND definition IS NULL
+WHERE _id > :afterId AND _id != :excludeId AND rating_version < :targetVersion AND definition_hash IS NULL
 ORDER BY _id LIMIT 1;
 
 selectNextOutdatedRatingInFolder:
 SELECT _id, original_values FROM puzzles
-WHERE folder_id = :folderId AND _id > :afterId AND rating_version < :targetVersion AND definition IS NULL
+WHERE folder_id = :folderId AND _id > :afterId AND rating_version < :targetVersion AND definition_hash IS NULL
 ORDER BY _id LIMIT 1;
 
 selectNextOutdatedRatingInVirtualFolder:
 SELECT _id, original_values FROM puzzles
 WHERE _id IN (
   SELECT _id FROM puzzles WHERE is_favorite = 1 AND :virtualFolderId = -101
-) AND _id > :afterId AND rating_version < :targetVersion AND definition IS NULL
+) AND _id > :afterId AND rating_version < :targetVersion AND definition_hash IS NULL
 ORDER BY _id LIMIT 1;
 
 updateTitle:

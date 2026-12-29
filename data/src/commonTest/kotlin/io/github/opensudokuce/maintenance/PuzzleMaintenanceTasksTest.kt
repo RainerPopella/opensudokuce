@@ -18,8 +18,10 @@ import io.github.opensudokuce.db.Puzzles
 import io.github.opensudokuce.db.createTestDriver
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
+import io.github.opensudokuce.game.io.SudokuImportExport
 import io.github.opensudokuce.game.nextstep.StrategyIds
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.repository.SqlDelightSudokuRepository
@@ -99,6 +101,66 @@ class PuzzleMaintenanceTasksTest {
         game.board.hasMistakes shouldBe false
         game.solve() shouldBe 1
         game.board.isSolved shouldBe true
+    }
+
+    /** A puzzle with classic rules that has an author and a source, so it also has a definition. */
+    private fun insertAttributed(clues: String): Long {
+        val givens = clues.chunked(9).joinToString(",") { "\"${it.replace('0', '.')}\"" }
+        return insertJson(""""size":[9,9],"givens":[$givens],"authors":[{"name":"Ann"}],"source":{"title":"Book"}""")
+    }
+
+    private fun insertJson(content: String): Long {
+        val known = repository.getPuzzlesForFolder(folderId).map { it.id }.toSet()
+        repository.insertCopies(folderId, SudokuImportExport.parse("""{"format":"opensudoku-puzzle","version":1,$content}"""))
+        return repository.getPuzzlesForFolder(folderId).single { it.id !in known }.id
+    }
+
+    @Test
+    fun `puzzle with an author and a source gets everything`() {
+        val id = insertAttributed(uniquePuzzle)
+        val definition = row(id).definition.shouldNotBeNull()
+
+        val runner = newRunner()
+        runner.runAll()
+
+        val row = row(id)
+        row.suid.shouldNotBeNull().shouldNotBeEmpty()
+        row.solution shouldBe uniqueSolution
+        row.rating_version shouldBe StrategyIds.RATING_VERSION.toLong()
+        row.rating_level shouldBeGreaterThan 0L
+        row.definition.contentEquals(definition) shouldBe true
+        runner.runAll() shouldBe 0
+    }
+
+    @Test
+    fun `folder rating includes puzzles with an author and leaves out variants`() {
+        val attributed = insertAttributed(uniquePuzzle)
+        val variant = insertJson(""""size":[4,4],"givens":["1...","..2.",".3..","...4"],"antiking":true""")
+        repository.updateFavorite(attributed, true)
+        repository.updateFavorite(variant, true)
+
+        for (folder in listOf(folderId, VirtualFolder.FAVORITES.id)) withClue(folder) {
+            driver.execute(null, "UPDATE puzzles SET rating_version = 0, rating_level = 0", 0)
+            repository.getFolderRatingDetails(folder).pendingPuzzles shouldBe 1
+
+            repository.rateFolder(folder)
+
+            repository.getFolderRatingDetails(folder).pendingPuzzles shouldBe 0
+            row(attributed).rating_level shouldBeGreaterThan 0L
+            row(variant).rating_version shouldBe 0L
+        }
+    }
+
+    @Test
+    fun `variants are left alone`() {
+        val id = insertJson(""""size":[4,4],"givens":["1...","..2.",".3..","...4"],"antiking":true""")
+        val before = row(id)
+
+        newRunner().runAll() shouldBe 0
+
+        row(id).suid shouldBe before.suid
+        row(id).solution shouldBe before.solution
+        row(id).rating_version shouldBe 0L
     }
 
     @Test
