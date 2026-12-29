@@ -22,12 +22,14 @@ import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.repository.SudokuRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -39,7 +41,8 @@ data class PuzzleListQuery(
     val sortOption: PuzzleSortOption,
     val titleQuery: String = "",
     val authorFilter: String = "",
-    val strategyFilter: StrategyIds? = null
+    val strategyFilter: StrategyIds? = null,
+    val levelFilter: StrategyLevelIds? = null
 )
 
 /**
@@ -69,6 +72,9 @@ class PuzzleListSession(val folderId: Long) {
     /** Shows only the puzzles that need this strategy. It stays while one of them is played. */
     var strategyFilter by mutableStateOf<StrategyIds?>(null)
 
+    /** Shows only the puzzles rated with this level. It stays while one of them is played. */
+    var levelFilter by mutableStateOf<StrategyLevelIds?>(null)
+
     /** The puzzle opened last from this list. */
     var openedPuzzleId: Long? = null
 
@@ -89,19 +95,27 @@ class PuzzleListSession(val folderId: Long) {
         val trimmedAuthor = query.authorFilter.trim()
         val (count, rows) = withContext(Dispatchers.Default) {
             if (trimmedTitle.isEmpty() && trimmedAuthor.isEmpty()) {
-                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints, query.strategyFilter).toInt() to
+                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints, query.strategyFilter, query.levelFilter).toInt() to
                     repository.loadRows(query, rowCount, offset = 0)
             } else {
-                val allRows = repository.loadRows(query, Int.MAX_VALUE, offset = 0)
-                val filtered = allRows.filter { game ->
+                fun isFound(game: SudokuGame): Boolean {
                     val matchesTitle = trimmedTitle.isEmpty() || game.title?.contains(trimmedTitle, ignoreCase = true) == true
                     val matchesAuthor = trimmedAuthor.isEmpty() ||
                         game.definitionData?.let { data ->
                             PuzzleDefinitionCodec.decode(data).metadata.authors.any { it.name.contains(trimmedAuthor, ignoreCase = true) }
                         } == true
-                    matchesTitle && matchesAuthor
+                    return matchesTitle && matchesAuthor
                 }
-                filtered.size to filtered
+                // Read in parts, because the rows of all folders together may not fit in memory.
+                val found = mutableListOf<SudokuGame>()
+                var offset = 0
+                do {
+                    ensureActive()
+                    val part = repository.loadRows(query, SEARCH_PART_SIZE, offset)
+                    part.filterTo(found, ::isFound)
+                    offset += part.size
+                } while (part.size == SEARCH_PART_SIZE)
+                found.size to found
             }
         }
         totalCount = count
@@ -133,6 +147,7 @@ class PuzzleListSession(val folderId: Long) {
         withMistakes = query.withMistakes,
         withHints = query.withHints,
         strategyFilter = query.strategyFilter,
+        levelFilter = query.levelFilter,
         sortOption = query.sortOption,
         limit = limit,
         offset = offset
@@ -140,5 +155,6 @@ class PuzzleListSession(val folderId: Long) {
 
     companion object {
         const val PAGE_SIZE = 100
+        private const val SEARCH_PART_SIZE = 5_000
     }
 }

@@ -14,6 +14,7 @@
 package io.github.opensudokuce.game
 
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 
 /** The difficulty ratings of the puzzles in a folder. */
 data class FolderRatingDetails(
@@ -24,5 +25,7 @@ data class FolderRatingDetails(
     val maxRatingValue: Int,
     val avgRatingValue: Int,
     /** The number of rated puzzles that need each strategy. */
-    val strategyCounts: Map<StrategyIds, Int>
+    val strategyCounts: Map<StrategyIds, Int>,
+    /** The number of rated puzzles of each difficulty level. */
+    val levelCounts: Map<StrategyLevelIds, Int> = emptyMap()
 )

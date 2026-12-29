@@ -155,16 +155,16 @@ private fun OpenSudokuDatabase.storeRating(puzzle: StoredPuzzle) {
 
 /** See [SudokuRepository.rateFolder][io.github.opensudokuce.repository.SudokuRepository.rateFolder]. A puzzle that cannot be read is passed over. */
 internal fun rateOutdatedPuzzles(database: OpenSudokuDatabase, folderId: Long, onProgress: (done: Int) -> Unit, isCancelled: () -> Boolean) {
-    val isVirtual = VirtualFolder.of(folderId) != null
     val targetVersion = StrategyIds.RATING_VERSION.toLong()
     var afterId = Long.MIN_VALUE
     var done = 0
     while (!isCancelled()) {
-        val puzzle = if (isVirtual) {
-            database.puzzleQueries.selectNextOutdatedRatingInVirtualFolder(folderId, afterId, targetVersion, ::StoredPuzzle).executeAsOneOrNull()
-        } else {
-            database.puzzleQueries.selectNextOutdatedRatingInFolder(folderId, afterId, targetVersion, ::StoredPuzzle).executeAsOneOrNull()
-        } ?: return
+        val query = when (VirtualFolder.of(folderId)) {
+            null -> database.puzzleQueries.selectNextOutdatedRatingInFolder(folderId, afterId, targetVersion, ::StoredPuzzle)
+            VirtualFolder.ALL_PUZZLES -> database.puzzleQueries.selectNextOutdatedRating(afterId, -1L, targetVersion, ::StoredPuzzle)
+            else -> database.puzzleQueries.selectNextOutdatedRatingInVirtualFolder(folderId, afterId, targetVersion, ::StoredPuzzle)
+        }
+        val puzzle = query.executeAsOneOrNull() ?: return
         afterId = puzzle.id
         try {
             database.storeRating(puzzle)

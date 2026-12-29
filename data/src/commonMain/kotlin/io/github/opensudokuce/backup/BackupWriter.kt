@@ -41,6 +41,7 @@ internal class BackupWriter(private val driver: SqlDriver) {
                         val isMember = when (content.folder) {
                             VirtualFolder.IN_PROGRESS -> "state = ${SudokuGame.GAME_STATE_PLAYING}"
                             VirtualFolder.FAVORITES -> "is_favorite = 1"
+                            VirtualFolder.ALL_PUZZLES -> "folder_id IN (SELECT _id FROM main.folders)"
                         }
                         isMember to "_id IN (SELECT folder_id FROM main.puzzles WHERE $isMember)"
                     }

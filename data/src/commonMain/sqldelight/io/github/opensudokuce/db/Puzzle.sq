@@ -72,6 +72,7 @@ SELECT COUNT(*) FROM puzzles;
 -- Columns are in table order, so the rows map directly to Puzzles.
 -- The inner query picks the page from puzzles_list_idx alone: it must use only columns of that index.
 -- All sort columns are integers, so a negated value sorts in descending order.
+-- The range of folders is one folder, or all of them for VirtualFolder.ALL_PUZZLES.
 selectByFolderIdFiltered:
 SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
        last_played, title, original_values, definition, definition_hash, board_state, CAST(NULL AS BLOB) AS history, user_note,
@@ -80,11 +81,12 @@ SELECT _id, folder_id, created, state, time, mistake_counter, hint_usage,
 FROM puzzles
 WHERE _id IN (
   SELECT _id FROM puzzles
-  WHERE folder_id = :folderId
+  WHERE folder_id >= :firstFolderId AND folder_id <= :lastFolderId
     AND (:statusState < 0 OR state = :statusState)
     AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
     AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
     AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
+    AND (:ratingLevel < 0 OR rating_level = :ratingLevel)
   ORDER BY
     CASE
       WHEN :sortOption = 0 THEN _id
@@ -142,13 +144,14 @@ ORDER BY
 
 countPuzzlesByFolderFiltered:
 SELECT COUNT(*) FROM puzzles
-WHERE folder_id = :folderId
+WHERE folder_id >= :firstFolderId AND folder_id <= :lastFolderId
   AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
-  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern);
+  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
+  AND (:ratingLevel < 0 OR rating_level = :ratingLevel);
 
--- The same for virtual folders, whose puzzles come from all folders. The number is VirtualFolder.id.
+-- The same for the virtual folders that have a condition of their own. The number is VirtualFolder.id.
 -- Another virtual folder needs its own SELECT, joined with UNION ALL, in each query that takes a virtualFolderId.
 -- SQLite checks the number first, so only the SELECT of the wanted virtual folder reads anything.
 selectByVirtualFolderFiltered:
@@ -168,6 +171,7 @@ WHERE _id IN (
     AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
     AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
     AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
+    AND (:ratingLevel < 0 OR rating_level = :ratingLevel)
   ORDER BY
     CASE
       WHEN :sortOption = 0 THEN _id
@@ -233,13 +237,20 @@ WHERE _id IN (
   AND (:statusState < 0 OR state = :statusState)
   AND (:withMistakes = 0 OR (state != 1 AND mistake_counter IS NOT NULL AND mistake_counter > 0))
   AND (:withHints = 0 OR (state != 1 AND hint_usage IS NOT NULL AND hint_usage > 0))
-  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern);
+  AND (:strategyPattern IS NULL OR rating_strategies LIKE :strategyPattern)
+  AND (:ratingLevel < 0 OR rating_level = :ratingLevel);
 
 -- The ratings of a folder, page by page. A pending puzzle has classic rules and no rating, or one of an older version, and can be rated.
 selectRatingsByFolder:
 SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition_hash IS NULL) AS is_pending
 FROM puzzles
 WHERE folder_id = :folderId AND _id > :afterId
+ORDER BY _id LIMIT :limit;
+
+selectRatingsAfterId:
+SELECT _id, rating_level, rating_value, rating_strategies, (rating_version < :targetVersion AND definition_hash IS NULL) AS is_pending
+FROM puzzles
+WHERE _id > :afterId
 ORDER BY _id LIMIT :limit;
 
 selectRatingsByVirtualFolder:
@@ -285,6 +296,9 @@ SELECT _id, folder_id, created, state, last_played, title, rating_version, ratin
 FROM puzzles
 WHERE definition_hash = :definitionHash
 ORDER BY _id;
+
+countPuzzlesByState:
+SELECT state, COUNT(*) AS count FROM puzzles GROUP BY state;
 
 countPuzzlesByStateForFolder:
 SELECT state, COUNT(*) AS count FROM puzzles WHERE folder_id = :folderId GROUP BY state;

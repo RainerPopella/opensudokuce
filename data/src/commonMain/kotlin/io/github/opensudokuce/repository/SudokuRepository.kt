@@ -23,6 +23,7 @@ import io.github.opensudokuce.game.io.ListPuzzleImportSource
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.gui.settings.ImportStrategy
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
@@ -77,6 +78,7 @@ interface SudokuRepository {
         withMistakes: Boolean = false,
         withHints: Boolean = false,
         strategyFilter: StrategyIds? = null,
+        levelFilter: StrategyLevelIds? = null,
         sortOption: PuzzleSortOption = PuzzleSortOption.NUMBER_ASC,
         limit: Int = -1,
         offset: Int = 0
@@ -88,7 +90,8 @@ interface SudokuRepository {
         statusFilter: PuzzleStatusFilter = PuzzleStatusFilter.ALL,
         withMistakes: Boolean = false,
         withHints: Boolean = false,
-        strategyFilter: StrategyIds? = null
+        strategyFilter: StrategyIds? = null,
+        levelFilter: StrategyLevelIds? = null
     ): Long
     fun insertPuzzle(game: SudokuGame): Long
     fun insertPuzzleWithId(game: SudokuGame)

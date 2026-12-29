@@ -107,9 +107,12 @@ import io.github.opensudokuce.game.io.UnreadableImportFileException
 import io.github.opensudokuce.ui.dialog.FolderRatingDialog
 import io.github.opensudokuce.ui.dialog.FolderRatingProgress
 import io.github.opensudokuce.ui.dialog.PuzzleDetailsDialog
+import io.github.opensudokuce.ui.dialog.LevelFilterDialog
 import io.github.opensudokuce.ui.dialog.StrategyFilterDialog
 import opensudoku.shared.generated.resources.clear
+import opensudoku.shared.generated.resources.filter_by_difficulty
 import opensudoku.shared.generated.resources.filter_by_strategy
+import opensudoku.shared.generated.resources.filter_difficulty_chip
 import opensudoku.shared.generated.resources.filter_strategy_chip
 import opensudoku.shared.generated.resources.folder_rating_details_title
 import io.github.opensudokuce.game.nextstep.StrategyIds
@@ -236,6 +239,8 @@ fun PuzzleListScreen(
     onFilterWithHintsChanged: (Boolean) -> Unit = {},
     strategyFilter: StrategyIds? = null,
     onStrategyFilterChanged: (StrategyIds?) -> Unit = {},
+    levelFilter: StrategyLevelIds? = null,
+    onLevelFilterChanged: (StrategyLevelIds?) -> Unit = {},
     onGetFolderRatingDetails: (suspend () -> FolderRatingDetails)? = null,
     /** Set while the puzzles of the folder are being rated. */
     folderRatingProgress: FolderRatingProgress? = null,
@@ -305,6 +310,7 @@ fun PuzzleListScreen(
     var showCustomizeListDialog by remember { mutableStateOf(false) }
     var showResetFolderDialog by remember { mutableStateOf(false) }
     var showStrategyFilterDialog by remember { mutableStateOf(false) }
+    var showLevelFilterDialog by remember { mutableStateOf(false) }
     var showFolderRatingDialog by remember { mutableStateOf(false) }
     var folderRatingDetails by remember { mutableStateOf<FolderRatingDetails?>(null) }
     var pasteAlertDialogMessage by remember { mutableStateOf<String?>(null) }
@@ -313,7 +319,7 @@ fun PuzzleListScreen(
 
     // Read again after the puzzles have been rated. The old numbers stay meanwhile.
     val isRatingFolder = folderRatingProgress != null
-    val areRatingsShown = showFolderRatingDialog || showStrategyFilterDialog
+    val areRatingsShown = showFolderRatingDialog || showStrategyFilterDialog || showLevelFilterDialog
     LaunchedEffect(areRatingsShown, isRatingFolder) {
         if (!areRatingsShown) folderRatingDetails = null else if (!isRatingFolder) folderRatingDetails = onGetFolderRatingDetails?.invoke()
     }
@@ -345,14 +351,15 @@ fun PuzzleListScreen(
     val filteredAndSortedPuzzles = puzzles
     val filterScrollState = rememberScrollState()
 
-    // The last active filter in the row is scrolled into view when the folder opens, and when a strategy was chosen in a dialog.
+    // The last active filter in the row is scrolled into view when the folder opens, and when a level or strategy was chosen in a dialog.
     // This waits for the folder's counts, because they change the widths of the buttons.
     var activeFilterBounds by remember { mutableStateOf<Rect?>(null) }
     val activeFilterModifier = Modifier.onPlaced { activeFilterBounds = it.boundsInParent() }
     val rowPadding = with(LocalDensity.current) { 16.dp.toPx() }
     val areCountsLoaded = folderInfo != null
-    LaunchedEffect(areCountsLoaded, strategyFilter) {
-        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || strategyFilter != null
+    val isRatingFiltered = levelFilter != null || strategyFilter != null
+    LaunchedEffect(areCountsLoaded, levelFilter, strategyFilter) {
+        val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || isRatingFiltered
         if (!areCountsLoaded || !isFiltered) return@LaunchedEffect
         withFrameNanos { } // lets buttons that are already shown get their new widths
         // A button grows in an animation when it becomes active, so its bounds are followed. They do not change when the user scrolls the row.
@@ -606,7 +613,7 @@ fun PuzzleListScreen(
                         StatusChip(
                             label = stringResource(Res.string.not_started_items_count, notStartedCount),
                             selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                            modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && strategyFilter == null) activeFilterModifier else Modifier,
+                            modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && !isRatingFiltered) activeFilterModifier else Modifier,
                             onClick = {
                                 statusFilter = PuzzleStatusFilter.NOT_STARTED
                                 onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
@@ -615,7 +622,7 @@ fun PuzzleListScreen(
                         StatusChip(
                             label = stringResource(Res.string.playing_items_count, playingCount),
                             selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                            modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                            modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints && !isRatingFiltered) activeFilterModifier else Modifier,
                             onClick = {
                                 statusFilter = PuzzleStatusFilter.PLAYING
                                 onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
@@ -624,7 +631,7 @@ fun PuzzleListScreen(
                         StatusChip(
                             label = stringResource(Res.string.solved_items_count, solvedCount),
                             selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                            modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                            modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints && !isRatingFiltered) activeFilterModifier else Modifier,
                             onClick = {
                                 statusFilter = PuzzleStatusFilter.SOLVED
                                 onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
@@ -638,7 +645,7 @@ fun PuzzleListScreen(
                         label = stringResource(Res.string.with_mistakes_2),
                         selected = filterWithMistakes,
                         enabled = canHaveProgress,
-                        modifier = if (canHaveProgress && filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                        modifier = if (canHaveProgress && filterWithMistakes && !filterWithHints && !isRatingFiltered) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithMistakes
                             filterWithMistakes = next
@@ -649,7 +656,7 @@ fun PuzzleListScreen(
                         label = stringResource(Res.string.with_hints_2),
                         selected = filterWithHints,
                         enabled = canHaveProgress,
-                        modifier = if (canHaveProgress && filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                        modifier = if (canHaveProgress && filterWithHints && !isRatingFiltered) activeFilterModifier else Modifier,
                         onClick = {
                             val next = !filterWithHints
                             filterWithHints = next
@@ -657,7 +664,15 @@ fun PuzzleListScreen(
                         }
                     )
 
-                    StrategyChip(
+                    RatingChip(
+                        label = levelFilter?.let { stringResource(Res.string.filter_difficulty_chip, it.getStrategyLevelName(stringResolver)) }
+                            ?: stringResource(Res.string.filter_by_difficulty),
+                        selected = levelFilter != null,
+                        modifier = if (levelFilter != null && strategyFilter == null) activeFilterModifier else Modifier,
+                        onClick = { showLevelFilterDialog = true },
+                        onClear = { onLevelFilterChanged(null) }
+                    )
+                    RatingChip(
                         label = strategyFilter?.let { stringResource(Res.string.filter_strategy_chip, it.getStrategyName(stringResolver)) }
                             ?: stringResource(Res.string.filter_by_strategy),
                         selected = strategyFilter != null,
@@ -743,7 +758,7 @@ fun PuzzleListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || strategyFilter != null || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
+                    val isFiltered = statusFilter != PuzzleStatusFilter.ALL || filterWithMistakes || filterWithHints || isRatingFiltered || titleQuery.isNotEmpty() || authorFilter.isNotEmpty()
                     val isHiddenByFilter = isFiltered && folderInfo?.puzzleCount != 0
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -767,6 +782,7 @@ fun PuzzleListScreen(
                                     onFilterWithMistakesChanged(false)
                                     onFilterWithHintsChanged(false)
                                     onStrategyFilterChanged(null)
+                                    onLevelFilterChanged(null)
                                     onTitleQueryChanged("")
                                     onAuthorFilterChanged("")
                                 }
@@ -1071,6 +1087,19 @@ fun PuzzleListScreen(
         )
     }
 
+    if (showLevelFilterDialog) {
+        LevelFilterDialog(
+            selectedLevel = levelFilter,
+            ratingDetails = folderRatingDetails,
+            onLevelSelected = onLevelFilterChanged,
+            onShowRatings = {
+                showLevelFilterDialog = false
+                showFolderRatingDialog = true
+            },
+            onDismiss = { showLevelFilterDialog = false }
+        )
+    }
+
     if (showFolderRatingDialog) {
         FolderRatingDialog(
             ratingDetails = folderRatingDetails,
@@ -1124,7 +1153,7 @@ private fun StatusChip(
 
 /** Opens the choice of a strategy. When one is chosen, it can be cleared with the cross. */
 @Composable
-private fun StrategyChip(
+private fun RatingChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,

@@ -650,7 +650,8 @@ fun OpenSudokuApp(
                     sortOption = sortOption,
                     titleQuery = listSession.titleQuery,
                     authorFilter = listSession.authorFilter,
-                    strategyFilter = listSession.strategyFilter
+                    strategyFilter = listSession.strategyFilter,
+                    levelFilter = listSession.levelFilter
                 )
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
                     if (repository != null) listSession.load(repository, listQuery)
@@ -699,6 +700,8 @@ fun OpenSudokuApp(
                     },
                     strategyFilter = listSession.strategyFilter,
                     onStrategyFilterChanged = { listSession.strategyFilter = it },
+                    levelFilter = listSession.levelFilter,
+                    onLevelFilterChanged = { listSession.levelFilter = it },
                     onGetFolderRatingDetails = repository?.let {
                         { withContext(Dispatchers.Default) { it.getFolderRatingDetails(screen.folderId) } }
                     },

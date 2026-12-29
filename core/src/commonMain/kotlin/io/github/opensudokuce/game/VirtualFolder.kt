@@ -19,7 +19,10 @@ package io.github.opensudokuce.game
 enum class VirtualFolder(val id: Long) {
     /** All puzzles that were started and are not solved yet. */
     IN_PROGRESS(-102L),
-    FAVORITES(-101L);
+    FAVORITES(-101L),
+
+    /** Every puzzle of every folder, to find some by their difficulty, strategy or status. */
+    ALL_PUZZLES(-103L);
 
     companion object {
         fun of(folderId: Long): VirtualFolder? = entries.find { it.id == folderId }

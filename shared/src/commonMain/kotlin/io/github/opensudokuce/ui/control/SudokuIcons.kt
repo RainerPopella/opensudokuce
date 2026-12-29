@@ -326,6 +326,9 @@ object SudokuIcons {
 
     val Folder: ImageVector by lazy { outlineIcon("ic_folder", "M3,6A1,1 0 0 1 4,5H9L11.5,8H20A1,1 0 0 1 21,9V18A1,1 0 0 1 20,19H4A1,1 0 0 1 3,18Z") }
 
+    /** Layers lying on each other: the puzzles of all folders. */
+    val Layers: ImageVector by lazy { outlineIcon("ic_layers", "M12,3.5L21,8L12,12.5L3,8ZM3,12L12,16.5L21,12M3,16L12,20.5L21,16") }
+
     val File: ImageVector by lazy { outlineIcon("ic_file", "M14,3H7A2,2 0 0 0 5,5V19A2,2 0 0 0 7,21H17A2,2 0 0 0 19,19V8ZM14,3V8H19") }
 
     val Globe: ImageVector by lazy { outlineIcon("ic_globe", circle(12, 12, 9) + "M3,12H21M12,3C7,8 7,16 12,21C17,16 17,8 12,3") }

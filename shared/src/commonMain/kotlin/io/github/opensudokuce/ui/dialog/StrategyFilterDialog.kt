@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opensudokuce.game.FolderRatingDetails
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.ui.common.AlertDialog
 import io.github.opensudokuce.ui.common.DialogButton
 import io.github.opensudokuce.ui.common.DialogButtons
@@ -51,7 +52,9 @@ import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.cancel
+import opensudoku.shared.generated.resources.filter_by_difficulty
 import opensudoku.shared.generated.resources.filter_by_strategy
+import opensudoku.shared.generated.resources.filter_difficulty_all
 import opensudoku.shared.generated.resources.filter_strategy_all
 import opensudoku.shared.generated.resources.folder_rating_details_title
 import opensudoku.shared.generated.resources.search_strategy_hint
@@ -96,13 +99,7 @@ fun StrategyFilterDialog(
                 modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (ratingDetails != null && ratingDetails.pendingPuzzles > 0) {
-                    Text(
-                        text = stringResource(Res.string.strategy_filter_unrated, ratingDetails.ratedPuzzles, ratingDetails.totalPuzzles),
-                        fontSize = 13.sp,
-                        color = colors.uiTextSecondary
-                    )
-                }
+                UnratedNotice(ratingDetails)
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
@@ -111,7 +108,7 @@ fun StrategyFilterDialog(
                     modifier = Modifier.fillMaxWidth().remoteTextField()
                 )
                 Column(modifier = Modifier.fillMaxWidth().weight(1f, fill = false).verticalScrollWithIndicator()) {
-                    StrategyRow(stringResource(Res.string.filter_strategy_all), selectedStrategy == null) { select(null) }
+                    FilterRow(stringResource(Res.string.filter_strategy_all), selectedStrategy == null) { select(null) }
                     strategiesByLevel.forEach { (level, strategies) ->
                         Text(
                             text = level.getStrategyLevelName(stringResolver),
@@ -126,25 +123,78 @@ fun StrategyFilterDialog(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                         strategies.forEach { strategy ->
-                            StrategyRow(strategy.getStrategyName(stringResolver), selectedStrategy == strategy) { select(strategy) }
+                            FilterRow(strategy.getStrategyName(stringResolver), selectedStrategy == strategy) { select(strategy) }
                         }
                     }
                 }
             }
         },
-        confirmButton = {
-            DialogButtons(
-                listOf(
-                    DialogButton(stringResource(Res.string.folder_rating_details_title), onClick = onShowRatings),
-                    DialogButton(stringResource(Res.string.cancel), onClick = onDismiss)
-                )
-            )
-        }
+        confirmButton = { FilterDialogButtons(onShowRatings, onDismiss) }
+    )
+}
+
+/** Chooses the difficulty level that the shown puzzles must have. */
+@Composable
+fun LevelFilterDialog(
+    selectedLevel: StrategyLevelIds?,
+    /** Null until it is read from the database. */
+    ratingDetails: FolderRatingDetails?,
+    onLevelSelected: (StrategyLevelIds?) -> Unit,
+    onShowRatings: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalSudokuColors.current
+    val stringResolver = rememberLocalizedSolverStringResolver()
+
+    fun select(level: StrategyLevelIds?) {
+        onLevelSelected(level)
+        onDismiss()
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.background,
+        title = {
+            IconLabel(SudokuIcons.Difficulty, stringResource(Res.string.filter_by_difficulty), color = colors.uiText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                UnratedNotice(ratingDetails)
+                Column(modifier = Modifier.fillMaxWidth().weight(1f, fill = false).verticalScrollWithIndicator()) {
+                    FilterRow(stringResource(Res.string.filter_difficulty_all), selectedLevel == null, ratingDetails?.totalPuzzles) { select(null) }
+                    StrategyLevelIds.entries.filter { it != StrategyLevelIds.NONE }.forEach { level ->
+                        val count = ratingDetails?.let { it.levelCounts[level] ?: 0 }
+                        FilterRow(level.getStrategyLevelName(stringResolver), selectedLevel == level, count) { select(level) }
+                    }
+                }
+            }
+        },
+        confirmButton = { FilterDialogButtons(onShowRatings, onDismiss) }
+    )
+}
+
+/** Tells that puzzles without a rating cannot be found, if there are any that can be rated. */
+@Composable
+private fun UnratedNotice(ratingDetails: FolderRatingDetails?) {
+    if (ratingDetails == null || ratingDetails.pendingPuzzles == 0) return
+    Text(
+        text = stringResource(Res.string.strategy_filter_unrated, ratingDetails.ratedPuzzles, ratingDetails.totalPuzzles),
+        fontSize = 13.sp,
+        color = LocalSudokuColors.current.uiTextSecondary
     )
 }
 
 @Composable
-private fun StrategyRow(name: String, isSelected: Boolean, onClick: () -> Unit) {
+private fun FilterDialogButtons(onShowRatings: () -> Unit, onDismiss: () -> Unit) = DialogButtons(
+    listOf(
+        DialogButton(stringResource(Res.string.folder_rating_details_title), onClick = onShowRatings),
+        DialogButton(stringResource(Res.string.cancel), onClick = onDismiss)
+    )
+)
+
+/** One choice of a filter. [count] is the number of puzzles that it finds. */
+@Composable
+private fun FilterRow(name: String, isSelected: Boolean, count: Int? = null, onClick: () -> Unit) {
     val colors = LocalSudokuColors.current
     Row(
         modifier = Modifier
@@ -165,7 +215,9 @@ private fun StrategyRow(name: String, isSelected: Boolean, onClick: () -> Unit) 
             text = name,
             fontSize = 14.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-            color = colors.uiText
+            color = colors.uiText,
+            modifier = Modifier.weight(1f)
         )
+        if (count != null) Text(text = count.toString(), fontSize = 13.sp, color = colors.uiTextSecondary)
     }
 }

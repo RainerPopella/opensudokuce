@@ -366,5 +366,9 @@ class BackupTest {
         repository.exportBackup(path, BackupContent.Virtual(VirtualFolder.IN_PROGRESS), "1.0.0")
         rows(openBackup()).map { it._id } shouldBe listOf(id)
         OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("Second")
+
+        repository.exportBackup(path, BackupContent.Virtual(VirtualFolder.ALL_PUZZLES), "1.0.0")
+        rows(openBackup()).size shouldBe 2
+        OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("First", "Second")
     }
 }

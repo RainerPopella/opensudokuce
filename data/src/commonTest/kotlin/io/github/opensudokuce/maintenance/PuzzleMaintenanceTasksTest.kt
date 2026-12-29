@@ -139,7 +139,7 @@ class PuzzleMaintenanceTasksTest {
         repository.updateFavorite(attributed, true)
         repository.updateFavorite(variant, true)
 
-        for (folder in listOf(folderId, VirtualFolder.FAVORITES.id)) withClue(folder) {
+        for (folder in listOf(folderId, VirtualFolder.FAVORITES.id, VirtualFolder.ALL_PUZZLES.id)) withClue(folder) {
             driver.execute(null, "UPDATE puzzles SET rating_version = 0, rating_level = 0", 0)
             repository.getFolderRatingDetails(folder).pendingPuzzles shouldBe 1
 

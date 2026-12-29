@@ -23,6 +23,7 @@ import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.game.FolderInfo
 import io.github.opensudokuce.game.FolderRatingDetails
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.ui.dialog.FolderRatingProgress
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -231,7 +232,7 @@ class PuzzleListScreenTest {
         isWhollyVisible("With Mistakes") shouldBe true
     }
 
-
+    @Test
     fun `not started puzzles cannot be filtered by mistakes or hints`() = runComposeUiTest {
         openNarrowFolder(PuzzleStatusFilter.NOT_STARTED, withMistakes = true, withHints = true) { countedFolder }
         waitForIdle()
@@ -467,6 +468,38 @@ class PuzzleListScreenTest {
         onNodeWithContentDescription("Clear").assertIsDisplayed().performClick()
         waitForIdle()
         strategy shouldBe null
+    }
+
+    @Test
+    fun `level filter is chosen with the numbers of puzzles and cleared`() = runComposeUiTest {
+        var level by mutableStateOf<StrategyLevelIds?>(null)
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "All Puzzles",
+                    puzzles = listOf(listedGame()),
+                    virtualFolder = VirtualFolder.ALL_PUZZLES,
+                    folderInfo = FolderInfo(VirtualFolder.ALL_PUZZLES.id, "", 0L).apply { puzzleCount = 1 },
+                    levelFilter = level,
+                    onLevelFilterChanged = { level = it },
+                    onGetFolderRatingDetails = { FolderRatingDetails(98, 57, 41, 20, 10, emptyMap(), mapOf(StrategyLevelIds.ADVANCED to 57)) },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("Filter by Difficulty").performScrollTo().performClick()
+        onNodeWithText("Only rated puzzles can be found. Rated: 57 / 98").assertExists()
+        onNode(hasText("All Levels") and hasText("98")).assertExists()
+        for (name in listOf("Basic", "Intermediate", "Master")) onNode(hasText(name) and hasText("0")).assertExists()
+        onNode(hasText("Advanced") and hasText("57")).performClick()
+        waitForIdle()
+        level shouldBe StrategyLevelIds.ADVANCED
+        onNodeWithText("Difficulty: Advanced").assertIsDisplayed()
+        onNodeWithContentDescription("Clear").assertIsDisplayed().performClick()
+        waitForIdle()
+        level shouldBe null
     }
 
     @Test

@@ -32,6 +32,7 @@ import io.github.opensudokuce.game.io.ImportFile
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.PuzzleImportSource
 import io.github.opensudokuce.game.nextstep.StrategyIds
+import io.github.opensudokuce.game.nextstep.StrategyLevelIds
 import io.github.opensudokuce.game.rating.ratingStrategiesDeserialize
 import io.github.opensudokuce.game.rating.ratingStrategiesSerialize
 import io.github.opensudokuce.game.rating.ratingStrategyPattern
@@ -77,11 +78,11 @@ class SqlDelightSudokuRepository(
     }
 
     private fun supplyCounts(folder: FolderInfo) {
-        val counts = if (folder.virtualFolder != null) {
-            puzzleQueries.countPuzzlesByStateForVirtualFolder(folder.id) { state, count -> state to count }.executeAsList()
-        } else {
-            puzzleQueries.countPuzzlesByStateForFolder(folder.id) { state, count -> state to count }.executeAsList()
-        }
+        val counts = when (folder.virtualFolder) {
+            null -> puzzleQueries.countPuzzlesByStateForFolder(folder.id) { state, count -> state to count }
+            VirtualFolder.ALL_PUZZLES -> puzzleQueries.countPuzzlesByState { state, count -> state to count }
+            else -> puzzleQueries.countPuzzlesByStateForVirtualFolder(folder.id) { state, count -> state to count }
+        }.executeAsList()
         folder.puzzleCount = 0
         folder.solvedCount = 0
         folder.playingCount = 0
@@ -159,7 +160,7 @@ class SqlDelightSudokuRepository(
     private class StoredRating(val id: Long, val level: Long, val value: Long, val strategies: String?, val isPending: Boolean)
 
     override fun getFolderRatingDetails(folderId: Long): FolderRatingDetails {
-        val isVirtual = VirtualFolder.of(folderId) != null
+        val virtualFolder = VirtualFolder.of(folderId)
         val targetVersion = StrategyIds.RATING_VERSION.toLong()
         var total = 0
         var rated = 0
@@ -167,19 +168,22 @@ class SqlDelightSudokuRepository(
         var maxValue = 0L
         var valueSum = 0L
         val strategyCounts = mutableMapOf<StrategyIds, Int>()
+        val levelCounts = mutableMapOf<StrategyLevelIds, Int>()
         var afterId = Long.MIN_VALUE
         do {
-            val page = if (isVirtual) {
-                puzzleQueries.selectRatingsByVirtualFolder(targetVersion, folderId, afterId, RATING_PAGE_SIZE, ::StoredRating).executeAsList()
-            } else {
-                puzzleQueries.selectRatingsByFolder(targetVersion, folderId, afterId, RATING_PAGE_SIZE, ::StoredRating).executeAsList()
-            }
+            val page = when (virtualFolder) {
+                null -> puzzleQueries.selectRatingsByFolder(targetVersion, folderId, afterId, RATING_PAGE_SIZE, ::StoredRating)
+                VirtualFolder.ALL_PUZZLES -> puzzleQueries.selectRatingsAfterId(targetVersion, afterId, RATING_PAGE_SIZE, ::StoredRating)
+                else -> puzzleQueries.selectRatingsByVirtualFolder(targetVersion, folderId, afterId, RATING_PAGE_SIZE, ::StoredRating)
+            }.executeAsList()
             for (rating in page) {
                 total++
                 if (rating.isPending) pending++
                 // A puzzle without exactly one solution has no level.
                 if (rating.level < 1L) continue
                 rated++
+                val level = StrategyLevelIds.getStrategyLevel(rating.level.toInt())
+                levelCounts[level] = (levelCounts[level] ?: 0) + 1
                 valueSum += rating.value
                 maxValue = maxOf(maxValue, rating.value)
                 for (strategy in ratingStrategiesDeserialize(rating.strategies.orEmpty()).keys) {
@@ -194,8 +198,16 @@ class SqlDelightSudokuRepository(
             pendingPuzzles = pending,
             maxRatingValue = maxValue.toInt(),
             avgRatingValue = if (rated == 0) 0 else (valueSum / rated).toInt(),
-            strategyCounts = strategyCounts
+            strategyCounts = strategyCounts,
+            levelCounts = levelCounts
         )
+    }
+
+    /** The IDs of the stored folders whose puzzles are listed. Null for a virtual folder that chooses its puzzles by a condition. */
+    private fun folderRangeOf(folderId: Long): LongRange? = when (VirtualFolder.of(folderId)) {
+        null -> folderId..folderId
+        VirtualFolder.ALL_PUZZLES -> 0L..Long.MAX_VALUE
+        VirtualFolder.IN_PROGRESS, VirtualFolder.FAVORITES -> null
     }
 
     override fun rateFolder(folderId: Long, onProgress: (done: Int) -> Unit, isCancelled: () -> Boolean) =
@@ -208,6 +220,7 @@ class SqlDelightSudokuRepository(
         withMistakes: Boolean,
         withHints: Boolean,
         strategyFilter: StrategyIds?,
+        levelFilter: StrategyLevelIds?,
         sortOption: PuzzleSortOption,
         limit: Int,
         offset: Int
@@ -219,6 +232,8 @@ class SqlDelightSudokuRepository(
             PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
         }
         val strategyPattern = strategyFilter?.let(::ratingStrategyPattern)
+        val ratingLevel = levelFilter?.getStrategyLevelId()?.toLong() ?: -1L
+        val folderRange = folderRangeOf(folderId)
         val sortCode = when (sortOption) {
             PuzzleSortOption.NUMBER_ASC -> 0L
             PuzzleSortOption.NUMBER_DESC -> 1L
@@ -235,13 +250,14 @@ class SqlDelightSudokuRepository(
             PuzzleSortOption.TITLE_ASC -> 12L
             PuzzleSortOption.TITLE_DESC -> 13L
         }
-        val rows = if (VirtualFolder.of(folderId) != null) {
+        val rows = if (folderRange == null) {
             puzzleQueries.selectByVirtualFolderFiltered(
                 virtualFolderId = folderId,
                 statusState = statusState,
                 withMistakes = if (withMistakes) 1L else 0L,
                 withHints = if (withHints) 1L else 0L,
                 strategyPattern = strategyPattern,
+                ratingLevel = ratingLevel,
                 sortOption = sortCode,
                 limit = limit.toLong(),
                 offset = offset.toLong(),
@@ -249,11 +265,13 @@ class SqlDelightSudokuRepository(
             )
         } else {
             puzzleQueries.selectByFolderIdFiltered(
-                folderId = folderId,
+                firstFolderId = folderRange.first,
+                lastFolderId = folderRange.last,
                 statusState = statusState,
                 withMistakes = if (withMistakes) 1L else 0L,
                 withHints = if (withHints) 1L else 0L,
                 strategyPattern = strategyPattern,
+                ratingLevel = ratingLevel,
                 sortOption = sortCode,
                 limit = limit.toLong(),
                 offset = offset.toLong(),
@@ -270,7 +288,8 @@ class SqlDelightSudokuRepository(
         statusFilter: PuzzleStatusFilter,
         withMistakes: Boolean,
         withHints: Boolean,
-        strategyFilter: StrategyIds?
+        strategyFilter: StrategyIds?,
+        levelFilter: StrategyLevelIds?
     ): Long {
         val statusState = when (statusFilter) {
             PuzzleStatusFilter.ALL -> -1L
@@ -279,21 +298,26 @@ class SqlDelightSudokuRepository(
             PuzzleStatusFilter.SOLVED -> SudokuGame.GAME_STATE_COMPLETED.toLong()
         }
         val strategyPattern = strategyFilter?.let(::ratingStrategyPattern)
-        val count = if (VirtualFolder.of(folderId) != null) {
+        val ratingLevel = levelFilter?.getStrategyLevelId()?.toLong() ?: -1L
+        val folderRange = folderRangeOf(folderId)
+        val count = if (folderRange == null) {
             puzzleQueries.countPuzzlesByVirtualFolderFiltered(
                 virtualFolderId = folderId,
                 statusState = statusState,
                 withMistakes = if (withMistakes) 1L else 0L,
                 withHints = if (withHints) 1L else 0L,
-                strategyPattern = strategyPattern
+                strategyPattern = strategyPattern,
+                ratingLevel = ratingLevel
             )
         } else {
             puzzleQueries.countPuzzlesByFolderFiltered(
-                folderId = folderId,
+                firstFolderId = folderRange.first,
+                lastFolderId = folderRange.last,
                 statusState = statusState,
                 withMistakes = if (withMistakes) 1L else 0L,
                 withHints = if (withHints) 1L else 0L,
-                strategyPattern = strategyPattern
+                strategyPattern = strategyPattern,
+                ratingLevel = ratingLevel
             )
         }
         return count.executeAsOne()

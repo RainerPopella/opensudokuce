@@ -17,7 +17,10 @@ import io.github.opensudokuce.gui.settings.PuzzleStatusFilter
 import io.github.opensudokuce.gui.settings.PuzzleSortOption
 import io.github.opensudokuce.gui.settings.PuzzleSortField
 import app.cash.sqldelight.db.QueryResult
+import app.cash.sqldelight.db.SqlCursor
 import app.cash.sqldelight.db.SqlDriver
+import app.cash.sqldelight.db.SqlPreparedStatement
+import io.kotest.assertions.withClue
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldBeNull
@@ -2044,7 +2047,7 @@ class SudokuRepositoryTest {
         val a = addPuzzle(first)
         val b = addPuzzle(second) { state = SudokuGame.GAME_STATE_PLAYING; mistakeCounter = 1 }
         addPuzzle(first)
-        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS)
+        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS, VirtualFolder.ALL_PUZZLES)
 
         repository.updateFavorite(a, true)
         repository.updateFavorite(b, true)
@@ -2062,7 +2065,7 @@ class SudokuRepositoryTest {
 
         repository.deletePuzzle(a)
         repository.updateFavorite(b, false)
-        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS)
+        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS, VirtualFolder.ALL_PUZZLES)
     }
 
     @Test
@@ -2082,7 +2085,7 @@ class SudokuRepositoryTest {
         repository.countPuzzlesForFolder(inProgress) shouldBe 2L
         repository.getFolderRatingDetails(inProgress).totalPuzzles shouldBe 2
         repository.getVirtualFolders().map { Triple(it.virtualFolder, it.puzzleCount, it.playingCount) } shouldBe
-            listOf(Triple(VirtualFolder.IN_PROGRESS, 2, 2), Triple(VirtualFolder.FAVORITES, 1, 0))
+            listOf(Triple(VirtualFolder.IN_PROGRESS, 2, 2), Triple(VirtualFolder.FAVORITES, 1, 0), Triple(VirtualFolder.ALL_PUZZLES, 4, 2))
 
         repository.updatePuzzle(repository.getPuzzle(b)!!.apply { state = SudokuGame.GAME_STATE_COMPLETED })
         repository.updatePuzzle(repository.getPuzzle(c)!!.apply { state = SudokuGame.GAME_STATE_PLAYING; lastPlayed = 50L })
@@ -2091,7 +2094,58 @@ class SudokuRepositoryTest {
         repository.resetPuzzle(a)
         repository.deletePuzzle(c)
         listed() shouldBe emptyList()
+        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.ALL_PUZZLES)
+    }
+
+    @Test
+    fun `the list of all puzzles holds those of every folder`() {
+        val all = VirtualFolder.ALL_PUZZLES.id
         repository.getVirtualFolders() shouldHaveSize 0
+        repository.countPuzzlesForFolder(all) shouldBe 0L
+
+        val first = repository.insertFolder("First", 1L).id
+        val second = repository.insertFolder("Second", 2L).id
+        val a = addPuzzle(first) { state = SudokuGame.GAME_STATE_PLAYING; mistakeCounter = 1 }
+        val b = addPuzzle(second) { state = SudokuGame.GAME_STATE_COMPLETED }
+        val c = addPuzzle(first)
+
+        repository.getPuzzlesForFolder(all).map { it.id to it.folderId } shouldBe listOf(a to first, b to second, c to first)
+        repository.getPuzzlesForFolder(all, sortOption = PuzzleSortOption.NUMBER_DESC, limit = 1, offset = 1).map { it.id } shouldBe listOf(b)
+        repository.getPuzzlesForFolder(all, statusFilter = PuzzleStatusFilter.SOLVED).map { it.id } shouldBe listOf(b)
+        repository.getPuzzlesForFolder(all, withMistakes = true).map { it.id } shouldBe listOf(a)
+        repository.countPuzzlesForFolder(all) shouldBe 3L
+        with(repository.getFolderInfoWithCounts(all)!!) { listOf(puzzleCount, solvedCount, playingCount) } shouldBe listOf(3, 1, 1)
+        repository.getFolderRatingDetails(all).totalPuzzles shouldBe 3
+        // An ordinary folder still lists only its own puzzles.
+        repository.getPuzzlesForFolder(first).map { it.id } shouldBe listOf(a, c)
+        repository.countPuzzlesForFolder(second) shouldBe 1L
+    }
+
+    @Test
+    fun `the queries of a puzzle list read its page from the index alone`() {
+        val folderId = repository.insertFolder("Indexed").id
+        addPuzzle(folderId)
+        val recorded = mutableListOf<String>()
+        val recorder = object : SqlDriver by driver {
+            override fun <R> executeQuery(
+                identifier: Int?, sql: String, mapper: (SqlCursor) -> QueryResult<R>, parameters: Int, binders: (SqlPreparedStatement.() -> Unit)?
+            ): QueryResult<R> {
+                driver.executeQuery(null, "EXPLAIN QUERY PLAN $sql", { cursor ->
+                    while (cursor.next().value) recorded += cursor.getString(3).orEmpty()
+                    QueryResult.Unit
+                }, parameters, binders)
+                return driver.executeQuery(identifier, sql, mapper, parameters, binders)
+            }
+        }
+        val recordedRepository = SqlDelightSudokuRepository(recorder)
+        for (folder in listOf(folderId, VirtualFolder.ALL_PUZZLES.id)) withClue("folder $folder") {
+            recorded.clear()
+            recordedRepository.countPuzzlesForFolder(folder, levelFilter = StrategyLevelIds.ADVANCED) shouldBe 0L
+            recorded.count { "COVERING INDEX puzzles_list_idx" in it } shouldBe 1
+            recorded.clear()
+            recordedRepository.getPuzzlesForFolder(folder, sortOption = PuzzleSortOption.RATING_ASC, limit = 100) shouldHaveSize 1
+            recorded.count { "SEARCH puzzles USING COVERING INDEX puzzles_list_idx" in it } shouldBe 1
+        }
     }
 
     @Test
@@ -2187,13 +2241,13 @@ class SudokuRepositoryTest {
 
     private val easyClues = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
 
-    private fun insertRated(folderId: Long, title: String, value: Int, vararg strategies: StrategyIds, version: Int = StrategyIds.RATING_VERSION): Long =
+    private fun insertRated(folderId: Long, title: String, value: Int, vararg strategies: StrategyIds, version: Int = StrategyIds.RATING_VERSION, level: StrategyLevelIds = StrategyLevelIds.INTERMEDIATE): Long =
         repository.insertPuzzle(
             SudokuGame(SudokuBoard.fromString(easyClues, false)).also {
                 it.folderId = folderId
                 it.title = title
                 it.ratingVersion = version
-                it.ratingLevel = 2
+                it.ratingLevel = level.getStrategyLevelId()
                 it.ratingValue = value
                 it.ratingStrategies = strategies.associateWith { 2 }
             }
@@ -2219,6 +2273,30 @@ class SudokuRepositoryTest {
     }
 
     @Test
+    fun `level filter finds only the puzzles rated with the level`() {
+        val folderId = repository.insertFolder("Levels").id
+        val otherId = repository.insertFolder("Other").id
+        insertRated(folderId, "basic", 30, StrategyIds.NAKED_SINGLE, level = StrategyLevelIds.BASIC)
+        val favoriteId = insertRated(folderId, "advanced", 70, StrategyIds.XY_WING, level = StrategyLevelIds.ADVANCED)
+        insertRated(otherId, "other advanced", 80, StrategyIds.NAKED_SINGLE, level = StrategyLevelIds.ADVANCED)
+        addPuzzle(folderId) { title = "not rated" }
+        repository.updateFavorite(favoriteId, true)
+
+        fun titles(folder: Long, level: StrategyLevelIds, strategy: StrategyIds? = null) =
+            repository.getPuzzlesForFolder(folder, strategyFilter = strategy, levelFilter = level).map { it.title }.also {
+                repository.countPuzzlesForFolder(folder, strategyFilter = strategy, levelFilter = level) shouldBe it.size.toLong()
+            }
+        titles(folderId, StrategyLevelIds.BASIC) shouldBe listOf("basic")
+        titles(folderId, StrategyLevelIds.ADVANCED) shouldBe listOf("advanced")
+        titles(folderId, StrategyLevelIds.MASTER) shouldBe emptyList()
+        titles(VirtualFolder.FAVORITES.id, StrategyLevelIds.ADVANCED) shouldBe listOf("advanced")
+        titles(VirtualFolder.FAVORITES.id, StrategyLevelIds.BASIC) shouldBe emptyList()
+        titles(VirtualFolder.ALL_PUZZLES.id, StrategyLevelIds.ADVANCED) shouldBe listOf("advanced", "other advanced")
+        titles(VirtualFolder.ALL_PUZZLES.id, StrategyLevelIds.ADVANCED, StrategyIds.XY_WING) shouldBe listOf("advanced")
+        repository.getFolderRatingDetails(VirtualFolder.ALL_PUZZLES.id).levelCounts shouldBe mapOf(StrategyLevelIds.BASIC to 1, StrategyLevelIds.ADVANCED to 2)
+    }
+
+    @Test
     fun `folder ratings count rated and pending puzzles`() {
         val folderId = repository.insertFolder("Ratings").id
         repository.getFolderRatingDetails(folderId) shouldBe FolderRatingDetails(0, 0, 0, 0, 0, emptyMap())
@@ -2232,7 +2310,8 @@ class SudokuRepositoryTest {
             pendingPuzzles = 2,
             maxRatingValue = 71,
             avgRatingValue = 50,
-            strategyCounts = mapOf(StrategyIds.NAKED_SINGLE to 2, StrategyIds.HIDDEN_SINGLE to 1)
+            strategyCounts = mapOf(StrategyIds.NAKED_SINGLE to 2, StrategyIds.HIDDEN_SINGLE to 1),
+            levelCounts = mapOf(StrategyLevelIds.INTERMEDIATE to 2)
         )
     }
 
@@ -2250,6 +2329,7 @@ class SudokuRepositoryTest {
         val details = repository.getFolderRatingDetails(folderId)
         details.totalPuzzles shouldBe 2500
         details.strategyCounts shouldBe mapOf(StrategyIds.NAKED_SINGLE to 2500)
+        repository.getFolderRatingDetails(VirtualFolder.ALL_PUZZLES.id) shouldBe details
     }
 
     @Test
@@ -2283,5 +2363,8 @@ class SudokuRepositoryTest {
         repository.rateFolder(VirtualFolder.FAVORITES.id)
         repository.getFolderRatingDetails(VirtualFolder.FAVORITES.id).ratedPuzzles shouldBe 1
         repository.getFolderRatingDetails(otherId).ratedPuzzles shouldBe 1
+
+        repository.rateFolder(VirtualFolder.ALL_PUZZLES.id)
+        repository.getFolderRatingDetails(otherId).ratedPuzzles shouldBe 2
     }
 }
