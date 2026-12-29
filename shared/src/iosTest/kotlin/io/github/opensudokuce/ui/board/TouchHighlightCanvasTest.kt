@@ -61,6 +61,11 @@ class TouchHighlightCanvasTest {
         down(Offset((col + 0.5f) * width / 9, (row + 0.5f) * height / 9))
     }
 
+    /** Moves the finger to a position in cells from the top left corner of the board, which can be outside it. */
+    private fun ComposeUiTest.dragTo(x: Float, y: Float) = onNodeWithTag("board").performTouchInput {
+        moveTo(Offset(x * width / 9, y * height / 9))
+    }
+
     private fun ComposeUiTest.release() = onNodeWithTag("board").performTouchInput { up() }
 
     /** Cells with another color in the middle than a cell far from the touched ones. */
@@ -112,5 +117,43 @@ class TouchHighlightCanvasTest {
         highlightedCells() shouldBe emptySet()
         release()
         highlightedCells() shouldBe emptySet()
+    }
+
+    @Test
+    fun `a finger lifted outside the board selects nothing`() = runComposeUiTest {
+        selected = 4 to 4
+        showBoard(TouchHighlight.ROW_COLUMN, isKept = true)
+        for ((x, y) in listOf(-1f to 1.5f, 10f to 1.5f, 4.5f to -1f, 4.5f to 10f)) {
+            touch(1, 1)
+            dragTo(x, y)
+            highlightedCells() shouldBe cellsAround(TouchHighlight.ROW_COLUMN, 4, 4)
+            release()
+            waitForIdle()
+            selected shouldBe (4 to 4)
+            highlightedCells() shouldBe cellsAround(TouchHighlight.ROW_COLUMN, 4, 4)
+        }
+    }
+
+    @Test
+    fun `a finger that returns to the board selects the cell where it is lifted`() = runComposeUiTest {
+        showBoard(TouchHighlight.ROW_COLUMN, isKept = false)
+        touch(1, 1)
+        dragTo(-1f, 1.5f)
+        dragTo(2.5f, 3.5f)
+        release()
+        waitForIdle()
+        selected shouldBe (3 to 2)
+    }
+
+    @Test
+    fun `a tap that slips a little over the edge still selects the cell`() = runComposeUiTest {
+        showBoard(TouchHighlight.ROW_COLUMN, isKept = false)
+        onNodeWithTag("board").performTouchInput {
+            down(Offset(1f, 1.5f * height / 9))
+            moveTo(Offset(-1f, 1.5f * height / 9))
+            up()
+        }
+        waitForIdle()
+        selected shouldBe (1 to 0)
     }
 }
