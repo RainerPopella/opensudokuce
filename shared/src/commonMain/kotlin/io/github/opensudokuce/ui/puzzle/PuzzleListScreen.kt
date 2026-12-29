@@ -13,13 +13,15 @@
 
 package io.github.opensudokuce.ui.puzzle
 
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.layout.onSizeChanged
 import io.github.opensudokuce.settings.LocalGameSettingsRepository
 import io.github.opensudokuce.ui.board.SymbolCenter
 import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.common.IconLabel
 import io.github.opensudokuce.ui.common.MenuItemLabel
 import io.github.opensudokuce.ui.common.horizontalScrollFade
-import io.github.opensudokuce.ui.common.verticalScrollIndicator
+import io.github.opensudokuce.ui.common.draggableScrollIndicator
 import io.github.opensudokuce.ui.common.LocalWindowSizing
 import io.github.opensudokuce.ui.common.READABLE_WIDTH
 import io.github.opensudokuce.ui.common.listContentPadding
@@ -82,7 +84,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -218,16 +219,16 @@ import opensudoku.shared.generated.resources.puzzles_in_newer_format
 @Composable
 fun PuzzleListScreen(
     folderName: String,
-    puzzles: List<SudokuGame>,
+    /** All rows of the list; those not loaded yet are null. */
+    puzzles: List<SudokuGame?>,
     /** Set when the list is not a stored folder. Its puzzles can then be changed only one by one, and none can be added. */
     virtualFolder: VirtualFolder? = null,
     /** The names of the stored folders by ID, for the puzzles of a virtual folder. */
     folderNames: Map<Long, String> = emptyMap(),
     folderInfo: FolderInfo? = null,
-    totalPuzzleCount: Int = puzzles.size,
     isLoading: Boolean = false,
-    hasMorePuzzles: Boolean = false,
-    onLoadMore: () -> Unit = {},
+    /** Called with the rows in and near the view, some of which may not be loaded. */
+    onRowsNeeded: (IntRange) -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
     initialSortOption: PuzzleSortOption = PuzzleSortOption.CREATED_DESC,
     onSortOptionChanged: (PuzzleSortOption) -> Unit = {},
@@ -344,11 +345,10 @@ fun PuzzleListScreen(
 
     // Counts for filter chips
     val totalCount = folderInfo?.puzzleCount ?: puzzles.size
-    val solvedCount = folderInfo?.solvedCount ?: remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_COMPLETED } }
-    val playingCount = folderInfo?.playingCount ?: remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_PLAYING } }
-    val notStartedCount = if (folderInfo != null) (totalCount - solvedCount - playingCount) else remember(puzzles) { puzzles.count { it.state == SudokuGame.GAME_STATE_NOT_STARTED } }
+    val solvedCount = folderInfo?.solvedCount ?: remember(puzzles) { puzzles.count { it?.state == SudokuGame.GAME_STATE_COMPLETED } }
+    val playingCount = folderInfo?.playingCount ?: remember(puzzles) { puzzles.count { it?.state == SudokuGame.GAME_STATE_PLAYING } }
+    val notStartedCount = if (folderInfo != null) (totalCount - solvedCount - playingCount) else remember(puzzles) { puzzles.count { it?.state == SudokuGame.GAME_STATE_NOT_STARTED } }
 
-    val filteredAndSortedPuzzles = puzzles
     val filterScrollState = rememberScrollState()
 
     // The last active filter in the row is scrolled into view when the folder opens, and when a level or strategy was chosen in a dialog.
@@ -587,7 +587,7 @@ fun PuzzleListScreen(
                 }
             }
 
-            val displayTotalCount = folderInfo?.puzzleCount ?: totalPuzzleCount
+            val displayTotalCount = folderInfo?.puzzleCount ?: puzzles.size
 
             // Stays in place while a changed filter reloads the list
             if (!isLoading || folderInfo != null) {
@@ -753,7 +753,7 @@ fun PuzzleListScreen(
                         )
                     }
                 }
-            } else if (filteredAndSortedPuzzles.isEmpty()) {
+            } else if (puzzles.isEmpty()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -793,18 +793,12 @@ fun PuzzleListScreen(
                     }
                 }
             } else {
-                val shouldLoadMore = remember(listState, puzzles.size, totalPuzzleCount, hasMorePuzzles) {
-                    derivedStateOf {
-                        val totalItems = listState.layoutInfo.totalItemsCount
-                        val lastVisibleItem = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-                        hasMorePuzzles && totalItems > 0 && lastVisibleItem >= totalItems - 15
-                    }
-                }
-
-                LaunchedEffect(shouldLoadMore.value, puzzles) {
-                    if (shouldLoadMore.value) {
-                        onLoadMore()
-                    }
+                // Rows a little outside the view are loaded too, so that ordinary scrolling does not reach empty ones.
+                val currentOnRowsNeeded by rememberUpdatedState(onRowsNeeded)
+                LaunchedEffect(listState, puzzles) {
+                    snapshotFlow {
+                        listState.layoutInfo.visibleItemsInfo.let { if (it.isEmpty()) null else it.first().index - 15..it.last().index + 15 }
+                    }.collect { rows -> if (rows != null) currentOnRowsNeeded(rows) }
                 }
 
                 val thumbnailSymbolCenter = if (PuzzleListItem.THUMBNAIL in visibleItems) {
@@ -812,16 +806,28 @@ fun PuzzleListScreen(
                 } else {
                     null
                 }
+                // Rows not loaded yet are as high as the last loaded one, so the list hardly moves when they are filled.
+                val loadedRowHeight = remember(listState) { intArrayOf(0) }
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .verticalScrollIndicator(listState, colors.uiTextSecondary, isInside = true, totalItems = totalPuzzleCount)
+                        .draggableScrollIndicator(listState, colors.uiTextSecondary, colors.activeModeBackground)
                         .remoteInitialFocus(),
                     contentPadding = listContentPadding(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(filteredAndSortedPuzzles, key = { it.id }) { game ->
+                    items(
+                        count = puzzles.size,
+                        key = { index -> puzzles[index]?.id ?: "row $index" },
+                        contentType = { index -> puzzles[index] != null }
+                    ) { index ->
+                        val game = puzzles[index]
+                        if (game == null) {
+                            val height = with(LocalDensity.current) { loadedRowHeight[0].toDp() }.coerceAtLeast(56.dp)
+                            Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(10.dp)).background(colors.keypadButtonBackground))
+                            return@items
+                        }
                         PuzzleRow(
                             game = game,
                             stringResolver = stringResolver,
@@ -829,7 +835,9 @@ fun PuzzleListScreen(
                             thumbnailSymbolCenter = thumbnailSymbolCenter,
                             folderName = if (virtualFolder == null) null else folderNames[game.folderId],
                             onSuidCalculated = { suid -> onUpdatePuzzleSuid?.invoke(game.id, suid) },
-                            modifier = if (game.id == openedPuzzleId) Modifier.remoteInitialFocus() else Modifier,
+                            modifier = Modifier
+                                .onSizeChanged { loadedRowHeight[0] = it.height }
+                                .then(if (game.id == openedPuzzleId) Modifier.remoteInitialFocus() else Modifier),
                             onClick = { onPuzzleClicked(game.id) },
                             onShowDetails = { detailsPuzzle = game },
                             onEdit = { onEditPuzzle(game.id) },
@@ -845,23 +853,6 @@ fun PuzzleListScreen(
                             onReset = { resettingPuzzle = game },
                             onDelete = { deletingPuzzle = game }
                         )
-                    }
-
-                    if (hasMorePuzzles) {
-                        item(key = "loading_more_indicator") {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 12.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(24.dp),
-                                    color = colors.activeModeBackground,
-                                    strokeWidth = 2.5.dp
-                                )
-                            }
-                        }
                     }
                 }
             }

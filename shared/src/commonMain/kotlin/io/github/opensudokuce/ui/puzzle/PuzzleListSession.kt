@@ -51,9 +51,8 @@ data class PuzzleListQuery(
  */
 class PuzzleListSession(val folderId: Long) {
     val virtualFolder: VirtualFolder? = VirtualFolder.of(folderId)
-    var puzzles by mutableStateOf<List<SudokuGame>>(emptyList())
-        private set
-    var totalCount by mutableStateOf(0)
+    /** All rows of the list; those not loaded yet are null. */
+    var puzzles by mutableStateOf<List<SudokuGame?>>(emptyList())
         private set
     var isLoading by mutableStateOf(true)
         private set
@@ -79,24 +78,30 @@ class PuzzleListSession(val folderId: Long) {
     var openedPuzzleId: Long? = null
 
     private var loadedQuery: PuzzleListQuery? = null
-    private var loadMoreJob: Job? = null
+    private var loadRowsJob: Job? = null
+    private var neededRows = 0..<PAGE_SIZE
 
-    /** Loads the rows again. The same query keeps the shown rows and the position; another one starts from the top. */
+    /** Loads the rows in view again. The same query keeps the position; another one starts from the top. */
     suspend fun load(repository: SudokuRepository, query: PuzzleListQuery) {
-        loadMoreJob?.cancel()
         if (query != loadedQuery) {
             loadedQuery = null
             isLoading = true
             puzzles = emptyList()
             listState = LazyListState()
+            neededRows = 0..<PAGE_SIZE
         }
-        val rowCount = maxOf(PAGE_SIZE, puzzles.size)
+        val rowsInView = neededRows
         val trimmedTitle = query.titleQuery.trim()
         val trimmedAuthor = query.authorFilter.trim()
-        val (count, rows) = withContext(Dispatchers.Default) {
+        val rows = withContext(Dispatchers.Default) {
             if (trimmedTitle.isEmpty() && trimmedAuthor.isEmpty()) {
-                repository.countPuzzlesForFolder(folderId, query.statusFilter, query.withMistakes, query.withHints, query.strategyFilter, query.levelFilter).toInt() to
-                    repository.loadRows(query, rowCount, offset = 0)
+                val count = repository.countPuzzlesForFolder(
+                    folderId, query.statusFilter, query.withMistakes, query.withHints, query.strategyFilter, query.levelFilter
+                ).toInt()
+                val empty = PagedPuzzles(count, PAGE_SIZE, emptyMap())
+                empty.pagesOf(rowsInView).fold(empty) { loaded, page ->
+                    loaded.withPage(page, repository.loadRows(query, PAGE_SIZE, page * PAGE_SIZE), KEPT_DISTANCE)
+                }
             } else {
                 fun isFound(game: SudokuGame): Boolean {
                     val matchesTitle = trimmedTitle.isEmpty() || game.title?.contains(trimmedTitle, ignoreCase = true) == true
@@ -115,10 +120,11 @@ class PuzzleListSession(val folderId: Long) {
                     part.filterTo(found, ::isFound)
                     offset += part.size
                 } while (part.size == SEARCH_PART_SIZE)
-                found.size to found
+                found
             }
         }
-        totalCount = count
+        // A page read before the change must not join the new rows.
+        loadRowsJob?.cancel()
         puzzles = rows
         loadedQuery = query
         isLoading = false
@@ -131,15 +137,24 @@ class PuzzleListSession(val folderId: Long) {
         folderInfo = withContext(Dispatchers.Default) { repository.getFolderInfoWithCounts(folderId) }
     }
 
-    /** Appends the next page. Called on the main thread; [load] cancels it, so old rows never join a new list. */
-    fun loadMore(scope: CoroutineScope, repository: SudokuRepository) {
+    /**
+     * Loads the pages with [rows] that are missing. Called on the main thread whenever other rows come into view: pages that were passed
+     * while another one was read are left out.
+     */
+    fun loadRows(scope: CoroutineScope, repository: SudokuRepository, rows: IntRange) {
+        neededRows = rows
         val query = loadedQuery ?: return
-        if (loadMoreJob?.isActive == true || puzzles.size >= totalCount) return
-        loadMoreJob = scope.launch {
-            val page = withContext(Dispatchers.Default) { repository.loadRows(query, PAGE_SIZE, offset = puzzles.size) }
-            puzzles = puzzles + page
+        if (loadRowsJob?.isActive == true || missingPage() == null) return
+        loadRowsJob = scope.launch {
+            while (true) {
+                val page = missingPage() ?: break
+                val loaded = withContext(Dispatchers.Default) { repository.loadRows(query, PAGE_SIZE, page * PAGE_SIZE) }
+                puzzles = (puzzles as? PagedPuzzles ?: break).withPage(page, loaded, KEPT_DISTANCE)
+            }
         }
     }
+
+    private fun missingPage(): Int? = (puzzles as? PagedPuzzles)?.let { paged -> paged.pagesOf(neededRows).firstOrNull { it !in paged.loadedPages } }
 
     private fun SudokuRepository.loadRows(query: PuzzleListQuery, limit: Int, offset: Int): List<SudokuGame> = getPuzzlesForFolder(
         folderId = folderId,
@@ -155,6 +170,9 @@ class PuzzleListSession(val folderId: Long) {
 
     companion object {
         const val PAGE_SIZE = 100
+
+        /** Pages this far from the last one read stay in memory. */
+        private const val KEPT_DISTANCE = 5
         private const val SEARCH_PART_SIZE = 5_000
     }
 }

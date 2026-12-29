@@ -93,6 +93,31 @@ class PuzzleListScreenTest {
     }
 
     @Test
+    fun `rows not loaded yet are asked for and then shown`() = runComposeUiTest {
+        var puzzles by mutableStateOf<List<SudokuGame?>>(listOf(listedGame(), null))
+        val needed = mutableListOf<IntRange>()
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = puzzles,
+                    onRowsNeeded = { needed += it },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        waitForIdle()
+        (1 in needed.last()) shouldBe true
+        onNodeWithText("Second", substring = true).assertDoesNotExist()
+
+        puzzles = listOf(listedGame(), listedGame().apply { id = 8; title = "Second" })
+        waitForIdle()
+        onNodeWithText("Second", substring = true).assertExists()
+    }
+
+    @Test
     fun `row shows only the chosen details`() = runComposeUiTest {
         var visibleItems by mutableStateOf(emptySet<PuzzleListItem>())
         var storedSuid = ""

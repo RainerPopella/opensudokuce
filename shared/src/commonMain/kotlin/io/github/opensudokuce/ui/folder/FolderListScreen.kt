@@ -33,7 +33,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import io.github.opensudokuce.ui.common.IconLabel
-import io.github.opensudokuce.ui.common.verticalScrollIndicator
+import io.github.opensudokuce.ui.common.draggableScrollIndicator
 import io.github.opensudokuce.ui.common.listContentPadding
 import io.github.opensudokuce.ui.common.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -346,7 +346,7 @@ fun FolderListScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .verticalScrollIndicator(listState, colors.uiTextSecondary, isInside = true)
+                    .draggableScrollIndicator(listState, colors.uiTextSecondary, colors.activeModeBackground)
                     .remoteInitialFocus(),
                 contentPadding = listContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)

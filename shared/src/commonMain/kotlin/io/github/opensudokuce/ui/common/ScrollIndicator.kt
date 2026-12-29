@@ -14,10 +14,16 @@
 package io.github.opensudokuce.ui.common
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -26,11 +32,15 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteReadable
 import io.github.opensudokuce.ui.tv.remoteScroll
+import kotlin.math.abs
 
 /**
  * Draws a thin scroll bar while the content is taller than the space it has, so it is clear that there is more to scroll.
@@ -47,32 +57,86 @@ fun Modifier.verticalScrollIndicator(state: ScrollState, color: Color, isInside:
     drawScrollBar(color, thumbTop, thumbHeight, isInside)
 }
 
-/**
- * The same scroll bar for a lazy list; its length follows the share of items in view. [totalItems] is the number of items
- * when not all of them are loaded yet.
- */
-fun Modifier.verticalScrollIndicator(
-    state: LazyListState,
-    color: Color,
-    isInside: Boolean = false,
-    totalItems: Int = 0
-): Modifier = drawWithContent {
+/** The same scroll bar for a lazy list; its length follows the share of items in view. */
+fun Modifier.verticalScrollIndicator(state: LazyListState, color: Color, isInside: Boolean = false): Modifier = drawWithContent {
     drawContent()
-    if (!state.canScrollForward && !state.canScrollBackward) return@drawWithContent
-    val info = state.layoutInfo
-    val first = info.visibleItemsInfo.firstOrNull() ?: return@drawWithContent
-    val last = info.visibleItemsInfo.last()
-    // Items partly in view count in part, so the bar moves smoothly also when they have different heights.
-    val start = first.index + shareAbove(info.viewportStartOffset, first.offset, first.size)
-    val end = last.index + shareAbove(info.viewportEndOffset, last.offset, last.size)
-    val (thumbTop, thumbHeight) = resolveScrollThumb(
-        start = start,
-        end = end,
-        total = maxOf(totalItems, info.totalItemsCount),
-        viewport = size.height,
-        minHeight = 24.dp.toPx()
-    )
+    val (thumbTop, thumbHeight) = state.scrollThumb(size.height, 24.dp.toPx()) ?: return@drawWithContent
     drawScrollBar(color, thumbTop, thumbHeight, isInside)
+}
+
+/**
+ * The scroll bar of a long lazy list, inside its right edge: it can be dragged to move quickly through the list. While held it is wider
+ * and has the [activeColor]. A tap on it still reaches the row below it, and so does a swipe that starts beside it.
+ */
+@Composable
+fun Modifier.draggableScrollIndicator(state: LazyListState, color: Color, activeColor: Color): Modifier {
+    // The bar follows the finger, not the rows, because these can have different heights.
+    var draggedTop by remember(state) { mutableStateOf<Float?>(null) }
+    return pointerInput(state) {
+        val minHeight = DRAGGABLE_THUMB_HEIGHT.toPx()
+        awaitEachGesture {
+            // The initial pass comes before the rows and the list get the event.
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            val (top, height) = state.scrollThumb(size.height.toFloat(), minHeight) ?: return@awaitEachGesture
+            val isOnBar = down.position.x >= size.width - DRAGGABLE_THUMB_TOUCH_WIDTH.toPx() && down.position.y in top..top + height
+            if (!isOnBar) return@awaitEachGesture
+            try {
+                while (true) {
+                    val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+                    val moved = change.position - down.position
+                    if (draggedTop == null && abs(moved.x) > viewConfiguration.touchSlop && abs(moved.x) > abs(moved.y)) break
+                    if (draggedTop != null || abs(moved.y) >= viewConfiguration.touchSlop) {
+                        val newTop = (top + moved.y).coerceIn(0f, size.height - height)
+                        // The released finger is consumed too, so that it does not click a row.
+                        change.consume()
+                        if (newTop != draggedTop) {
+                            draggedTop = newTop
+                            state.jumpTo(newTop / (size.height - height))
+                        }
+                    }
+                    if (!change.pressed) break
+                }
+            } finally {
+                draggedTop = null
+            }
+        }
+    }.drawWithContent {
+        drawContent()
+        val (top, height) = state.scrollThumb(size.height, DRAGGABLE_THUMB_HEIGHT.toPx()) ?: return@drawWithContent
+        val held = draggedTop
+        if (held == null) drawScrollBar(color, top, height, isInside = true) else drawScrollBar(activeColor, held, height, isInside = true, width = 6.dp)
+    }
+}
+
+private val DRAGGABLE_THUMB_HEIGHT = 48.dp
+private val DRAGGABLE_THUMB_TOUCH_WIDTH = 24.dp
+
+/** Shows the rows at [progress], from 0 at the start of the list to 1 at its end. */
+private fun LazyListState.jumpTo(progress: Float) {
+    val visible = layoutInfo.visibleItemsInfo
+    if (visible.isEmpty()) return
+    val total = layoutInfo.totalItemsCount
+    if (progress >= 1f) return requestScrollToItem(total - 1)
+    val (start, end) = itemsInView() ?: return
+    val target = progress * (total - (end - start))
+    val index = target.toInt().coerceIn(0, total - 1)
+    requestScrollToItem(index, ((target - index) * visible.sumOf { it.size } / visible.size).toInt())
+}
+
+/** Top and height of the bar, or null when the whole list is in view. */
+private fun LazyListState.scrollThumb(viewport: Float, minHeight: Float): Pair<Float, Float>? {
+    if (!canScrollForward && !canScrollBackward) return null
+    val (start, end) = itemsInView() ?: return null
+    return resolveScrollThumb(start, end, layoutInfo.totalItemsCount, viewport, minHeight)
+}
+
+/** Start and end of the view, counted in items. Items partly in view count in part, so the bar moves smoothly also when they have different heights. */
+private fun LazyListState.itemsInView(): Pair<Float, Float>? {
+    val info = layoutInfo
+    val first = info.visibleItemsInfo.firstOrNull() ?: return null
+    val last = info.visibleItemsInfo.last()
+    return first.index + shareAbove(info.viewportStartOffset, first.offset, first.size) to
+        last.index + shareAbove(info.viewportEndOffset, last.offset, last.size)
 }
 
 /** The part of an item that lies above [edge]. */
@@ -88,13 +152,13 @@ internal fun resolveScrollThumb(start: Float, end: Float, total: Int, viewport: 
     return (viewport - height) * progress to height
 }
 
-private fun DrawScope.drawScrollBar(color: Color, top: Float, height: Float, isInside: Boolean) {
-    val width = 3.dp.toPx()
+private fun DrawScope.drawScrollBar(color: Color, top: Float, height: Float, isInside: Boolean, width: Dp = 3.dp) {
+    val barWidth = width.toPx()
     drawRoundRect(
         color = color,
-        topLeft = Offset(if (isInside) size.width - width - 3.dp.toPx() else size.width + 6.dp.toPx(), top),
-        size = Size(width, height),
-        cornerRadius = CornerRadius(width / 2)
+        topLeft = Offset(if (isInside) size.width - barWidth - 3.dp.toPx() else size.width + 6.dp.toPx(), top),
+        size = Size(barWidth, height),
+        cornerRadius = CornerRadius(barWidth / 2)
     )
 }
 
