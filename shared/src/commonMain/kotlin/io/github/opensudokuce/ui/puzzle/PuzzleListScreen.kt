@@ -684,7 +684,7 @@ fun PuzzleListScreen(
                                         titleQuery = ""
                                         onTitleQueryChanged("")
                                     }) {
-                                        Text("✕", color = colors.keypadButtonContent, fontSize = 14.sp)
+                                        EmojiSizedIcon(SudokuIcons.Close, stringResource(Res.string.clear), colors.keypadButtonContent, 14.sp)
                                     }
                                 }
                             } else null,
@@ -704,7 +704,7 @@ fun PuzzleListScreen(
                                         authorFilter = ""
                                         onAuthorFilterChanged("")
                                     }) {
-                                        Text("✕", color = colors.keypadButtonContent, fontSize = 14.sp)
+                                        EmojiSizedIcon(SudokuIcons.Close, stringResource(Res.string.clear), colors.keypadButtonContent, 14.sp)
                                     }
                                 }
                             } else null,

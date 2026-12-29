@@ -154,6 +154,34 @@ class PuzzleListScreenTest {
         onNodeWithText("With Hints").assertIsDisplayed()
     }
 
+    @Test
+    fun `the crosses clear the title and the author`() = runComposeUiTest {
+        var title = "Hard"
+        var author = "Ann"
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "Folder",
+                    puzzles = listOf(listedGame()),
+                    initialTitleQuery = title,
+                    initialAuthorFilter = author,
+                    onTitleQueryChanged = { title = it },
+                    onAuthorFilterChanged = { author = it },
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onAllNodesWithContentDescription("Clear").assertCountEquals(2)[0].performClick()
+        waitForIdle()
+        (title to author) shouldBe ("" to "Ann")
+        onNodeWithContentDescription("Clear").performClick()
+        waitForIdle()
+        (title to author) shouldBe ("" to "")
+        onNodeWithContentDescription("Clear").assertDoesNotExist()
+    }
+
     private fun ComposeUiTest.openNarrowFolder(status: PuzzleStatusFilter, withMistakes: Boolean = false, withHints: Boolean = false, folderInfo: () -> FolderInfo?) = setContent {
         OpenSudokuTheme(darkTheme = false) {
             Box(Modifier.width(250.dp)) {
