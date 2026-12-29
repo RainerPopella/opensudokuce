@@ -273,7 +273,7 @@
     <string name="copy_to_clipboard">نسخ إلى الحافظة</string>
     <string name="delete_puzzle_2">حذف اللغز</string>
     <string name="edit_note_2">تحرير الملاحظة</string>
-    <string name="edit_puzzle_2">تحليل اللغز</string>
+    <string name="edit_puzzle_2">تحرير اللغز</string>
     <string name="highlight_completed_numbers">تمييز الأرقام المكتملة</string>
     <string name="highlight_touched_cell_2">تمييز الخلايا عند اللمس</string>
     <string name="input_mode_popup_dial_short">منبثقة</string>
