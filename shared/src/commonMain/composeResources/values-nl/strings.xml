@@ -28,7 +28,7 @@
     <string name="delete_folder">Map verwijderen</string>
     <string name="solved">Opgelost</string>
     <string name="last_played_at">Laatst gespeeld %1$s</string>
-    <string name="undo">Annuleren</string>
+    <string name="undo">Ongedaan maken</string>
     <string name="redo">Opnieuw</string>
     <string name="restart">Opnieuw</string>
     <string name="congrats">Gefeliciteerd, je hebt de puzzel opgelost !</string>
@@ -70,7 +70,7 @@
     <string name="unknown_export_error">Er is een onbekende fout opgetreden tijdens het exporteren van puzzels</string>
     <string name="show_number_totals">Toon aantal per nummer</string>
     <string name="show_number_totals_summary">Het toetsenbord toont hoe vaak elk cijfer op het bord staat</string>
-    <string name="undo_to_checkpoint_confirm">Weet je zeker dat je alles wilt annuleren tot de laatste checkpoint ?</string>
+    <string name="undo_to_checkpoint_confirm">Weet je zeker dat je alles tot het laatste checkpoint ongedaan wilt maken?</string>
     <string name="theme_light">Licht</string>
     <string name="theme_paper_light">Papier licht</string>
     <string name="theme_graph_paper_light">Rasterpapier licht</string>
@@ -298,7 +298,7 @@
     <string name="show_mistake_counter_2">Foutenteller weergeven</string>
     <string name="solve_cell_2">Huidig vakje oplossen</string>
     <string name="solve_puzzle_2">Puzzel oplossen</string>
-    <string name="undo_to_before_mistake_2">Tergug naar voor fout</string>
+    <string name="undo_to_before_mistake_2">Terug naar vóór de fout</string>
     <string name="undo_to_checkpoint_2">Terug naar checkpoint</string>
     <string name="values_only_2">Alleen gelijke waarden accentueren</string>
     <string name="whole_cells_2">Hele vakjes accentueren</string>
