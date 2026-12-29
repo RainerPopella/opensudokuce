@@ -40,8 +40,10 @@ import kotlinx.serialization.json.buildJsonObject
 /**
  * Rules as f-puzzles writes them: one property of the puzzle per rule type, with a list of all rules of that type.
  * Cells are "R1C1" texts counted from 1; "R0C1" is the place above the first column.
+ *
+ * @param isForFPuzzles writes everything in the form that f-puzzles itself can read, which is stricter than what is read here
  */
-internal class RuleJson(private val board: PuzzleBoard) {
+internal class RuleJson(private val board: PuzzleBoard, private val isForFPuzzles: Boolean = false) {
 
     // Reading
 
@@ -120,20 +122,27 @@ internal class RuleJson(private val board: PuzzleBoard) {
             when (rule) {
                 is FlagRule -> add(rule.type.jsonName, JsonPrimitive(true))
                 is NegativeRule -> add(RuleType.NEGATIVE.jsonName, jsonTexts(rule.types.map { it.jsonName }))
-                is CellsRule -> add(rule.type.jsonName, one("cells" to cellNames(rule.cells), "value" to rule.value?.let { JsonPrimitive(it) }))
+                is CellsRule -> {
+                    val value = rule.value?.let { JsonPrimitive(it) }
+                    if (isForFPuzzles && rule.type in singleCellTypes) {
+                        for (cell in rule.cells) add(rule.type.jsonName, one("cell" to JsonPrimitive(cellName(cell)), "value" to value))
+                    } else {
+                        add(rule.type.jsonName, one("cells" to cellNames(rule.cells), "value" to value))
+                    }
+                }
                 is CloneRule -> add(
                     RuleType.CLONE.jsonName,
                     one("cells" to cellNames(rule.cells), "cloneCells" to cellNames(rule.cloneCells))
                 )
                 is QuadrupleRule -> add(
                     RuleType.QUADRUPLE.jsonName,
-                    one("cells" to cellNames(rule.cells), "values" to jsonTexts(rule.digits.map { board.digits[it - 1].toString() }))
+                    one("cells" to cellNames(rule.cells), "values" to digits(rule.digits))
                 )
                 is LinesRule -> add(
                     rule.type.jsonName,
                     one(
                         "lines" to JsonArray(rule.lines.map(::cellNames)),
-                        "cells" to rule.bulb.ifEmpty { null }?.let(::cellNames),
+                        "cells" to if (rule.bulb.isEmpty() && !(isForFPuzzles && rule.type == RuleType.ARROW)) null else cellNames(rule.bulb),
                         "value" to rule.value?.let { JsonPrimitive(it) }
                     )
                 )
@@ -156,6 +165,9 @@ internal class RuleJson(private val board: PuzzleBoard) {
 
     fun cellName(cell: Int): String = positionName(cell / board.width, cell % board.width)
 
+    private fun digits(digits: List<Int>): JsonArray =
+        if (isForFPuzzles) JsonArray(digits.map { JsonPrimitive(it) }) else jsonTexts(digits.map { board.digits[it - 1].toString() })
+
     private fun cellNames(cells: List<Int>) = jsonTexts(cells.map(::cellName))
     private fun positionName(row: Int, column: Int) = "R${row + 1}C${column + 1}"
 
@@ -165,5 +177,8 @@ internal class RuleJson(private val board: PuzzleBoard) {
 
     companion object {
         const val NEWER_RULES = "newerRules"
+
+        /** Rules that f-puzzles knows only with one cell each. */
+        private val singleCellTypes = setOf(RuleType.ODD, RuleType.EVEN, RuleType.MINIMUM, RuleType.MAXIMUM)
     }
 }

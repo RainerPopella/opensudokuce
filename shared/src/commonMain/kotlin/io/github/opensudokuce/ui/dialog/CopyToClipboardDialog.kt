@@ -15,6 +15,8 @@ package io.github.opensudokuce.ui.dialog
 
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
 import io.github.opensudokuce.game.io.json.PuzzleSharing
+import opensudoku.shared.generated.resources.f_puzzles_link
+import opensudoku.shared.generated.resources.f_puzzles_link_description
 import opensudoku.shared.generated.resources.puzzle_json
 import opensudoku.shared.generated.resources.puzzle_json_description
 import androidx.compose.foundation.clickable
@@ -75,7 +77,8 @@ enum class PuzzleCopyFormat {
     CURRENT_VALUES,
     INITIAL_VALUES,
     SUID,
-    JSON
+    JSON,
+    F_PUZZLES_LINK
 }
 
 @Composable
@@ -95,6 +98,8 @@ fun CopyToClipboardDialog(
     val hasEnteredValues = remember(game) {
         game.isPlayable && (0..8).any { row -> (0..8).any { col -> game.board.getCell(row, col).let { it.isEditable && it.value != 0 } } }
     }
+    // Null if the format cannot hold the puzzle.
+    val fPuzzlesLink = remember(game) { PuzzleSharing.toFPuzzlesLink(game) }
     var selectedFormat by remember {
         mutableStateOf(
             when {
@@ -181,6 +186,14 @@ fun CopyToClipboardDialog(
                     selected = selectedFormat == PuzzleCopyFormat.JSON,
                     onClick = { selectedFormat = PuzzleCopyFormat.JSON }
                 )
+
+                CopyFormatOption(
+                    title = stringResource(Res.string.f_puzzles_link),
+                    subtitle = stringResource(Res.string.f_puzzles_link_description),
+                    selected = selectedFormat == PuzzleCopyFormat.F_PUZZLES_LINK,
+                    enabled = fPuzzlesLink != null,
+                    onClick = { selectedFormat = PuzzleCopyFormat.F_PUZZLES_LINK }
+                )
             }
         },
         confirmButton = {
@@ -207,6 +220,14 @@ fun CopyToClipboardDialog(
                             clipboardManager.setText(AnnotatedString(PuzzleSharing.toJson(game)))
                             onCopied(copiedMessage)
                             onDismiss()
+                        }
+
+                        PuzzleCopyFormat.F_PUZZLES_LINK -> {
+                            if (fPuzzlesLink != null) {
+                                clipboardManager.setText(AnnotatedString(fPuzzlesLink))
+                                onCopied(copiedMessage)
+                                onDismiss()
+                            }
                         }
 
                         PuzzleCopyFormat.SUID -> {

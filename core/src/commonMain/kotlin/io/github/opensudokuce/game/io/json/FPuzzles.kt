@@ -15,6 +15,7 @@ package io.github.opensudokuce.game.io.json
 
 import io.github.opensudokuce.game.definition.Cosmetic
 import io.github.opensudokuce.game.definition.CosmeticType
+import io.github.opensudokuce.game.definition.NewerRule
 import io.github.opensudokuce.game.definition.PuzzleAuthor
 import io.github.opensudokuce.game.definition.PuzzleBoard
 import io.github.opensudokuce.game.definition.PuzzleDefinition
@@ -29,9 +30,13 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
 
-/** Reads puzzles made with f-puzzles.com. What the author's browser had filled in is not part of the puzzle. */
+/** Puzzles in the format of f-puzzles.com. What the author's browser had filled in is not part of the puzzle. */
 internal object FPuzzles {
+    private const val LINK = "https://www.f-puzzles.com/?load="
+    private const val MIN_SIZE = 3
+
     private val ownProperties = setOf("size", "title", "author", "ruleset", "grid", "solution")
 
     fun isPuzzle(json: JsonObject): Boolean = json["size"] is JsonPrimitive && json["grid"] is JsonArray
@@ -41,6 +46,50 @@ internal object FPuzzles {
         if (!link.substringBefore('?').contains("f-puzzles.com", ignoreCase = true)) return null
         return link.substringAfter('?', "").substringBefore('#').split('&').find { it.startsWith("load=") }?.substring(5)
             ?.replace("%2B", "+", ignoreCase = true)?.replace("%2F", "/", ignoreCase = true)?.replace("%3D", "=", ignoreCase = true)
+    }
+
+    /** A link that opens [puzzle], null if the format cannot hold it. The site takes the data as it is, so it must not be percent-encoded. */
+    fun link(puzzle: SharedPuzzle): String? = write(puzzle)?.let { LINK + LzString.compressToBase64(it.toString()) }
+
+    /**
+     * Null if the format cannot hold [puzzle]: it has only square boards with the digits 1, 2, 3… and no place for rules of a newer app.
+     *
+     * Rules that the site itself does not know are written too, because other apps read them from its links.
+     */
+    fun write(puzzle: SharedPuzzle): JsonObject? {
+        val definition = puzzle.definition
+        val board = definition.board
+        val size = board.width
+        if (board.height != size || size < MIN_SIZE || board.digits != PuzzleBoard.create(size, size).digits) return null
+        if (definition.rules.any { it is NewerRule }) return null
+
+        val metadata = definition.metadata
+        val cells = List(board.cellCount) { cell ->
+            buildJsonObject {
+                if (!board.hasStandardRegions) {
+                    put("region", board.regions[cell].let { if (it == PuzzleBoard.NO_REGION) JsonNull else JsonPrimitive(it) })
+                }
+                if (definition.givens[cell] != 0) {
+                    put("value", JsonPrimitive(definition.givens[cell]))
+                    put("given", JsonPrimitive(true))
+                }
+                val marks = definition.givenMarks.getOrElse(cell) { 0 }
+                if (marks != 0) put("givenPencilMarks", JsonArray((1..size).filter { marks shr (it - 1) and 1 == 1 }.map { JsonPrimitive(it) }))
+            }
+        }
+        return buildJsonObject {
+            put("size", JsonPrimitive(size))
+            puzzle.title?.let { put("title", JsonPrimitive(it)) }
+            if (metadata.authors.isNotEmpty()) put("author", JsonPrimitive(metadata.authors.joinToString(", ") { it.name }))
+            metadata.rulesText?.let { put("ruleset", JsonPrimitive(it)) }
+            put("grid", JsonArray(cells.chunked(size) { JsonArray(it.toList()) }))
+            val rules = RuleJson(board, isForFPuzzles = true).write(definition.rules, definition.cosmetics)
+            val extras = metadata.extras.mapValues { it.value.toJson() }
+            for ((name, content) in extras + rules) if (name !in ownProperties) put(name, content)
+            puzzle.solution?.let { PuzzleJson.completeSolution(definition, it) }?.let { solution ->
+                put("solution", JsonArray(solution.map { JsonPrimitive(board.digits.indexOf(it) + 1) }))
+            }
+        }
     }
 
     /** Throws [IllegalArgumentException] if [json] is not a complete puzzle. */

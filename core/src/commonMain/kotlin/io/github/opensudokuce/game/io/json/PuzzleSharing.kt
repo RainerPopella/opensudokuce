@@ -29,14 +29,19 @@ object PuzzleSharing {
     const val MAX_LENGTH = 4_000_000
 
     /** The puzzle of [game] as JSON, without anything the player did. */
-    fun toJson(game: SudokuGame): String {
+    fun toJson(game: SudokuGame): String = PuzzleJson.write(sharedPuzzle(game))
+
+    /** A link that opens the puzzle of [game] on f-puzzles.com and in apps that read such links, null if the format cannot hold it. */
+    fun toFPuzzlesLink(game: SudokuGame): String? = FPuzzles.link(sharedPuzzle(game))
+
+    private fun sharedPuzzle(game: SudokuGame): SharedPuzzle {
         val stored = game.definitionData?.let { PuzzleDefinitionCodec.decode(it) }
         // The clues of a puzzle with classic rules can be edited, so they come from the puzzle itself.
         val definition = if (!game.isPlayable && stored != null) stored else {
             (stored ?: PuzzleDefinition(PuzzleBoard.CLASSIC, List(PuzzleBoard.CLASSIC.cellCount) { 0 }))
                 .copy(givens = game.originalValues.map { it.digitToIntOrNull() ?: 0 })
         }
-        return PuzzleJson.write(SharedPuzzle(game.title, definition, game.solution))
+        return SharedPuzzle(game.title, definition, game.solution)
     }
 
     /** The name of a file with the JSON of [game]. */

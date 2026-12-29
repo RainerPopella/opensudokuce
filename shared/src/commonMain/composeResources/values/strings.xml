@@ -461,6 +461,8 @@
     <string name="starting_puzzle_clues_only">Starting puzzle clues only</string>
     <string name="puzzle_json">Puzzle (JSON)</string>
     <string name="puzzle_json_description">The complete puzzle with its rules, title and author</string>
+    <string name="f_puzzles_link">f-puzzles link</string>
+    <string name="f_puzzles_link_description">Opens the puzzle in a browser and in other sudoku apps</string>
     <string name="share_as_json">Share as JSON</string>
     <string name="puzzle_authors">Author</string>
     <string name="puzzle_source">Source</string>

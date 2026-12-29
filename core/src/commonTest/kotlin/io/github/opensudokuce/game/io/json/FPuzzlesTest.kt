@@ -13,6 +13,7 @@
 
 package io.github.opensudokuce.game.io.json
 
+import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.definition.CellsRule
 import io.github.opensudokuce.game.definition.CosmeticType
 import io.github.opensudokuce.game.definition.DiagonalDirection
@@ -22,11 +23,13 @@ import io.github.opensudokuce.game.definition.OutsideRule
 import io.github.opensudokuce.game.definition.PuzzleBoard
 import io.github.opensudokuce.game.definition.PuzzleDefinition
 import io.github.opensudokuce.game.definition.PuzzleDefinitionCodec
+import io.github.opensudokuce.game.definition.PuzzleFixtures
 import io.github.opensudokuce.game.definition.QuadrupleRule
 import io.github.opensudokuce.game.definition.RuleType
 import io.github.opensudokuce.game.definition.UnknownRule
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.SudokuImportExport
+import io.kotest.assertions.withClue
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
@@ -98,7 +101,7 @@ class FPuzzlesTest {
 
     @Test
     fun readsLinksBetweenOtherLines() {
-        val data = lzCompressToBase64(variant)
+        val data = LzString.compressToBase64(variant)
         val links = listOf(data, data.replace("+", "%2B").replace("/", "%2F").replace("=", "%3D"), data.trimEnd('='))
             .map { "https://www.f-puzzles.com/?load=$it" }
         val puzzles = SudokuImportExport.parse((listOf("1".padEnd(81, '.')) + links).joinToString("\n"))
@@ -109,7 +112,7 @@ class FPuzzlesTest {
 
     @Test
     fun otherLinksAndDamagedPuzzlesAreIgnored() {
-        val data = lzCompressToBase64(variant)
+        val data = LzString.compressToBase64(variant)
         val texts = listOf(
             "https://example.org/?load=$data",
             "https://www.f-puzzles.com/?id=" + "y".repeat(90),
@@ -120,5 +123,65 @@ class FPuzzlesTest {
             variant.replace("\"R2C2\"", "\"R9C9\"")
         )
         for (text in texts) SudokuImportExport.parse(text).shouldBeEmpty()
+    }
+
+    /** f-puzzles knows some rules only with one cell each. */
+    private fun PuzzleDefinition.withSingleCells() = copy(rules = rules.flatMap { rule ->
+        val isSingle = rule is CellsRule && rule.type in setOf(RuleType.ODD, RuleType.EVEN, RuleType.MINIMUM, RuleType.MAXIMUM)
+        if (isSingle) rule.cells.map { rule.copy(cells = listOf(it)) } else listOf(rule)
+    })
+
+    @Test
+    fun everyKindOfPuzzleIsReadBackFromItsLink() {
+        val unsupported = setOf("unknown rule", "not square, digits from 0")
+        for (fixture in PuzzleFixtures.all) withClue(fixture.name) {
+            val solution = fixture.solution?.joinToString("") { fixture.definition.board.digits[it - 1].toString() }
+            val link = FPuzzles.link(SharedPuzzle("Tytuł \"1\"", fixture.definition, solution))
+            if (fixture.name in unsupported) {
+                link.shouldBeNull()
+                return@withClue
+            }
+            val read = SudokuImportExport.parse(link!!).single()
+            read.title shouldBe "Tytuł \"1\""
+            read.originalValues shouldBe fixture.definition.givensText
+            read.definitionHash shouldBe PuzzleDefinitionCodec.identityHash(fixture.definition.withSingleCells())
+            if (read.definitionHash != null) read.solution shouldBe solution
+            val definition = read.definition?.let(PuzzleDefinitionCodec::decode) ?: PuzzleDefinition(PuzzleBoard.CLASSIC, List(81) { 0 })
+            definition.cosmetics shouldBe fixture.definition.cosmetics
+            definition.metadata.rulesText shouldBe fixture.definition.metadata.rulesText
+            definition.metadata.extras shouldBe fixture.definition.metadata.extras
+            definition.metadata.authors.map { it.name } shouldBe
+                listOfNotNull(fixture.definition.metadata.authors.joinToString(", ") { it.name }.ifEmpty { null })
+        }
+    }
+
+    @Test
+    fun writesWhatTheSiteItselfReads() {
+        val rules = listOf(
+            CellsRule(RuleType.ODD, listOf(0, 5)),
+            QuadrupleRule(listOf(0, 1, 16, 17), listOf(1, 16)),
+            LinesRule(RuleType.ARROW, listOf(listOf(3, 4))),
+            CellsRule(RuleType.DIFFERENCE, listOf(0, 1))
+        )
+        val board = PuzzleBoard.create(16, 16)
+        val json = FPuzzles.write(SharedPuzzle(null, PuzzleDefinition(board, listOf(16) + List(255) { 0 }, rules = rules)))!!
+        json.keys shouldBe setOf("size", "grid", "odd", "quadruple", "arrow", "difference")
+        json.getValue("grid").asArray()[0].asArray().take(2).toString() shouldBe """[{"value":16,"given":true}, {}]"""
+        json.getValue("odd").toString() shouldBe """[{"cell":"R1C1"},{"cell":"R1C6"}]"""
+        json.getValue("quadruple").toString() shouldBe """[{"cells":["R1C1","R1C2","R2C1","R2C2"],"values":[1,16]}]"""
+        json.getValue("arrow").toString() shouldBe """[{"lines":[["R1C4","R1C5"]],"cells":[]}]"""
+        json.getValue("difference").toString() shouldBe """[{"cells":["R1C1","R1C2"]}]"""
+    }
+
+    @Test
+    fun theLinkHoldsNothingThePlayerDid() {
+        val game = SudokuGame(PuzzleFixtures.CLASSIC_GIVENS).apply { title = "Easy one" }
+        val link = PuzzleSharing.toFPuzzlesLink(game)!!
+        link.substringBefore('=') shouldBe "https://www.f-puzzles.com/?load"
+        game.board.getCell(0, 2).value = 4
+        PuzzleSharing.toFPuzzlesLink(game) shouldBe link
+        val read = SudokuImportExport.parse(link).single()
+        read.originalValues shouldBe PuzzleFixtures.CLASSIC_GIVENS
+        read.title shouldBe "Easy one"
     }
 }

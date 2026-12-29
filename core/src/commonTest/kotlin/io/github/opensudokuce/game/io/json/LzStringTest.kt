@@ -25,16 +25,22 @@ class LzStringTest {
     }
 
     @Test
+    fun writesTheSameTextAsTheOriginalLibrary() {
+        LzString.compressToBase64("Hello, world!") shouldBe "BIUwNmD2A0AEDukBOYAmBCIA"
+        LzString.compressToBase64("") shouldBe "Q==="
+    }
+
+    @Test
     fun readsTextOfAnyLengthAndAlphabet() {
         val random = Random(1)
         val texts = listOf("", "a", "aaaaaaaaaaaaaaaaaaaaaaa", "Żółta łódź 数独 Żółta łódź", "{\"size\":9}".repeat(500)) +
             List(200) { length -> CharArray(length * 7) { if (random.nextInt(9) == 0) random.nextInt(65536).toChar() else 'a' + random.nextInt(5) }.concatToString() }
-        for (text in texts) LzString.decompressFromBase64(lzCompressToBase64(text), 100_000) shouldBe text
+        for (text in texts) LzString.decompressFromBase64(LzString.compressToBase64(text), 100_000) shouldBe text
     }
 
     @Test
     fun refusesDamagedAndTooLongText() {
-        val data = lzCompressToBase64("a".repeat(5000))
+        val data = LzString.compressToBase64("a".repeat(5000))
         shouldThrow<IllegalArgumentException> { LzString.decompressFromBase64(data, 4999) }
         shouldThrow<IllegalArgumentException> { LzString.decompressFromBase64(data.dropLast(8), 5000) }
         shouldThrow<IllegalArgumentException> { LzString.decompressFromBase64("BIUw*mD2", 5000) }

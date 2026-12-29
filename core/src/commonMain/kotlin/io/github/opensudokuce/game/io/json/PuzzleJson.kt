@@ -168,7 +168,7 @@ internal object PuzzleJson {
      *
      * The solution stored with a played puzzle has 0 in the cells of the givens, or is "none" if there is no solution.
      */
-    private fun completeSolution(definition: PuzzleDefinition, stored: String): String? {
+    fun completeSolution(definition: PuzzleDefinition, stored: String): String? {
         if (stored.length != definition.board.cellCount) return null
         return solutionText(definition, stored.mapIndexed { cell, symbol ->
             if (symbol == '0') definition.givens[cell] else definition.board.digits.indexOf(symbol) + 1

@@ -13,7 +13,7 @@
 
 package io.github.opensudokuce.game.io.json
 
-/** Reads text compressed with the JavaScript library lz-string (`compressToBase64`), which f-puzzles uses in its links. */
+/** Text compressed like the JavaScript library lz-string does it (`compressToBase64`), which f-puzzles uses in its links. */
 internal object LzString {
     private const val BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
     private const val BITS_PER_CHARACTER = 6
@@ -21,6 +21,60 @@ internal object LzString {
     private const val CODE_8_BITS = 0
     private const val CODE_16_BITS = 1
     private const val CODE_END = 2
+    private const val FIRST_ENTRY = 3
+    private const val NO_ENTRY = -1
+
+    /** The same text as the original library gives. */
+    fun compressToBase64(text: String): String {
+        val bits = BitWriter()
+        val characterCodes = HashMap<Char, Int>()
+        // A longer entry is found by the code of its beginning and its last character.
+        val longerEntries = HashMap<Pair<Int, Char>, Int>()
+        // Characters that were not written yet, by their codes.
+        val newCharacters = HashMap<Int, Char>()
+        var nextCode = FIRST_ENTRY
+        var codeWidth = 2
+        var codesUntilWider = 2
+
+        fun countCode() {
+            if (--codesUntilWider == 0) {
+                codesUntilWider = 1 shl codeWidth
+                codeWidth++
+            }
+        }
+
+        fun write(entry: Int) {
+            val newCharacter = newCharacters.remove(entry)
+            if (newCharacter == null) {
+                bits.write(entry, codeWidth)
+            } else {
+                val is8Bits = newCharacter.code < 256
+                bits.write(if (is8Bits) CODE_8_BITS else CODE_16_BITS, codeWidth)
+                bits.write(newCharacter.code, if (is8Bits) 8 else 16)
+                countCode()
+            }
+            countCode()
+        }
+
+        var current = NO_ENTRY
+        for (character in text) {
+            val characterCode = characterCodes.getOrPut(character) {
+                newCharacters[nextCode] = character
+                nextCode++
+            }
+            val longer = if (current == NO_ENTRY) characterCode else longerEntries[current to character]
+            if (longer != null) {
+                current = longer
+            } else {
+                write(current)
+                longerEntries[current to character] = nextCode++
+                current = characterCode
+            }
+        }
+        if (current != NO_ENTRY) write(current)
+        bits.write(CODE_END, codeWidth)
+        return bits.finish()
+    }
 
     /** Throws [IllegalArgumentException] for damaged data or a text longer than [maxLength], which can be much longer than [data]. */
     fun decompressFromBase64(data: String, maxLength: Int): String {
@@ -62,6 +116,34 @@ internal object LzString {
             entries += previous + entry[0]
             growCodes()
             previous = entry
+        }
+    }
+
+    /** The opposite of [BitReader]. */
+    private class BitWriter {
+        private val data = StringBuilder()
+        private var bits = 0
+        private var bitCount = 0
+
+        fun write(value: Int, count: Int) {
+            for (i in 0..<count) {
+                bits = bits shl 1 or (value shr i and 1)
+                if (++bitCount == BITS_PER_CHARACTER) writeCharacter()
+            }
+        }
+
+        /** Always adds one more character, even without bits left, as the original library does. */
+        fun finish(): String {
+            bits = bits shl BITS_PER_CHARACTER - bitCount
+            writeCharacter()
+            while (data.length % 4 != 0) data.append('=')
+            return data.toString()
+        }
+
+        private fun writeCharacter() {
+            data.append(BASE64[bits])
+            bits = 0
+            bitCount = 0
         }
     }
 
