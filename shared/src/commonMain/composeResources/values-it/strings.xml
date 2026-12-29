@@ -24,7 +24,7 @@
     <string name="delete_folder">Elimina cartella</string>
     <string name="solved">Risolti</string>
     <string name="last_played_at">Ultimo giocato %1$s</string>
-    <string name="undo">Annulla</string>
+    <string name="undo">Disfa</string>
     <string name="redo">Ripristina</string>
     <string name="restart">Riavvia</string>
     <string name="congrats">Congratulazioni, hai risolto il rompicapo!</string>
@@ -74,7 +74,7 @@
     <string name="digit_count_placed">Inseriti</string>
     <string name="digit_count_remaining">Mancanti</string>
     <string name="show_number_totals_summary">Il tastierino mostra quante volte ogni cifra è presente sulla griglia</string>
-    <string name="undo_to_checkpoint_confirm">Sei sicuro di voler annullare tutte le azioni effettuate dall'ultimo punto di controllo?</string>
+    <string name="undo_to_checkpoint_confirm">Sei sicuro di voler disfare tutte le azioni effettuate dall'ultimo punto di controllo?</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_paper_light">Carta chiara</string>
     <string name="theme_graph_paper_light">Carta millimetrata chiara</string>
@@ -234,8 +234,8 @@
     <string name="show_mistake_counter_2">Mostra il contatore errori e aiuti</string>
     <string name="solve_cell_2">Risolvi la cella corrente</string>
     <string name="solve_puzzle_2">Risolvi il rompicapo</string>
-    <string name="undo_to_before_mistake_2">Annulla fino al precedente errore</string>
-    <string name="undo_to_checkpoint_2">Annulla in punto di controllo</string>
+    <string name="undo_to_before_mistake_2">Disfa fino a prima dell'errore</string>
+    <string name="undo_to_checkpoint_2">Disfa fino al punto di controllo</string>
     <string name="values_only_2">Evidenzia solo i valori uguali</string>
     <string name="whole_cells_2">Evidenzia le caselle intere</string>
     <string name="with_hints_2">Con suggerimenti</string>
@@ -547,7 +547,7 @@
     <string name="clear_pencil_marks">Cancella segni a matita</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Sei sicuro di voler risolvere automaticamente l'intero puzzle? La partita verrà completata.</string>
     <string name="solve_entire_board">Risolvi l'intera griglia</string>
-    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Sei sicuro di voler annullare tutte le mosse fatte dopo il primo errore?</string>
+    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Sei sicuro di voler disfare tutte le mosse fatte dopo il primo errore?</string>
     <string name="continue">Continua</string>
     <string name="play_again">Gioca ancora</string>
     <string name="game_paused">Gioco in pausa</string>
@@ -724,7 +724,7 @@
     <string name="filled_valid_pencil_marks">Inseriti i segni a matita validi</string>
     <string name="filled_all_pencil_marks">Inseriti tutti i segni a matita</string>
     <string name="solved_selected_cell">Cella selezionata risolta</string>
-    <string name="undone_before_mistake">Annullato fino a prima dell'errore</string>
+    <string name="undone_before_mistake">Ripristinato a prima dell'errore</string>
     <string name="hint_strategy_banner">Suggerimento: %1$s</string>
     <string name="logical_deduction_available">È disponibile una deduzione logica con la strategia %1$s.</string>
     <string name="puzzle_has_no_solution_cannot_assign_suid">Questo puzzle non ha soluzione e non è possibile assegnargli un SUID.</string>

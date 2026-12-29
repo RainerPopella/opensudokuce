@@ -100,7 +100,7 @@
     <string name="theme_forest">Bos</string>
     <string name="theme_amethyst">Amethyst</string>
     <string name="theme_ruby">Robijn</string>
-    <string name="resume">Doogaan</string>
+    <string name="resume">Doorgaan</string>
     <string name="no_mistakes_found">De puzzel kan nogsteeds worden opgelost, geen fouten gevonden.</string>
     <string name="create_from_single_color">Creëer vanuit één kleur</string>
     <string name="sort_creation_date">Aanmaakdatum</string>
@@ -267,7 +267,7 @@
     <string name="hint_strategy_simple_coloring_type_2">Simpele Kleuring Type 2</string>
     <string name="hint_strategy_xy_chain">XY-Ketting</string>
     <string name="hint_strategy_xy_chain_loop">XY-Ketting Loop</string>
-    <string name="resume_puzzle">Doogaan</string>
+    <string name="resume_puzzle">Doorgaan</string>
 
     <string name="cell_border_2">Vakjes rand</string>
     <string name="cell_coordinates">Vakje [%1$d, %2$d]</string>

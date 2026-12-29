@@ -28,7 +28,7 @@
     <string name="delete_folder">Supprimer le dossier</string>
     <string name="solved">Résolu</string>
     <string name="last_played_at">Dernière partie %1$s</string>
-    <string name="undo">Annuler</string>
+    <string name="undo">Défaire</string>
     <string name="redo">Rétablir</string>
     <string name="restart">Redémarrer</string>
     <string name="congrats">Félicitations, vous avez résolu la grille !</string>
@@ -70,7 +70,7 @@
     <!-- localization of default folder names -->
     <string name="show_number_totals">Afficher les totaux par nombre</string>
     <string name="show_number_totals_summary">Le clavier indique combien de fois chaque chiffre figure sur la grille</string>
-    <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment annuler toutes les actions depuis le dernier point de contrôle ?</string>
+    <string name="undo_to_checkpoint_confirm">Voulez-vous vraiment défaire toutes les actions depuis le dernier point de contrôle ?</string>
     <string name="theme_light">Clair</string>
     <string name="theme_paper_light">Papier clair</string>
     <string name="theme_graph_paper_light">Papier quadrillé clair</string>
@@ -305,8 +305,8 @@
     <string name="show_mistake_counter_2">Afficher le compteur d'erreurs</string>
     <string name="solve_cell_2">Résoudre cellule actuelle</string>
     <string name="solve_puzzle_2">Résoudre le puzzle</string>
-    <string name="undo_to_before_mistake_2">Annuler jusqu'avant l'erreur</string>
-    <string name="undo_to_checkpoint_2">Annuler jusqu'au point de contrôle</string>
+    <string name="undo_to_before_mistake_2">Défaire jusqu'avant l'erreur</string>
+    <string name="undo_to_checkpoint_2">Défaire jusqu'au point de contrôle</string>
     <string name="values_only_2">Mettre en évidence uniquement les valeurs identiques</string>
     <string name="whole_cells_2">Surligner cellules entières</string>
     <string name="with_hints_2">Avec indices</string>
@@ -544,7 +544,7 @@
     <string name="clear_pencil_marks">Effacer les notes</string>
     <string name="are_you_sure_you_want_to_automatically_solve_the_entire_puzzle_this_will_complete_the_game">Voulez-vous vraiment résoudre automatiquement toute la grille ? Cela terminera la partie.</string>
     <string name="solve_entire_board">Résoudre toute la grille</string>
-    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Voulez-vous vraiment annuler tous les coups joués après la première erreur ?</string>
+    <string name="are_you_sure_you_want_to_undo_all_moves_made_after_the_first_mistake">Voulez-vous vraiment défaire tous les coups joués après la première erreur ?</string>
     <string name="continue">Continuer</string>
     <string name="play_again">Rejouer</string>
     <string name="game_paused">Partie en pause</string>
