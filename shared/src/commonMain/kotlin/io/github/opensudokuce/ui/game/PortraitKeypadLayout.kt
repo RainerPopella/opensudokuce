@@ -22,8 +22,14 @@ internal data class PortraitKeypadLayout(val buttonSize: Dp, val isHintAbove: Bo
     /** Side of the board, which gets the space left by the header and the keypad. */
     fun boardSize(screenWidth: Dp, screenHeight: Dp): Dp =
         minOf(screenWidth, screenHeight - HEADER_AND_SPACING - keypadHeight(buttonSize) - if (isHintAbove) HINT_ROW_HEIGHT else 0.dp)
+
+    /** How high the header may be without making the board smaller than the width of the screen. */
+    fun heightForHeader(screenWidth: Dp, screenHeight: Dp): Dp = screenHeight - screenWidth - BOARD_PADDING - buttonSize * 3 -
+        KEYPAD_VERTICAL_GAPS - if (isHintAbove) HINT_ROW_HEIGHT else 0.dp
 }
 
+/** Above and below the board together. */
+private val BOARD_PADDING = 4.dp
 private val MIN_BUTTON_SIZE = 36.dp
 private val MAX_BUTTON_SIZE = 72.dp
 private val KEYPAD_HORIZONTAL_GAPS = 32.dp
