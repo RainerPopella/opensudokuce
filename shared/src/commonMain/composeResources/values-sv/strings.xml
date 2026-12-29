@@ -899,4 +899,22 @@
     <string name="secondary_pencil_marks_text">Sekundär penna markerar text</string>
     <string name="puzzles_in_newer_format">Dessa pussel har ett nyare format än vad den här versionen av appen kan läsa. Kontrollera om det finns en uppdatering av appen.</string>
     <string name="puzzles_damaged">Dessa pussel går inte att läsa, eftersom filen eller texten är skadad eller ofullständig.</string>
+    <string name="filter_by_strategy">Filtrera efter strategi</string>
+    <string name="filter_strategy_all">Alla strategier</string>
+    <string name="filter_strategy_chip">Strategi: %1$s</string>
+    <string name="search_strategy_hint">Sök strategi…</string>
+    <string name="strategy_filter_unrated">Endast betygsatta pussel kan hittas. Betyg: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Svårighetsgrader</string>
+    <string name="folder_rating_summary">Betygsatta pussel: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Genomsnittligt betyg: %1$d</string>
+    <string name="folder_max_rating">Högsta betygspoäng: %1$d</string>
+    <string name="folder_strategies_used">Använda strategier</string>
+    <string name="folder_strategies_used_hint">Tryck på en strategi för att endast se de pussel som kräver den.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Inga betygsatta pussel i den här mappen ännu</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Betygsätt %1$d pussel</item>
+        <item quantity="other">Betygsätt %1$d pussel</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Betygssatta pussel: %1$d /%2$d (%3$d%)</string>
 </resources>
