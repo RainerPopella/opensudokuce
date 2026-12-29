@@ -300,7 +300,7 @@
     <string name="hint_strategy_x_chain_cells">⊞ Zellen ➠ %1$s</string>
     <string name="sort_folders_by_name">Name</string>
     <string name="sort_folders_by_folder_date">Datum</string>
-    <string name="rating_puzzle_level">Niveau ➠ %1$s</string>
+    <string name="rating_puzzle_level">Level ➠ %1$s</string>
     <string name="rating_puzzle_rating_value">Bewertung ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Benutzte Strategien ➠</string>
     <string name="hint_strategy_level_basic">Einfach</string>
@@ -310,10 +310,10 @@
     <string name="edit">Bearbeiten</string>
     <string name="experimental_features">Experimentelle Funktionen</string>
     <string name="experimental_features_summary">Freischalten von experimentellen Funktionen (nicht vollständig getestet oder in Entwicklung)</string>
-    <string name="scan_puzzle_with_camera">Erfasse Rätsel mit Kammera</string>
-    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Verzeichnis %1$s . Benutzte 'Rätsel Informationen' um Details zu sehen.</string>
+    <string name="scan_puzzle_with_camera">Erfasse Rätsel mit Kamera</string>
+    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Verzeichnis %1$s . Benutzte 'Rätseldetails' um Details zu sehen.</string>
     <string name="whats_new">Was ist neu</string>
-    <string name="overwrite_confirmation">Diese Zelle hat schon einen Wert. Soll der überschrieben werden?</string>
+    <string name="overwrite_confirmation">Diese Zelle hat schon einen Wert. Soll er überschrieben werden?</string>
     <string name="hint_apply_nextstep">Anwenden</string>
     <string name="cell_coloring">Farbeinstellung Zelle</string>
     <string name="reset">Reset</string>
@@ -334,9 +334,9 @@
     <string name="sound_on">Sound: Ein</string>
     <string name="sound_off">Sound: Aus</string>
     <string name="new_badge">NEU</string>
-    <string name="view_full_changelog_online">Vollständiges Änderungsprotokoll online ansehen</string>
+    <string name="view_full_changelog_online">Vollständige Liste der Änderungen online ansehen</string>
     <string name="ok">OK</string>
-    <string name="solver_used">Solver benutzt</string>
+    <string name="solver_used">Lösungabhilfe benutzt</string>
     <string name="hint_strategy_dynamic_forcing_chain_hypothesis">⊞ Hypothesis ➠ %1$s = %2$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_move">⊞ Forced move ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves">⊞ Forced moves ➠ %1$s</string>
@@ -890,4 +890,14 @@
     <string name="reject_clashing_digits_summary">Für Zahl zuerst (Eintragen durch Tippen): Eine Zahl, die in der Zeile, der Spalte oder im Block schon vorkommt oder eine andere Zahl ersetzen würde, wird nicht eingetragen. Ein Fehlerton und eine Vibration weisen darauf hin.</string>
     <string name="restart_and_keep_time">Neu starten und Zeit behalten</string>
     <string name="restart_and_clear_time">Neu starten und Zeit löschen</string>
+    <string name="filter_by_strategy">Filter Strategien</string>
+    <string name="filter_strategy_all">Alle Strategien</string>
+    <string name="filter_strategy_chip">Strategie: %1$s</string>
+    <string name="search_strategy_hint">Suche Strategie …</string>
+    <string name="strategy_filter_unrated">Nur Rätsel mit Bewertung werden gefunden. Bewertet: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Schwierigkeitsbewertung</string>
+    <string name="folder_rating_summary">Bewertete Rätsel: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Durchschnittliche Bewertung: %1$d</string>
+    <string name="folder_max_rating">Höchste Bewertung: %1$d</string>
+    <string name="folder_strategies_used">Benutze Strategien</string>
 </resources>
