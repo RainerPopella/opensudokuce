@@ -17,6 +17,8 @@ package io.github.opensudokuce.game
  * @property id takes the place of a folder's ID when puzzles are listed and counted. It is negative, so it is never the ID of a stored folder.
  */
 enum class VirtualFolder(val id: Long) {
+    /** All puzzles that were started and are not solved yet. */
+    IN_PROGRESS(-102L),
     FAVORITES(-101L);
 
     companion object {

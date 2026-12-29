@@ -48,6 +48,7 @@ val LocalGameSettingsRepository = staticCompositionLocalOf<GameSettingsRepositor
 
 const val FOLDER_SORT_OPTION = "folder_sort_option"
 const val PUZZLE_SORT_OPTION = "puzzle_sort_option"
+const val IN_PROGRESS_SORT_OPTION = "in_progress_sort_option"
 const val PUZZLE_STATUS_FILTER = "puzzle_status_filter"
 const val IMPORT_STRATEGY = "import_strategy"
 const val DEFAULT_HINT_LEVEL = "default_hint_level"
@@ -365,6 +366,11 @@ class GameSettingsRepository(val settings: Settings) {
     var puzzleSortOption: PuzzleSortOption
         get() = PuzzleSortOption.fromName(settings.getString(PUZZLE_SORT_OPTION, PuzzleSortOption.CREATED_DESC.name))
         set(value) = settings.putString(PUZZLE_SORT_OPTION, value.name)
+
+    /** The order of the list of all puzzles in progress. It has its own, so that the puzzle played last comes first there. */
+    var inProgressSortOption: PuzzleSortOption
+        get() = PuzzleSortOption.fromName(settings.getString(IN_PROGRESS_SORT_OPTION, PuzzleSortOption.LAST_PLAYED_DESC.name))
+        set(value) = settings.putString(IN_PROGRESS_SORT_OPTION, value.name)
 
     /** Details shown in the puzzle list rows. */
     val visiblePuzzleListItems: Set<PuzzleListItem>

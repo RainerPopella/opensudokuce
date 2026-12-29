@@ -614,8 +614,10 @@ fun OpenSudokuApp(
             }
 
             is Screen.PuzzleList -> {
+                // All its puzzles have the same status, so the status filter saved for the other lists is neither used nor changed there.
+                val isInProgressList = screen.folderId == VirtualFolder.IN_PROGRESS.id
                 var statusFilter by remember(screen.folderId, settingsRepository) {
-                    mutableStateOf(settingsRepository?.puzzleStatusFilter ?: PuzzleStatusFilter.ALL)
+                    mutableStateOf(settingsRepository?.puzzleStatusFilter?.takeIf { !isInProgressList } ?: PuzzleStatusFilter.ALL)
                 }
                 var filterWithMistakes by remember(screen.folderId, settingsRepository) {
                     mutableStateOf(settingsRepository?.isShowWithMistakes ?: false)
@@ -624,7 +626,10 @@ fun OpenSudokuApp(
                     mutableStateOf(settingsRepository?.isShowWithHints ?: false)
                 }
                 var sortOption by remember(screen.folderId, settingsRepository) {
-                    mutableStateOf(settingsRepository?.puzzleSortOption ?: PuzzleSortOption.CREATED_DESC)
+                    mutableStateOf(
+                        if (isInProgressList) settingsRepository?.inProgressSortOption ?: PuzzleSortOption.LAST_PLAYED_DESC
+                        else settingsRepository?.puzzleSortOption ?: PuzzleSortOption.CREATED_DESC
+                    )
                 }
 
                 var visibleItems by remember(settingsRepository, settingsVersion) {
@@ -671,12 +676,12 @@ fun OpenSudokuApp(
                     initialSortOption = sortOption,
                     onSortOptionChanged = { option ->
                         sortOption = option
-                        settingsRepository?.puzzleSortOption = option
+                        if (isInProgressList) settingsRepository?.inProgressSortOption = option else settingsRepository?.puzzleSortOption = option
                     },
                     initialStatusFilter = statusFilter,
                     onStatusFilterChanged = { filter ->
                         statusFilter = filter
-                        settingsRepository?.puzzleStatusFilter = filter
+                        if (!isInProgressList) settingsRepository?.puzzleStatusFilter = filter
                     },
                     initialTitleQuery = listSession.titleQuery,
                     onTitleQueryChanged = { listSession.titleQuery = it },

@@ -355,4 +355,16 @@ class BackupTest {
         rows(openBackup()).map { it._id } shouldBe listOf(id)
         OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("First")
     }
+
+    @Test
+    fun `backup of the puzzles in progress holds them with their own folders`() {
+        val first = repository.insertFolder("First", 1L)
+        val second = repository.insertFolder("Second", 2L)
+        repository.insertPuzzle(playedGame().apply { folderId = first.id; state = SudokuGame.GAME_STATE_COMPLETED })
+        val id = repository.insertPuzzle(playedGame(otherPuzzle).apply { folderId = second.id; state = SudokuGame.GAME_STATE_PLAYING })
+
+        repository.exportBackup(path, BackupContent.Virtual(VirtualFolder.IN_PROGRESS), "1.0.0")
+        rows(openBackup()).map { it._id } shouldBe listOf(id)
+        OpenSudokuDatabase(openBackup()).folderQueries.selectAll().executeAsList().map { it.name } shouldBe listOf("Second")
+    }
 }

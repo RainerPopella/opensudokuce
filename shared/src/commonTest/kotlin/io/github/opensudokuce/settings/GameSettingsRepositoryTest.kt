@@ -146,6 +146,14 @@ class GameSettingsRepositoryTest {
     }
 
     @Test
+    fun puzzlesInProgressHaveTheirOwnOrder() {
+        repository.inProgressSortOption shouldBe PuzzleSortOption.LAST_PLAYED_DESC
+        repository.inProgressSortOption = PuzzleSortOption.TITLE_ASC
+        repository.inProgressSortOption shouldBe PuzzleSortOption.TITLE_ASC
+        repository.puzzleSortOption shouldBe PuzzleSortOption.CREATED_DESC
+    }
+
+    @Test
     fun everyPuzzleSortFieldHasBothDirections() {
         PuzzleSortField.entries.forEach { field ->
             listOf(true, false).forEach { isAscending ->

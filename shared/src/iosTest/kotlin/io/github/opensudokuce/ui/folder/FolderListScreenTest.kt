@@ -127,6 +127,24 @@ class FolderListScreenTest {
     }
 
     @Test
+    fun `the puzzles in progress are counted without a share of solved ones`() = runComposeUiTest {
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                FolderListScreen(
+                    folders = folders,
+                    virtualFolders = listOf(FolderInfo(VirtualFolder.IN_PROGRESS.id, "", 0L).apply { puzzleCount = 3; playingCount = 3 }),
+                    onFolderClicked = { _, _ -> },
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("In Progress").assertExists()
+        onNodeWithText("3 in progress", substring = true).assertExists()
+        onAllNodesWithText("%", substring = true).assertCountEquals(folders.size)
+    }
+
+    @Test
     fun `the counts of a folder share a line only when both fit`() {
         for (fontScale in listOf(1f, 1.3f, 2f)) withClue("font scale $fontScale") {
             runSkikoComposeUiTest(size = Size(360f, 740f)) {

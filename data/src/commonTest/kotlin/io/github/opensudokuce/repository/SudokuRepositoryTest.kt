@@ -2044,7 +2044,7 @@ class SudokuRepositoryTest {
         val a = addPuzzle(first)
         val b = addPuzzle(second) { state = SudokuGame.GAME_STATE_PLAYING; mistakeCounter = 1 }
         addPuzzle(first)
-        repository.getVirtualFolders() shouldHaveSize 0
+        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS)
 
         repository.updateFavorite(a, true)
         repository.updateFavorite(b, true)
@@ -2054,8 +2054,7 @@ class SudokuRepositoryTest {
         repository.getPuzzlesForFolder(favorites, withMistakes = true).map { it.id } shouldBe listOf(b)
         repository.countPuzzlesForFolder(favorites) shouldBe 2L
         repository.countPuzzlesForFolder(favorites, PuzzleStatusFilter.PLAYING) shouldBe 1L
-        with(repository.getVirtualFolders().single()) {
-            virtualFolder shouldBe VirtualFolder.FAVORITES
+        with(repository.getVirtualFolders().single { it.virtualFolder == VirtualFolder.FAVORITES }) {
             puzzleCount shouldBe 2
             playingCount shouldBe 1
         }
@@ -2063,6 +2062,35 @@ class SudokuRepositoryTest {
 
         repository.deletePuzzle(a)
         repository.updateFavorite(b, false)
+        repository.getVirtualFolders().map { it.virtualFolder } shouldBe listOf(VirtualFolder.IN_PROGRESS)
+    }
+
+    @Test
+    fun `the list of puzzles in progress follows their state in all folders`() {
+        val inProgress = VirtualFolder.IN_PROGRESS.id
+        val first = repository.insertFolder("First", 1L).id
+        val second = repository.insertFolder("Second", 2L).id
+        val a = addPuzzle(first) { state = SudokuGame.GAME_STATE_PLAYING; lastPlayed = 20L }
+        val b = addPuzzle(second) { state = SudokuGame.GAME_STATE_PLAYING; lastPlayed = 30L; mistakeCounter = 1 }
+        val c = addPuzzle(second, isFavorite = true) { state = SudokuGame.GAME_STATE_NOT_STARTED }
+        addPuzzle(first) { state = SudokuGame.GAME_STATE_COMPLETED; lastPlayed = 40L }
+
+        fun listed() = repository.getPuzzlesForFolder(inProgress, sortOption = PuzzleSortOption.LAST_PLAYED_DESC).map { it.id }
+        listed() shouldBe listOf(b, a)
+        repository.getPuzzlesForFolder(inProgress, sortOption = PuzzleSortOption.LAST_PLAYED_ASC, limit = 1, offset = 1).map { it.folderId } shouldBe listOf(second)
+        repository.getPuzzlesForFolder(inProgress, withMistakes = true).map { it.id } shouldBe listOf(b)
+        repository.countPuzzlesForFolder(inProgress) shouldBe 2L
+        repository.getFolderRatingDetails(inProgress).totalPuzzles shouldBe 2
+        repository.getVirtualFolders().map { Triple(it.virtualFolder, it.puzzleCount, it.playingCount) } shouldBe
+            listOf(Triple(VirtualFolder.IN_PROGRESS, 2, 2), Triple(VirtualFolder.FAVORITES, 1, 0))
+
+        repository.updatePuzzle(repository.getPuzzle(b)!!.apply { state = SudokuGame.GAME_STATE_COMPLETED })
+        repository.updatePuzzle(repository.getPuzzle(c)!!.apply { state = SudokuGame.GAME_STATE_PLAYING; lastPlayed = 50L })
+        listed() shouldBe listOf(c, a)
+
+        repository.resetPuzzle(a)
+        repository.deletePuzzle(c)
+        listed() shouldBe emptyList()
         repository.getVirtualFolders() shouldHaveSize 0
     }
 
@@ -2102,17 +2130,15 @@ class SudokuRepositoryTest {
     }
 
     @Test
-    fun `the favorites are found with their own index`() {
-        for (query in listOf(
-            "SELECT _id FROM puzzles WHERE is_favorite = 1 AND ? = -101",
-            "SELECT state, COUNT(*) FROM puzzles WHERE _id IN (SELECT _id FROM puzzles WHERE is_favorite = 1 AND ? = -101) GROUP BY state"
-        )) {
+    fun `each virtual folder is found with its own index`() {
+        val members = "SELECT _id FROM puzzles WHERE is_favorite = 1 AND ?1 = -101 UNION ALL SELECT _id FROM puzzles WHERE state = 0 AND ?1 = -102"
+        for (query in listOf(members, "SELECT state, COUNT(*) FROM puzzles WHERE _id IN ($members) GROUP BY state")) {
             val plan = driver.executeQuery(null, "EXPLAIN QUERY PLAN $query", { cursor ->
                 val lines = mutableListOf<String>()
                 while (cursor.next().value) lines += cursor.getString(3).orEmpty()
                 QueryResult.Value(lines)
             }, 1) { bindLong(0, VirtualFolder.FAVORITES.id) }.value
-            plan.any { "puzzles_favorite_idx" in it } shouldBe true
+            for (index in listOf("puzzles_favorite_idx", "puzzles_in_progress_idx")) plan.any { index in it } shouldBe true
         }
     }
 

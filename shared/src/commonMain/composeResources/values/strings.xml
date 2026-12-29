@@ -977,6 +977,8 @@ zatrit
     <string name="added_to_favorites">Added to Favorites</string>
     <string name="removed_from_favorites">Removed from Favorites</string>
     <string name="no_favorite_puzzles">No favorite puzzles. You can add them from the ⋮ menu of a puzzle.</string>
+    <string name="in_progress">In Progress</string>
+    <string name="no_puzzles_in_progress">No puzzles in progress.</string>
     <string name="export_file_title">Export: %1$s</string>
     <string name="save_to_downloads">Save to Downloads</string>
     <string name="save_to_downloads_summary">Save directly into device Downloads folder</string>

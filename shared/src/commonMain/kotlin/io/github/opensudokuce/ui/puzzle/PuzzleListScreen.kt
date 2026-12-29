@@ -288,6 +288,9 @@ fun PuzzleListScreen(
     var showSearchBar by remember { mutableStateOf(initialTitleQuery.isNotEmpty() || initialAuthorFilter.isNotEmpty()) }
 
     var sortOption by remember(initialSortOption) { mutableStateOf(initialSortOption) }
+    // All puzzles of this list have the same status, so there is no choice of it.
+    val isInProgressList = virtualFolder == VirtualFolder.IN_PROGRESS
+
     var showSortMenu by remember { mutableStateOf(false) }
     var showTopOptionsMenu by remember { mutableStateOf(false) }
 
@@ -410,7 +413,7 @@ fun PuzzleListScreen(
                                 SortMenuItem(
                                     text = stringResource(field.label),
                                     isSelected = sortOption.field == field,
-                                    isEnabled = field.isUsefulFor(statusFilter),
+                                    isEnabled = field.isUsefulFor(if (isInProgressList) PuzzleStatusFilter.PLAYING else statusFilter),
                                     onClick = { changeSort(PuzzleSortOption.of(field, sortOption.isAscending)) }
                                 )
                             }
@@ -591,41 +594,43 @@ fun PuzzleListScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    StatusChip(
-                        label = stringResource(Res.string.all_items_count, displayTotalCount),
-                        selected = statusFilter == PuzzleStatusFilter.ALL,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.ALL
-                            onStatusFilterChanged(PuzzleStatusFilter.ALL)
-                        }
-                    )
-                    StatusChip(
-                        label = stringResource(Res.string.not_started_items_count, notStartedCount),
-                        selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && strategyFilter == null) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.NOT_STARTED
-                            onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
-                        }
-                    )
-                    StatusChip(
-                        label = stringResource(Res.string.playing_items_count, playingCount),
-                        selected = statusFilter == PuzzleStatusFilter.PLAYING,
-                        modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.PLAYING
-                            onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
-                        }
-                    )
-                    StatusChip(
-                        label = stringResource(Res.string.solved_items_count, solvedCount),
-                        selected = statusFilter == PuzzleStatusFilter.SOLVED,
-                        modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
-                        onClick = {
-                            statusFilter = PuzzleStatusFilter.SOLVED
-                            onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
-                        }
-                    )
+                    if (!isInProgressList) {
+                        StatusChip(
+                            label = stringResource(Res.string.all_items_count, displayTotalCount),
+                            selected = statusFilter == PuzzleStatusFilter.ALL,
+                            onClick = {
+                                statusFilter = PuzzleStatusFilter.ALL
+                                onStatusFilterChanged(PuzzleStatusFilter.ALL)
+                            }
+                        )
+                        StatusChip(
+                            label = stringResource(Res.string.not_started_items_count, notStartedCount),
+                            selected = statusFilter == PuzzleStatusFilter.NOT_STARTED,
+                            modifier = if (statusFilter == PuzzleStatusFilter.NOT_STARTED && strategyFilter == null) activeFilterModifier else Modifier,
+                            onClick = {
+                                statusFilter = PuzzleStatusFilter.NOT_STARTED
+                                onStatusFilterChanged(PuzzleStatusFilter.NOT_STARTED)
+                            }
+                        )
+                        StatusChip(
+                            label = stringResource(Res.string.playing_items_count, playingCount),
+                            selected = statusFilter == PuzzleStatusFilter.PLAYING,
+                            modifier = if (statusFilter == PuzzleStatusFilter.PLAYING && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                            onClick = {
+                                statusFilter = PuzzleStatusFilter.PLAYING
+                                onStatusFilterChanged(PuzzleStatusFilter.PLAYING)
+                            }
+                        )
+                        StatusChip(
+                            label = stringResource(Res.string.solved_items_count, solvedCount),
+                            selected = statusFilter == PuzzleStatusFilter.SOLVED,
+                            modifier = if (statusFilter == PuzzleStatusFilter.SOLVED && !filterWithMistakes && !filterWithHints && strategyFilter == null) activeFilterModifier else Modifier,
+                            onClick = {
+                                statusFilter = PuzzleStatusFilter.SOLVED
+                                onStatusFilterChanged(PuzzleStatusFilter.SOLVED)
+                            }
+                        )
+                    }
 
                     // Independent on/off filters, combined with the status chosen above. Puzzles that were not started have no mistakes or hints.
                     val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED

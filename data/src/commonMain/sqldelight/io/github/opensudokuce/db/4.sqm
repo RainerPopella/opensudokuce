@@ -1,0 +1,2 @@
+DROP INDEX IF EXISTS puzzles_in_progress_idx;
+CREATE INDEX puzzles_in_progress_idx ON puzzles(state) WHERE state = 0;

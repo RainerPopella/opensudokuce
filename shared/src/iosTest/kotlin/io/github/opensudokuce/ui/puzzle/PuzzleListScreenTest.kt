@@ -398,6 +398,26 @@ class PuzzleListScreenTest {
     }
 
     @Test
+    fun `the puzzles in progress offer no choice of the status`() = runComposeUiTest {
+        setContent {
+            OpenSudokuTheme(darkTheme = false) {
+                PuzzleListScreen(
+                    folderName = "In Progress",
+                    puzzles = listOf(listedGame().apply { folderId = 3L }),
+                    virtualFolder = VirtualFolder.IN_PROGRESS,
+                    folderNames = mapOf(3L to "Hard ones"),
+                    onPuzzleClicked = {},
+                    onNavigateBack = {},
+                    onSettingsClicked = {}
+                )
+            }
+        }
+        onNodeWithText("Hard ones").assertExists()
+        for (text in listOf("All (", "Not Started (", "Playing (", "Solved (")) onAllNodesWithText(text, substring = true).assertCountEquals(0)
+        onNodeWithText("With Mistakes", substring = true, ignoreCase = true).assertExists()
+    }
+
+    @Test
     fun `a puzzle of an ordinary folder is added to the favorites`() = runComposeUiTest {
         val changes = mutableListOf<Pair<Long, Boolean>>()
         setContent {

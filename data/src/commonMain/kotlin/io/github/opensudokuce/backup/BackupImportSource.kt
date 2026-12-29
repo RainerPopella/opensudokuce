@@ -92,6 +92,7 @@ internal class BackupImportSource private constructor(
         /** The indexes that the migrations add when a backup of an older version is opened. */
         private val MIGRATION_INDEXES = setOf(
             "CREATE INDEX puzzles_favorite_idx ON puzzles(state) WHERE is_favorite = 1",
+            "CREATE INDEX puzzles_in_progress_idx ON puzzles(state) WHERE state = 0",
             "CREATE INDEX puzzles_list_idx ON puzzles(folder_id, state, created, time, last_played, rating_level, rating_value, mistake_counter, hint_usage, definition_hash, title, rating_strategies)"
         )
 

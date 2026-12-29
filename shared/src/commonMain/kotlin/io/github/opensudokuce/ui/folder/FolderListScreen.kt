@@ -84,6 +84,7 @@ import opensudoku.shared.generated.resources.whats_new
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import io.github.opensudokuce.game.FolderInfo
+import io.github.opensudokuce.game.VirtualFolder
 import io.github.opensudokuce.gui.settings.FolderSortField
 import io.github.opensudokuce.gui.settings.FolderSortOption
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
@@ -619,6 +620,8 @@ private fun FolderCard(
 
     // The puzzles of a virtual folder are in other folders, so it offers nothing that would change them all.
     val virtualFolder = folder.virtualFolder
+    // None of its puzzles is solved, so the share of solved ones says nothing.
+    val isSolvedShown = virtualFolder != VirtualFolder.IN_PROGRESS
     val total = folder.puzzleCount
     val solved = folder.solvedCount
     val playing = folder.playingCount
@@ -661,21 +664,25 @@ private fun FolderCard(
                     }
 
                     FolderCounts(modifier = Modifier.padding(top = 2.dp)) {
-                        Text(
-                            text = stringResource(Res.string.folder_progress_count, solved, total, percentText),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.activeModeBackground
-                        )
+                        if (isSolvedShown) {
+                            Text(
+                                text = stringResource(Res.string.folder_progress_count, solved, total, percentText),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.activeModeBackground
+                            )
+                        }
 
                         if (playing > 0) {
-                            Text(text = "•", fontSize = 12.sp, color = colors.keypadButtonContent.copy(alpha = 0.7f))
-                            IconLabel(
-                                icon = SudokuIcons.Timer,
-                                text = pluralStringResource(Res.plurals.puzzles_in_progress_count, playing, playing),
-                                fontSize = 12.sp,
-                                color = colors.keypadButtonContent.copy(alpha = 0.7f)
-                            )
+                            val countColor = colors.keypadButtonContent.copy(alpha = 0.7f)
+                            val countText = pluralStringResource(Res.plurals.puzzles_in_progress_count, playing, playing)
+                            if (isSolvedShown) {
+                                Text(text = "•", fontSize = 12.sp, color = countColor)
+                                IconLabel(icon = SudokuIcons.Timer, text = countText, fontSize = 12.sp, color = countColor)
+                            } else {
+                                // The same icon is already beside the title.
+                                Text(text = countText, fontSize = 12.sp, color = countColor)
+                            }
                         }
                     }
                 }
@@ -741,17 +748,19 @@ private fun FolderCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            if (isSolvedShown) {
+                Spacer(modifier = Modifier.height(12.dp))
 
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(6.dp)
-                    .clip(RoundedCornerShape(3.dp)),
-                color = colors.activeModeBackground,
-                trackColor = colors.background
-            )
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp)),
+                    color = colors.activeModeBackground,
+                    trackColor = colors.background
+                )
+            }
         }
     }
 }

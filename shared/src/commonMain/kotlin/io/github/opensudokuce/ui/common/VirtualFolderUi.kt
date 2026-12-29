@@ -21,7 +21,9 @@ import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.add_to_favorites
 import opensudoku.shared.generated.resources.added_to_favorites
 import opensudoku.shared.generated.resources.favorites
+import opensudoku.shared.generated.resources.in_progress
 import opensudoku.shared.generated.resources.no_favorite_puzzles
+import opensudoku.shared.generated.resources.no_puzzles_in_progress
 import opensudoku.shared.generated.resources.remove_from_favorites
 import opensudoku.shared.generated.resources.removed_from_favorites
 import org.jetbrains.compose.resources.StringResource
@@ -29,17 +31,20 @@ import org.jetbrains.compose.resources.stringResource
 
 internal val VirtualFolder.title: StringResource
     get() = when (this) {
+        VirtualFolder.IN_PROGRESS -> Res.string.in_progress
         VirtualFolder.FAVORITES -> Res.string.favorites
     }
 
 internal val VirtualFolder.icon: ImageVector
     get() = when (this) {
+        VirtualFolder.IN_PROGRESS -> SudokuIcons.Timer
         VirtualFolder.FAVORITES -> SudokuIcons.StarFilled
     }
 
 /** Shown in place of the list when the virtual folder is empty. */
 internal val VirtualFolder.emptyText: StringResource
     get() = when (this) {
+        VirtualFolder.IN_PROGRESS -> Res.string.no_puzzles_in_progress
         VirtualFolder.FAVORITES -> Res.string.no_favorite_puzzles
     }
 
