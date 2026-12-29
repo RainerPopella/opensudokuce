@@ -28,9 +28,6 @@ import io.github.opensudokuce.ui.theme.SudokuColorScheme
 internal val SudokuEditMode.isPencilMarks: Boolean
     get() = this == SudokuEditMode.CORNER_NOTE || this == SudokuEditMode.CENTER_NOTE
 
-/** Background of the button that chooses [editMode] while it is active, and of the digits selected in this mode. */
-internal fun SudokuColorScheme.modeColor(editMode: SudokuEditMode): Color = if (editMode.isPencilMarks) marksMode else activeModeBackground
-
 /**
  * Tinted area with a frame, drawn behind the digits within the given bounds; nothing in the modes that do not enter pencil marks.
  *
@@ -55,11 +52,11 @@ internal fun DrawScope.drawMarksArea(
         drawRoundRect(color, frameTopLeft, frameSize, radius, style = Stroke(width.toPx()))
     }
 
-    val tint = colors.marksMode.copy(alpha = 0.25f)
+    val tint = colors.selectedKey.copy(alpha = 0.25f)
     if (editMode == SudokuEditMode.CORNER_NOTE) {
-        drawFrame(colors.marksMode, inset = 0.dp, width = frame, tint = tint)
+        drawFrame(colors.selectedKey, inset = 0.dp, width = frame, tint = tint)
     } else {
-        drawFrame(colors.marksMode, inset = 0.dp, width = 1.dp, tint = tint)
+        drawFrame(colors.selectedKey, inset = 0.dp, width = 1.dp, tint = tint)
         drawFrame(colors.secondaryMarksFrame, inset = 1.dp, width = frame)
     }
 }

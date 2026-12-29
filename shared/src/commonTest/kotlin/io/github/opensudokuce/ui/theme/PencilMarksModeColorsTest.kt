@@ -25,7 +25,7 @@ class PencilMarksModeColorsTest {
     private val themes = BuiltInLightThemes + BuiltInDarkThemes
 
     private fun checkModeColor(scheme: SudokuColorScheme) {
-        val color = scheme.marksMode
+        val color = scheme.selectedKey
         calculateContrastRatio(color, scheme.background) shouldBeGreaterThanOrEqual MIN_MODE_COLOR_CONTRAST
         calculateContrastRatio(color, scheme.keypadButtonBackground) shouldBeGreaterThanOrEqual MIN_MODE_COLOR_CONTRAST
         calculateContrastRatio(color, getContrastingContentColor(color)) shouldBeGreaterThanOrEqual MIN_TEXT_CONTRAST
@@ -45,15 +45,15 @@ class PencilMarksModeColorsTest {
 
     @Test
     fun `a main color that is visible enough is not changed`() {
-        AmoledSudokuColors.marksMode shouldBe AmoledSudokuColors.activeModeBackground
-        BeigePaperSudokuColors.marksMode shouldNotBe BeigePaperSudokuColors.activeModeBackground
+        AmoledSudokuColors.selectedKey shouldBe AmoledSudokuColors.activeModeBackground
+        BeigePaperSudokuColors.selectedKey shouldNotBe BeigePaperSudokuColors.activeModeBackground
     }
 
     @Test
     fun `the frames of the two modes differ in every built-in theme`() {
         themes.forEach { theme ->
             withClue(theme.code) {
-                rgbDistance(theme.colors.secondaryMarksFrame, theme.colors.marksMode) shouldBeGreaterThanOrEqual MIN_FRAME_COLOR_DISTANCE
+                rgbDistance(theme.colors.secondaryMarksFrame, theme.colors.selectedKey) shouldBeGreaterThanOrEqual MIN_FRAME_COLOR_DISTANCE
             }
         }
     }
@@ -61,7 +61,7 @@ class PencilMarksModeColorsTest {
     @Test
     fun `the frame of secondary pencil marks has the color of the selected cell unless it is like the mode color`() {
         LightSudokuColors.secondaryMarksFrame shouldBe LightSudokuColors.cellSelectedBorder
-        val similar = AmoledSudokuColors.copy(cellSelectedBorder = AmoledSudokuColors.marksMode)
+        val similar = AmoledSudokuColors.copy(cellSelectedBorder = AmoledSudokuColors.selectedKey)
         similar.secondaryMarksFrame shouldBe similar.keypadButtonContent
     }
 }

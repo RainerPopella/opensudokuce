@@ -48,7 +48,7 @@ import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
 class PencilMarksAreaTest {
-    private val primary = LightSudokuColors.marksMode
+    private val primary = LightSudokuColors.selectedKey
     private val secondary = LightSudokuColors.secondaryMarksFrame
 
     /** Left edges of the vertical lines of the given color that are longer than two buttons, which only the frame of the area has. */

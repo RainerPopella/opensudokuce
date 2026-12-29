@@ -87,7 +87,7 @@ fun SudokuControls(
                 .fillMaxWidth()
                 .height(buttonHeight)
                 .clip(RoundedCornerShape(8.dp))
-                .background(colors.keypadButtonBackground)
+                .background(colors.keypadBackground)
                 .clickable(onClick = onHintClicked),
             contentAlignment = Alignment.Center
         ) {
@@ -117,7 +117,7 @@ fun SudokuVerticalHintButton(
             .width(width)
             .height(height)
             .clip(RoundedCornerShape(8.dp))
-            .background(colors.keypadButtonBackground)
+            .background(colors.keypadBackground)
             .clickable(onClick = onHintClicked),
         contentAlignment = Alignment.Center
     ) {
@@ -139,7 +139,7 @@ private fun HintButtonIcon(fontSize: TextUnit) {
     Icon(
         imageVector = SudokuIcons.Hint,
         contentDescription = null,
-        tint = LocalSudokuColors.current.keypadButtonContent,
+        tint = LocalSudokuColors.current.keypadText,
         modifier = Modifier.sizeIn(maxWidth = size, maxHeight = size).aspectRatio(1f).testTag(HINT_ICON_TAG)
     )
 }
@@ -152,7 +152,7 @@ private fun HintButtonText(text: String, fontSize: TextUnit) {
     fun TextUnit.relativeToFont() = if (isSp) (value / fontSize.value).em else this
     Text(
         text = text,
-        color = LocalSudokuColors.current.keypadButtonContent,
+        color = LocalSudokuColors.current.keypadText,
         autoSize = ShrinkToFit(fontSize),
         fontWeight = FontWeight.SemiBold,
         letterSpacing = style.letterSpacing.relativeToFont(),

@@ -221,6 +221,51 @@ class ThemeResolutionTest {
     }
 
     @Test
+    fun ownKeypadColorsChangeOnlyTheKeypad() {
+        val repo = io.github.opensudokuce.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        val base = repo.getCustomColorScheme(isDark = false)
+        repo.setCustomColor(isDark = false, suffix = "KeypadBackground", color = Color.Yellow)
+        repo.setCustomColor(isDark = false, suffix = "KeypadText", color = Color.Blue)
+        repo.setCustomColor(isDark = false, suffix = "KeypadSelected", color = Color.Red)
+
+        val custom = repo.getCustomColorScheme(isDark = false)
+        custom.selectedKey shouldBe Color.Red
+        custom shouldBe base.copy(keypadBackground = Color.Yellow, keypadText = Color.Blue, keypadSelected = Color.Red)
+    }
+
+    @Test
+    fun unsetKeypadColorsFollowTheBaseThemeAlsoAfterCopyAndGenerate() {
+        val repo = io.github.opensudokuce.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        fun setKeypadColors() = listOf("KeypadBackground", "KeypadText", "KeypadSelected").forEach { repo.setCustomColor(false, it, Color.Magenta) }
+        fun followsBaseTheme() {
+            val base = resolveSudokuColors(darkTheme = false, themeVariant = repo.getCustomBaseTheme(isDark = false))
+            val custom = repo.getCustomColorScheme(isDark = false)
+            custom.keypadBackground shouldBe base.keypadButtonBackground
+            custom.keypadText shouldBe base.keypadButtonContent
+            custom.selectedKey shouldBe base.selectedKey
+        }
+
+        repo.setCustomBaseTheme(isDark = false, themeCode = "sunrise")
+        followsBaseTheme()
+        setKeypadColors()
+        repo.copyCustomThemeFrom(isDark = false, sourceThemeCode = "latte")
+        followsBaseTheme()
+        setKeypadColors()
+        repo.generateCustomThemeFromColor(isDark = false, primaryColor = Color(0xFF6200EE))
+        followsBaseTheme()
+    }
+
+    @Test
+    fun hardToReadKeypadTextIsReportedAndFixed() {
+        val repo = io.github.opensudokuce.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
+        repo.getLowContrastChecks(isDark = false) shouldBe emptyList()
+        repo.setCustomColor(isDark = false, suffix = "KeypadBackground", color = Color.Black)
+        repo.getLowContrastChecks(isDark = false) shouldBe listOf(ContrastCheck.KEYPAD)
+        repo.fixLowContrast(isDark = false, checks = listOf(ContrastCheck.KEYPAD))
+        repo.getCustomColorScheme(isDark = false).keypadText shouldBe Color.White
+    }
+
+    @Test
     fun testCustomBoardColorsDoNotAffectAppColors() {
         val repo = io.github.opensudokuce.settings.GameSettingsRepository(com.russhwolf.settings.MapSettings())
         repo.copyCustomThemeFrom(isDark = true, sourceThemeCode = "amoled")

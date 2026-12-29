@@ -772,6 +772,11 @@ zatrit
     <string name="theme_from_newer_version">This theme was made by a newer version of Open Sudoku. Update the app to import it.</string>
     <string name="file_is_a_theme">This file is a color theme. Import it from the menu of the custom theme editor, which you can open in Settings.</string>
     <string name="primary_base_theme">Primary Base Theme</string>
+    <string name="primary_base_theme_summary">Sets the background of the screens, the buttons and every color that you have not changed yourself.</string>
+    <string name="keypad">Keypad</string>
+    <string name="keypad_text">Keypad Text</string>
+    <string name="keypad_background">Keypad Background</string>
+    <string name="selected_keys">Selected Keys</string>
     <string name="alternating_boxes_shading">Alternating Boxes Shading</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Apply custom colors to alternating 3x3 boxes</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Customize colors for cell coloring digits 1–9</string>

@@ -17,7 +17,7 @@ package io.github.opensudokuce.ui.theme
 import androidx.compose.ui.graphics.Color
 import kotlin.math.sqrt
 
-/** Lowest contrast of the color of the pencil marks modes with the screen and with the keypad buttons. */
+/** Lowest contrast of the color of selected keys with the screen and with the keypad buttons. */
 internal const val MIN_MODE_COLOR_CONTRAST = 3f
 
 /** Smallest distance in RGB at which the frames of the two pencil marks modes are easy to tell apart. */
@@ -25,11 +25,11 @@ internal const val MIN_FRAME_COLOR_DISTANCE = 0.25f
 
 private const val LIGHTNESS_STEPS = 100
 
-/** Color of the pencil marks modes: the main color of the theme, made stronger only if it is too pale to be seen. */
-internal fun marksModeColor(scheme: SudokuColorScheme): Color {
+/** Color of selected keys and of the pencil marks modes: the main color of the theme, made stronger only if it is too pale to be seen. */
+internal fun selectedKeyColor(scheme: SudokuColorScheme): Color {
     val accent = scheme.activeModeBackground.copy(alpha = 1f)
     if (scheme.isVisibleBehindKeys(accent)) return accent
-    return scheme.nearestVisibleLightness(accent.toHsl()) ?: scheme.keypadButtonContent
+    return scheme.nearestVisibleLightness(accent.toHsl()) ?: scheme.keypadText
 }
 
 /**
@@ -38,7 +38,7 @@ internal fun marksModeColor(scheme: SudokuColorScheme): Color {
  */
 internal fun secondaryMarksFrameColor(scheme: SudokuColorScheme, modeColor: Color): Color {
     val selectedCellColor = scheme.cellSelectedBorder.copy(alpha = 1f)
-    return if (rgbDistance(selectedCellColor, modeColor) >= MIN_FRAME_COLOR_DISTANCE) selectedCellColor else scheme.keypadButtonContent
+    return if (rgbDistance(selectedCellColor, modeColor) >= MIN_FRAME_COLOR_DISTANCE) selectedCellColor else scheme.keypadText
 }
 
 internal fun rgbDistance(first: Color, second: Color): Float {
@@ -50,7 +50,7 @@ internal fun rgbDistance(first: Color, second: Color): Float {
 
 private fun SudokuColorScheme.isVisibleBehindKeys(color: Color): Boolean =
     calculateContrastRatio(color, background) >= MIN_MODE_COLOR_CONTRAST &&
-        calculateContrastRatio(color, keypadButtonBackground) >= MIN_MODE_COLOR_CONTRAST
+        calculateContrastRatio(color, keypadBackground) >= MIN_MODE_COLOR_CONTRAST
 
 /** The color of [base] with the lightness closest to its own that is visible behind the keys, or null when there is none. */
 private fun SudokuColorScheme.nearestVisibleLightness(base: HSLColor): Color? {

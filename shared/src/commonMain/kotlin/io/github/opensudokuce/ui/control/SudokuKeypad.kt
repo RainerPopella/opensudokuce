@@ -100,7 +100,7 @@ private val ORDINARY_BUTTON_SIZE_LIMIT = 72.dp
 internal fun keypadContentScale(buttonSize: Dp): Float = maxOf(1f, buttonSize / ORDINARY_BUTTON_SIZE_LIMIT)
 
 /**
- * Determines whether a keypad digit should be green-selected (filled background).
+ * Determines whether a keypad digit should be selected (tinted, with a frame).
  * - In [InputMethodMode.CONTROL_PANEL] ("Select on cell tap"):
  *   - Shows ONLY the values or pencil marks present in the selected cell for the active edit mode.
  * - In [InputMethodMode.INSERT_ON_TAP] ("Insert on tap"):
@@ -311,7 +311,6 @@ fun SudokuKeypad(
                 val valueModeButton: @Composable RowScope.() -> Unit = {
                     ModeKeypadButton(
                         icon = SudokuIcons.EnterNumber,
-                        mode = SudokuEditMode.VALUE,
                         contentDescription = stringResource(Res.string.value_mode),
                         isSelected = editMode == SudokuEditMode.VALUE,
                         isVisible = !isPopupMode,
@@ -322,7 +321,6 @@ fun SudokuKeypad(
                 val primaryMarksButton: @Composable RowScope.() -> Unit = {
                     ModeKeypadButton(
                         icon = SudokuIcons.PrimaryMark,
-                        mode = SudokuEditMode.CORNER_NOTE,
                         contentDescription = stringResource(Res.string.primary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CORNER_NOTE,
                         isVisible = !isPopupMode,
@@ -334,7 +332,6 @@ fun SudokuKeypad(
                     val isVisible = !isPopupMode && isDoubleMarksEnabled
                     ModeKeypadButton(
                         icon = SudokuIcons.SecondaryMark,
-                        mode = SudokuEditMode.CENTER_NOTE,
                         contentDescription = stringResource(Res.string.secondary_pencil_marks),
                         isSelected = editMode == SudokuEditMode.CENTER_NOTE,
                         isVisible = isVisible,
@@ -347,7 +344,6 @@ fun SudokuKeypad(
                         icon = SudokuIcons.Eraser,
                         contentDescription = stringResource(Res.string.erase),
                         isSelected = isEraseActive,
-                        selectedColor = colors.modeColor(editMode),
                         isVisible = !isPopupMode,
                         isEnabled = isEraseEnabled,
                         modifier = Modifier.weight(1f),
@@ -467,37 +463,16 @@ private fun DigitKeypadButton(
     val settingsRepo = io.github.opensudokuce.settings.LocalGameSettingsRepository.current
     val colorTint = if (isColorMode) getCellTintColor(digit, colors.isDark, settingsRepo) else null
     val isEffectivelyDimmed = isDimmed || isCompleted
-    val selectedColor = colors.modeColor(editMode)
+    val keyColors = colors.keyColors(isSelected, isEffectivelyDimmed)
+    val buttonBackground = colorTint ?: keyColors.background
+    val contentColor = colorTint?.let(::getContrastingContentColor) ?: keyColors.content
 
-    val buttonBackground = when {
-        colorTint != null -> colorTint
-        isSelected && isEffectivelyDimmed -> selectedColor.copy(alpha = 0.35f)
-        isSelected -> selectedColor
-        isEffectivelyDimmed -> colors.keypadButtonBackground.copy(alpha = 0.4f)
-        else -> colors.keypadButtonBackground
+    val frameColor = when {
+        isColorSelected || (isBorderHighlighted && !isColorMode) ->
+            if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
+        else -> keyColors.frame.takeIf { colorTint == null }
     }
-
-    val activeTextColor = if (colorTint != null) {
-        getContrastingContentColor(colorTint)
-    } else {
-        getContrastingContentColor(selectedColor)
-    }
-
-    val contentColor = when {
-        isSelected && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
-        isSelected -> activeTextColor
-        colorTint != null -> activeTextColor
-        isEffectivelyDimmed -> colors.keypadButtonContent.copy(alpha = 0.35f)
-        else -> colors.keypadButtonContent
-    }
-
-    val borderModifier = when {
-        isColorSelected || (isBorderHighlighted && !isColorMode) -> {
-            val borderColor = if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
-            Modifier.border(2.dp, borderColor, RoundedCornerShape(8.dp))
-        }
-        else -> Modifier
-    }
+    val borderModifier = frameColor?.let { Modifier.border(2.dp, it, RoundedCornerShape(8.dp)) } ?: Modifier
 
     val clickModifier = if (onLongClick != null) {
         Modifier.combinedClickable(
@@ -566,7 +541,6 @@ private fun DigitKeypadButton(
 @Composable
 private fun ModeKeypadButton(
     icon: ImageVector,
-    mode: SudokuEditMode,
     contentDescription: String,
     isSelected: Boolean,
     isVisible: Boolean,
@@ -576,21 +550,14 @@ private fun ModeKeypadButton(
 ) {
     val colors = LocalSudokuColors.current
     val buttonHeight = LocalKeypadButtonHeight.current
-    val selectedColor = colors.modeColor(mode)
 
     if (!isVisible) {
         Box(modifier = modifier.height(buttonHeight).alpha(0f))
         return
     }
 
-    val backgroundColor = if (isSelected && isEnabled) selectedColor else colors.keypadButtonBackground
-    val activeContentColor = getContrastingContentColor(selectedColor)
-    val baseContentColor = if (isSelected && isEnabled) activeContentColor else colors.keypadButtonContent
-    val iconTint = if (isEnabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.35f)
-
-    val borderModifier = if (isSelected && isEnabled) {
-        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
-    } else Modifier
+    val keyColors = colors.keyColors(isSelected = isSelected && isEnabled, isDimmed = !isEnabled)
+    val borderModifier = keyColors.frame?.let { Modifier.border(2.dp, it, RoundedCornerShape(8.dp)) } ?: Modifier
 
     val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
 
@@ -599,7 +566,7 @@ private fun ModeKeypadButton(
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
-            .background(if (isEnabled) backgroundColor else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .background(keyColors.background)
             .then(clickModifier)
             .semantics { selected = isSelected },
         contentAlignment = Alignment.Center
@@ -607,7 +574,7 @@ private fun ModeKeypadButton(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = iconTint,
+            tint = keyColors.content,
             modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp * keypadContentScale(buttonHeight) else 24.dp)
         )
     }
@@ -628,26 +595,21 @@ private fun ColorModeKeypadButton(
         return
     }
 
-    val backgroundColor = if (isSelected) colors.activeModeBackground else colors.keypadButtonBackground
-    val activeContentColor = getContrastingContentColor(colors.activeModeBackground)
-    val frameColor = if (isSelected) activeContentColor else colors.keypadButtonContent
-
-    val borderModifier = if (isSelected) {
-        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
-    } else Modifier
+    val keyColors = colors.keyColors(isSelected)
+    val borderModifier = keyColors.frame?.let { Modifier.border(2.dp, it, RoundedCornerShape(8.dp)) } ?: Modifier
 
     Box(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
-            .background(backgroundColor)
+            .background(keyColors.background)
             .clickable(onClick = onClick)
             .semantics { selected = isSelected },
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
+            painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(keyColors.content)),
             contentDescription = stringResource(Res.string.cell_coloring_mode),
             tint = Color.Unspecified,
             modifier = Modifier.size(if (buttonHeight < 45.dp) 20.dp else if (buttonHeight >= 60.dp) 28.dp * keypadContentScale(buttonHeight) else 24.dp)
@@ -661,7 +623,6 @@ private fun ActionKeypadButton(
     icon: ImageVector,
     contentDescription: String,
     isSelected: Boolean,
-    selectedColor: Color,
     isVisible: Boolean,
     isEnabled: Boolean = true,
     modifier: Modifier = Modifier,
@@ -676,14 +637,8 @@ private fun ActionKeypadButton(
         return
     }
 
-    val backgroundColor = if (isSelected && isEnabled) selectedColor else colors.keypadButtonBackground
-    val activeContentColor = getContrastingContentColor(selectedColor)
-    val baseContentColor = if (isSelected && isEnabled) activeContentColor else colors.keypadButtonContent
-    val iconTint = if (isEnabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.35f)
-
-    val borderModifier = if (isSelected && isEnabled) {
-        Modifier.border(2.dp, colors.cellSelectedBorder, RoundedCornerShape(8.dp))
-    } else Modifier
+    val keyColors = colors.keyColors(isSelected = isSelected && isEnabled, isDimmed = !isEnabled)
+    val borderModifier = keyColors.frame?.let { Modifier.border(2.dp, it, RoundedCornerShape(8.dp)) } ?: Modifier
 
     val clickModifier = if (isEnabled) {
         if (onLongClick != null) {
@@ -701,14 +656,14 @@ private fun ActionKeypadButton(
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
             .then(borderModifier)
-            .background(if (isEnabled) backgroundColor else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .background(keyColors.background)
             .then(clickModifier),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = iconTint,
+            tint = keyColors.content,
             modifier = Modifier.size(if (buttonHeight < 45.dp) 19.dp else if (buttonHeight >= 60.dp) 26.dp * keypadContentScale(buttonHeight) else 22.dp)
         )
     }
@@ -735,11 +690,11 @@ private fun SwitchInputModeKeypadButton(
         InputMethodMode.INSERT_ON_TAP -> stringResource(Res.string.insert_on_tap_abbr)
         InputMethodMode.POPUP_DIAL -> stringResource(Res.string.popup_abbr)
     }
-    val contentColor = colors.keypadButtonContent
-    // The highlighted part (selected cell or armed digit) uses the theme accent, unless it would
+    val contentColor = colors.keypadText
+    // The highlighted part (selected cell or armed digit) uses the color of selected keys, unless it would
     // be hard to see on the button background.
-    val accentColor = colors.activeModeBackground.takeIf {
-        calculateContrastRatio(it, colors.keypadButtonBackground) >= 2f
+    val accentColor = colors.selectedKey.takeIf {
+        calculateContrastRatio(it, colors.keypadBackground) >= 2f
     } ?: contentColor
 
     val clickModifier = if (isEnabled) Modifier.clickable(onClick = onClick) else Modifier
@@ -748,7 +703,7 @@ private fun SwitchInputModeKeypadButton(
         modifier = modifier
             .height(buttonHeight)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isEnabled) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
+            .background(colors.keyColors(isSelected = false, isDimmed = !isEnabled).background)
             .then(clickModifier)
             .semantics {
                 contentDescription = description

@@ -44,6 +44,7 @@ import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.board.getCellTintColor
 import io.github.opensudokuce.ui.common.AlertDialog
 import io.github.opensudokuce.ui.common.verticalScrollWithIndicator
+import io.github.opensudokuce.ui.control.KeypadColorsPreview
 import io.github.opensudokuce.ui.tv.remoteTextField
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.cancel
@@ -156,6 +157,7 @@ private fun ThemePreview(theme: SharedTheme, baseTheme: String) {
             doubleMarksMode = DoubleMarksMode.WITH_CORNER,
             modifier = Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f).testTag(THEME_PREVIEW_TAG)
         )
+        KeypadColorsPreview()
     }
 }
 

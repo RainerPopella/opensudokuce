@@ -577,6 +577,7 @@ class GameSettingsRepository(val settings: Settings) {
         setCustomColor(isDark, "EvenBackground", baseScheme.cellEvenBoxBackground)
         setCustomColor(isDark, "EvenGivenValueText", baseScheme.textEvenBoxGivenValue)
         setCustomColor(isDark, "EvenGivenValueBackground", baseScheme.cellEvenBoxGivenBackground)
+        resetCustomKeypadColors(isDark)
     }
 
     fun generateCustomThemeFromColor(isDark: Boolean, primaryColor: Color) {
@@ -585,7 +586,12 @@ class GameSettingsRepository(val settings: Settings) {
         for ((suffix, color) in generated) {
             setCustomColor(isDark, suffix, color)
         }
+        resetCustomKeypadColors(isDark)
     }
+
+    /** The keypad follows the base theme again. */
+    private fun resetCustomKeypadColors(isDark: Boolean) =
+        KEYPAD_COLOR_SUFFIXES.forEach { settings.remove(getCustomColorKey(isDark, it)) }
 
     fun getCustomColorScheme(isDark: Boolean): SudokuColorScheme =
         customColorScheme(isDark, getCustomBaseTheme(isDark), isEvenBoxColoringEnabled(isDark)) { getStoredCustomColor(isDark, it) }
@@ -611,7 +617,7 @@ class GameSettingsRepository(val settings: Settings) {
     }
 }
 
-/** Names of the colors in a shared theme: those of the board and of the nine cell colors. */
+/** Names of the colors in a shared theme: those of the board, of the keypad and of the nine cell colors. */
 val SHARED_THEME_COLORS: List<String> get() = ALL_CUSTOM_COLOR_SUFFIXES + (1..9).map { "Value$it" }
 
 /** The code of the built-in theme used for [code]: the default one if there is no such theme. */
@@ -667,9 +673,15 @@ internal fun customColorScheme(
         textEvenBoxValue = evenBoxColor("EvenText", valueText, valueText),
         textEvenBoxMark = evenBoxColor("EvenMarksText", markText, markText),
         textEvenBoxGivenValue = evenBoxColor("EvenGivenValueText", givenText, givenText),
-        cellEvenBoxGivenBackground = evenBoxColor("EvenGivenValueBackground", givenBackground, givenBackground)
+        cellEvenBoxGivenBackground = evenBoxColor("EvenGivenValueBackground", givenBackground, givenBackground),
+        keypadBackground = color("KeypadBackground", fallback.keypadBackground),
+        keypadText = color("KeypadText", fallback.keypadText),
+        keypadSelected = storedColor("KeypadSelected")?.let(::colorFromArgbInt)
     )
 }
+
+/** Unset, they follow the base theme. */
+private val KEYPAD_COLOR_SUFFIXES = listOf("KeypadBackground", "KeypadText", "KeypadSelected")
 
 val ALL_CUSTOM_COLOR_SUFFIXES = listOf(
     "Line",
@@ -695,4 +707,4 @@ val ALL_CUSTOM_COLOR_SUFFIXES = listOf(
     "EvenBackground",
     "EvenGivenValueText",
     "EvenGivenValueBackground"
-)
+) + KEYPAD_COLOR_SUFFIXES

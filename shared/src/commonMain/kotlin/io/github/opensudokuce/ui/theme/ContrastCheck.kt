@@ -24,13 +24,14 @@ import opensudoku.shared.generated.resources.even_box_pencil_marks_text
 import opensudoku.shared.generated.resources.even_box_value_text
 import opensudoku.shared.generated.resources.highlighted_pencil_marks_text
 import opensudoku.shared.generated.resources.highlighted_value_text
+import opensudoku.shared.generated.resources.keypad_text
 import opensudoku.shared.generated.resources.pencil_marks_text_2
 import opensudoku.shared.generated.resources.secondary_pencil_marks_text
 import opensudoku.shared.generated.resources.touched_pencil_marks_text
 import opensudoku.shared.generated.resources.touched_value_text
 import org.jetbrains.compose.resources.StringResource
 
-/** The lowest contrast ratio at which text on the board is considered readable. */
+/** The lowest contrast ratio at which text on the board or a key is considered readable. */
 const val MIN_TEXT_CONTRAST = 3.0f
 
 /**
@@ -79,7 +80,8 @@ enum class ContrastCheck(
     EVEN_BOX_CLUE(
         Res.string.even_box_clue_text, "EvenGivenValueText", "EvenGivenValueBackground",
         { it.textEvenBoxGivenValue }, { it.cellEvenBoxGivenBackground }, isEvenBox = true
-    );
+    ),
+    KEYPAD(Res.string.keypad_text, "KeypadText", "KeypadBackground", { it.keypadText }, { it.keypadBackground });
 
     /** Backgrounds the editor lets the user make partly transparent, so the cell background shows through. */
     private val hasTranslucentBackground: Boolean

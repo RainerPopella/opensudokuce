@@ -22,6 +22,9 @@ import androidx.compose.ui.graphics.luminance
 /** How much of the marks color stays in the softer shade for secondary pencil marks. */
 private const val SECONDARY_MARKS_STRENGTH = 0.65f
 
+/** How much of the color of selected keys is in their background. */
+private const val SELECTED_KEY_TINT = 0.28f
+
 /** A softer shade of [textMark] for secondary pencil marks, blended with [cellBackground]. */
 fun secondaryMarksColor(textMark: Color, cellBackground: Color): Color =
     textMark.copy(alpha = textMark.alpha * SECONDARY_MARKS_STRENGTH).compositeOver(cellBackground)
@@ -60,16 +63,29 @@ data class SudokuColorScheme(
     val textEvenBoxValue: Color = textValue,
     val textEvenBoxMark: Color = textMark,
     val textEvenBoxGivenValue: Color = textGivenValue,
-    val cellEvenBoxGivenBackground: Color = cellGivenBackground
+    val cellEvenBoxGivenBackground: Color = cellGivenBackground,
+    /** Keys of the keypad and the pop-up dial and the Hint button. The other buttons of the app use [keypadButtonBackground]. */
+    val keypadBackground: Color = keypadButtonBackground,
+    val keypadText: Color = keypadButtonContent,
+    /** The user's own color of selected keys, or null for one made from [activeModeBackground]. */
+    val keypadSelected: Color? = null
 ) {
     val uiText: Color get() = keypadButtonContent
     val uiTextSecondary: Color get() = keypadButtonContent.copy(alpha = 0.7f)
 
-    /** Marks the pencil marks modes on the keypad and in the pop-up dial. */
-    val marksMode: Color by lazy { marksModeColor(this) }
+    /** Frame of selected keys on the keypad and in the pop-up dial, and of the area behind the digits while primary pencil marks are entered. */
+    val selectedKey: Color by lazy { keypadSelected ?: selectedKeyColor(this) }
 
-    /** Frame around the digits while secondary pencil marks are entered; the frame for primary ones has the color [marksMode]. */
-    val secondaryMarksFrame: Color by lazy { secondaryMarksFrameColor(this, marksMode) }
+    /** The key color with a light tint of [selectedKey]. */
+    val selectedKeyBackground: Color by lazy { selectedKey.copy(alpha = SELECTED_KEY_TINT).compositeOver(keypadBackground) }
+
+    /** The text color of the keys, or black or white if that one is hard to read on [selectedKeyBackground]. */
+    val selectedKeyContent: Color by lazy {
+        keypadText.takeIf { calculateContrastRatio(it, selectedKeyBackground) >= MIN_TEXT_CONTRAST } ?: getContrastingContentColor(selectedKeyBackground)
+    }
+
+    /** Frame around the digits while secondary pencil marks are entered; the frame for primary ones has the color [selectedKey]. */
+    val secondaryMarksFrame: Color by lazy { secondaryMarksFrameColor(this, selectedKey) }
 }
 
 val LightSudokuColors = SudokuColorScheme(

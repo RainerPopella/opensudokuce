@@ -24,6 +24,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -77,6 +78,20 @@ class CustomThemeScreenTest {
             pickColor(title, "#0000FF")
             swatchColor(title) shouldBe Color.Blue
         }
+    }
+
+    @Test
+    fun `own keypad colors show in the sample keys`() = runComposeUiTest {
+        showEditor()
+        pickColor("Selected Keys", "#FF0000")
+        pickColor("Keypad Background", "#FFFF00")
+        swatchColor("Selected Keys") shouldBe Color.Red
+
+        val pixels = onNodeWithTag(KEYPAD_PREVIEW_TAG, useUnmergedTree = true).captureToImage().toPixelMap()
+        val colors = (0 until pixels.width).flatMap { x -> (0 until pixels.height).map { y -> pixels[x, y] } }.toSet()
+        (Color.Yellow in colors) shouldBe true
+        (Color.Red in colors) shouldBe true
+        repository.getCustomColorScheme(isDark = false).keypadButtonBackground shouldBe LightSudokuColors.keypadButtonBackground
     }
 
     @Test

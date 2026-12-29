@@ -61,7 +61,7 @@ import io.github.opensudokuce.ui.board.rememberSymbolCenter
 import io.github.opensudokuce.ui.control.SudokuEditMode
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.control.drawMarksArea
-import io.github.opensudokuce.ui.control.modeColor
+import io.github.opensudokuce.ui.control.keyColors
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 import io.github.opensudokuce.ui.tv.remoteInitialFocus
 import io.github.opensudokuce.ui.theme.getContrastingContentColor
@@ -152,21 +152,19 @@ fun SudokuPopupDial(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(colors.keypadButtonBackground)
+                        .background(colors.keypadBackground)
                         .padding(2.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     DialModeTab(
                         icon = SudokuIcons.EnterNumber,
-                        mode = SudokuEditMode.VALUE,
                         contentDescription = stringResource(Res.string.value_mode),
                         selected = editMode == SudokuEditMode.VALUE,
                         onClick = { onEditModeChanged(SudokuEditMode.VALUE) }
                     )
                     DialModeTab(
                         icon = SudokuIcons.PrimaryMark,
-                        mode = SudokuEditMode.CORNER_NOTE,
                         contentDescription = stringResource(Res.string.primary_pencil_marks),
                         selected = editMode == SudokuEditMode.CORNER_NOTE && arePencilMarksAllowed,
                         enabled = arePencilMarksAllowed,
@@ -175,7 +173,6 @@ fun SudokuPopupDial(
                     if (isDoubleMarksEnabled) {
                         DialModeTab(
                             icon = SudokuIcons.SecondaryMark,
-                            mode = SudokuEditMode.CENTER_NOTE,
                             contentDescription = stringResource(Res.string.secondary_pencil_marks),
                             selected = editMode == SudokuEditMode.CENTER_NOTE && arePencilMarksAllowed,
                             enabled = arePencilMarksAllowed,
@@ -184,13 +181,12 @@ fun SudokuPopupDial(
                     }
                     if (isColoringEnabled) {
                         val frameColor = if (editMode == SudokuEditMode.COLOR) {
-                            getContrastingContentColor(colors.activeModeBackground)
+                            colors.selectedKeyContent
                         } else {
-                            colors.keypadButtonContent.copy(alpha = 0.7f)
+                            colors.keypadText.copy(alpha = 0.7f)
                         }
                         DialModeTab(
                             painter = rememberVectorPainter(SudokuIcons.backgroundColorVector(frameColor)),
-                            mode = SudokuEditMode.COLOR,
                             contentDescription = stringResource(Res.string.cell_coloring_mode),
                             selected = editMode == SudokuEditMode.COLOR,
                             onClick = { onEditModeChanged(SudokuEditMode.COLOR) }
@@ -233,7 +229,6 @@ fun SudokuPopupDial(
                                     symbolCenter = symbolCenter,
                                     countCenter = countCenter,
                                     isSelected = isSelected,
-                                    selectedColor = colors.modeColor(editMode),
                                     isCompleted = isCompleted,
                                     digitCount = if (editMode != SudokuEditMode.COLOR) digitCountMode.countFor(placed) else null,
                                     colorTint = colorTint,
@@ -288,25 +283,20 @@ fun SudokuPopupDial(
 private fun DialModeTab(
     icon: ImageVector? = null,
     painter: Painter? = null,
-    mode: SudokuEditMode,
     contentDescription: String,
     selected: Boolean,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val colors = LocalSudokuColors.current
-    val selectedColor = colors.modeColor(mode)
-    val activeContentColor = getContrastingContentColor(selectedColor)
-
-    val baseContentColor = if (selected && enabled) {
-        activeContentColor
-    } else {
-        colors.keypadButtonContent.copy(alpha = 0.7f)
+    val tint = when {
+        !enabled -> colors.keypadText.copy(alpha = 0.25f)
+        selected -> colors.selectedKeyContent
+        else -> colors.keypadText.copy(alpha = 0.7f)
     }
-    val tint = if (enabled) baseContentColor else colors.keypadButtonContent.copy(alpha = 0.25f)
 
     val borderModifier = if (selected && enabled) {
-        Modifier.border(1.5.dp, colors.cellSelectedBorder, RoundedCornerShape(6.dp))
+        Modifier.border(1.5.dp, colors.selectedKey, RoundedCornerShape(6.dp))
     } else Modifier
 
     val clickModifier = if (enabled) Modifier.clickable(onClick = onClick) else Modifier
@@ -314,7 +304,7 @@ private fun DialModeTab(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
-            .background(if (selected && enabled) selectedColor else Color.Transparent)
+            .background(if (selected && enabled) colors.selectedKeyBackground else Color.Transparent)
             .then(borderModifier)
             .then(clickModifier)
             .semantics { this.selected = selected }
@@ -347,7 +337,6 @@ private fun DialButton(
     symbolCenter: SymbolCenter,
     countCenter: SymbolCenter,
     isSelected: Boolean,
-    selectedColor: Color,
     isCompleted: Boolean,
     isDimmed: Boolean = false,
     digitCount: Int?,
@@ -358,32 +347,12 @@ private fun DialButton(
     val colors = LocalSudokuColors.current
     val isEffectivelyDimmed = isDimmed || isCompleted
 
-    val bg = when {
-        colorTint != null -> colorTint
-        isSelected && isEffectivelyDimmed -> selectedColor.copy(alpha = 0.35f)
-        isSelected -> selectedColor
-        isEffectivelyDimmed -> colors.keypadButtonBackground.copy(alpha = 0.4f)
-        else -> colors.keypadButtonBackground
-    }
+    val keyColors = colors.keyColors(isSelected, isEffectivelyDimmed)
+    val bg = colorTint ?: keyColors.background
+    val textColor = colorTint?.let(::getContrastingContentColor) ?: keyColors.content
 
-    val activeTextColor = if (colorTint != null) {
-        getContrastingContentColor(colorTint)
-    } else {
-        getContrastingContentColor(selectedColor)
-    }
-
-    val textColor = when {
-        isSelected && isEffectivelyDimmed -> activeTextColor.copy(alpha = 0.5f)
-        isSelected -> activeTextColor
-        colorTint != null -> activeTextColor
-        isEffectivelyDimmed -> colors.keypadButtonContent.copy(alpha = 0.35f)
-        else -> colors.keypadButtonContent
-    }
-
-    val borderModifier = if (isSelected) {
-        val borderColor = if (isEffectivelyDimmed) colors.cellSelectedBorder.copy(alpha = 0.65f) else colors.cellSelectedBorder
-        Modifier.border(2.5.dp, borderColor, RoundedCornerShape(10.dp))
-    } else Modifier
+    val frameColor = if (isSelected && colorTint != null) colors.cellSelectedBorder else keyColors.frame
+    val borderModifier = frameColor?.let { Modifier.border(2.5.dp, it, RoundedCornerShape(10.dp)) } ?: Modifier
 
     val clickModifier = if (isDimmed) Modifier else Modifier.clickable(onClick = onClick)
 

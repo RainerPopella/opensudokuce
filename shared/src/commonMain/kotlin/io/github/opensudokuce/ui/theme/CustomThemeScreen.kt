@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -76,6 +77,7 @@ import io.github.opensudokuce.settings.LocalGameSettingsRepository
 import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.common.OpenSudokuTopBar
 import io.github.opensudokuce.ui.common.localizedThemeName
+import io.github.opensudokuce.ui.control.KeypadColorsPreview
 import io.github.opensudokuce.ui.control.SudokuIcons
 import io.github.opensudokuce.ui.dialog.BaseThemePickerDialog
 import io.github.opensudokuce.ui.dialog.CellBackgroundColorsDialog
@@ -120,11 +122,15 @@ import opensudoku.shared.generated.resources.given_clue_digits
 import opensudoku.shared.generated.resources.highlighted_background
 import opensudoku.shared.generated.resources.highlighted_pencil_marks_text
 import opensudoku.shared.generated.resources.highlighted_value_text
+import opensudoku.shared.generated.resources.keypad
+import opensudoku.shared.generated.resources.keypad_background
+import opensudoku.shared.generated.resources.keypad_text
 import opensudoku.shared.generated.resources.matching_number_highlights
 import opensudoku.shared.generated.resources.pencil_marks_background_2
 import opensudoku.shared.generated.resources.pencil_marks_text_2
 import opensudoku.shared.generated.resources.secondary_pencil_marks_text
 import opensudoku.shared.generated.resources.primary_base_theme
+import opensudoku.shared.generated.resources.primary_base_theme_summary
 import opensudoku.shared.generated.resources.export_theme
 import opensudoku.shared.generated.resources.import_theme_from_file
 import opensudoku.shared.generated.resources.paste_theme
@@ -133,6 +139,7 @@ import opensudoku.shared.generated.resources.reset_all_custom_colors_to_the_base
 import opensudoku.shared.generated.resources.reset_custom_theme
 import opensudoku.shared.generated.resources.reset_to_default_colors
 import opensudoku.shared.generated.resources.selected_cell_frame
+import opensudoku.shared.generated.resources.selected_keys
 import opensudoku.shared.generated.resources.selection_border_color
 import opensudoku.shared.generated.resources.touched_background
 import opensudoku.shared.generated.resources.touched_pencil_marks_text
@@ -141,6 +148,8 @@ import opensudoku.shared.generated.resources.touched_value_text
 import opensudoku.shared.generated.resources.dark_theme_colors_title
 import opensudoku.shared.generated.resources.light_theme_colors_title
 import opensudoku.shared.generated.resources.editable_cell_value_text
+
+internal const val KEYPAD_PREVIEW_TAG = "keypad_preview"
 
 private const val PREVIEW_BOARD_DATA =
     "version: 4\n" +
@@ -678,6 +687,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
                 }
                 ThemeSwatchChip(colors = resolveSudokuColors(darkTheme = currentScheme.isDark, themeVariant = currentBaseThemeCode))
             }
+            Text(
+                text = stringResource(Res.string.primary_base_theme_summary),
+                fontSize = 13.sp,
+                color = currentScheme.uiTextSecondary,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            )
         }
     }
 
@@ -878,7 +893,29 @@ private fun androidx.compose.foundation.lazy.LazyListScope.renderColorCategoryIt
         }
     }
 
-    // 10. Cell Coloring Mode
+    // 10. Keypad
+    item {
+        CategoryCard(title = stringResource(Res.string.keypad)) {
+            KeypadColorsPreview(modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp).testTag(KEYPAD_PREVIEW_TAG))
+            ColorSettingRow(
+                title = stringResource(Res.string.keypad_text),
+                color = currentScheme.keypadText,
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.keypad_text, "KeypadText")) }
+            )
+            ColorSettingRow(
+                title = stringResource(Res.string.keypad_background),
+                color = currentScheme.keypadBackground,
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.keypad_background, "KeypadBackground")) }
+            )
+            ColorSettingRow(
+                title = stringResource(Res.string.selected_keys),
+                color = currentScheme.selectedKey,
+                onClick = { onColorItemClicked(ColorPreferenceItem(Res.string.selected_keys, "KeypadSelected")) }
+            )
+        }
+    }
+
+    // 11. Cell Coloring Mode
     item {
         CategoryCard(title = stringResource(Res.string.cell_coloring)) {
             Row(
@@ -998,6 +1035,9 @@ private fun getFallbackColorForSuffix(suffix: String, fallback: SudokuColorSchem
         "EvenBackground" -> fallback.cellEvenBoxBackground
         "EvenGivenValueText" -> fallback.textEvenBoxGivenValue
         "EvenGivenValueBackground" -> fallback.cellEvenBoxGivenBackground
+        "KeypadBackground" -> fallback.keypadBackground
+        "KeypadText" -> fallback.keypadText
+        "KeypadSelected" -> fallback.selectedKey
         else -> Color.Gray
     }
 }
