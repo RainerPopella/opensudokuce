@@ -15,9 +15,22 @@ Interested in help to translate Open Sudoku? You can contribute in our
 
 ## Contributing Code
 
-By default, pull requests should be opened against the **develop** branch
-from your own branch, PR against the **main** branch should only be used
-for critical bug fixes.
+Open pull requests from your own branch, against the branch that fits the
+change:
+
+| Your change | Target branch |
+|---|---|
+| New feature or improvement | `develop` |
+| Bug that exists only in `develop` | `develop` |
+| Bug that is also in the current beta | `beta` |
+| Critical bug in the public version | `main` |
+| Any change to the database schema | `develop` |
+
+Start your branch from the branch you are targeting. If you are not sure which
+one is right, use `develop` or ask in the issue.
+
+One pull request per fix is enough: the maintainer merges it upward, from
+`main` to `beta` and from `beta` to `develop`.
 
 ### Here are a few guidelines you should follow before submitting:
 
