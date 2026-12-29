@@ -37,7 +37,10 @@ class IosBackupTest {
         try {
             val repository = SqlDelightSudokuRepository(driver, factory::openBackup)
             val folder = repository.insertFolder("F", 1L)
-            val game = SudokuGame(SudokuBoard.fromString(puzzle, false)).apply { folderId = folder.id }
+            val game = SudokuGame(SudokuBoard.fromString(puzzle, false)).apply {
+                folderId = folder.id
+                lastPlayed = 1000L // only newer progress replaces the stored one
+            }
             game.setCellValue(game.board.getCell(0, 2), 4, true)
             val id = repository.insertPuzzle(game)
 

@@ -105,7 +105,7 @@ class LargeFolderExportImportStressTest {
                 val result = repository.importPuzzles(source = source, importStrategy = ImportStrategy.SYNCHRONIZE)
                 result.totalProcessed shouldBe total
                 result.importedCount shouldBe deletedCount
-                result.updatedCount shouldBe total - deletedCount
+                result.updatedCount shouldBe inProgressIds.size // only these have newer progress in the file
             }
             repository.getFolderList().size shouldBe 1
             repository.countPuzzlesForFolder(folder.id) shouldBe total.toLong()
