@@ -311,7 +311,7 @@
     <string name="experimental_features">Experimentelle Funktionen</string>
     <string name="experimental_features_summary">Freischalten von experimentellen Funktionen (nicht vollständig getestet oder in Entwicklung)</string>
     <string name="scan_puzzle_with_camera">Erfasse Rätsel mit Kamera</string>
-    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Verzeichnis %1$s . Benutzte 'Rätseldetails' um Details zu sehen.</string>
+    <string name="playing_random_puzzle_toast">Spiele Rätsel aus Ordner %1$s. Benutze 'Rätseldetails', um Details zu sehen.</string>
     <string name="whats_new">Was ist neu</string>
     <string name="overwrite_confirmation">Diese Zelle hat schon einen Wert. Soll er überschrieben werden?</string>
     <string name="hint_apply_nextstep">Anwenden</string>
@@ -336,7 +336,7 @@
     <string name="new_badge">NEU</string>
     <string name="view_full_changelog_online">Vollständige Liste der Änderungen online ansehen</string>
     <string name="ok">OK</string>
-    <string name="solver_used">Lösungabhilfe benutzt</string>
+    <string name="solver_used">Lösungshilfe benutzt</string>
     <string name="hint_strategy_dynamic_forcing_chain_hypothesis">⊞ Hypothesis ➠ %1$s = %2$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_move">⊞ Forced move ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves">⊞ Forced moves ➠ %1$s</string>
@@ -899,5 +899,5 @@
     <string name="folder_rating_summary">Bewertete Rätsel: %1$d / %2$d</string>
     <string name="folder_avg_rating">Durchschnittliche Bewertung: %1$d</string>
     <string name="folder_max_rating">Höchste Bewertung: %1$d</string>
-    <string name="folder_strategies_used">Benutze Strategien</string>
+    <string name="folder_strategies_used">Benutzte Strategien</string>
 </resources>
