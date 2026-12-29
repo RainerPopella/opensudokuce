@@ -30,8 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.constrainHeight
@@ -56,7 +57,6 @@ import opensudoku.shared.generated.resources.navigate_back
 import opensudoku.shared.generated.resources.pause
 import opensudoku.shared.generated.resources.resume
 import org.jetbrains.compose.resources.stringResource
-import io.github.opensudokuce.ui.common.EmojiSizedIcon
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.solver_used
 import opensudoku.shared.generated.resources.mistakes_counter
@@ -69,8 +69,20 @@ import opensudoku.shared.generated.resources.sudoku_title
 import io.github.opensudokuce.ui.theme.LocalSudokuColors
 
 private val VERTICAL_PADDING = 2.dp
+private val CONTROL_GAP = 6.dp
 
-/** With a header up to [heightForFullBoard] high the board has its full size. The title is left out when it would take more. */
+/** 48 dp is the touch target that Android recommends. */
+private val BUTTON_SIDES = listOf(48.dp, 44.dp, 40.dp, 34.dp)
+
+/** The sizes that the buttons of the header can have, from the biggest area. They are never higher than wide. */
+private val BUTTON_SIZES = BUTTON_SIDES
+    .flatMap { width -> BUTTON_SIDES.filter { it <= width }.map { height -> DpSize(width, height) } }
+    .sortedByDescending { it.width.value * it.height.value }
+
+/**
+ * With a header up to [heightForFullBoard] high the board has its full size. The title is left out when it would take more.
+ * All buttons have the same size, the biggest one for which there is space; [actions] gets it for its single [HeaderButton].
+ */
 @Composable
 fun SudokuHeader(
     title: String? = null,
@@ -89,7 +101,7 @@ fun SudokuHeader(
     heightForFullBoard: Dp = Dp.Infinity,
     onNavigateBack: (() -> Unit)? = null,
     onSettingsClicked: (() -> Unit)? = null,
-    actions: @Composable (() -> Unit)? = null,
+    actions: @Composable ((buttonSize: DpSize) -> Unit)? = null,
     onPauseToggleClicked: () -> Unit = {}
 ) {
     val colors = LocalSudokuColors.current
@@ -117,117 +129,51 @@ fun SudokuHeader(
         heightForFullBoard = heightForFullBoard - VERTICAL_PADDING * 2,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = VERTICAL_PADDING)
-    ) {
-        if (onNavigateBack != null) {
-            Box(
-                modifier = Modifier
-                    .layoutId(HeaderPart.BACK)
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable { onNavigateBack() }
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                EmojiSizedIcon(SudokuIcons.Back, stringResource(Res.string.navigate_back), colors.keypadButtonContent, 18.sp)
-            }
-        }
-
-        Row(
-            modifier = Modifier.layoutId(HeaderPart.CONTROLS),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            // a long text in the first control must not push the buttons after it off the screen
+            .padding(horizontal = 4.dp, vertical = VERTICAL_PADDING),
+        back = onNavigateBack?.let { onClick ->
+            { size -> HeaderButton(SudokuIcons.Back, stringResource(Res.string.navigate_back), size, onClick) }
+        },
+        status = {
             if (isSolverUsed) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.keypadButtonBackground)
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    IconLabel(
-                        icon = SudokuIcons.Bolt,
-                        text = stringResource(Res.string.solver_used),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
-                }
+                StatusPill(SudokuIcons.Bolt, stringResource(Res.string.solver_used))
             } else if (showTime) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.keypadButtonBackground)
-                        .clickable { onPauseToggleClicked() }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val minutes = elapsedSeconds / 60
-                    val seconds = elapsedSeconds % 60
-                    val timeText = if (minutes >= 60) {
-                        val hours = minutes / 60
-                        val remMinutes = minutes % 60
-                        "${hours}:${remMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-                    } else {
-                        "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-                    }
-
-                    IconLabel(
-                        icon = if (isPaused) SudokuIcons.Pause else SudokuIcons.Timer,
-                        text = if (isPaused) stringResource(Res.string.paused_status) else timeText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.keypadButtonContent
-                    )
+                val minutes = elapsedSeconds / 60
+                val seconds = elapsedSeconds % 60
+                val timeText = if (minutes >= 60) {
+                    val hours = minutes / 60
+                    val remMinutes = minutes % 60
+                    "${hours}:${remMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
+                } else {
+                    "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
                 }
-            } else {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(colors.keypadButtonBackground)
-                        .clickable { onPauseToggleClicked() }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    EmojiSizedIcon(
-                        icon = if (isPaused) SudokuIcons.Play else SudokuIcons.Pause,
-                        contentDescription = stringResource(if (isPaused) Res.string.resume else Res.string.pause),
-                        tint = colors.keypadButtonContent,
-                        fontSize = 13.sp
-                    )
-                }
+                StatusPill(
+                    icon = if (isPaused) SudokuIcons.Pause else SudokuIcons.Timer,
+                    text = if (isPaused) stringResource(Res.string.paused_status) else timeText,
+                    onClick = onPauseToggleClicked
+                )
             }
-
-            if (onUndoClicked != null) {
-                HistoryButton(SudokuIcons.Undo, stringResource(Res.string.undo), canUndo, onUndoClicked)
+        },
+        buttons = buildList {
+            if (!isSolverUsed && !showTime) add { size ->
+                HeaderButton(
+                    icon = if (isPaused) SudokuIcons.Play else SudokuIcons.Pause,
+                    description = stringResource(if (isPaused) Res.string.resume else Res.string.pause),
+                    size = size,
+                    onClick = onPauseToggleClicked
+                )
             }
-            if (onRedoClicked != null) {
-                HistoryButton(SudokuIcons.Redo, stringResource(Res.string.redo), canRedo, onRedoClicked)
-            }
-
-            actions?.invoke()
-
-            if (actions == null && onSettingsClicked != null) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { onSettingsClicked() }
-                        .padding(horizontal = 6.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    EmojiSizedIcon(SudokuIcons.Settings, stringResource(Res.string.settings), colors.keypadButtonContent, 16.sp)
-                }
+            if (onUndoClicked != null) add { size -> HeaderButton(SudokuIcons.Undo, stringResource(Res.string.undo), size, onUndoClicked, canUndo) }
+            if (onRedoClicked != null) add { size -> HeaderButton(SudokuIcons.Redo, stringResource(Res.string.redo), size, onRedoClicked, canRedo) }
+            if (actions != null) {
+                add(actions)
+            } else if (onSettingsClicked != null) {
+                add { size -> HeaderButton(SudokuIcons.Settings, stringResource(Res.string.settings), size, onSettingsClicked) }
             }
         }
-    }
+    )
 }
 
 private const val COUNTER_SCALE_STEP = 0.05f
-
-private enum class HeaderPart { BACK, CONTROLS }
 
 /**
  * Where the title and the counters go, measured from the end of the back button. [rowHeight] is the height of the line with the controls.
@@ -246,10 +192,11 @@ private fun arrangeInOneLine(title: IntSize, counters: List<IntSize>, controlsHe
 
 /**
  * The title with the counters below it, in one line or in two. A title that is wider than [besideWidth] goes below the controls, with
- * the counters in the same line if there is space. Counters wider than [besideWidth] go below the controls too.
+ * the counters at the other end of the same line if there is space. Counters wider than [besideWidth] go below the controls too.
+ * What is below the controls has the [wholeWidth] of the header, which begins [start] before the end of the back button.
  */
 private fun arrangeInLines(
-    title: IntSize?, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, wholeWidth: Int, gap: Int
+    title: IntSize?, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, wholeWidth: Int, start: Int, gap: Int
 ): HeaderArrangement {
     val isTitleBeside = title == null || title.width <= besideWidth
     val titleHeight = title?.height ?: 0
@@ -271,7 +218,11 @@ private fun arrangeInLines(
         isTitleInCounterLine -> rowHeight + (belowHeight - titleHeight) / 2
         else -> rowHeight
     }
-    var x = if (isTitleInCounterLine) title.width + 2 * gap else 0
+    var x = when {
+        isTitleInCounterLine -> wholeWidth - start - countersWidth
+        areBeside -> 0
+        else -> -start
+    }
     var y = when {
         isTitleInCounterLine -> rowHeight + (belowHeight - countersHeight) / 2
         isTitleBeside && !areBeside -> rowHeight
@@ -280,12 +231,13 @@ private fun arrangeInLines(
     val places = counters.map { counter ->
         IntOffset(x, y).also { if (inOneLine) x += counter.width + gap else y += counter.height }
     }
-    return HeaderArrangement(rowHeight + belowHeight, rowHeight, title?.let { IntOffset(0, titleTop) }, places)
+    return HeaderArrangement(rowHeight + belowHeight, rowHeight, title?.let { IntOffset(if (isTitleBeside) 0 else -start, titleTop) }, places)
 }
 
 /**
- * The title and the counters at the start, the controls at the end.
+ * The [back] button, the title and the counters at the start; the controls, which are [status] and the [buttons], at the end.
  *
+ * The buttons get the biggest of [BUTTON_SIZES] with which the title is shown or, if no size allows that, the counters.
  * The title is shown only when the header stays within [heightForFullBoard] or is not higher than its controls. Without it the counters
  * take its place, and when they are still too high there, their font shrinks, but never below its size with the ordinary system font.
  */
@@ -297,82 +249,137 @@ private fun HeaderLayout(
     counterStyle: TextStyle,
     heightForFullBoard: Dp,
     modifier: Modifier,
-    content: @Composable () -> Unit
+    back: (@Composable (DpSize) -> Unit)?,
+    status: @Composable () -> Unit,
+    buttons: List<@Composable (DpSize) -> Unit>
 ) {
     val textMeasurer = rememberTextMeasurer()
     SubcomposeLayout(modifier) { constraints ->
-        val parts = subcompose("content", content)
-        val gap = 6.dp.roundToPx()
+        val gap = CONTROL_GAP.roundToPx()
         val whole = constraints.copy(minWidth = 0, minHeight = 0)
-        val back = parts.find { it.layoutId == HeaderPart.BACK }?.measure(whole)
-        val start = if (back == null) 0 else back.width + gap
-        val afterBack = whole.offset(horizontal = -start)
-        val controls = parts.first { it.layoutId == HeaderPart.CONTROLS }.measure(afterBack)
-        val besideWidth = afterBack.offset(horizontal = -controls.width - 12.dp.roundToPx()).maxWidth
-        val controlsHeight = maxOf(controls.height, back?.height ?: 0)
-        val allowedHeight = maxOf(controlsHeight, if (heightForFullBoard == Dp.Infinity) Int.MAX_VALUE else heightForFullBoard.roundToPx())
+        val statusPart = subcompose("status", status).singleOrNull()
+        val statusWidth = statusPart?.maxIntrinsicWidth(Constraints.Infinity) ?: 0
+
+        /** Where everything goes with buttons of [size]. */
+        class Plan(val size: DpSize) {
+            val start = if (back == null) 0 else size.width.roundToPx() + gap
+            val afterBack = whole.offset(horizontal = -start)
+            val buttonsWidth = buttons.size * size.width.roundToPx() + (buttons.size - 1).coerceAtLeast(0) * gap
+            val statusGap = if (statusPart == null || buttons.isEmpty()) 0 else gap
+            // A long text must not push the buttons after it off the screen.
+            val statusMaxWidth = afterBack.offset(horizontal = -buttonsWidth - statusGap).maxWidth
+            val isStatusWhole = statusWidth <= statusMaxWidth
+            val controlsHeight = maxOf(size.height.roundToPx(), statusPart?.minIntrinsicHeight(minOf(statusWidth, statusMaxWidth)) ?: 0)
+            val besideWidth = afterBack.offset(horizontal = -minOf(statusWidth, statusMaxWidth) - statusGap - buttonsWidth - 12.dp.roundToPx()).maxWidth
+        }
+
+        val plans = BUTTON_SIZES.map(::Plan).let { all -> all.filter { it.isStatusWhole }.ifEmpty { listOf(all.last()) } }
+        val fullBoardHeight = if (heightForFullBoard == Dp.Infinity) Int.MAX_VALUE else heightForFullBoard.roundToPx()
+        val allowedHeight = maxOf(plans.last().controlsHeight, fullBoardHeight)
 
         fun counterSizes(scale: Float) = counters.map {
             textMeasurer.measure(it, counterStyle.scaled(scale), maxLines = 1, softWrap = false, density = this).size
         }
 
         fun titleScale(width: Int) = textMeasurer.fittingScale(title, titleStyle, width, this, maxLines = 1)
-        val scaleBeside = titleScale(besideWidth)
-        val shownTitleStyle = titleStyle.scaled(scaleBeside ?: titleScale(afterBack.maxWidth) ?: smallestTextScale(fontScale))
-        val titleWidth = if (scaleBeside != null) besideWidth else afterBack.maxWidth
-        var counterScale = 1f
-        var arrangement: HeaderArrangement? = null
-        if (title.isNotBlank() && titleWidth > 0) {
-            val titleSize = textMeasurer.measure(
-                title, shownTitleStyle, TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = titleWidth), density = this
+
+        class ShownTitle(val style: TextStyle, val maxWidth: Int, val arrangement: HeaderArrangement)
+
+        val ordinaryCounterSizes = counterSizes(1f)
+        fun arrangeWithTitle(plan: Plan): ShownTitle? {
+            val scaleBeside = titleScale(plan.besideWidth)
+            val width = if (scaleBeside != null) plan.besideWidth else whole.maxWidth
+            if (title.isBlank() || width <= 0) return null
+            val style = titleStyle.scaled(scaleBeside ?: titleScale(width) ?: smallestTextScale(fontScale))
+            val size = textMeasurer.measure(
+                title, style, TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = width), density = this
             ).size
-            val sizes = counterSizes(1f)
-            arrangement = arrangeInLines(titleSize, sizes, controlsHeight, besideWidth, afterBack.maxWidth, gap)
+            val arrangement = arrangeInLines(size, ordinaryCounterSizes, plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap)
                 .takeIf { it.height <= allowedHeight }
-                ?: arrangeInOneLine(titleSize, sizes, controlsHeight, besideWidth, gap)?.takeIf { it.height <= allowedHeight }
-        }
-        val shown = arrangement ?: run {
-            val scales = generateSequence(1f) { it - COUNTER_SCALE_STEP }.takeWhile { it > 1f / fontScale } + (1f / fontScale).coerceAtMost(1f)
-            fun arranged(scale: Float) = arrangeInLines(null, counterSizes(scale), controlsHeight, besideWidth, afterBack.maxWidth, gap)
-            counterScale = scales.firstOrNull { arranged(it).height <= allowedHeight } ?: scales.last()
-            arranged(counterScale)
+                ?: arrangeInOneLine(size, ordinaryCounterSizes, plan.controlsHeight, plan.besideWidth, gap)?.takeIf { it.height <= allowedHeight }
+            return arrangement?.let { ShownTitle(style, width, it) }
         }
 
-        val titleText = shown.title?.let {
+        var shownTitle: ShownTitle? = null
+        var counterScale = 1f
+        val titlePlan = plans.firstOrNull { plan -> arrangeWithTitle(plan)?.also { shownTitle = it } != null }
+        val plan: Plan
+        val shown: HeaderArrangement
+        if (titlePlan != null) {
+            plan = titlePlan
+            shown = shownTitle!!.arrangement
+        } else {
+            val scales = (generateSequence(1f) { it - COUNTER_SCALE_STEP }.takeWhile { it > 1f / fontScale } + (1f / fontScale).coerceAtMost(1f)).toList()
+            val sizes = scales.map(::counterSizes)
+            fun arranged(plan: Plan, index: Int) =
+                arrangeInLines(null, sizes[index], plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap)
+            plan = plans.firstOrNull { arranged(it, scales.lastIndex).height <= allowedHeight } ?: plans.last()
+            val index = scales.indices.firstOrNull { arranged(plan, it).height <= allowedHeight } ?: scales.lastIndex
+            counterScale = scales[index]
+            shown = arranged(plan, index)
+        }
+
+        val backButton = back?.let { content -> subcompose("back") { content(plan.size) }.single().measure(whole) }
+        val statusPill = statusPart?.measure(Constraints(maxWidth = plan.statusMaxWidth, minHeight = plan.controlsHeight))
+        val buttonSize = DpSize(plan.size.width, plan.controlsHeight.toDp())
+        val buttonRow = subcompose("buttons") {
+            Row(horizontalArrangement = Arrangement.spacedBy(CONTROL_GAP)) { for (button in buttons) button(buttonSize) }
+        }.single().measure(whole)
+        val titleText = shownTitle?.let {
             subcompose("title") {
-                Text(text = title, style = shownTitleStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }.single().measure(Constraints(maxWidth = titleWidth))
+                Text(text = title, style = it.style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }.single().measure(Constraints(maxWidth = it.maxWidth))
         }
         val counterTexts = subcompose("counters") {
             for (counter in counters) Text(text = counter, style = counterStyle.scaled(counterScale), maxLines = 1, softWrap = false)
-        }.map { it.measure(afterBack) }
+        }.map { it.measure(whole) }
 
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else start + (titleText?.width ?: 0) + controls.width
+        val controlsWidth = (statusPill?.width ?: 0) + plan.statusGap + buttonRow.width
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else plan.start + (titleText?.width ?: 0) + controlsWidth
         layout(width, constraints.constrainHeight(shown.height)) {
-            back?.placeRelative(0, (shown.rowHeight - back.height) / 2)
-            controls.placeRelative(width - controls.width, (shown.rowHeight - controls.height) / 2)
-            shown.title?.let { titleText?.placeRelative(start + it.x, it.y) }
-            counterTexts.forEachIndexed { index, text -> text.placeRelative(start + shown.counters[index].x, shown.counters[index].y) }
+            fun Placeable.placeInRow(x: Int) = placeRelative(x, (shown.rowHeight - height) / 2)
+            backButton?.placeInRow(0)
+            statusPill?.placeInRow(width - controlsWidth)
+            buttonRow.placeInRow(width - buttonRow.width)
+            shown.title?.let { titleText?.placeRelative(plan.start + it.x, it.y) }
+            counterTexts.forEachIndexed { index, text -> text.placeRelative(plan.start + shown.counters[index].x, shown.counters[index].y) }
         }
     }
 }
 
+/** The time or another text about the game. It can be tapped only with [onClick]. */
 @Composable
-private fun HistoryButton(icon: ImageVector, description: String, isEnabled: Boolean, onClick: () -> Unit) {
+private fun StatusPill(icon: ImageVector, text: String, onClick: (() -> Unit)? = null) {
     val colors = LocalSudokuColors.current
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
+            .background(colors.keypadButtonBackground)
+            .then(if (onClick == null) Modifier else Modifier.clickable { onClick() })
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        IconLabel(icon = icon, text = text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.keypadButtonContent)
+    }
+}
+
+/** A button of the header with the [size] that the header gives to all of them. */
+@Composable
+internal fun HeaderButton(icon: ImageVector, description: String, size: DpSize, onClick: () -> Unit, isEnabled: Boolean = true) {
+    val colors = LocalSudokuColors.current
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(8.dp))
             .background(if (isEnabled) colors.keypadButtonBackground else colors.keypadButtonBackground.copy(alpha = 0.4f))
-            .clickable(enabled = isEnabled) { onClick() }
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .clickable(enabled = isEnabled) { onClick() },
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = description,
             tint = if (isEnabled) colors.keypadButtonContent else colors.keypadButtonContent.copy(alpha = 0.3f),
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size((minOf(size.width, size.height) / 2).coerceIn(18.dp, 24.dp))
         )
     }
 }

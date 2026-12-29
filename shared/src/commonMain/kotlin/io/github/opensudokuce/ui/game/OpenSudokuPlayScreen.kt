@@ -118,6 +118,7 @@ import io.github.opensudokuce.ui.board.SudokuBoardCanvas
 import io.github.opensudokuce.ui.control.SudokuControls
 import io.github.opensudokuce.ui.control.SudokuVerticalHintButton
 import io.github.opensudokuce.ui.control.SudokuEditMode
+import io.github.opensudokuce.ui.control.HeaderButton
 import io.github.opensudokuce.ui.control.SudokuHeader
 import io.github.opensudokuce.ui.control.SudokuKeypad
 import io.github.opensudokuce.ui.dialog.CopyToClipboardDialog
@@ -571,17 +572,9 @@ fun OpenSudokuPlayScreen(
                     onPauseToggleClicked = {
                         if (!isViewingSolved) gameState.isPaused = !gameState.isPaused
                     },
-                    actions = {
+                    actions = { buttonSize ->
                         Box {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable { showOptionsMenu = true }
-                                    .padding(horizontal = 6.dp, vertical = 6.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                EmojiSizedIcon(SudokuIcons.More, stringResource(Res.string.more_options), colors.keypadButtonContent, 18.sp)
-                            }
+                            HeaderButton(SudokuIcons.More, stringResource(Res.string.more_options), buttonSize, onClick = { showOptionsMenu = true })
 
                             DropdownMenu(
                                 expanded = showOptionsMenu,

@@ -30,11 +30,15 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onParent
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.opensudokuce.ui.theme.OpenSudokuTheme
 import io.kotest.assertions.assertSoftly
@@ -42,6 +46,8 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.floats.shouldBeGreaterThanOrEqual
 import io.kotest.matchers.floats.shouldBeLessThanOrEqual
+import io.kotest.matchers.ints.shouldBeGreaterThanOrEqual
+import io.kotest.matchers.ints.shouldBeLessThanOrEqual
 import io.kotest.matchers.shouldBe
 import opensudoku.shared.generated.resources.Res
 import opensudoku.shared.generated.resources.hints_counter
@@ -122,7 +128,7 @@ class SudokuHeaderTest {
                                     SudokuHeader(
                                         title = "Puzzle #62", elapsedSeconds = 4225, mistakesCount = 12, hintsCount = 34,
                                         isSolverUsed = case.isSolverUsed, heightForFullBoard = heightForFullBoard, onUndoClicked = {}, onRedoClicked = {}, onNavigateBack = {},
-                                        actions = { Box(Modifier.size(24.dp).testTag("menu")) }, modifier = Modifier.requiredWidth(headerWidth.dp)
+                                        actions = { Box(Modifier.size(it).testTag("menu")) }, modifier = Modifier.requiredWidth(headerWidth.dp)
                                     )
                                 }
                             }
@@ -153,7 +159,8 @@ class SudokuHeaderTest {
                             titles[index].bounds.overlaps(mistakesNodes[index].bounds) shouldBe false
                             titles[index].bounds.overlaps(hintsNodes[index].bounds) shouldBe false
                         }
-                        menus[index].size.width shouldBe 24
+                        menus[index].size.width shouldBeGreaterThanOrEqual 34
+                        menus[index].size.height shouldBeGreaterThanOrEqual 34
                         menus[index].bounds.right shouldBeLessThanOrEqual headerWidth
                         mistakesNodes[index].bounds.overlaps(hintsNodes[index].bounds) shouldBe false
                     }
@@ -180,7 +187,7 @@ class SudokuHeaderTest {
         mistakes.top shouldBe title.bottom
         hints.top shouldBe mistakes.top
         hints.left shouldBeGreaterThanOrEqual mistakes.right
-        onNodeWithTag("header").fetchSemanticsNode().size.height.toFloat() shouldBeLessThanOrEqual title.height + mistakes.height + 5f
+        withClue("as high as the buttons, with 2 dp above and below") { onNodeWithTag("header").fetchSemanticsNode().size.height shouldBe 48 + 4 }
     }
 
     private fun ComposeUiTest.showHeader(fontScale: Float, heightForFullBoard: Dp, width: Dp) = setContent {
@@ -221,5 +228,33 @@ class SudokuHeaderTest {
         mistakes.left shouldBeGreaterThanOrEqual title.right
         mistakes.top shouldBeGreaterThanOrEqual title.top
         mistakes.bottom shouldBeLessThanOrEqual title.bottom
+    }
+
+    private fun ComposeUiTest.buttonSizes(): List<IntSize> = listOf("Back", "Undo", "Redo").map {
+        onNodeWithContentDescription(it, useUnmergedTree = true).onParent().fetchSemanticsNode().size
+    }
+
+    private fun checkButtonSize(width: Float, heightForFullBoard: Dp, expected: IntSize) =
+        runSkikoComposeUiTest(size = Size(width, 300f)) {
+            showHeader(1f, heightForFullBoard, width.dp)
+            waitForIdle()
+            buttonSizes() shouldBe List(3) { expected }
+            val timer = onNodeWithText("00:57").fetchSemanticsNode()
+            withClue("the time is as high as the buttons") { timer.size.height shouldBe expected.height }
+        }
+
+    @Test
+    fun `the buttons have the recommended touch size on a narrow phone`() = checkButtonSize(headerWidth, 82.dp, IntSize(48, 48))
+
+    @Test
+    fun `without height for bigger buttons they are only wider`() = checkButtonSize(700f, 0.dp, IntSize(48, 34))
+
+    @Test
+    fun `the buttons are not higher than the space above a full board`() {
+        for (height in listOf(38, 44, 50, 60, 76)) runSkikoComposeUiTest(size = Size(headerWidth, 300f)) {
+            showHeader(1f, height.dp, headerWidth.dp)
+            waitForIdle()
+            withClue(height) { onNodeWithTag("header").fetchSemanticsNode().size.height shouldBeLessThanOrEqual maxOf(height, 53) }
+        }
     }
 }
