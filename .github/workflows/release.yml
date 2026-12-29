@@ -35,6 +35,13 @@ jobs:
             echo "::error::Tag $TAG does not match this version, which needs the tag $expected"
             exit 1
           fi
+          # The build number is made from the version, so that a beta always has a higher one than a public fix; the last two digits count builds
+          IFS=. read -r major minor patch <<< "$name"
+          first=$((major * 100000000 + minor * 100000 + patch * 100))
+          if [ "$((code - first))" -lt 0 ] || [ "$((code - first))" -gt 99 ]; then
+            echo "::error::Build number $code does not match version $name, which needs $first to $((first + 99))"
+            exit 1
+          fi
           if [ ! -f "$notes" ]; then
             echo "::error::Missing $notes"
             exit 1
