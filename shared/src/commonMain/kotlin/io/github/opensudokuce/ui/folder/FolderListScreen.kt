@@ -723,7 +723,7 @@ private fun FolderCard(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles)) },
+                                text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showMenu = false
                                     onReset()
