@@ -506,14 +506,14 @@ fun PuzzleEditScreen(
                             maxHeight = 280.dp
                         ) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
+                                text = { MenuItemLabel(SudokuIcons.Eraser, stringResource(Res.string.clear_board), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showClearConfirmDialog = true
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.copy_to_clipboard)) },
+                                text = { MenuItemLabel(SudokuIcons.Copy, stringResource(Res.string.copy_to_clipboard)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     updateDefinition()
@@ -521,7 +521,7 @@ fun PuzzleEditScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.paste_puzzle)) },
+                                text = { MenuItemLabel(SudokuIcons.Paste, stringResource(Res.string.paste_puzzle)) },
                                 onClick = {
                                     showOptionsMenu = false
                                     pasteInputText = clipboardManager.getText()?.text ?: ""
@@ -529,7 +529,7 @@ fun PuzzleEditScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.move_right_on_insert)) },
+                                text = { MenuItemLabel(SudokuIcons.MoveRight, stringResource(Res.string.move_right_on_insert)) },
                                 trailingIcon = { Checkbox(checked = isMoveRightOnInsert, onCheckedChange = null) },
                                 onClick = {
                                     showOptionsMenu = false

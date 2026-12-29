@@ -700,7 +700,7 @@ private fun FolderCard(
                     ) {
                         if (virtualFolder == null) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.rename_folder)) },
+                                text = { MenuItemLabel(SudokuIcons.Pencil, stringResource(Res.string.rename_folder)) },
                                 onClick = {
                                     showMenu = false
                                     onRename()
@@ -708,7 +708,7 @@ private fun FolderCard(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.export_folder)) },
+                            text = { MenuItemLabel(SudokuIcons.Export, stringResource(Res.string.export_folder)) },
                             onClick = {
                                 showMenu = false
                                 onExport()
@@ -716,21 +716,21 @@ private fun FolderCard(
                         )
                         if (virtualFolder == null) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.import_title)) },
+                                text = { MenuItemLabel(SudokuIcons.Import, stringResource(Res.string.import_title)) },
                                 onClick = {
                                     showMenu = false
                                     onImport()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.reset_all_puzzles)) },
+                                text = { MenuItemLabel(SudokuIcons.Restart, stringResource(Res.string.reset_all_puzzles)) },
                                 onClick = {
                                     showMenu = false
                                     onReset()
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F)) },
+                                text = { MenuItemLabel(SudokuIcons.Delete, stringResource(Res.string.delete_folder), color = Color(0xFFD32F2F)) },
                                 onClick = {
                                     showMenu = false
                                     onDelete()

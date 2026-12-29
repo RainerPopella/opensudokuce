@@ -371,6 +371,9 @@ object SudokuIcons {
     /** Points to the start of the line, so in right-to-left languages to the right. */
     val Back: ImageVector by lazy { outlineIcon("ic_back", "M20,12H4M11,5L4,12L11,19", isMirroredInRtl = true) }
 
+    /** An arrow to a line, as on a Tab key. Not mirrored in right-to-left languages, because the board is not mirrored either. */
+    val MoveRight: ImageVector by lazy { outlineIcon("ic_move_right", "M3,12H16M10.5,6.5L16,12L10.5,17.5M20,5V19") }
+
     val Sort: ImageVector by lazy { outlineIcon("ic_sort", "M8,19V5M4.5,8.5L8,5L11.5,8.5M16,5V19M12.5,15.5L16,19L19.5,15.5") }
 
     val Add: ImageVector by lazy { outlineIcon("ic_add", "M12,5V19M5,12H19") }
