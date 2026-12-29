@@ -142,7 +142,7 @@ class LargeFolderExportImportDeviceTest {
                 val result = repository.importPuzzles(source = source, importStrategy = ImportStrategy.SYNCHRONIZE)
                 assertEquals(total, result.totalProcessed)
                 assertEquals(deletedCount, result.importedCount)
-                assertEquals(total - deletedCount, result.updatedCount)
+                assertEquals(inProgressIds.size, result.updatedCount) // only these have newer progress in the file
             }
             assertEquals(1, repository.getFolderList().size)
             assertEquals(total.toLong(), repository.countPuzzlesForFolder(folder.id))

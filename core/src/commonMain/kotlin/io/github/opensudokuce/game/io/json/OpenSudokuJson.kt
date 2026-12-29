@@ -13,7 +13,6 @@
 
 package io.github.opensudokuce.game.io.json
 
-import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.io.ParsedPuzzle
 import io.github.opensudokuce.game.io.TextChunkReader
@@ -142,7 +141,7 @@ internal object OpenSudokuJson {
             folderName = folder.name,
             folderCreated = folder.created.takeIf { folder.name != null },
             originalValues = givens,
-            created = puzzle.string("created")?.let(::parseTime) ?: currentTimeMillis(),
+            created = puzzle.string("created")?.let(::parseTime),
             state = when (game?.string("state")) {
                 "playing" -> SudokuGame.GAME_STATE_PLAYING
                 "completed" -> SudokuGame.GAME_STATE_COMPLETED

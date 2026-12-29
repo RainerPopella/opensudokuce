@@ -507,7 +507,7 @@ class SqlDelightSudokuRepository(
         val progress = if (isProgressKept) puzzle.progress else SavedProgress.EMPTY
         puzzleQueries.insertPuzzle(
             folder_id = folderId,
-            created = puzzle.created,
+            created = puzzle.created ?: currentTimeMillis(),
             state = if (isProgressKept) puzzle.state.toLong() else SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
             time = if (isProgressKept) puzzle.time else 0L,
             mistake_counter = if (isProgressKept) puzzle.mistakeCounter?.toLong() else null,
@@ -531,11 +531,11 @@ class SqlDelightSudokuRepository(
         )
     }
 
-    private fun updateFromImport(existing: ExistingCopy, puzzle: ParsedPuzzle, created: Long, rating: Rating, isProgressKept: Boolean) {
+    private fun updateFromImport(existing: ExistingCopy, puzzle: ParsedPuzzle, rating: Rating, isProgressKept: Boolean) {
         val progress = if (isProgressKept) puzzle.progress else SavedProgress.EMPTY
         puzzleQueries.updatePuzzle(
             folder_id = existing.folderId,
-            created = created,
+            created = existing.created,
             state = if (isProgressKept) puzzle.state.toLong() else SudokuGame.GAME_STATE_NOT_STARTED.toLong(),
             time = if (isProgressKept) puzzle.time else 0L,
             mistake_counter = if (isProgressKept) puzzle.mistakeCounter?.toLong() else null,
@@ -646,12 +646,14 @@ class SqlDelightSudokuRepository(
                         val copiesInFolder = copies.filter { it.folderId != null && it.folderId == folderId }
                         // A folder can hold several copies; the creation time tells them apart.
                         val sameCopy = copiesInFolder.filter { it.created == puzzle.created }.singleOrNull()
+                        // Without a creation time every copy in the folder counts as the same puzzle, and only a single one can be updated.
+                        val copiesToSync = if (puzzle.created == null) copiesInFolder else listOfNotNull(sameCopy)
                         val isProgressKept = importStrategy != ImportStrategy.CLEAN
 
                         val isNew = when (importStrategy) {
                             ImportStrategy.NO_DUPLICATES -> copies.isEmpty() // ORIG not in DB
                             ImportStrategy.CLEAN -> copiesInFolder.isEmpty() // ORIG not in FOLDER
-                            ImportStrategy.SYNCHRONIZE -> (sameCopy == null) // ORIG+CREATED not in FOLDER
+                            ImportStrategy.SYNCHRONIZE -> copiesToSync.isEmpty() // ORIG+CREATED (if known) not in FOLDER
                         }
                         val copyToUpdate = when (importStrategy) {
                             // Only newer progress replaces the stored one, and never that of a solved puzzle.
@@ -663,7 +665,7 @@ class SqlDelightSudokuRepository(
                                 it.state == SudokuGame.GAME_STATE_NOT_STARTED
                             }
                             // Only newer progress replaces the stored one, and never that of a solved puzzle.
-                            ImportStrategy.SYNCHRONIZE -> sameCopy?.takeIf {
+                            ImportStrategy.SYNCHRONIZE -> copiesToSync.singleOrNull()?.takeIf {
                                 it.state != SudokuGame.GAME_STATE_COMPLETED && it.lastPlayed < puzzle.lastPlayed
                             }
                         }
@@ -673,7 +675,7 @@ class SqlDelightSudokuRepository(
                             affectedFolders.add(destFolderId)
                             imported++
                         } else if (copyToUpdate != null) {
-                            updateFromImport(copyToUpdate, puzzle, puzzle.created, newerRating(copyToUpdate, puzzle), isProgressKept)
+                            updateFromImport(copyToUpdate, puzzle, newerRating(copyToUpdate, puzzle), isProgressKept)
                             copyToUpdate.folderId?.let { affectedFolders.add(it) }
                             updated++
                         } else {

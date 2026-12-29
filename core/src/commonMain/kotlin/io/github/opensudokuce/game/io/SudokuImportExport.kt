@@ -14,7 +14,6 @@ package io.github.opensudokuce.game.io
 import io.github.opensudokuce.game.SudokuBoard
 import io.github.opensudokuce.game.SudokuGame
 import io.github.opensudokuce.game.MILLIS_PER_DAY
-import io.github.opensudokuce.game.currentTimeMillis
 import io.github.opensudokuce.game.io.json.OpenSudokuJson
 import io.github.opensudokuce.game.io.json.PuzzleSharing
 import io.github.opensudokuce.game.startOfLocalDay
@@ -24,6 +23,7 @@ import io.github.opensudokuce.game.suid.SuidGenerator3F
 /**
  * A puzzle read from a file or the clipboard.
  *
+ * @property created creation date of the puzzle, null if the source does not tell it
  * @property folderCreated creation date of the folder [folderName], null if the source does not tell it
  * @property cellsData board in the text form used by XML files, with [commandStack] as its history
  * @property readProgress reads what was played, in place of [cellsData]
@@ -34,7 +34,7 @@ import io.github.opensudokuce.game.suid.SuidGenerator3F
 class ParsedPuzzle(
     val folderName: String? = null,
     val originalValues: String,
-    val created: Long = currentTimeMillis(),
+    val created: Long? = null,
     val state: Int = SudokuGame.GAME_STATE_NOT_STARTED,
     val time: Long = 0L,
     val mistakeCounter: Int? = null,
@@ -435,7 +435,6 @@ object SudokuImportExport {
 
         val createdAttr = attrs["created"]?.let { parseCreatedTimestamp(it) }
             ?: defaultCreated
-            ?: currentTimeMillis()
 
         return ParsedPuzzle(
             folderName = resolvedFolderName,

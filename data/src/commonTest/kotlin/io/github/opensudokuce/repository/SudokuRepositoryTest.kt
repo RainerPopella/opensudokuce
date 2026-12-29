@@ -69,7 +69,7 @@ class SudokuRepositoryTest {
         state: Int = this.state,
         time: Long = this.time,
         lastPlayed: Long = this.lastPlayed,
-        created: Long = this.created
+        created: Long? = this.created
     ) = ParsedPuzzle(originalValues = originalValues, userNote = userNote, state = state, time = time, lastPlayed = lastPlayed, created = created)
 
     @Test
@@ -557,6 +557,7 @@ class SudokuRepositoryTest {
             state = SudokuGame.GAME_STATE_PLAYING,
             time = 120000L,
             lastPlayed = 10000L,
+            created = 100L,
             userNote = "Initial played puzzle"
         )
 
@@ -1322,6 +1323,36 @@ class SudokuRepositoryTest {
             else
                 game.userNote shouldNotBe "puzzle 1 with higher created - copy 1 - update"
         }
+    }
+
+    @Test
+    fun `synchronizing puzzles without a date adds them only once`() {
+        val first = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+        val second = "000200000007000309100308204040000038000905000750000060401709003509000700000004000"
+        val folder = repository.insertFolder("Sync Folder", 500L)
+        fun import(text: String) = repository.importPuzzles(
+            ListPuzzleImportSource(SudokuImportExport.parse(text)), folder.id, importStrategy = ImportStrategy.SYNCHRONIZE
+        )
+        fun played(lastPlayed: Long, note: String) =
+            "<opensudoku><game data=\"$first\" state=\"0\" time=\"5000\" last_played=\"$lastPlayed\" note=\"$note\" /></opensudoku>"
+        fun copiesOfFirst() = repository.getPuzzlesForFolder(folder.id).filter { it.originalValues == first }
+
+        val importTime = currentTimeMillis()
+        // The second line of the same text is a copy too.
+        import("$first\n$first").let { it.importedCount to it.duplicatesCount } shouldBe (1 to 1)
+        val created = copiesOfFirst().single().created
+        (created >= importTime) shouldBe true
+        import("$first\n$second").let { it.importedCount to it.duplicatesCount } shouldBe (1 to 1)
+
+        // Newer progress is taken over, older is not, and the puzzle keeps its date.
+        import(played(2000L, "newer")).updatedCount shouldBe 1
+        import(played(1000L, "older")).duplicatesCount shouldBe 1
+        copiesOfFirst().single().let { it.userNote to it.created } shouldBe ("newer" to created)
+
+        // With a date it is a copy of its own. With two copies it is unknown which one to update.
+        import("<opensudoku><game data=\"$first\" created=\"1700000000000\" /></opensudoku>").importedCount shouldBe 1
+        import(played(3000L, "newest")).duplicatesCount shouldBe 1
+        copiesOfFirst().map { it.userNote }.toSet() shouldBe setOf("newer", "")
     }
 
     @Test
