@@ -636,9 +636,6 @@ fun OpenSudokuApp(
                 }
                 SideEffect { activeListSession = listSession }
 
-                var titleQuery by remember(screen.folderId) { mutableStateOf("") }
-                var authorFilter by remember(screen.folderId) { mutableStateOf("") }
-
                 // Puzzles that were not started have no mistakes or hints, so those filters are off for them.
                 val canHaveProgress = statusFilter != PuzzleStatusFilter.NOT_STARTED
                 val listQuery = PuzzleListQuery(
@@ -646,8 +643,8 @@ fun OpenSudokuApp(
                     withMistakes = filterWithMistakes && canHaveProgress,
                     withHints = filterWithHints && canHaveProgress,
                     sortOption = sortOption,
-                    titleQuery = titleQuery,
-                    authorFilter = authorFilter,
+                    titleQuery = listSession.titleQuery,
+                    authorFilter = listSession.authorFilter,
                     strategyFilter = listSession.strategyFilter
                 )
                 LaunchedEffect(listSession, repository, refreshTrigger, listQuery) {
@@ -681,10 +678,10 @@ fun OpenSudokuApp(
                         statusFilter = filter
                         settingsRepository?.puzzleStatusFilter = filter
                     },
-                    initialTitleQuery = titleQuery,
-                    onTitleQueryChanged = { titleQuery = it },
-                    initialAuthorFilter = authorFilter,
-                    onAuthorFilterChanged = { authorFilter = it },
+                    initialTitleQuery = listSession.titleQuery,
+                    onTitleQueryChanged = { listSession.titleQuery = it },
+                    initialAuthorFilter = listSession.authorFilter,
+                    onAuthorFilterChanged = { listSession.authorFilter = it },
                     initialFilterWithMistakes = filterWithMistakes,
                     onFilterWithMistakesChanged = { withMistakes ->
                         filterWithMistakes = withMistakes

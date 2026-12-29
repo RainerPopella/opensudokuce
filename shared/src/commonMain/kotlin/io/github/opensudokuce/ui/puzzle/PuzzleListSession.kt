@@ -62,6 +62,10 @@ class PuzzleListSession(val folderId: Long) {
     var listState by mutableStateOf(LazyListState())
         private set
 
+    /** The search texts for the title and the author. They stay while one of the found puzzles is played. */
+    var titleQuery by mutableStateOf("")
+    var authorFilter by mutableStateOf("")
+
     /** Shows only the puzzles that need this strategy. It stays while one of them is played. */
     var strategyFilter by mutableStateOf<StrategyIds?>(null)
 
