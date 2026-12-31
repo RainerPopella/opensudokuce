@@ -1,3 +1,14 @@
+**1.5.1**
+- The game clock stops while a menu, dialog, hint or other window covers the game \[Bart Uliasz, Óscar García Amor (the idea)\]
+- "Synchronize" replaces a puzzle only with newer progress, and never a solved one; puzzles with another creation date are added as copies \[Rainer Popella, Bart Uliasz\]
+- The puzzle title and the counters in the game header fit large system fonts without making the board smaller \[Bart Uliasz\]
+- Lifting the finger outside the board selects nothing \[Bart Uliasz\]
+- In pop-up mode, undo and redo move the highlight to the value of the changed cell \[Bart Uliasz\]
+- Exported files keep letters of every script in their names, and dates in old files are read correctly \[Bart Uliasz\]
+- The buttons on the title screen and the version label in "What's New" fit large system fonts \[Bart Uliasz\]
+- Corrected names of solving strategies; thanks to Óscar García Amor for pointing them out \[Bart Uliasz\]
+- Separate words for "Undo" and "Cancel" in Dutch, French, Italian and Ukrainian, and other translation fixes \[Bart Uliasz\]
+
 **1.5.0**
 - Puzzles can be marked as favorites, and the Favorites list shows them from all folders \[Bart Uliasz, Keith Howanitz (the idea)\]
 - Custom color themes can be exported and imported, as a file or through the clipboard \[Bart Uliasz, Rainer Popella (the idea)\]
