@@ -332,6 +332,7 @@
     <string name="overwrite_confirmation">这个格子已经有值。要覆盖它吗?</string>
     <string name="edit">编辑</string>
     <string name="cell_coloring">单元格着色</string>
+    <string name="changes_in_v1_6_0">- 列出您已开始的所有谜题\n- 按标题、作者、难度和解题策略查找谜题\n- 键盘更简洁，并可自定义键盘和辅助铅笔记号的颜色\n- 棋盘上方的按钮更大，教程中加入数独规则</string>
     <string name="changes_in_v1_5_1">- 菜单或窗口遮住游戏时，计时器会暂停\n- “同步”仅用更新的进度替换现有进度\n- 游戏顶部栏可容纳大字体，且不缩小棋盘\n- 改进了单元格的高亮和选择，并修正了翻译</string>
     <string name="changes_in_v1_5_0">- 收藏谜题，并集中显示在单独的列表中\n- 自定义颜色主题可以导出和导入\n- 所有导入的谜题都会放入导入窗口中选择的文件夹\n- 使用任何系统字体时数字都会居中，界面也能适应更大的字体</string>
     <string name="changes_in_v1_4_0">- 可选择在显示并计入错误之前延迟一段时间\n- 可拒绝冲突的数字\n- 重新开始谜题时可保留已用时间\n- 铅笔标记模式更清晰，图标全新，并可一键跳过教程</string>

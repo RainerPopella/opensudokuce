@@ -156,6 +156,7 @@
     <string name="no_mistakes_found">Bulmaca hâlâ çözülebilir, hiçbir hata bulunmadı.</string>
     <string name="sort_folders_by_name">İsim</string>
     <string name="sort_folders_by_folder_date">Tarih</string>
+    <string name="changes_in_v1_6_0">- Başladığınız tüm bulmacaların listesi\n- Bulmacaları başlığa, yazara, zorluğa ve çözüm stratejisine göre bulma\n- Daha sade tuş takımı, tuş takımı ve ikincil kalem işaretleri için kendi renkleriniz\n- Tahtanın üstünde daha büyük düğmeler ve eğitimde sudoku kuralları</string>
     <string name="changes_in_v1_5_1">- Bir menü veya pencere oyunu örttüğünde oyun saati durur\n- "Eşitle" ilerlemeyi yalnızca daha yeni bir ilerlemeyle değiştirir\n- Oyun başlığı, tahtayı küçültmeden büyük yazı tiplerine sığar\n- Hücre vurgulama ve seçimi iyileştirildi, çeviriler düzeltildi</string>
     <string name="changes_in_v1_5_0">- Kendi listesinde toplanan favori bulmacalar\n- Özel renk temaları dışa ve içe aktarılabilir\n- İçe aktarılan tüm bulmacalar, içe aktarma penceresinde seçilen klasöre gider\n- Rakamlar her sistem yazı tipinde ortalanır ve ekranlar büyük yazı tiplerine uyar</string>
     <string name="changes_in_v1_4_0">- Hatalar gösterilip sayılmadan önce isteğe bağlı gecikme\n- Çakışan rakamları reddetme seçeneği\n- Oynanan süreyi koruyarak bulmacayı yeniden başlatma\n- Daha belirgin not modları, yeni simgeler ve öğreticiyi atlama düğmesi</string>

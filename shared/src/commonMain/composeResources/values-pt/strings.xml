@@ -397,6 +397,7 @@
     <string name="xmas_challenge">Desafio de Natal</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">O Open Sudoku é um jogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_6_0">- Lista de todos os puzzles que começou\n- Pesquisa de puzzles por título, autor, dificuldade e estratégia de resolução\n- Teclado mais discreto e cores próprias para o teclado e as marcas de lápis secundárias\n- Botões maiores acima do tabuleiro e as regras do sudoku no tutorial</string>
     <string name="changes_in_v1_5_1">- O relógio para enquanto um menu ou uma janela tapa o jogo\n- "Sincronizar" só substitui o progresso por um mais recente\n- O cabeçalho do jogo comporta letras grandes sem reduzir o tabuleiro\n- Melhor realce e seleção de células, e traduções corrigidas</string>
     <string name="changes_in_v1_5_0">- Puzzles favoritos, reunidos numa lista própria\n- Os temas de cores personalizados podem ser exportados e importados\n- A pasta escolhida na janela de importação recebe todos os puzzles importados\n- Os dígitos ficam centrados com qualquer tipo de letra do sistema e os ecrãs adaptam-se a letras maiores</string>
     <string name="changes_in_v1_4_0">- Tempo de espera opcional antes de os erros serem mostrados e contados\n- Opção para rejeitar dígitos em conflito\n- Reiniciar um sudoku mantendo o tempo jogado\n- Modos de notas mais claros, ícones novos e um botão para saltar o tutorial</string>

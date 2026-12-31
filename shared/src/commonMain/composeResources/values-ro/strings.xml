@@ -379,6 +379,7 @@
     <string name="challenge">Provocare</string>
     <string name="home_page_label">Pagina principală</string>
     <string name="short_app_description">Open Sudoku este un joc Sudoku open source.</string>
+    <string name="changes_in_v1_6_0">- Lista tuturor puzzle-urilor începute\n- Căutarea puzzle-urilor după titlu, autor, dificultate și strategie de rezolvare\n- Tastatură mai discretă și culori proprii pentru tastatură și notițele secundare\n- Butoane mai mari deasupra tablei și regulile sudoku în tutorial</string>
     <string name="changes_in_v1_5_1">- Cronometrul se oprește cât timp un meniu sau o fereastră acoperă jocul\n- „Sincronizare” înlocuiește progresul doar cu unul mai nou\n- Antetul jocului încape cu fonturi mari fără să micșoreze grila\n- Evidențiere și selectare mai bune ale celulelor și traduceri corectate</string>
     <string name="changes_in_v1_5_0">- Puzzle-uri favorite, adunate într-o listă proprie\n- Temele de culori personalizate pot fi exportate și importate\n- Folderul ales în fereastra de import primește toate puzzle-urile importate\n- Cifrele sunt centrate cu orice font de sistem, iar ecranele se adaptează la fonturi mai mari</string>
     <string name="changes_in_v1_4_0">- Întârziere opțională înainte ca greșelile să fie afișate și numărate\n- Opțiune pentru respingerea cifrelor în conflict\n- Repornirea unui puzzle cu păstrarea timpului jucat\n- Moduri de notițe mai clare, pictograme noi și un buton pentru a sări peste tutorial</string>

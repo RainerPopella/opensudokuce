@@ -396,6 +396,7 @@
     <string name="challenge">Výzva</string>
     <string name="home_page_label">Domovská stránka</string>
     <string name="short_app_description">Open Sudoku je open source hra sudoku.</string>
+    <string name="changes_in_v1_6_0">- Seznam všech rozehraných sudoku\n- Hledání sudoku podle názvu, autora, obtížnosti a strategie řešení\n- Méně výrazná klávesnice a vlastní barvy klávesnice a vedlejších značek\n- Větší tlačítka nad hrací deskou a pravidla sudoku v návodu</string>
     <string name="changes_in_v1_5_1">- Hodiny hry stojí, když ji překrývá nabídka nebo okno\n- „Synchronizace“ nahradí postup jen novějším postupem\n- Záhlaví hry zvládne velké písmo, aniž by zmenšilo herní desku\n- Lepší zvýrazňování a výběr polí a opravené překlady</string>
     <string name="changes_in_v1_5_0">- Oblíbená sudoku ve vlastním seznamu\n- Vlastní barevné motivy lze exportovat a importovat\n- Složka vybraná v okně importu převezme všechna importovaná sudoku\n- Číslice jsou vystředěné s každým systémovým písmem a obrazovky se přizpůsobí většímu písmu</string>
     <string name="changes_in_v1_4_0">- Volitelná prodleva, než se chyby zobrazí a započítají\n- Možnost odmítat kolidující číslice\n- Restartování sudoku se zachováním odehraného času\n- Zřetelnější režimy poznámek, nové ikony a tlačítko pro přeskočení návodu</string>

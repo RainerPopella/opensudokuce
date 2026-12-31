@@ -338,6 +338,7 @@
     <string name="overwrite_confirmation">Ta komurka ma już wpisaną wartość. Czy chcesz ją nadpisać?</string>
     <string name="edit">Edytuj</string>
     <string name="cell_coloring">Kolorowanie komórek</string>
+    <string name="changes_in_v1_6_0">- Lista wszystkich rozpoczętych łamigłówek\n- Wyszukiwanie łamigłówek według tytułu, autora, trudności i strategii rozwiązywania\n- Spokojniejsza klawiatura oraz własne kolory klawiatury i adnotacji dodatkowych\n- Większe przyciski nad planszą i zasady sudoku w samouczku</string>
     <string name="changes_in_v1_5_1">- Zegar gry staje, gdy grę zasłania menu lub okno\n- „Synchronizuj” zastępuje postęp tylko nowszym postępem\n- Nagłówek gry mieści duże czcionki bez zmniejszania planszy\n- Lepsze podświetlanie i zaznaczanie komórek oraz poprawione tłumaczenia</string>
     <string name="changes_in_v1_5_0">- Ulubione łamigłówki, zebrane na osobnej liście\n- Eksport i import motywów użytkownika\n- Wszystkie importowane łamigłówki trafiają do katalogu wybranego w oknie importu\n- Cyfry są wyśrodkowane przy każdej czcionce systemowej, a ekrany mieszczą większe czcionki</string>
     <string name="changes_in_v1_4_0">- Opcjonalne opóźnienie, po którym pomyłki są pokazywane i liczone\n- Opcja odrzucania kolidujących cyfr\n- Restart sudoku z zachowaniem czasu gry\n- Wyraźniejsze tryby adnotacji, nowe ikony i przycisk pomijający samouczek</string>

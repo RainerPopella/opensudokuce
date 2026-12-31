@@ -315,6 +315,7 @@
     <string name="hint_apply_nextstep">Tillämpa</string>
     <string name="edit">Redigera</string>
     <string name="cell_coloring">Cellfärgning</string>
+    <string name="changes_in_v1_6_0">- Lista över alla pussel du har påbörjat\n- Hitta pussel efter titel, skapare, svårighetsgrad och lösningsstrategi\n- Lugnare knappsats och egna färger för knappsatsen och de sekundära blyertsmarkeringarna\n- Större knappar ovanför brädet och sudokureglerna i introduktionen</string>
     <string name="changes_in_v1_5_1">- Spelklockan stannar medan en meny eller ett fönster täcker spelet\n- ”Synkronisera” ersätter bara framsteg med nyare framsteg\n- Spelets sidhuvud rymmer stor text utan att brädet blir mindre\n- Bättre markering och val av rutor samt rättade översättningar</string>
     <string name="changes_in_v1_5_0">- Favoritpussel, samlade i en egen lista\n- Anpassade färgteman kan exporteras och importeras\n- Mappen som väljs i importfönstret får alla importerade pussel\n- Siffrorna är centrerade med alla systemtypsnitt och skärmarna passar större text</string>
     <string name="changes_in_v1_4_0">- Valfri fördröjning innan misstag visas och räknas\n- Möjlighet att avvisa motstridiga siffror\n- Starta om ett pussel och behåll speltiden\n- Tydligare lägen för blyertsmarkeringar, nya ikoner och en knapp som hoppar över introduktionen</string>

@@ -395,6 +395,7 @@
     <string name="challenge">Challenge</string>
     <string name="home_page_label">Home page</string>
     <string name="short_app_description">Open Sudoku is an Open Source Sudoku game.</string>
+    <string name="changes_in_v1_6_0">- A list of all puzzles that you have started\n- Find puzzles by title, author, difficulty and solving strategy\n- A quieter keypad, and your own colors for the keypad and secondary pencil marks\n- Larger buttons above the board, and the rules of sudoku in the tutorial</string>
     <string name="changes_in_v1_5_1">- The game clock stops while a menu or window covers the game\n- "Synchronize" replaces progress only with newer progress\n- The game header fits large fonts without making the board smaller\n- Better highlighting and selection of cells, and corrected translations</string>
     <string name="changes_in_v1_5_0">- Favorite puzzles, collected in a list of their own\n- Custom color themes can be exported and imported\n- The folder chosen in the import window takes all imported puzzles\n- Digits stay centered with every system font, and screens fit larger fonts</string>
     <string name="changes_in_v1_4_0">- Optional delay before mistakes are shown and counted\n- Option to reject clashing digits\n- Restart a puzzle and keep the time played\n- Clearer pencil marks modes, new icons and a button that skips the tutorial</string>

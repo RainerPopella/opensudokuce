@@ -401,6 +401,7 @@
     <string name="challenge">Tantangan</string>
     <string name="home_page_label">Halaman beranda</string>
     <string name="short_app_description">Open Sudoku adalah gim Sudoku sumber terbuka.</string>
+    <string name="changes_in_v1_6_0">- Daftar semua puzzle yang sudah Anda mulai\n- Cari puzzle menurut judul, pembuat, kesulitan, dan strategi pemecahan\n- Keypad yang lebih kalem, serta warna sendiri untuk keypad dan tanda pensil sekunder\n- Tombol lebih besar di atas papan dan aturan sudoku di tutorial</string>
     <string name="changes_in_v1_5_1">- Jam permainan berhenti saat menu atau jendela menutupi permainan\n- "Sinkronkan" mengganti progres hanya dengan progres yang lebih baru\n- Kepala layar permainan memuat font besar tanpa mengecilkan papan\n- Penyorotan dan pemilihan sel lebih baik, serta terjemahan diperbaiki</string>
     <string name="changes_in_v1_5_0">- Puzzle favorit, dikumpulkan dalam daftar tersendiri\n- Tema warna kustom dapat diekspor dan diimpor\n- Folder yang dipilih di jendela impor menerima semua puzzle yang diimpor\n- Angka tetap di tengah dengan semua font sistem, dan layar menyesuaikan font yang lebih besar</string>
     <string name="changes_in_v1_4_0">- Jeda waktu opsional sebelum kesalahan ditampilkan dan dihitung\n- Opsi untuk menolak angka yang bentrok\n- Memulai ulang puzzle dengan waktu bermain tetap tersimpan\n- Mode tanda pensil yang lebih jelas, ikon baru, dan tombol untuk melewati tutorial</string>

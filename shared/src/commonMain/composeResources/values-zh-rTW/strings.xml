@@ -389,6 +389,7 @@
     <string name="challenge">挑戰</string>
     <string name="home_page_label">首頁</string>
     <string name="short_app_description">開源數獨（Open Sudoku）是一款開放原始碼的數獨遊戲。</string>
+    <string name="changes_in_v1_6_0">- 列出您已開始的所有謎題\n- 依標題、作者、難度和解題策略尋找謎題\n- 數字鍵盤更簡潔，並可自訂數字鍵盤和邊角鉛筆標記的顏色\n- 棋盤上方的按鈕更大，教學中加入數獨規則</string>
     <string name="changes_in_v1_5_1">- 選單或視窗遮住遊戲時，計時器會暫停\n- 「同步」僅以較新的進度取代現有進度\n- 遊戲頂端列可容納大字型，且不會縮小棋盤\n- 改善儲存格的醒目顯示與選取，並修正翻譯</string>
     <string name="changes_in_v1_5_0">- 收藏謎題，並集中顯示在單獨的清單中\n- 自訂色彩佈景主題可以匯出和匯入\n- 所有匯入的謎題都會放入匯入視窗中選擇的資料夾\n- 使用任何系統字型時數字都會置中，畫面也能配合較大的字型</string>
     <string name="changes_in_v1_4_0">- 可選擇在顯示並計入錯誤之前延遲一段時間\n- 可拒絕衝突的數字\n- 重新開始謎題時可保留已用時間\n- 鉛筆標記模式更清楚，圖示全新，並可一鍵略過教學</string>

@@ -404,6 +404,7 @@
     <string name="hint_strategy_dynamic_forcing_chain_forced_move"> ⊞ Pakotettu siirto ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_forced_moves"> ⊞ Pakotetut siirrot ➠ %1$s</string>
     <string name="hint_strategy_dynamic_forcing_chain_impossible_cell"> ⊞ Mahdoton solu ➠ solulla %1$s ei ole kelvollisia kandidaatteja</string>
+    <string name="changes_in_v1_6_0">- Luettelo kaikista aloittamistasi pulmista\n- Pulmien haku nimen, tekijän, vaikeuden ja ratkaisustrategian mukaan\n- Hillitympi näppäimistö ja omat värit näppäimistölle ja toissijaisille apumerkinnöille\n- Suuremmat painikkeet ruudukon yläpuolella ja sudokun säännöt oppaassa</string>
     <string name="changes_in_v1_5_1">- Pelikello pysähtyy, kun valikko tai ikkuna peittää pelin\n- ”Synkronoi” korvaa edistymisen vain uudemmalla edistymisellä\n- Pelin yläpalkki sopii suurille fonteille pienentämättä pelilautaa\n- Parempi ruutujen korostus ja valinta sekä korjatut käännökset</string>
     <string name="changes_in_v1_5_0">- Suosikkipulmat omassa luettelossaan\n- Mukautettuja väriteemoja voi viedä ja tuoda\n- Kaikki tuodut pulmat menevät tuonti-ikkunassa valittuun kansioon\n- Numerot ovat keskellä kaikilla järjestelmän fonteilla, ja näkymät mukautuvat suurempiin fontteihin</string>
     <string name="changes_in_v1_4_0">- Valinnainen viive ennen kuin virheet näytetään ja lasketaan\n- Mahdollisuus hylätä ristiriitaiset numerot\n- Sudokun aloittaminen alusta peliaika säilyttäen\n- Selkeämmät apumerkintätilat, uudet kuvakkeet ja painike opastuksen ohittamiseen</string>

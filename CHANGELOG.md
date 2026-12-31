@@ -1,3 +1,23 @@
+**1.6.0**
+- The folder list has an "In Progress" list with all puzzles that you have started \[Bart Uliasz, Nik Clayton (the idea)\]
+- Puzzles can be found by difficulty in every list, and among all folders \[Bart Uliasz, Óscar García Amor and Nik Clayton (the ideas)\]
+- Puzzles can be filtered by the solving strategy that they need; "Difficulty Ratings" of a folder shows the strategies used and rates all its puzzles at once \[Bart Uliasz\]
+- Puzzles can be sorted by title, and found by title and author; the search stays after playing a puzzle \[Bart Uliasz\]
+- The keypad looks quieter, outlines the selected key and has its own colors in custom themes \[Bart Uliasz, Rainer Popella and Óscar García Amor (the ideas)\]
+- Secondary pencil marks are softer and have their own color in custom themes \[Bart Uliasz, Óscar García Amor (the idea)\]
+- The buttons at the top of the game screen are larger \[Bart Uliasz\]
+- The tutorial explains the rules of sudoku \[Bart Uliasz\]
+- The scroll bar of the folder and puzzle lists can be dragged \[Bart Uliasz, Óscar García Amor (the idea)\]
+- New files of the original Open Sudoku (since 5.1.8) can be imported \[Bart Uliasz\]
+- A puzzle can be copied as an f-puzzles link, which opens it in a browser and in other sudoku apps \[Bart Uliasz\]
+- Puzzles are rated and prepared in the background while the device is idle, and a message is shown while the database is updated \[Bart Uliasz\]
+- Icons at every item in the menus of a folder and of the puzzle editor \[Bart Uliasz\]
+- "Synchronize" adds puzzles without a creation date only once \[Bart Uliasz\]
+- Arrows of web links point the right way in Arabic and Hebrew \[Bart Uliasz\]
+- German translation \[Rainer Popella\]
+- Swedish translation \[bittin\]
+- Missing texts translated into all other languages \[Bart Uliasz\]
+
 **1.5.1**
 - The game clock stops while a menu, dialog, hint or other window covers the game \[Bart Uliasz, Óscar García Amor (the idea)\]
 - "Synchronize" replaces a puzzle only with newer progress, and never a solved one; puzzles with another creation date are added as copies \[Rainer Popella, Bart Uliasz\]
