@@ -63,6 +63,8 @@
     <string name="unknown_import_error">Bulmaca dosyaları içe aktarılırken bilinmeyen bir hata oluştu. İçe aktarma işlemi kesintiye uğradı.</string>
     <string name="backup_from_newer_version">Bu yedek, Open Sudoku'nun daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için uygulamayı güncelleyin.</string>
     <string name="file_is_not_a_backup">Bu dosya bir Open Sudoku yedeği değil veya hasarlı.</string>
+    <string name="puzzles_in_newer_format">Bu bulmacalar, uygulamanın bu sürümünün okuyabildiğinden daha yeni bir biçimde. Uygulama için güncelleme olup olmadığına bakın.</string>
+    <string name="puzzles_damaged">Dosya veya metin hasarlı ya da eksik olduğu için bu bulmacalar okunamıyor.</string>
     <string name="no_puzzles_in_file">Bu dosyada bulmaca bulunamadı.</string>
     <string name="export_folder">Klasörü dışarı aktar</string>
     <string name="export_all_folders">Tüm klasörleri dışa aktar</string>
@@ -115,6 +117,24 @@
     <string name="copy_to_clp">Panoya kopyala</string>
     <string name="puzzle_value_initial">Başlangıç değerleri</string>
     <string name="sound">Ses</string>
+    <string name="filter_by_strategy">Stratejiye Göre Filtrele</string>
+    <string name="filter_strategy_all">Tüm Stratejiler</string>
+    <string name="filter_strategy_chip">Strateji: %1$s</string>
+    <string name="search_strategy_hint">Strateji ara…</string>
+    <string name="strategy_filter_unrated">Yalnızca değerlendirilmiş bulmacalar bulunabilir. Değerlendirilen: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Zorluk Değerlendirmeleri</string>
+    <string name="folder_rating_summary">Değerlendirilen Bulmacalar: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Ortalama Değerlendirme Puanı: %1$d</string>
+    <string name="folder_max_rating">En Yüksek Değerlendirme Puanı: %1$d</string>
+    <string name="folder_strategies_used">Kullanılan Stratejiler</string>
+    <string name="folder_strategies_used_hint">Yalnızca bir stratejiyi gerektiren bulmacaları görmek için o stratejiye dokunun.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Bu klasörde henüz değerlendirilmiş bulmaca yok</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">%1$d Bulmacayı Değerlendir</item>
+        <item quantity="other">%1$d Bulmacayı Değerlendir</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Bulmacalar değerlendiriliyor: %1$d / %2$d (%3$d%)</string>
     <string name="hint_no_step_found">Uygulanan stratejiler kullanılarak bir sonraki adım bulunamadı</string>
     <string name="privacy_policy">Mahremiyet Politikası</string>
     <string name="import_strategy_no_duplicates">Yineleme olmasın: Eğer bulmaca herhangi bir klasörde zaten mevcutsa, içe aktarılmasın</string>
@@ -232,6 +252,7 @@
     <string name="no_solution_alert">Bu bulmacanın çözümü yok.</string>
     <string name="pencil_marks_background_2">Not arka planı</string>
     <string name="pencil_marks_text_2">Not metni</string>
+    <string name="secondary_pencil_marks_text">İkincil Kalem İşaretleri Metni</string>
     <string name="play_random_puzzle_2">Rastgele bulmaca oyna</string>
     <string name="popup_2">Açılır pencere</string>
     <string name="primary_pencil_marks">birincil not</string>
@@ -266,6 +287,8 @@
     <string name="long_tap_tutorial_settings_hint">Bunu Seçenekler → Aynı Değer Vurgulama bölümünden kapatabilirsiniz.</string>
     <string name="got_it">Anladım</string>
     <string name="skip_tutorial">Öğreticiyi atla</string>
+    <string name="sudoku_rules">Sudoku kuralları</string>
+    <string name="tutorial_sudoku_rules">Boş hücreleri, her satır, her sütun ve her 3x3 kutu 1 ile 9 arasındaki her rakamı tam olarak bir kez içerecek şekilde doldurun.</string>
     <string name="new_badge">YENİ</string>
     <string name="view_full_changelog_online">Tüm Değişiklik Günlüğünü Çevrimiçi Gör</string>
     <string name="ok">Tamam</string>
@@ -447,6 +470,8 @@
     <string name="starting_puzzle_clues_only">Yalnızca başlangıçta verilen rakamlar</string>
     <string name="puzzle_json">Bulmaca (JSON)</string>
     <string name="puzzle_json_description">Kuralları, başlığı ve hazırlayanıyla birlikte bulmacanın tamamı</string>
+    <string name="f_puzzles_link">f-puzzles bağlantısı</string>
+    <string name="f_puzzles_link_description">Bulmacayı tarayıcıda ve diğer sudoku uygulamalarında açar</string>
     <string name="share_as_json">JSON olarak paylaş</string>
     <string name="puzzle_authors">Yazar</string>
     <string name="puzzle_source">Kaynak</string>
@@ -641,6 +666,11 @@
     <string name="theme_from_newer_version">Bu tema, Open Sudoku'nun daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için uygulamayı güncelleyin.</string>
     <string name="file_is_a_theme">Bu dosya bir renk teması. Seçenekler'den açabileceğiniz özel tema düzenleyicinin menüsünden içe aktarın.</string>
     <string name="primary_base_theme">Birincil Temel Tema</string>
+    <string name="primary_base_theme_summary">Ekranların arka planını, düğmeleri ve sizin değiştirmediğiniz tüm renkleri belirler.</string>
+    <string name="keypad">Tuş Takımı</string>
+    <string name="keypad_text">Tuş Takımı Metni</string>
+    <string name="keypad_background">Tuş Takımı Arka Planı</string>
+    <string name="selected_keys">Seçili Tuşlar</string>
     <string name="alternating_boxes_shading">Dönüşümlü Kutu Gölgelendirme</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Dönüşümlü 3x3 kutulara özel renkler uygula</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Hücre renklendirme rakamları 1–9 için renkleri özelleştirin</string>
@@ -850,6 +880,12 @@
     <string name="added_to_favorites">Favorilere eklendi</string>
     <string name="removed_from_favorites">Favorilerden çıkarıldı</string>
     <string name="no_favorite_puzzles">Favori bulmaca yok. Bir bulmacanın ⋮ menüsünden ekleyebilirsiniz.</string>
+    <string name="in_progress">Oynanıyor</string>
+    <string name="no_puzzles_in_progress">Oynanan bulmaca yok.</string>
+    <string name="all_puzzles">Tüm Bulmacalar</string>
+    <string name="filter_by_difficulty">Zorluğa Göre Filtrele</string>
+    <string name="filter_difficulty_all">Tüm Seviyeler</string>
+    <string name="filter_difficulty_chip">Zorluk: %1$s</string>
     <string name="export_file_title">Dışa aktar: %1$s</string>
     <string name="save_to_downloads">İndirilenler'e Kaydet</string>
     <string name="save_to_downloads_summary">Doğrudan cihazın İndirilenler klasörüne kaydet</string>
@@ -877,6 +913,11 @@
     <string name="file_exists_in_folder">"%2$s" klasöründe "%1$s" adlı bir dosya zaten mevcut.\n\nÜzerine yazmak mı yoksa sıra numarasıyla "%3$s" olarak kaydetmek mi istersiniz?</string>
     <string name="add_suffix">Numara Ekle</string>
     <string name="overwrite">Üzerine Yaz</string>
+    <string name="updating_puzzle_database">Bulmaca veritabanı güncelleniyor…</string>
+    <string name="sort_title">Başlık</string>
+    <string name="search_title_hint">Başlığa göre ara…</string>
+    <string name="filter_author_hint">Yazara göre filtrele…</string>
+    <string name="search_and_filter">Ara ve filtrele</string>
     <string name="add_puzzle">Yeni bulmaca</string>
     <string name="more_options">Diğer seçenekler</string>
     <string name="navigate_back">Geri</string>

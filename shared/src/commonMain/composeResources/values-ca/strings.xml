@@ -47,6 +47,8 @@
     <string name="unknown_import_error">S'ha produït un error desconegut en importar puzles. La importació s'ha interromput.</string>
     <string name="backup_from_newer_version">Aquesta còpia de seguretat s'ha fet amb una versió més nova d'Open Sudoku. Actualitzeu l'aplicació per importar-la.</string>
     <string name="file_is_not_a_backup">Aquest fitxer no és una còpia de seguretat d'Open Sudoku o està malmès.</string>
+    <string name="puzzles_in_newer_format">Aquests puzles tenen un format més nou que el que pot llegir aquesta versió de l'aplicació. Comproveu si hi ha una actualització de l'aplicació.</string>
+    <string name="puzzles_damaged">Aquests puzles no es poden llegir, perquè el fitxer o el text està malmès o incomplet.</string>
     <string name="no_puzzles_in_file">No s'ha trobat cap puzle en aquest fitxer.</string>
     <string name="export_folder">Exporta la carpeta</string>
     <string name="export_all_folders">Exporta totes les carpetes</string>
@@ -89,6 +91,24 @@
     <string name="puzzle_value_suid">SUID (identificador únic de sudoku)</string>
     <string name="rating_puzzle_used_strategies">Estratègies usades ➠</string>
     <string name="sound">So</string>
+    <string name="filter_by_strategy">Filtra per estratègia</string>
+    <string name="filter_strategy_all">Totes les estratègies</string>
+    <string name="filter_strategy_chip">Estratègia: %1$s</string>
+    <string name="search_strategy_hint">Cerca una estratègia…</string>
+    <string name="strategy_filter_unrated">Només es poden trobar els puzles valorats. Valorats: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Valoracions de la dificultat</string>
+    <string name="folder_rating_summary">Puzles valorats: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Puntuació mitjana: %1$d</string>
+    <string name="folder_max_rating">Puntuació més alta: %1$d</string>
+    <string name="folder_strategies_used">Estratègies utilitzades</string>
+    <string name="folder_strategies_used_hint">Toqueu una estratègia per veure només els puzles que la necessiten.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Encara no hi ha puzles valorats en aquesta carpeta</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Valora %1$d puzle</item>
+        <item quantity="other">Valora %1$d puzles</item>
+    </plurals>
+    <string name="rating_puzzles_progress">S'estan valorant els puzles: %1$d / %2$d (%3$d%)</string>
     <string name="hint_strategies_menue_item">Pistes - Estratègies</string>
     <string name="hint_strategy_wrong_value">Valor incorrecte</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Cel·la ➠ %1$s</string>
@@ -203,6 +223,7 @@
     <string name="no_solution_alert">Aquest puzle no té solució.</string>
     <string name="pencil_marks_background_2">Fons de les anotacions</string>
     <string name="pencil_marks_text_2">Text de l'anotació a llapis</string>
+    <string name="secondary_pencil_marks_text">Text de les anotacions secundàries</string>
     <string name="popup_2">Finestra emergent</string>
     <string name="primary_pencil_marks">anotació primària</string>
     <string name="puzzle_not_started">Sense començar</string>
@@ -241,6 +262,8 @@
     <string name="long_tap_tutorial_settings_hint">Podeu desactivar-ho a Configuració → Ressaltat del mateix valor.</string>
     <string name="got_it">Entesos</string>
     <string name="skip_tutorial">Omet el tutorial</string>
+    <string name="sudoku_rules">Regles del sudoku</string>
+    <string name="tutorial_sudoku_rules">Ompliu les cel·les buides de manera que cada fila, cada columna i cada requadre de 3x3 contingui cada xifra de l'1 al 9 exactament una vegada.</string>
     <string name="whats_new">Novetats</string>
     <string name="new_badge">NOU</string>
     <string name="view_full_changelog_online">Mostra el registre de canvis complet en línia</string>
@@ -437,6 +460,8 @@
     <string name="starting_puzzle_clues_only">Només els valors inicials del puzle</string>
     <string name="puzzle_json">Puzle (JSON)</string>
     <string name="puzzle_json_description">El puzle complet amb les regles, el títol i l'autor</string>
+    <string name="f_puzzles_link">Enllaç f-puzzles</string>
+    <string name="f_puzzles_link_description">Obre el puzle en un navegador i en altres aplicacions de sudoku</string>
     <string name="share_as_json">Comparteix com a JSON</string>
     <string name="puzzle_authors">Autor</string>
     <string name="puzzle_source">Font</string>
@@ -633,6 +658,11 @@
     <string name="theme_from_newer_version">Aquest tema s'ha fet amb una versió més nova d'Open Sudoku. Actualitzeu l'aplicació per importar-lo.</string>
     <string name="file_is_a_theme">Aquest fitxer és un tema de colors. Importeu-lo des del menú de l'editor de temes personalitzats, que podeu obrir a Configuració.</string>
     <string name="primary_base_theme">Tema base principal</string>
+    <string name="primary_base_theme_summary">Defineix el fons de les pantalles, els botons i tots els colors que no hàgiu canviat.</string>
+    <string name="keypad">Teclat</string>
+    <string name="keypad_text">Text del teclat</string>
+    <string name="keypad_background">Fons del teclat</string>
+    <string name="selected_keys">Tecles seleccionades</string>
     <string name="alternating_boxes_shading">Ombrejat de requadres alterns</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Aplica colors personalitzats als requadres 3x3 alterns</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Personalitzeu els colors de l'acoloriment de cel·les per a les xifres 1–9</string>
@@ -847,6 +877,12 @@
     <string name="added_to_favorites">S'ha afegit als preferits</string>
     <string name="removed_from_favorites">S'ha suprimit dels preferits</string>
     <string name="no_favorite_puzzles">No hi ha puzles preferits. Podeu afegir-ne des del menú ⋮ d'un puzle.</string>
+    <string name="in_progress">En joc</string>
+    <string name="no_puzzles_in_progress">No hi ha cap puzle en joc.</string>
+    <string name="all_puzzles">Tots els puzles</string>
+    <string name="filter_by_difficulty">Filtra per dificultat</string>
+    <string name="filter_difficulty_all">Tots els nivells</string>
+    <string name="filter_difficulty_chip">Dificultat: %1$s</string>
     <string name="export_file_title">Exporta: %1$s</string>
     <string name="save_to_downloads">Desa a Baixades</string>
     <string name="save_to_downloads_summary">Desa directament a la carpeta Baixades del dispositiu</string>
@@ -874,6 +910,11 @@
     <string name="file_exists_in_folder">Ja existeix un fitxer anomenat «%1$s» a «%2$s».\n\nVoleu sobreescriure'l o desar amb un número com a «%3$s»?</string>
     <string name="add_suffix">Afegeix un número</string>
     <string name="overwrite">Sobreescriu</string>
+    <string name="updating_puzzle_database">S'està actualitzant la base de dades de puzles…</string>
+    <string name="sort_title">Títol</string>
+    <string name="search_title_hint">Cerca per títol…</string>
+    <string name="filter_author_hint">Filtra per autor…</string>
+    <string name="search_and_filter">Cerca i filtra</string>
     <string name="add_puzzle">Sudoku nou</string>
     <string name="more_options">Més opcions</string>
     <string name="navigate_back">Enrere</string>

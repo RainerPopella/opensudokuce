@@ -61,6 +61,8 @@
 	</string>
     <string name="backup_from_newer_version">Questo backup è stato creato con una versione più recente di Open Sudoku. Aggiorna l'app per importarlo.</string>
     <string name="file_is_not_a_backup">Questo file non è un backup di Open Sudoku oppure è danneggiato.</string>
+    <string name="puzzles_in_newer_format">Questi puzzle sono in un formato più recente di quello che questa versione dell'app può leggere. Controlla se è disponibile un aggiornamento dell'app.</string>
+    <string name="puzzles_damaged">Impossibile leggere questi puzzle, perché il file o il testo è danneggiato o incompleto.</string>
     <string name="no_puzzles_in_file">Nessun puzzle trovato in questo file.</string>
     <string name="export_folder">Esporta cartella</string>
     <string name="export_all_folders">Esporta tutte le cartelle</string>
@@ -117,6 +119,25 @@
     <string name="folder_name">Nome della cartella</string>
     <string name="hint_enter_value_into">✎ Inserisci il valore %1$s in %2$s</string>
     <string name="sound">Suono</string>
+    <string name="filter_by_strategy">Filtra per strategia</string>
+    <string name="filter_strategy_all">Tutte le strategie</string>
+    <string name="filter_strategy_chip">Strategia: %1$s</string>
+    <string name="search_strategy_hint">Cerca strategia…</string>
+    <string name="strategy_filter_unrated">Si possono trovare solo i puzzle valutati. Valutati: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Valutazioni della difficoltà</string>
+    <string name="folder_rating_summary">Puzzle valutati: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Punteggio medio: %1$d</string>
+    <string name="folder_max_rating">Punteggio più alto: %1$d</string>
+    <string name="folder_strategies_used">Strategie utilizzate</string>
+    <string name="folder_strategies_used_hint">Tocca una strategia per vedere solo i puzzle che la richiedono.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">In questa cartella non ci sono ancora puzzle valutati</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Valuta %1$d puzzle</item>
+        <item quantity="many">Valuta %1$d puzzle</item>
+        <item quantity="other">Valuta %1$d puzzle</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Valutazione dei puzzle: %1$d / %2$d (%3$d%)</string>
     <string name="puzzle_value_current">Valori attuali</string>
     <string name="hint_strategy_last_digit">Ultima cifra</string>
     <string name="xmas_challenge">Sfida di Natale</string>
@@ -220,6 +241,7 @@
     <string name="no_duplicates">Nessun duplicato</string>
     <string name="no_solution_alert">Questo rompicapo non ha nessuna soluzione.</string>
     <string name="pencil_marks_text_2">Colore testo segni a matita</string>
+    <string name="secondary_pencil_marks_text">Testo dei segni a matita secondari</string>
     <string name="play_random_puzzle_2">Gioca a un puzzle irrisolto casuale</string>
     <string name="popup_2">Popup</string>
     <string name="primary_pencil_marks">Segni a matita primari</string>
@@ -259,6 +281,8 @@
     <string name="long_tap_tutorial_settings_hint">Puoi disattivarlo in Impostazioni → Evidenziazione valori uguali.</string>
     <string name="got_it">Ho capito</string>
     <string name="skip_tutorial">Salta il tutorial</string>
+    <string name="sudoku_rules">Regole del sudoku</string>
+    <string name="tutorial_sudoku_rules">Riempi le celle vuote in modo che ogni riga, ogni colonna e ogni riquadro 3x3 contenga ogni cifra da 1 a 9 esattamente una volta.</string>
     <string name="whats_new">Novità</string>
     <string name="new_badge">NUOVO</string>
     <string name="view_full_changelog_online">Vedi il changelog completo online</string>
@@ -454,6 +478,8 @@
     <string name="starting_puzzle_clues_only">Solo gli indizi iniziali del puzzle</string>
     <string name="puzzle_json">Puzzle (JSON)</string>
     <string name="puzzle_json_description">Il puzzle completo con regole, titolo e autore</string>
+    <string name="f_puzzles_link">Link f-puzzles</string>
+    <string name="f_puzzles_link_description">Apre il puzzle in un browser e in altre app di sudoku</string>
     <string name="share_as_json">Condividi come JSON</string>
     <string name="puzzle_authors">Autore</string>
     <string name="puzzle_source">Fonte</string>
@@ -649,6 +675,11 @@
     <string name="theme_from_newer_version">Questo tema è stato creato con una versione più recente di Open Sudoku. Aggiorna l'app per importarlo.</string>
     <string name="file_is_a_theme">Questo file è un tema di colori. Importalo dal menu dell'editor di temi personalizzati, che puoi aprire nelle Impostazioni.</string>
     <string name="primary_base_theme">Tema di base</string>
+    <string name="primary_base_theme_summary">Imposta lo sfondo delle schermate, i pulsanti e tutti i colori che non hai modificato.</string>
+    <string name="keypad">Tastierino</string>
+    <string name="keypad_text">Testo del tastierino</string>
+    <string name="keypad_background">Sfondo del tastierino</string>
+    <string name="selected_keys">Tasti selezionati</string>
     <string name="alternating_boxes_shading">Ombreggiatura riquadri alterni</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Applica colori personalizzati ai riquadri 3x3 alterni</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Personalizza i colori per la colorazione celle (cifre 1–9)</string>
@@ -860,6 +891,12 @@
     <string name="added_to_favorites">Aggiunto ai preferiti</string>
     <string name="removed_from_favorites">Rimosso dai preferiti</string>
     <string name="no_favorite_puzzles">Nessun puzzle preferito. Puoi aggiungerli dal menu ⋮ di un puzzle.</string>
+    <string name="in_progress">In corso</string>
+    <string name="no_puzzles_in_progress">Nessun puzzle in corso.</string>
+    <string name="all_puzzles">Tutti i puzzle</string>
+    <string name="filter_by_difficulty">Filtra per difficoltà</string>
+    <string name="filter_difficulty_all">Tutti i livelli</string>
+    <string name="filter_difficulty_chip">Difficoltà: %1$s</string>
     <string name="export_file_title">Esporta: %1$s</string>
     <string name="save_to_downloads">Salva in Download</string>
     <string name="save_to_downloads_summary">Salva direttamente nella cartella Download del dispositivo</string>
@@ -887,6 +924,11 @@
     <string name="file_exists_in_folder">Esiste già un file chiamato "%1$s" in "%2$s".\n\nVuoi sovrascriverlo o salvare con un numero progressivo come "%3$s"?</string>
     <string name="add_suffix">Aggiungi numero</string>
     <string name="overwrite">Sovrascrivi</string>
+    <string name="updating_puzzle_database">Aggiornamento del database dei puzzle…</string>
+    <string name="sort_title">Titolo</string>
+    <string name="search_title_hint">Cerca per titolo…</string>
+    <string name="filter_author_hint">Filtra per autore…</string>
+    <string name="search_and_filter">Cerca e filtra</string>
     <string name="add_puzzle">Nuovo sudoku</string>
     <string name="more_options">Altre opzioni</string>
     <string name="navigate_back">Indietro</string>

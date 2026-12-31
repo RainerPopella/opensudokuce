@@ -61,6 +61,8 @@
     <string name="unknown_import_error">Ismeretlen hiba importálás közben; az importálás megszakadt.</string>
     <string name="backup_from_newer_version">Ez a biztonsági mentés az Open Sudoku újabb verziójával készült. Az importáláshoz frissítsd az alkalmazást.</string>
     <string name="file_is_not_a_backup">Ez a fájl nem Open Sudoku biztonsági mentés, vagy sérült.</string>
+    <string name="puzzles_in_newer_format">Ezek a feladványok újabb formátumúak, mint amit az alkalmazásnak ez a verziója el tud olvasni. Nézd meg, van-e frissítés az alkalmazáshoz.</string>
+    <string name="puzzles_damaged">Ezek a feladványok nem olvashatók, mert a fájl vagy a szöveg sérült vagy hiányos.</string>
     <string name="no_puzzles_in_file">Ebben a fájlban nem található feladvány.</string>
     <string name="export_folder">Mappa exportálása</string>
     <string name="export_all_folders">Minden mappa exportálása</string>
@@ -140,6 +142,24 @@
     <string name="hint_replace_value">✎ javítsd ki a következő értéket: %1$s erre: %2$s</string>
     <string name="no_mistakes_found">A rejtvény továbbra is megoldható, nem találtam hibákat.</string>
     <string name="sound">Hang</string>
+    <string name="filter_by_strategy">Szűrés stratégia szerint</string>
+    <string name="filter_strategy_all">Minden stratégia</string>
+    <string name="filter_strategy_chip">Stratégia: %1$s</string>
+    <string name="search_strategy_hint">Stratégia keresése…</string>
+    <string name="strategy_filter_unrated">Csak az értékelt feladványok találhatók meg. Értékelt: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Nehézségi értékelések</string>
+    <string name="folder_rating_summary">Értékelt feladványok: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Átlagos nehézségi pontszám: %1$d</string>
+    <string name="folder_max_rating">Legmagasabb nehézségi pontszám: %1$d</string>
+    <string name="folder_strategies_used">Használt stratégiák</string>
+    <string name="folder_strategies_used_hint">Koppints egy stratégiára, hogy csak az azt igénylő feladványokat lásd.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Ebben a mappában még nincsenek értékelt feladványok</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">%1$d feladvány értékelése</item>
+        <item quantity="other">%1$d feladvány értékelése</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Feladványok értékelése: %1$d / %2$d (%3$d%)</string>
     <string name="hint_strategy_wrong_value">Hibás érték</string>
     <string name="hint_strategy_missing_candidate">Hiányzó jelölt az elsődleges megjegyzésekben</string>
     <string name="hint_enter_value_into">✎ írd a %2$s cellába a %1$s értéket</string>
@@ -158,6 +178,7 @@
     <string name="no_duplicates">Duplikátumok kihagyása</string>
     <string name="no_solution_alert">A feladvány nem oldható meg!</string>
     <string name="pencil_marks_text_2">Megjegyzés szövege</string>
+    <string name="secondary_pencil_marks_text">Másodlagos ceruzajelek szövege</string>
     <string name="play_random_puzzle_2">Véletlenszerűen kiválasztott megoldatlan feladvány</string>
     <string name="popup_2">Felugró ablak</string>
     <string name="primary_pencil_marks">Megjegyzés középen</string>
@@ -196,6 +217,8 @@
     <string name="long_tap_tutorial_settings_hint">Ezt kikapcsolhatod itt: Beállítások → Azonos értékek kiemelése.</string>
     <string name="got_it">Értem</string>
     <string name="skip_tutorial">Útmutató átugrása</string>
+    <string name="sudoku_rules">A sudoku szabályai</string>
+    <string name="tutorial_sudoku_rules">Töltsd ki az üres cellákat úgy, hogy minden sor, minden oszlop és minden 3x3-as szektor pontosan egyszer tartalmazzon minden számot 1-től 9-ig.</string>
     <string name="whats_new">Újdonságok</string>
     <string name="new_badge">ÚJ</string>
     <string name="view_full_changelog_online">Teljes változásnapló online</string>
@@ -439,6 +462,8 @@
     <string name="starting_puzzle_clues_only">Csak a megadott kezdő számok</string>
     <string name="puzzle_json">Feladvány (JSON)</string>
     <string name="puzzle_json_description">A teljes feladvány a szabályaival, címével és szerzőjével</string>
+    <string name="f_puzzles_link">f-puzzles hivatkozás</string>
+    <string name="f_puzzles_link_description">Megnyitja a feladványt böngészőben és más sudokualkalmazásokban</string>
     <string name="share_as_json">Megosztás JSON-ként</string>
     <string name="puzzle_authors">Szerző</string>
     <string name="puzzle_source">Forrás</string>
@@ -636,6 +661,11 @@
     <string name="theme_from_newer_version">Ez a téma az Open Sudoku újabb verziójával készült. Az importáláshoz frissítsd az alkalmazást.</string>
     <string name="file_is_a_theme">Ez a fájl egy színtéma. Az egyéni témaszerkesztő menüjéből importálhatod, amelyet a Beállításokban nyithatsz meg.</string>
     <string name="primary_base_theme">Elsődleges alaptéma</string>
+    <string name="primary_base_theme_summary">Meghatározza a képernyők hátterét, a gombokat és minden színt, amelyet nem te módosítottál.</string>
+    <string name="keypad">Billentyűzet</string>
+    <string name="keypad_text">Billentyűzet szövege</string>
+    <string name="keypad_background">Billentyűzet háttere</string>
+    <string name="selected_keys">Kiválasztott billentyűk</string>
     <string name="alternating_boxes_shading">Váltakozó szektorok árnyalása</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Egyéni színek alkalmazása a váltakozó 3x3-as szektorokra</string>
     <string name="customize_colors_for_cell_coloring_digits_19">A cellaszínezés 1–9 színeinek testreszabása</string>
@@ -849,6 +879,12 @@
     <string name="added_to_favorites">Hozzáadva a kedvencekhez</string>
     <string name="removed_from_favorites">Eltávolítva a kedvencek közül</string>
     <string name="no_favorite_puzzles">Nincsenek kedvenc feladványok. A feladványok ⋮ menüjében adhatod hozzá őket.</string>
+    <string name="in_progress">Folyamatban</string>
+    <string name="no_puzzles_in_progress">Nincs folyamatban lévő feladvány.</string>
+    <string name="all_puzzles">Minden feladvány</string>
+    <string name="filter_by_difficulty">Szűrés nehézség szerint</string>
+    <string name="filter_difficulty_all">Minden szint</string>
+    <string name="filter_difficulty_chip">Nehézség: %1$s</string>
     <string name="export_file_title">Exportálás: %1$s</string>
     <string name="save_to_downloads">Mentés a Letöltésekbe</string>
     <string name="save_to_downloads_summary">Mentés közvetlenül az eszköz Letöltések mappájába</string>
@@ -876,6 +912,11 @@
     <string name="file_exists_in_folder">Már létezik „%1$s” nevű fájl itt: „%2$s”.\n\nFelülírod, vagy sorszámmal mented „%3$s” néven?</string>
     <string name="add_suffix">Sorszám hozzáadása</string>
     <string name="overwrite">Felülírás</string>
+    <string name="updating_puzzle_database">A feladványok adatbázisának frissítése…</string>
+    <string name="sort_title">Cím</string>
+    <string name="search_title_hint">Keresés cím szerint…</string>
+    <string name="filter_author_hint">Szűrés szerző szerint…</string>
+    <string name="search_and_filter">Keresés és szűrés</string>
     <string name="add_puzzle">Új feladvány</string>
     <string name="more_options">További lehetőségek</string>
     <string name="navigate_back">Vissza</string>

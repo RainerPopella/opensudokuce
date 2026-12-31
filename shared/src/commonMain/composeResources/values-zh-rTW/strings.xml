@@ -59,6 +59,8 @@
     <string name="unknown_import_error">匯入謎題時發生未知錯誤。匯入取消。</string>
     <string name="backup_from_newer_version">此備份由較新版本的「開源數獨」建立。請更新應用程式後再匯入。</string>
     <string name="file_is_not_a_backup">此檔案不是「開源數獨」的備份，或已損壞。</string>
+    <string name="puzzles_in_newer_format">這些謎題的格式比此版本應用程式能讀取的格式更新。請檢查應用程式是否有更新。</string>
+    <string name="puzzles_damaged">無法讀取這些謎題，因為檔案或文字已損壞或不完整。</string>
     <string name="no_puzzles_in_file">在此檔案中找不到謎題。</string>
     <string name="export_folder">匯出資料夾</string>
     <string name="export_all_folders">匯出所有資料夾</string>
@@ -85,6 +87,23 @@
     <string name="copy_to_clp">複製到剪貼簿</string>
     <string name="puzzle_value_current">目前的值</string>
     <string name="sound">聲音</string>
+    <string name="filter_by_strategy">依策略過濾</string>
+    <string name="filter_strategy_all">所有策略</string>
+    <string name="filter_strategy_chip">策略：%1$s</string>
+    <string name="search_strategy_hint">搜尋策略…</string>
+    <string name="strategy_filter_unrated">只能找到已評級的謎題。已評級：%1$d / %2$d</string>
+    <string name="folder_rating_details_title">難度評級</string>
+    <string name="folder_rating_summary">已評級的謎題：%1$d / %2$d</string>
+    <string name="folder_avg_rating">平均評級分數：%1$d</string>
+    <string name="folder_max_rating">最高評級分數：%1$d</string>
+    <string name="folder_strategies_used">使用的策略</string>
+    <string name="folder_strategies_used_hint">點一下策略，只查看需要該策略的謎題。</string>
+    <string name="folder_strategy_count">%1$d（%2$d%）</string>
+    <string name="folder_no_rated_puzzles">此資料夾中還沒有已評級的謎題</string>
+    <plurals name="rate_puzzles">
+        <item quantity="other">為 %1$d 個謎題評級</item>
+    </plurals>
+    <string name="rating_puzzles_progress">正在為謎題評級：%1$d / %2$d (%3$d%)</string>
     <string name="privacy_policy">隱私策略</string>
     <string name="clear_all_marks_confirm">你確定要清除所有鉛筆標記嗎？</string>
     <string name="highlight_wrong_values_summary">突顯輸入錯誤值的格子</string>
@@ -154,6 +173,7 @@
     <string name="no_duplicates">沒有重複</string>
     <string name="no_solution_alert">此謎題無解。</string>
     <string name="pencil_marks_text_2">鉛筆標記文字</string>
+    <string name="secondary_pencil_marks_text">邊角鉛筆標記文字</string>
     <string name="popup_2">彈出視窗</string>
     <string name="primary_pencil_marks">中央鉛筆標記</string>
     <string name="puzzle_not_started">未開始</string>
@@ -186,6 +206,8 @@
     <string name="long_tap_tutorial_settings_hint">你可以在「設定 → 相同值突顯」中關閉此功能。</string>
     <string name="got_it">知道了</string>
     <string name="skip_tutorial">略過教學</string>
+    <string name="sudoku_rules">數獨規則</string>
+    <string name="tutorial_sudoku_rules">填滿空白格子，使每一列、每一行和每個 3x3 九宮格都恰好包含 1 到 9 的每個數字各一次。</string>
     <string name="whats_new">新功能</string>
     <string name="new_badge">新</string>
     <string name="view_full_changelog_online">線上查看完整變更記錄</string>
@@ -430,6 +452,8 @@
     <string name="starting_puzzle_clues_only">僅謎題初始的已知數</string>
     <string name="puzzle_json">謎題（JSON）</string>
     <string name="puzzle_json_description">完整的謎題，包括規則、標題和作者</string>
+    <string name="f_puzzles_link">f-puzzles 連結</string>
+    <string name="f_puzzles_link_description">在瀏覽器和其他數獨應用程式中開啟謎題</string>
     <string name="share_as_json">以 JSON 分享</string>
     <string name="puzzle_authors">作者</string>
     <string name="puzzle_source">來源</string>
@@ -628,6 +652,11 @@
     <string name="theme_from_newer_version">此佈景主題由較新版本的「開源數獨」建立。請更新應用程式後再匯入。</string>
     <string name="file_is_a_theme">此檔案是色彩佈景主題。請從自訂佈景主題編輯器的選單匯入，該編輯器可在「設定」中開啟。</string>
     <string name="primary_base_theme">主要基礎佈景主題</string>
+    <string name="primary_base_theme_summary">設定畫面背景、按鈕以及您未自行變更的所有顏色。</string>
+    <string name="keypad">數字鍵盤</string>
+    <string name="keypad_text">數字鍵盤文字</string>
+    <string name="keypad_background">數字鍵盤背景</string>
+    <string name="selected_keys">選取的按鍵</string>
     <string name="alternating_boxes_shading">交錯九宮格底色</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">將自訂顏色套用到交錯的 3x3 九宮格</string>
     <string name="customize_colors_for_cell_coloring_digits_19">自訂格子著色數字 1–9 的顏色</string>
@@ -840,6 +869,12 @@
     <string name="added_to_favorites">已加入收藏</string>
     <string name="removed_from_favorites">已從收藏中移除</string>
     <string name="no_favorite_puzzles">沒有收藏的謎題。你可以從謎題的 ⋮ 選單加入。</string>
+    <string name="in_progress">遊玩中</string>
+    <string name="no_puzzles_in_progress">沒有正在進行的謎題。</string>
+    <string name="all_puzzles">所有謎題</string>
+    <string name="filter_by_difficulty">依難度過濾</string>
+    <string name="filter_difficulty_all">所有等級</string>
+    <string name="filter_difficulty_chip">難度：%1$s</string>
     <string name="export_file_title">匯出：%1$s</string>
     <string name="save_to_downloads">儲存到「下載」</string>
     <string name="save_to_downloads_summary">直接儲存到裝置的「下載」資料夾</string>
@@ -867,6 +902,11 @@
     <string name="file_exists_in_folder">「%2$s」中已有名為「%1$s」的檔案。\n\n要覆寫它，還是加上序號另存為「%3$s」？</string>
     <string name="add_suffix">加上序號</string>
     <string name="overwrite">覆寫</string>
+    <string name="updating_puzzle_database">正在更新謎題資料庫…</string>
+    <string name="sort_title">標題</string>
+    <string name="search_title_hint">依標題搜尋…</string>
+    <string name="filter_author_hint">依作者過濾…</string>
+    <string name="search_and_filter">搜尋與過濾</string>
     <string name="add_puzzle">新增謎題</string>
     <string name="more_options">更多選項</string>
     <string name="navigate_back">返回</string>

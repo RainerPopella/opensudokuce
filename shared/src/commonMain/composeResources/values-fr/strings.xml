@@ -63,6 +63,8 @@
     <string name="unknown_import_error">Erreur inconnue lors de l'importation des grilles. Importation annulée.</string>
     <string name="backup_from_newer_version">Cette sauvegarde a été créée avec une version plus récente d'Open Sudoku. Mettez l'application à jour pour l'importer.</string>
     <string name="file_is_not_a_backup">Ce fichier n'est pas une sauvegarde d'Open Sudoku ou il est endommagé.</string>
+    <string name="puzzles_in_newer_format">Ces grilles sont dans un format plus récent que celui que cette version de l'application peut lire. Vérifiez s'il existe une mise à jour de l'application.</string>
+    <string name="puzzles_damaged">Ces grilles ne peuvent pas être lues, car le fichier ou le texte est endommagé ou incomplet.</string>
     <string name="no_puzzles_in_file">Aucune grille n'a été trouvée dans ce fichier.</string>
     <string name="export_folder">Exporter le dossier</string>
     <string name="export_all_folders">Exporter tous les dossiers</string>
@@ -115,6 +117,25 @@
     <string name="puzzle_value_initial">Valeurs initiales</string>
     <string name="puzzle_value_current">Valeurs actuelles</string>
     <string name="sound">Son</string>
+    <string name="filter_by_strategy">Filtrer par stratégie</string>
+    <string name="filter_strategy_all">Toutes les stratégies</string>
+    <string name="filter_strategy_chip">Stratégie : %1$s</string>
+    <string name="search_strategy_hint">Rechercher une stratégie…</string>
+    <string name="strategy_filter_unrated">Seules les grilles évaluées peuvent être trouvées. Évaluées : %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Évaluations de la difficulté</string>
+    <string name="folder_rating_summary">Grilles évaluées : %1$d / %2$d</string>
+    <string name="folder_avg_rating">Score de difficulté moyen : %1$d</string>
+    <string name="folder_max_rating">Score de difficulté le plus élevé : %1$d</string>
+    <string name="folder_strategies_used">Stratégies utilisées</string>
+    <string name="folder_strategies_used_hint">Touchez une stratégie pour voir uniquement les grilles qui la nécessitent.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Aucune grille évaluée dans ce dossier pour le moment</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Évaluer %1$d grille</item>
+        <item quantity="many">Évaluer %1$d grilles</item>
+        <item quantity="other">Évaluer %1$d grilles</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Évaluation des grilles : %1$d / %2$d (%3$d%)</string>
     <string name="hint_no_step_found">Aucune solution trouvée avec la stratégie implémentée :-(</string>
     <string name="homepage_introduction">Plus d'informations sont trouvables sur la page d'accueil du projet (y compris la manière de signaler des idées et des problèmes) :</string>
     <string name="hint_remove_candidates_from">✎ supprimer candidats %1$s de %2$s</string>
@@ -291,6 +312,7 @@
     <string name="no_solution_alert">Aucune solution pour cette grille.</string>
     <string name="pencil_marks_background_2">Arrière plan des notes</string>
     <string name="pencil_marks_text_2">Couleur des notes</string>
+    <string name="secondary_pencil_marks_text">Texte des notes secondaires</string>
     <string name="play_random_puzzle_2">Jouer à un puzzle aléatoire non résolu</string>
     <string name="popup_2">Fenêtre popup</string>
     <string name="primary_pencil_marks">notes centrales</string>
@@ -330,6 +352,8 @@
     <string name="long_tap_tutorial_settings_hint">Vous pouvez désactiver cette fonction dans Paramètres → Surlignage des valeurs identiques.</string>
     <string name="got_it">Compris</string>
     <string name="skip_tutorial">Passer le tutoriel</string>
+    <string name="sudoku_rules">Règles du sudoku</string>
+    <string name="tutorial_sudoku_rules">Remplissez les cellules vides de sorte que chaque ligne, chaque colonne et chaque bloc de 3x3 contienne chaque chiffre de 1 à 9 exactement une fois.</string>
     <string name="whats_new">Quoi de neuf ?</string>
     <string name="new_badge">NOUVEAU</string>
     <string name="view_full_changelog_online">Voir le journal complet des modifications en ligne</string>
@@ -451,6 +475,8 @@
     <string name="starting_puzzle_clues_only">Chiffres donnés de départ uniquement</string>
     <string name="puzzle_json">Grille (JSON)</string>
     <string name="puzzle_json_description">La grille complète avec ses règles, son titre et son auteur</string>
+    <string name="f_puzzles_link">Lien f-puzzles</string>
+    <string name="f_puzzles_link_description">Ouvre la grille dans un navigateur et dans d'autres applications de sudoku</string>
     <string name="share_as_json">Partager en JSON</string>
     <string name="puzzle_authors">Auteur</string>
     <string name="puzzle_source">Source</string>
@@ -646,6 +672,11 @@
     <string name="theme_from_newer_version">Ce thème a été créé avec une version plus récente d'Open Sudoku. Mettez l'application à jour pour l'importer.</string>
     <string name="file_is_a_theme">Ce fichier est un thème de couleurs. Importez-le depuis le menu de l'éditeur de thèmes personnalisés, accessible dans les Paramètres.</string>
     <string name="primary_base_theme">Thème de base</string>
+    <string name="primary_base_theme_summary">Définit l'arrière-plan des écrans, les boutons et toutes les couleurs que vous n'avez pas modifiées.</string>
+    <string name="keypad">Clavier</string>
+    <string name="keypad_text">Texte du clavier</string>
+    <string name="keypad_background">Arrière-plan du clavier</string>
+    <string name="selected_keys">Touches sélectionnées</string>
     <string name="alternating_boxes_shading">Ombrage alterné des blocs</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Appliquer des couleurs personnalisées à un bloc 3x3 sur deux</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Personnaliser les couleurs du coloriage des cellules pour les chiffres 1–9</string>
@@ -859,6 +890,12 @@
     <string name="added_to_favorites">Ajoutée aux favoris</string>
     <string name="removed_from_favorites">Retirée des favoris</string>
     <string name="no_favorite_puzzles">Aucune grille favorite. Vous pouvez en ajouter depuis le menu ⋮ d'une grille.</string>
+    <string name="in_progress">En cours</string>
+    <string name="no_puzzles_in_progress">Aucune grille en cours.</string>
+    <string name="all_puzzles">Toutes les grilles</string>
+    <string name="filter_by_difficulty">Filtrer par difficulté</string>
+    <string name="filter_difficulty_all">Tous les niveaux</string>
+    <string name="filter_difficulty_chip">Difficulté : %1$s</string>
     <string name="export_file_title">Exporter : %1$s</string>
     <string name="save_to_downloads">Enregistrer dans Téléchargements</string>
     <string name="save_to_downloads_summary">Enregistrer directement dans le dossier Téléchargements de l'appareil</string>
@@ -886,6 +923,11 @@
     <string name="file_exists_in_folder">Un fichier nommé « %1$s » existe déjà dans « %2$s ».\n\nVoulez-vous le remplacer ou enregistrer avec un numéro sous le nom « %3$s » ?</string>
     <string name="add_suffix">Ajouter un numéro</string>
     <string name="overwrite">Remplacer</string>
+    <string name="updating_puzzle_database">Mise à jour de la base de données des grilles…</string>
+    <string name="sort_title">Titre</string>
+    <string name="search_title_hint">Rechercher par titre…</string>
+    <string name="filter_author_hint">Filtrer par auteur…</string>
+    <string name="search_and_filter">Rechercher et filtrer</string>
     <string name="add_puzzle">Nouvelle grille</string>
     <string name="more_options">Plus d'options</string>
     <string name="navigate_back">Retour</string>

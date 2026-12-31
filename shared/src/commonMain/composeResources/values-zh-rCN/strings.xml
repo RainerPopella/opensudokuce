@@ -60,6 +60,8 @@
     <string name="unknown_import_error">导入谜题时发生未知错误，导入已取消。</string>
     <string name="backup_from_newer_version">此备份由更新版本的“开源数独”创建。请更新应用后再导入。</string>
     <string name="file_is_not_a_backup">此文件不是“开源数独”的备份，或已损坏。</string>
+    <string name="puzzles_in_newer_format">这些谜题的格式比此版本应用能读取的格式更新。请检查应用是否有更新。</string>
+    <string name="puzzles_damaged">无法读取这些谜题，因为文件或文本已损坏或不完整。</string>
     <string name="no_puzzles_in_file">在此文件中未找到谜题。</string>
     <string name="export_folder">导出分类</string>
     <string name="export_all_folders">导出所有分类</string>
@@ -113,6 +115,23 @@
     <string name="puzzle_value_current">当前值</string>
     <string name="copy_to_clp">复制到剪贴板</string>
     <string name="sound">声音</string>
+    <string name="filter_by_strategy">按策略筛选</string>
+    <string name="filter_strategy_all">所有策略</string>
+    <string name="filter_strategy_chip">策略：%1$s</string>
+    <string name="search_strategy_hint">搜索策略…</string>
+    <string name="strategy_filter_unrated">只能找到已评级的谜题。已评级：%1$d / %2$d</string>
+    <string name="folder_rating_details_title">难度评级</string>
+    <string name="folder_rating_summary">已评级的谜题：%1$d / %2$d</string>
+    <string name="folder_avg_rating">平均等级分：%1$d</string>
+    <string name="folder_max_rating">最高等级分：%1$d</string>
+    <string name="folder_strategies_used">使用的策略</string>
+    <string name="folder_strategies_used_hint">点按一个策略，只查看需要该策略的谜题。</string>
+    <string name="folder_strategy_count">%1$d（%2$d%）</string>
+    <string name="folder_no_rated_puzzles">此文件夹中还没有已评级的谜题</string>
+    <plurals name="rate_puzzles">
+        <item quantity="other">为 %1$d 个谜题评级</item>
+    </plurals>
+    <string name="rating_puzzles_progress">正在为谜题评级：%1$d / %2$d（%3$d%）</string>
     <string name="hint_strategy_fish_basic_2n">二阶鱼</string>
     <string name="hint_strategy_fish_basic_3n">三阶鱼</string>
     <string name="hint_strategy_fish_basic_cover_set">⊞ 覆盖集 ➠ %1$s</string>
@@ -370,6 +389,8 @@
     <string name="long_tap_tutorial_message">新功能：按住键盘上的一个数突出显示游戏板上匹配的值。此输入模式下正常的轻按动作仍和往常一样工作。</string>
     <string name="got_it">知道了</string>
     <string name="skip_tutorial">跳过教程</string>
+    <string name="sudoku_rules">数独规则</string>
+    <string name="tutorial_sudoku_rules">填写空白单元格，使每一行、每一列和每个 3x3 宫都恰好包含 1 到 9 的每个数字各一次。</string>
     <string name="board_symbols_2">盘面字符</string>
     <string name="cell_border_2">单元格边框</string>
     <string name="cell_coordinates">单元格 [%1$d, %2$d]</string>
@@ -389,6 +410,7 @@
     <string name="no_solution_alert">此谜题无解。</string>
     <string name="pencil_marks_background_2">候选数背景</string>
     <string name="pencil_marks_text_2">铅笔记号文本</string>
+    <string name="secondary_pencil_marks_text">辅助铅笔记号文本</string>
     <string name="play_random_puzzle_2">玩随机谜题</string>
     <string name="popup_2">弹框</string>
     <string name="primary_pencil_marks">中间的注释</string>
@@ -440,6 +462,8 @@
     <string name="starting_puzzle_clues_only">仅包括谜题的已知数</string>
     <string name="puzzle_json">谜题（JSON）</string>
     <string name="puzzle_json_description">完整的谜题，包括规则、标题和作者</string>
+    <string name="f_puzzles_link">f-puzzles 链接</string>
+    <string name="f_puzzles_link_description">在浏览器和其他数独应用中打开谜题</string>
     <string name="share_as_json">以 JSON 分享</string>
     <string name="puzzle_authors">作者</string>
     <string name="puzzle_source">来源</string>
@@ -634,6 +658,11 @@
     <string name="theme_from_newer_version">此主题由更新版本的“开源数独”创建。请更新应用后再导入。</string>
     <string name="file_is_a_theme">此文件是颜色主题。请从自定义主题编辑器的菜单中导入，该编辑器可在“设置”中打开。</string>
     <string name="primary_base_theme">基础主题</string>
+    <string name="primary_base_theme_summary">设置界面背景、按钮以及您未自行更改的所有颜色。</string>
+    <string name="keypad">键盘</string>
+    <string name="keypad_text">键盘文本</string>
+    <string name="keypad_background">键盘背景</string>
+    <string name="selected_keys">选中的按键</string>
     <string name="alternating_boxes_shading">交替宫格着色</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">对交替的 3x3 宫应用自定义颜色</string>
     <string name="customize_colors_for_cell_coloring_digits_19">自定义单元格着色数字 1–9 对应的颜色</string>
@@ -840,6 +869,12 @@
     <string name="added_to_favorites">已添加到收藏</string>
     <string name="removed_from_favorites">已从收藏中移除</string>
     <string name="no_favorite_puzzles">没有收藏的谜题。可以从谜题的 ⋮ 菜单中添加。</string>
+    <string name="in_progress">游戏中</string>
+    <string name="no_puzzles_in_progress">没有正在进行的谜题。</string>
+    <string name="all_puzzles">所有谜题</string>
+    <string name="filter_by_difficulty">按难度筛选</string>
+    <string name="filter_difficulty_all">所有等级</string>
+    <string name="filter_difficulty_chip">难度：%1$s</string>
     <string name="export_file_title">导出：%1$s</string>
     <string name="save_to_downloads">保存到“下载”</string>
     <string name="save_to_downloads_summary">直接保存到设备的“下载”文件夹</string>
@@ -867,6 +902,11 @@
     <string name="file_exists_in_folder">“%2$s”中已存在名为“%1$s”的文件。\n\n要覆盖它，还是加上序号另存为“%3$s”？</string>
     <string name="add_suffix">添加序号</string>
     <string name="overwrite">覆盖</string>
+    <string name="updating_puzzle_database">正在更新谜题数据库…</string>
+    <string name="sort_title">标题</string>
+    <string name="search_title_hint">按标题搜索…</string>
+    <string name="filter_author_hint">按作者筛选…</string>
+    <string name="search_and_filter">搜索和筛选</string>
     <string name="add_puzzle">新建谜题</string>
     <string name="more_options">更多选项</string>
     <string name="navigate_back">返回</string>

@@ -64,6 +64,8 @@
     <string name="unknown_import_error">Onbekende fout opgetreden tijdens het importeren van puzzels. Het importeren is onderbroken.</string>
     <string name="backup_from_newer_version">Deze back-up is gemaakt met een nieuwere versie van Open Sudoku. Werk de app bij om hem te importeren.</string>
     <string name="file_is_not_a_backup">Dit bestand is geen back-up van Open Sudoku of het is beschadigd.</string>
+    <string name="puzzles_in_newer_format">Deze puzzels hebben een nieuwere indeling dan deze versie van de app kan lezen. Kijk of er een update van de app is.</string>
+    <string name="puzzles_damaged">Deze puzzels kunnen niet worden gelezen, omdat het bestand of de tekst beschadigd of onvolledig is.</string>
     <string name="no_puzzles_in_file">Er zijn geen puzzels gevonden in dit bestand.</string>
     <string name="export_folder">Exporteer map</string>
     <string name="export_all_folders">Exporteer alle mappen</string>
@@ -117,6 +119,24 @@
     <string name="puzzle_value_current">Huidige nummers</string>
     <string name="puzzle_value_suid">SUID (Sudoku Unieke ID)</string>
     <string name="sound">Geluid</string>
+    <string name="filter_by_strategy">Filteren op strategie</string>
+    <string name="filter_strategy_all">Alle strategieën</string>
+    <string name="filter_strategy_chip">Strategie: %1$s</string>
+    <string name="search_strategy_hint">Strategie zoeken…</string>
+    <string name="strategy_filter_unrated">Alleen beoordeelde puzzels kunnen worden gevonden. Beoordeeld: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Moeilijkheidsbeoordelingen</string>
+    <string name="folder_rating_summary">Beoordeelde puzzels: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Gemiddelde beoordelingsscore: %1$d</string>
+    <string name="folder_max_rating">Hoogste beoordelingsscore: %1$d</string>
+    <string name="folder_strategies_used">Gebruikte strategieën</string>
+    <string name="folder_strategies_used_hint">Tik op een strategie om alleen de puzzels te zien die deze nodig hebben.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Nog geen beoordeelde puzzels in deze map</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">%1$d puzzel beoordelen</item>
+        <item quantity="other">%1$d puzzels beoordelen</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Puzzels beoordelen: %1$d / %2$d (%3$d%)</string>
     <string name="hint_no_step_found">Geen stap gevonden met de gekozen strategieën :-(</string>
     <string name="hint_strategy_wrong_value">Fout nummer</string>
     <string name="hint_strategy_wrong_value_cell">⊞ Vakje ➠ %1$s</string>
@@ -284,6 +304,7 @@
     <string name="no_duplicates">Geen duplicaten</string>
     <string name="no_solution_alert">Deze puzzel heeft geen oplossing.</string>
     <string name="pencil_marks_text_2">Kandidaat text</string>
+    <string name="secondary_pencil_marks_text">Tekst van secundaire kandidaten</string>
     <string name="play_random_puzzle_2">Speel willekeurige onopgeloste puzzel</string>
     <string name="popup_2">Popup</string>
     <string name="primary_pencil_marks">centrale kandidaten</string>
@@ -323,6 +344,8 @@
     <string name="long_tap_tutorial_settings_hint">Je kunt dit uitschakelen in Instellingen → Gelijke nummers accentueren.</string>
     <string name="got_it">Begrepen</string>
     <string name="skip_tutorial">Uitleg overslaan</string>
+    <string name="sudoku_rules">Sudokuregels</string>
+    <string name="tutorial_sudoku_rules">Vul de lege vakjes zo in dat elke rij, elke kolom en elk vierkant van 3x3 elk cijfer van 1 tot en met 9 precies één keer bevat.</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="new_badge">NIEUW</string>
     <string name="view_full_changelog_online">Volledig wijzigingslogboek online bekijken</string>
@@ -444,6 +467,8 @@
     <string name="starting_puzzle_clues_only">Alleen beginnummers van de puzzel</string>
     <string name="puzzle_json">Puzzel (JSON)</string>
     <string name="puzzle_json_description">De volledige puzzel met regels, titel en maker</string>
+    <string name="f_puzzles_link">f-puzzles-link</string>
+    <string name="f_puzzles_link_description">Opent de puzzel in een browser en in andere sudoku-apps</string>
     <string name="share_as_json">Delen als JSON</string>
     <string name="puzzle_authors">Auteur</string>
     <string name="puzzle_source">Bron</string>
@@ -639,6 +664,11 @@
     <string name="theme_from_newer_version">Dit thema is gemaakt met een nieuwere versie van Open Sudoku. Werk de app bij om het te importeren.</string>
     <string name="file_is_a_theme">Dit bestand is een kleurenthema. Importeer het via het menu van de thema-editor, die je kunt openen in Instellingen.</string>
     <string name="primary_base_theme">Primair basisthema</string>
+    <string name="primary_base_theme_summary">Bepaalt de achtergrond van de schermen, de knoppen en alle kleuren die je niet zelf hebt gewijzigd.</string>
+    <string name="keypad">Toetsenbord</string>
+    <string name="keypad_text">Tekst van toetsenbord</string>
+    <string name="keypad_background">Achtergrond van toetsenbord</string>
+    <string name="selected_keys">Geselecteerde toetsen</string>
     <string name="alternating_boxes_shading">Afwisselende vierkanten kleuren</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Eigen kleuren toepassen op afwisselende 3x3-vierkanten</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Kleuren aanpassen voor het kleuren van vakjes met cijfers 1–9</string>
@@ -849,6 +879,12 @@
     <string name="added_to_favorites">Toegevoegd aan favorieten</string>
     <string name="removed_from_favorites">Verwijderd uit favorieten</string>
     <string name="no_favorite_puzzles">Geen favoriete puzzels. Je kunt ze toevoegen via het ⋮-menu van een puzzel.</string>
+    <string name="in_progress">Aan het spelen</string>
+    <string name="no_puzzles_in_progress">Je bent met geen enkele puzzel bezig.</string>
+    <string name="all_puzzles">Alle puzzels</string>
+    <string name="filter_by_difficulty">Filteren op moeilijkheid</string>
+    <string name="filter_difficulty_all">Alle niveaus</string>
+    <string name="filter_difficulty_chip">Moeilijkheid: %1$s</string>
     <string name="export_file_title">Exporteren: %1$s</string>
     <string name="save_to_downloads">Opslaan in Downloads</string>
     <string name="save_to_downloads_summary">Direct opslaan in de map Downloads van het apparaat</string>
@@ -876,6 +912,11 @@
     <string name="file_exists_in_folder">Er bestaat al een bestand met de naam "%1$s" in "%2$s".\n\nWil je het overschrijven of opslaan met een volgnummer als "%3$s"?</string>
     <string name="add_suffix">Nummer toevoegen</string>
     <string name="overwrite">Overschrijven</string>
+    <string name="updating_puzzle_database">Puzzeldatabase wordt bijgewerkt…</string>
+    <string name="sort_title">Titel</string>
+    <string name="search_title_hint">Zoeken op titel…</string>
+    <string name="filter_author_hint">Filteren op auteur…</string>
+    <string name="search_and_filter">Zoeken en filteren</string>
     <string name="add_puzzle">Nieuwe puzzel</string>
     <string name="more_options">Meer opties</string>
     <string name="navigate_back">Terug</string>

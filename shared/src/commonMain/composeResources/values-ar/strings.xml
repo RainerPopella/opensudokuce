@@ -70,6 +70,8 @@
     <string name="unknown_import_error">حدث خطأ غير معروف أثناء استيراد الألغاز. تم مقاطعة الاستيراد.</string>
     <string name="backup_from_newer_version">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من «سودوكو مفتوح». حدّث التطبيق لاستيرادها.</string>
     <string name="file_is_not_a_backup">هذا الملف ليس نسخة احتياطية من «سودوكو مفتوح»، أو أنه تالف.</string>
+    <string name="puzzles_in_newer_format">هذه الألغاز بتنسيق أحدث مما يستطيع هذا الإصدار من التطبيق قراءته. تحقق من وجود تحديث للتطبيق.</string>
+    <string name="puzzles_damaged">تتعذر قراءة هذه الألغاز لأن الملف أو النص تالف أو غير مكتمل.</string>
     <string name="no_puzzles_in_file">لم يُعثر على أي ألغاز في هذا الملف.</string>
     <string name="export_folder">تصدير المجلد</string>
     <string name="export_all_folders">تصدير جميع المجلدات</string>
@@ -118,6 +120,28 @@
     <string name="puzzle_value_current">القيم الحالية</string>
     <string name="puzzle_value_suid">SUID (معرف فريد للسودوكو)</string>
     <string name="sound">صوت</string>
+    <string name="filter_by_strategy">تصفية حسب الإستراتيجية</string>
+    <string name="filter_strategy_all">كل الإستراتيجيات</string>
+    <string name="filter_strategy_chip">الإستراتيجية: %1$s</string>
+    <string name="search_strategy_hint">البحث عن إستراتيجية…</string>
+    <string name="strategy_filter_unrated">يمكن العثور على الألغاز المقيّمة فقط. المقيّمة: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">تقييمات الصعوبة</string>
+    <string name="folder_rating_summary">الألغاز المقيّمة: %1$d / %2$d</string>
+    <string name="folder_avg_rating">متوسط درجة التقييم: %1$d</string>
+    <string name="folder_max_rating">أعلى درجة تقييم: %1$d</string>
+    <string name="folder_strategies_used">الإستراتيجيات المستخدمة</string>
+    <string name="folder_strategies_used_hint">اضغط على إستراتيجية لعرض الألغاز التي تحتاج إليها فقط.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">لا توجد ألغاز مقيّمة في هذا المجلد بعد</string>
+    <plurals name="rate_puzzles">
+        <item quantity="zero">لا توجد ألغاز للتقييم</item>
+        <item quantity="one">تقييم لغز واحد</item>
+        <item quantity="two">تقييم لغزين</item>
+        <item quantity="few">تقييم %1$d ألغاز</item>
+        <item quantity="many">تقييم %1$d لغزًا</item>
+        <item quantity="other">تقييم %1$d لغز</item>
+    </plurals>
+    <string name="rating_puzzles_progress">جارٍ تقييم الألغاز: %1$d / %2$d (%3$d%)</string>
     <!-- Start of resources for hint / next step -->
     <string name="hint_no_step_found">لم يتم العثور على خطوة باستخدام الإستراتيجيات المطبقة :-(</string>
     <string name="hint_strategy_wrong_value">قيمة خاطئة</string>
@@ -282,6 +306,7 @@
     <string name="no_duplicates">بدون تكرارات</string>
     <string name="no_solution_alert">هذا اللغز ليس له حل.</string>
     <string name="pencil_marks_text_2">نص علامة القلم الرصاص</string>
+    <string name="secondary_pencil_marks_text">نص علامات القلم الرصاص الثانوية</string>
     <string name="play_random_puzzle_2">لعب لغز عشوائي</string>
     <string name="popup_2">منبثقة</string>
     <string name="primary_pencil_marks">علامات قلم رصاص مركزية</string>
@@ -321,6 +346,8 @@
     <string name="long_tap_tutorial_settings_hint">يمكنك إيقاف هذا في الإعدادات ← تمييز القيم المتماثلة.</string>
     <string name="got_it">فهمت</string>
     <string name="skip_tutorial">تخطي الشرح</string>
+    <string name="sudoku_rules">قواعد السودوكو</string>
+    <string name="tutorial_sudoku_rules">املأ الخلايا الفارغة بحيث يحتوي كل صف وكل عمود وكل مربع 3x3 على كل رقم من 1 إلى 9 مرة واحدة فقط.</string>
     <string name="whats_new">ما الجديد</string>
     <string name="new_badge">جديد</string>
     <string name="view_full_changelog_online">عرض سجل التغييرات الكامل عبر الإنترنت</string>
@@ -465,6 +492,8 @@
     <string name="starting_puzzle_clues_only">الأرقام المعطاة في بداية اللغز فقط</string>
     <string name="puzzle_json">اللغز (JSON)</string>
     <string name="puzzle_json_description">اللغز كاملًا مع قواعده وعنوانه ومؤلفه</string>
+    <string name="f_puzzles_link">رابط f-puzzles</string>
+    <string name="f_puzzles_link_description">يفتح اللغز في المتصفح وفي تطبيقات سودوكو أخرى</string>
     <string name="share_as_json">مشاركة بصيغة JSON</string>
     <string name="puzzle_authors">المؤلف</string>
     <string name="puzzle_source">المصدر</string>
@@ -660,6 +689,11 @@
     <string name="theme_from_newer_version">أُنشئ هذا المظهر بإصدار أحدث من «سودوكو مفتوح». حدّث التطبيق لاستيراده.</string>
     <string name="file_is_a_theme">هذا الملف مظهر ألوان. استورده من قائمة محرر المظهر المخصص الذي يمكنك فتحه من الإعدادات.</string>
     <string name="primary_base_theme">المظهر الأساسي</string>
+    <string name="primary_base_theme_summary">يحدد خلفية الشاشات والأزرار وكل لون لم تغيّره بنفسك.</string>
+    <string name="keypad">لوحة المفاتيح</string>
+    <string name="keypad_text">نص لوحة المفاتيح</string>
+    <string name="keypad_background">خلفية لوحة المفاتيح</string>
+    <string name="selected_keys">المفاتيح المحددة</string>
     <string name="alternating_boxes_shading">تظليل المربعات بالتناوب</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">تطبيق ألوان مخصصة على مربعات 3x3 بالتناوب</string>
     <string name="customize_colors_for_cell_coloring_digits_19">تخصيص ألوان تلوين الخلايا للأرقام 1–9</string>
@@ -890,6 +924,12 @@
     <string name="added_to_favorites">تمت الإضافة إلى المفضلة</string>
     <string name="removed_from_favorites">تمت الإزالة من المفضلة</string>
     <string name="no_favorite_puzzles">لا توجد ألغاز مفضلة. يمكنك إضافتها من القائمة ⋮ الخاصة باللغز.</string>
+    <string name="in_progress">قيد اللعب</string>
+    <string name="no_puzzles_in_progress">لا توجد ألغاز قيد اللعب.</string>
+    <string name="all_puzzles">كل الألغاز</string>
+    <string name="filter_by_difficulty">تصفية حسب الصعوبة</string>
+    <string name="filter_difficulty_all">كل المستويات</string>
+    <string name="filter_difficulty_chip">الصعوبة: %1$s</string>
     <string name="export_file_title">تصدير: %1$s</string>
     <string name="save_to_downloads">حفظ في التنزيلات</string>
     <string name="save_to_downloads_summary">الحفظ مباشرة في مجلد التنزيلات على الجهاز</string>
@@ -917,6 +957,11 @@
     <string name="file_exists_in_folder">يوجد بالفعل ملف باسم "%1$s" في "%2$s".\n\nهل تريد استبداله أم الحفظ برقم تسلسلي باسم "%3$s"؟</string>
     <string name="add_suffix">إضافة رقم</string>
     <string name="overwrite">استبدال</string>
+    <string name="updating_puzzle_database">جارٍ تحديث قاعدة بيانات الألغاز…</string>
+    <string name="sort_title">العنوان</string>
+    <string name="search_title_hint">البحث حسب العنوان…</string>
+    <string name="filter_author_hint">تصفية حسب المؤلف…</string>
+    <string name="search_and_filter">البحث والتصفية</string>
     <string name="add_puzzle">لغز جديد</string>
     <string name="more_options">خيارات أخرى</string>
     <string name="navigate_back">رجوع</string>

@@ -64,6 +64,8 @@
     <string name="long_tap_tutorial_settings_hint">אפשר לכבות זאת בהגדרות ← הדגשת ערכים זהים.</string>
     <string name="got_it">הבנתי</string>
     <string name="skip_tutorial">דילוג על ההדרכה</string>
+    <string name="sudoku_rules">חוקי הסודוקו</string>
+    <string name="tutorial_sudoku_rules">יש למלא את המשבצות הריקות כך שכל שורה, כל עמודה וכל ריבוע 3x3 יכילו כל ספרה מ־1 עד 9 פעם אחת בדיוק.</string>
     <string name="im_disable_modes_hint">אין חובה להשתמש בכל מצבי הקלט. אפשר לכבות כל אחד מהם בהגדרות המשחק. אפשר גם לשלוט במשחק בעזרת המקלדת וכדור העקיבה. כדי להזין סימוני עיפרון מהמקלדת, יש ללחוץ על מספר יחד עם Alt (ראשיים) או Shift (משניים, אם מופעלים).</string>
     <string name="help_text">&lt;b&gt;שליטה במקלדת&lt;/b&gt; עוברים למשבצת בעזרת מקשי החצים, ואז לוחצים על מספר כדי להזין את הערך. כדי לערוך את סימוני העיפרון של המשבצת, לוחצים על המספר יחד עם Alt (סימונים ראשיים) או Shift (סימונים משניים, אם הם מופעלים). Delete, Backspace, רווח או 0 מוחקים את הערך; יחד עם Alt או Shift הם מוחקים את סימוני העיפרון. \n&lt;b&gt;מצבי קלט&lt;/b&gt; אפשר לעבור בין מצבי הקלט בעזרת הכפתור בפינה השמאלית התחתונה של המסך. אפשר לכבות בהגדרות מצבי קלט שאינם בשימוש. \n&lt;b&gt;מצב קלט חלון קופץ&lt;/b&gt; הקשה על משבצת פותחת חלון קופץ. בעזרתו מזינים את הערך, את סימוני העיפרון או את הצבע של המשבצת. \n&lt;b&gt;מצב הכנסה בהקשה על משבצת&lt;/b&gt; בוחרים מספר בלוח המקשים, ואז מקישים על המשבצות שבהן רוצים להזין אותו. \n&lt;b&gt;מצב בחירה בהקשה על משבצת&lt;/b&gt; בוחרים משבצת, ואז מקישים על מספר בלוח המקשים כדי להזין אותו. \n&lt;b&gt;ערכים, סימוני עיפרון וצבעים&lt;/b&gt; הכפתורים שליד המספרים קובעים מה מזינים: ערכים, סימוני עיפרון או צבעי משבצות.</string>
     <string name="show_hints">רמזים בהפעלה ראשונה</string>
@@ -73,6 +75,8 @@
     <string name="unknown_import_error">אירעה שגיאה לא ידועה בזמן ייבוא החידות. הייבוא הופסק.</string>
     <string name="backup_from_newer_version">הגיבוי הזה נוצר בגרסה חדשה יותר של סודוקו פתוח. יש לעדכן את היישום כדי לייבא אותו.</string>
     <string name="file_is_not_a_backup">הקובץ הזה אינו גיבוי של סודוקו פתוח, או שהוא פגום.</string>
+    <string name="puzzles_in_newer_format">החידות האלה בתבנית חדשה יותר ממה שגרסה זו של היישום יכולה לקרוא. כדאי לבדוק אם יש עדכון ליישום.</string>
+    <string name="puzzles_damaged">אי אפשר לקרוא את החידות האלה, כי הקובץ או הטקסט פגום או חלקי.</string>
     <string name="no_puzzles_in_file">לא נמצאו חידות בקובץ הזה.</string>
     <string name="export_folder">ייצוא תיקייה</string>
     <string name="export_all_folders">ייצוא כל התיקיות</string>
@@ -139,6 +143,25 @@
     <string name="rating_puzzle_rating_value">דירוג ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">אסטרטגיות בשימוש ➠</string>
     <string name="sound">אפקטים קוליים</string>
+    <string name="filter_by_strategy">סינון לפי אסטרטגיה</string>
+    <string name="filter_strategy_all">כל האסטרטגיות</string>
+    <string name="filter_strategy_chip">אסטרטגיה: %1$s</string>
+    <string name="search_strategy_hint">חיפוש אסטרטגיה…</string>
+    <string name="strategy_filter_unrated">אפשר למצוא רק חידות מדורגות. מדורגות: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">דירוגי קושי</string>
+    <string name="folder_rating_summary">חידות מדורגות: %1$d / %2$d</string>
+    <string name="folder_avg_rating">ציון דירוג ממוצע: %1$d</string>
+    <string name="folder_max_rating">ציון הדירוג הגבוה ביותר: %1$d</string>
+    <string name="folder_strategies_used">אסטרטגיות בשימוש</string>
+    <string name="folder_strategies_used_hint">הקשה על אסטרטגיה תציג רק את החידות שזקוקות לה.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">עדיין אין חידות מדורגות בתיקייה הזאת</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">דירוג חידה אחת</item>
+        <item quantity="two">דירוג שתי חידות</item>
+        <item quantity="other">דירוג %1$d חידות</item>
+    </plurals>
+    <string name="rating_puzzles_progress">מדרג חידות: %1$d / %2$d (%3$d%)</string>
     <string name="hint_strategies_menue_item">רמז - אסטרטגיות</string>
     <string name="hint_no_step_found">לא נמצא צעד הבא בעזרת האסטרטגיות הממומשות</string>
     <string name="hint_apply_nextstep">החלה</string>
@@ -400,6 +423,8 @@
     <string name="starting_puzzle_clues_only">רמזי הפתיחה של החידה בלבד</string>
     <string name="puzzle_json">חידה (JSON)</string>
     <string name="puzzle_json_description">החידה המלאה עם הכללים, הכותרת והיוצר</string>
+    <string name="f_puzzles_link">קישור f-puzzles</string>
+    <string name="f_puzzles_link_description">פותח את החידה בדפדפן וביישומי סודוקו אחרים</string>
     <string name="share_as_json">שיתוף כ-JSON</string>
     <string name="puzzle_authors">מחבר</string>
     <string name="puzzle_source">מקור</string>
@@ -620,6 +645,11 @@
     <string name="theme_from_newer_version">ערכת הנושא הזו נוצרה בגרסה חדשה יותר של סודוקו פתוח. יש לעדכן את היישום כדי לייבא אותה.</string>
     <string name="file_is_a_theme">הקובץ הזה הוא ערכת צבעים. אפשר לייבא אותו מהתפריט של עורך ערכת הנושא המותאמת אישית, שנפתח מההגדרות.</string>
     <string name="primary_base_theme">ערכת נושא בסיסית</string>
+    <string name="primary_base_theme_summary">קובעת את רקע המסכים, את הכפתורים ואת כל הצבעים שלא שינית בעצמך.</string>
+    <string name="keypad">לוח המקשים</string>
+    <string name="keypad_text">טקסט לוח המקשים</string>
+    <string name="keypad_background">רקע לוח המקשים</string>
+    <string name="selected_keys">מקשים נבחרים</string>
     <string name="alternating_boxes_shading">הצללת ריבועים לסירוגין</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">החלת צבעים מותאמים אישית על ריבועי 3x3 לסירוגין</string>
     <string name="customize_colors_for_cell_coloring_digits_19">התאמה אישית של צבעי צביעת המשבצות לספרות 1–9</string>
@@ -632,6 +662,7 @@
     <string name="cell_value_text">טקסט ערך המשבצת</string>
     <string name="editable_cell_value_text">טקסט ערך במשבצת הניתנת לעריכה</string>
     <string name="pencil_marks_text_2">טקסט סימוני עיפרון</string>
+    <string name="secondary_pencil_marks_text">טקסט סימוני עיפרון משניים</string>
     <string name="cell_background">רקע משבצת</string>
     <string name="given_clue_digits">ספרות רמזי הפתיחה</string>
     <string name="clue_value_text">טקסט רמז פתיחה</string>
@@ -847,6 +878,12 @@
     <string name="added_to_favorites">נוספה למועדפים</string>
     <string name="removed_from_favorites">הוסרה מהמועדפים</string>
     <string name="no_favorite_puzzles">אין חידות מועדפות. אפשר להוסיף אותן מהתפריט ⋮ של חידה.</string>
+    <string name="in_progress">במשחק</string>
+    <string name="no_puzzles_in_progress">אין חידות במשחק.</string>
+    <string name="all_puzzles">כל החידות</string>
+    <string name="filter_by_difficulty">סינון לפי קושי</string>
+    <string name="filter_difficulty_all">כל הרמות</string>
+    <string name="filter_difficulty_chip">קושי: %1$s</string>
     <string name="export_file_title">ייצוא: %1$s</string>
     <string name="save_to_downloads">שמירה בהורדות</string>
     <string name="save_to_downloads_summary">שמירה ישירות בתיקיית ההורדות של המכשיר</string>
@@ -874,6 +911,11 @@
     <string name="file_exists_in_folder">כבר קיים קובץ בשם "%1$s" ב־"%2$s".\n\nלהחליף אותו או לשמור עם מספר סידורי בשם "%3$s"?</string>
     <string name="add_suffix">הוספת מספר</string>
     <string name="overwrite">החלפה</string>
+    <string name="updating_puzzle_database">מעדכן את מסד הנתונים של החידות…</string>
+    <string name="sort_title">כותרת</string>
+    <string name="search_title_hint">חיפוש לפי כותרת…</string>
+    <string name="filter_author_hint">סינון לפי מחבר…</string>
+    <string name="search_and_filter">חיפוש וסינון</string>
     <string name="add_puzzle">חידה חדשה</string>
     <string name="more_options">אפשרויות נוספות</string>
     <string name="navigate_back">חזרה</string>

@@ -384,6 +384,8 @@
     <string name="long_tap_tutorial_settings_hint">Du kan stänga av detta i Inställningar → Markering av samma värde.</string>
     <string name="got_it">Uppfattat</string>
     <string name="skip_tutorial">Hoppa över introduktionen</string>
+    <string name="sudoku_rules">Sudokuregler</string>
+    <string name="tutorial_sudoku_rules">Fyll i de tomma cellerna så att varje rad, varje kolumn och varje 3x3-ruta innehåller varje siffra från 1 till 9 exakt en gång.</string>
     <string name="new_badge">NYTT</string>
     <string name="view_full_changelog_online">Visa hela ändringsloggen online</string>
     <string name="ok">OK</string>
@@ -446,6 +448,8 @@
     <string name="starting_puzzle_clues_only">Endast pusslets givna siffror</string>
     <string name="puzzle_json">Pussel (JSON)</string>
     <string name="puzzle_json_description">Hela pusslet med regler, titel och upphovsperson</string>
+    <string name="f_puzzles_link">f-puzzles-länk</string>
+    <string name="f_puzzles_link_description">Öppnar pusslet i en webbläsare och i andra sudokuappar</string>
     <string name="share_as_json">Dela som JSON</string>
     <string name="puzzle_authors">Skapare</string>
     <string name="puzzle_source">Källa</string>
@@ -640,6 +644,11 @@
     <string name="theme_from_newer_version">Detta tema skapades av en nyare version av Open Sudoku. Uppdatera appen för att kunna importera det.</string>
     <string name="file_is_a_theme">Denna fil är ett färgtema. Importera den från menyn i temaredigeraren, som du kan öppna i Inställningar.</string>
     <string name="primary_base_theme">Primärt bastema</string>
+    <string name="primary_base_theme_summary">Bestämmer skärmarnas bakgrund, knapparna och alla färger som du inte själv har ändrat.</string>
+    <string name="keypad">Knappsats</string>
+    <string name="keypad_text">Knappsatsens text</string>
+    <string name="keypad_background">Knappsatsens bakgrund</string>
+    <string name="selected_keys">Markerade knappar</string>
     <string name="alternating_boxes_shading">Skuggning av alternerande rutor</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Använd anpassade färger på alternerande 3x3-rutor</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Anpassa färgerna för cellfärgning med siffrorna 1–9</string>
@@ -850,6 +859,12 @@
     <string name="added_to_favorites">Tillagt i favoriter</string>
     <string name="removed_from_favorites">Borttaget från favoriter</string>
     <string name="no_favorite_puzzles">Inga favoritpussel. Du kan lägga till dem från menyn ⋮ för ett pussel.</string>
+    <string name="in_progress">Påbörjade</string>
+    <string name="no_puzzles_in_progress">Inga påbörjade pussel.</string>
+    <string name="all_puzzles">Alla pussel</string>
+    <string name="filter_by_difficulty">Filtrera efter svårighetsgrad</string>
+    <string name="filter_difficulty_all">Alla nivåer</string>
+    <string name="filter_difficulty_chip">Svårighetsgrad: %1$s</string>
     <string name="export_file_title">Exportera: %1$s</string>
     <string name="save_to_downloads">Spara i Nedladdningar</string>
     <string name="save_to_downloads_summary">Spara direkt i enhetens mapp Nedladdningar</string>

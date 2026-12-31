@@ -59,6 +59,8 @@
     <string name="unknown_import_error">Beim Importieren von Rätseln ist ein unbekannter Fehler aufgetreten. Import wurde abgebrochen.</string>
     <string name="backup_from_newer_version">Diese Sicherung wurde mit einer neueren Version von Open Sudoku erstellt. Aktualisiere die App, um sie zu importieren.</string>
     <string name="file_is_not_a_backup">Diese Datei ist keine Open-Sudoku-Sicherung oder sie ist beschädigt.</string>
+    <string name="puzzles_in_newer_format">Diese Rätsel haben ein neueres Format, als diese Version der App lesen kann. Prüfe, ob es eine Aktualisierung der App gibt.</string>
+    <string name="puzzles_damaged">Diese Rätsel können nicht gelesen werden, weil die Datei oder der Text beschädigt oder unvollständig ist.</string>
     <string name="no_puzzles_in_file">In dieser Datei wurden keine Rätsel gefunden.</string>
     <string name="export_folder">Exportiere Ordner</string>
     <string name="export_all_folders">Exportiere alle Ordner</string>
@@ -349,6 +351,8 @@
     <string name="long_tap_tutorial_intro">Durch langes Tippen auf einer Ziffer auf dem Tastenfeld werden übereinstimmende Werte auf dem Display hervorgehoben. Eine normale Eingabe funktioniert in diesem Modus weiterhin wie gewohnt.</string>
     <string name="got_it">Alles klar</string>
     <string name="skip_tutorial">Einführung überspringen</string>
+    <string name="sudoku_rules">Sudoku-Regeln</string>
+    <string name="tutorial_sudoku_rules">Fülle die leeren Zellen so aus, dass jede Zeile, jede Spalte und jeder 3x3-Block jede Ziffer von 1 bis 9 genau einmal enthält.</string>
     <string name="changes_in_v1_5_1">- Die Spieluhr hält an, während ein Menü oder Fenster das Spiel verdeckt\n- „Synchronisieren“ ersetzt den Fortschritt nur durch neueren\n- Die Kopfzeile im Spiel verträgt große Schrift, ohne das Spielfeld zu verkleinern\n- Bessere Hervorhebung und Auswahl von Feldern sowie korrigierte Übersetzungen</string>
     <string name="changes_in_v1_5_0">- Lieblingsrätsel mit einer eigenen Liste\n- Eigene Farbdesigns können exportiert und importiert werden\n- Der im Importfenster gewählte Ordner nimmt alle importierten Rätsel auf\n- Ziffern sind mit jeder Systemschrift zentriert, und die Ansichten passen zu größeren Schriften</string>
     <string name="changes_in_v1_4_0">- Optionale Verzögerung, bevor Fehler angezeigt und gezählt werden\n- Option zum Ablehnen widersprüchlicher Zahlen\n- Rätsel neu starten und die Spielzeit behalten\n- Deutlichere Kandidatenmodi, neue Symbole und eine Schaltfläche zum Überspringen der Einführung</string>
@@ -384,6 +388,7 @@
     <string name="no_solution_alert">Dieses Rätsel hat KEINE Lösung.</string>
     <string name="pencil_marks_background_2">Hintergrund Kandidaten</string>
     <string name="pencil_marks_text_2">Kandidatentext</string>
+    <string name="secondary_pencil_marks_text">Text der Zusatz-Kandidaten</string>
     <string name="play_random_puzzle_2">Zufälliges Rätsel spielen</string>
     <string name="popup_2">Popup</string>
     <string name="primary_pencil_marks">Haupt-Kandidatenliste</string>
@@ -448,6 +453,8 @@
     <string name="starting_puzzle_clues_only">Nur die Vorgaben des Rätsels</string>
     <string name="puzzle_json">Rätsel (JSON)</string>
     <string name="puzzle_json_description">Das vollständige Rätsel mit Regeln, Titel und Autor</string>
+    <string name="f_puzzles_link">f-puzzles-Link</string>
+    <string name="f_puzzles_link_description">Öffnet das Rätsel im Browser und in anderen Sudoku-Apps</string>
     <string name="share_as_json">Als JSON teilen</string>
     <string name="puzzle_authors">Autor</string>
     <string name="puzzle_source">Quelle</string>
@@ -642,6 +649,11 @@
     <string name="theme_from_newer_version">Dieses Design wurde mit einer neueren Version von Open Sudoku erstellt. Aktualisiere die App, um es zu importieren.</string>
     <string name="file_is_a_theme">Diese Datei ist ein Farbdesign. Importiere sie über das Menü des Editors für eigene Designs, den du in den Einstellungen öffnen kannst.</string>
     <string name="primary_base_theme">Basisdesign</string>
+    <string name="primary_base_theme_summary">Bestimmt den Hintergrund der Bildschirme, die Schaltflächen und alle Farben, die du nicht selbst geändert hast.</string>
+    <string name="keypad">Tastenfeld</string>
+    <string name="keypad_text">Text des Tastenfelds</string>
+    <string name="keypad_background">Hintergrund des Tastenfelds</string>
+    <string name="selected_keys">Ausgewählte Tasten</string>
     <string name="alternating_boxes_shading">Abwechselnde Blockschattierung</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Eigene Farben auf abwechselnde 3x3-Blöcke anwenden</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Farben für die Zellfärbung mit den Ziffern 1–9 anpassen</string>
@@ -849,6 +861,12 @@
     <string name="added_to_favorites">Zu Favoriten hinzugefügt</string>
     <string name="removed_from_favorites">Aus Favoriten entfernt</string>
     <string name="no_favorite_puzzles">Keine Lieblingsrätsel. Du kannst sie über das Menü ⋮ eines Rätsels hinzufügen.</string>
+    <string name="in_progress">In Bearbeitung</string>
+    <string name="no_puzzles_in_progress">Keine Rätsel in Bearbeitung.</string>
+    <string name="all_puzzles">Alle Rätsel</string>
+    <string name="filter_by_difficulty">Nach Schwierigkeit filtern</string>
+    <string name="filter_difficulty_all">Alle Stufen</string>
+    <string name="filter_difficulty_chip">Schwierigkeit: %1$s</string>
     <string name="export_file_title">Export: %1$s</string>
     <string name="save_to_downloads">In Downloads speichern</string>
     <string name="save_to_downloads_summary">Direkt im Download-Ordner des Geräts speichern</string>
@@ -876,6 +894,11 @@
     <string name="file_exists_in_folder">Eine Datei namens „%1$s“ existiert bereits in „%2$s“.\n\nMöchtest du sie überschreiben oder mit einer fortlaufenden Nummer als „%3$s“ speichern?</string>
     <string name="add_suffix">Nummer anhängen</string>
     <string name="overwrite">Überschreiben</string>
+    <string name="updating_puzzle_database">Rätseldatenbank wird aktualisiert …</string>
+    <string name="sort_title">Titel</string>
+    <string name="search_title_hint">Nach Titel suchen …</string>
+    <string name="filter_author_hint">Nach Autor filtern …</string>
+    <string name="search_and_filter">Suchen und filtern</string>
     <string name="add_puzzle">Neues Rätsel</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="navigate_back">Zurück</string>
@@ -901,4 +924,12 @@
     <string name="folder_avg_rating">Durchschnittliche Bewertung: %1$d</string>
     <string name="folder_max_rating">Höchste Bewertung: %1$d</string>
     <string name="folder_strategies_used">Benutzte Strategien</string>
+    <string name="folder_strategies_used_hint">Tippe auf eine Strategie, um nur die Rätsel zu sehen, die sie benötigen.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">In diesem Ordner gibt es noch keine bewerteten Rätsel</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">%1$d Rätsel bewerten</item>
+        <item quantity="other">%1$d Rätsel bewerten</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Rätsel werden bewertet: %1$d / %2$d (%3$d%)</string>
 </resources>

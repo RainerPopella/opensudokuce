@@ -60,6 +60,24 @@
     <string name="folder_name">கோப்புறை பெயர்</string>
     <string name="puzzle_value_current">தற்போதைய மதிப்புகள்</string>
     <string name="sound">ஒலி</string>
+    <string name="filter_by_strategy">உத்தியின்படி வடிகட்டு</string>
+    <string name="filter_strategy_all">அனைத்து உத்திகள்</string>
+    <string name="filter_strategy_chip">உத்தி: %1$s</string>
+    <string name="search_strategy_hint">உத்தியைத் தேடு…</string>
+    <string name="strategy_filter_unrated">மதிப்பிடப்பட்ட புதிர்களை மட்டுமே கண்டறிய முடியும். மதிப்பிடப்பட்டவை: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">கடினத்தன்மை மதிப்பீடுகள்</string>
+    <string name="folder_rating_summary">மதிப்பிடப்பட்ட புதிர்கள்: %1$d / %2$d</string>
+    <string name="folder_avg_rating">சராசரி மதிப்பீட்டு மதிப்பெண்: %1$d</string>
+    <string name="folder_max_rating">அதிகபட்ச மதிப்பீட்டு மதிப்பெண்: %1$d</string>
+    <string name="folder_strategies_used">பயன்படுத்தப்பட்ட உத்திகள்</string>
+    <string name="folder_strategies_used_hint">ஓர் உத்தி தேவைப்படும் புதிர்களை மட்டும் காண அந்த உத்தியைத் தட்டவும்.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">இந்தக் கோப்புறையில் மதிப்பிடப்பட்ட புதிர்கள் இன்னும் இல்லை</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">%1$d புதிரை மதிப்பிடு</item>
+        <item quantity="other">%1$d புதிர்களை மதிப்பிடு</item>
+    </plurals>
+    <string name="rating_puzzles_progress">புதிர்கள் மதிப்பிடப்படுகின்றன: %1$d / %2$d (%3$d%)</string>
     <string name="hint_no_step_found">செயல்படுத்தப்பட்ட உத்திகளைப் பயன்படுத்தி அடுத்த படி எதுவும் இல்லை</string>
     <string name="hint_strategy_locked_triple">பூட்டப்பட்ட மூன்று</string>
     <string name="hint_strategy_hidden_pair">மறைக்கப்பட்ட இணை</string>
@@ -152,6 +170,8 @@
     <string name="unknown_import_error">புதிர்களை இறக்குமதி செய்யும் போது அறியப்படாத பிழை ஏற்பட்டது. இறக்குமதி குறுக்கிடப்பட்டது.</string>
     <string name="backup_from_newer_version">இந்தக் காப்புப்பிரதி திறந்த சுடோகுவின் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
     <string name="file_is_not_a_backup">இந்தக் கோப்பு திறந்த சுடோகுவின் காப்புப்பிரதி அல்ல, அல்லது அது சேதமடைந்துள்ளது.</string>
+    <string name="puzzles_in_newer_format">இந்தப் புதிர்கள் செயலியின் இந்தப் பதிப்பு படிக்கக்கூடியதை விடப் புதிய வடிவத்தில் உள்ளன. செயலிக்குப் புதுப்பிப்பு உள்ளதா எனப் பார்க்கவும்.</string>
+    <string name="puzzles_damaged">கோப்பு அல்லது உரை சேதமடைந்துள்ளதால் அல்லது முழுமையற்றதாக இருப்பதால் இந்தப் புதிர்களைப் படிக்க முடியவில்லை.</string>
     <string name="no_puzzles_in_file">இந்தக் கோப்பில் புதிர்கள் எதுவும் இல்லை.</string>
     <string name="export_folder">ஏற்றுமதி கோப்புறை</string>
     <string name="export_all_folders">அனைத்து கோப்புறைகளையும் ஏற்றுமதி செய்</string>
@@ -318,6 +338,7 @@
     <string name="no_solution_alert">இந்த புதிருக்கு தீர்வு இல்லை.</string>
     <string name="pencil_marks_background_2">பென்சில் குறி பின்னணி</string>
     <string name="pencil_marks_text_2">எழுதுகோல் குறி உரை</string>
+    <string name="secondary_pencil_marks_text">இரண்டாம்நிலை எழுதுகோல் குறிப்புகள் உரை</string>
     <string name="play_random_puzzle_2">சீரற்ற தீர்க்கப்படாத புதிரை விளையாடுங்கள்</string>
     <string name="popup_2">மேல்விரி</string>
     <string name="primary_pencil_marks">நடு எழுதுகோல் குறிப்புகள்</string>
@@ -375,6 +396,8 @@
     <string name="long_tap_tutorial_settings_hint">இதை அமைப்புகள் → ஒரே மதிப்பு முன்னிலைப்படுத்தல் என்பதில் முடக்கலாம்.</string>
     <string name="got_it">புரிந்தது</string>
     <string name="skip_tutorial">பயிற்சியைத் தவிர்</string>
+    <string name="sudoku_rules">சுடோகு விதிகள்</string>
+    <string name="tutorial_sudoku_rules">ஒவ்வொரு வரிசை, ஒவ்வொரு நெடுவரிசை மற்றும் ஒவ்வொரு 3x3 பெட்டியும் 1 முதல் 9 வரையிலான ஒவ்வொரு இலக்கத்தையும் சரியாக ஒருமுறை கொண்டிருக்குமாறு காலி அறைகளை நிரப்பவும்.</string>
     <string name="whats_new">புதியவை என்ன</string>
     <string name="new_badge">புதியது</string>
     <string name="view_full_changelog_online">முழு மாற்றப்பதிவை இணையத்தில் காண்க</string>
@@ -456,6 +479,8 @@
     <string name="starting_puzzle_clues_only">தொடக்கப் புதிர் துப்புகள் மட்டும்</string>
     <string name="puzzle_json">புதிர் (JSON)</string>
     <string name="puzzle_json_description">விதிகள், தலைப்பு, ஆசிரியர் ஆகியவற்றுடன் முழுப் புதிர்</string>
+    <string name="f_puzzles_link">f-puzzles இணைப்பு</string>
+    <string name="f_puzzles_link_description">புதிரை உலாவியிலும் பிற சுடோகு செயலிகளிலும் திறக்கும்</string>
     <string name="share_as_json">JSON ஆகப் பகிர்</string>
     <string name="puzzle_authors">ஆசிரியர்</string>
     <string name="puzzle_source">மூலம்</string>
@@ -651,6 +676,11 @@
     <string name="theme_from_newer_version">இந்தக் கருப்பொருள் திறந்த சுடோகுவின் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
     <string name="file_is_a_theme">இந்தக் கோப்பு ஒரு வண்ணக் கருப்பொருள். அமைப்புகளில் திறக்கக்கூடிய தனிப்பயன் கருப்பொருள் திருத்தியின் பட்டியிலிருந்து இதை இறக்குமதி செய்யவும்.</string>
     <string name="primary_base_theme">முதன்மை அடிப்படைக் கருப்பொருள்</string>
+    <string name="primary_base_theme_summary">திரைகளின் பின்னணி, பொத்தான்கள் மற்றும் நீங்கள் மாற்றாத அனைத்து வண்ணங்களையும் அமைக்கிறது.</string>
+    <string name="keypad">விசைப்பலகை</string>
+    <string name="keypad_text">விசைப்பலகை உரை</string>
+    <string name="keypad_background">விசைப்பலகைப் பின்னணி</string>
+    <string name="selected_keys">தேர்ந்தெடுக்கப்பட்ட விசைகள்</string>
     <string name="alternating_boxes_shading">மாற்று பெட்டிகளுக்கு நிழலிடல்</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">மாறி மாறி வரும் 3x3 பெட்டிகளுக்குத் தனிப்பயன் வண்ணங்களைப் பயன்படுத்து</string>
     <string name="customize_colors_for_cell_coloring_digits_19">அறை வண்ணமிடல் இலக்கங்கள் 1–9 க்கான வண்ணங்களைத் தனிப்பயனாக்கு</string>
@@ -849,6 +879,12 @@
     <string name="added_to_favorites">பிடித்தவையில் சேர்க்கப்பட்டது</string>
     <string name="removed_from_favorites">பிடித்தவையிலிருந்து நீக்கப்பட்டது</string>
     <string name="no_favorite_puzzles">பிடித்த புதிர்கள் இல்லை. ஒரு புதிரின் ⋮ பட்டியிலிருந்து அவற்றைச் சேர்க்கலாம்.</string>
+    <string name="in_progress">விளையாடுவது</string>
+    <string name="no_puzzles_in_progress">விளையாடிக்கொண்டிருக்கும் புதிர்கள் இல்லை.</string>
+    <string name="all_puzzles">அனைத்துப் புதிர்கள்</string>
+    <string name="filter_by_difficulty">கடினத்தன்மையின்படி வடிகட்டு</string>
+    <string name="filter_difficulty_all">அனைத்து நிலைகள்</string>
+    <string name="filter_difficulty_chip">கடினத்தன்மை: %1$s</string>
     <string name="export_file_title">ஏற்றுமதி: %1$s</string>
     <string name="save_to_downloads">பதிவிறக்கங்களில் சேமி</string>
     <string name="save_to_downloads_summary">சாதனத்தின் பதிவிறக்கங்கள் கோப்புறையில் நேரடியாகச் சேமி</string>
@@ -876,6 +912,11 @@
     <string name="file_exists_in_folder">"%1$s" என்ற கோப்பு "%2$s" இல் ஏற்கனவே உள்ளது.\n\nஅதை மேலெழுத விரும்புகிறீர்களா, அல்லது வரிசை எண்ணுடன் "%3$s" எனச் சேமிக்க விரும்புகிறீர்களா?</string>
     <string name="add_suffix">எண்ணைச் சேர்</string>
     <string name="overwrite">மேலெழுது</string>
+    <string name="updating_puzzle_database">புதிர் தரவுத்தளம் புதுப்பிக்கப்படுகிறது…</string>
+    <string name="sort_title">தலைப்பு</string>
+    <string name="search_title_hint">தலைப்பின்படி தேடு…</string>
+    <string name="filter_author_hint">ஆசிரியரின்படி வடிகட்டு…</string>
+    <string name="search_and_filter">தேடு மற்றும் வடிகட்டு</string>
     <string name="add_puzzle">புதிய புதிர்</string>
     <string name="more_options">மேலும் விருப்பங்கள்</string>
     <string name="navigate_back">பின்செல்</string>

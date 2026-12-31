@@ -63,6 +63,8 @@
     <string name="unknown_import_error">Errore ezezagun bat gertatu da sudokuak inportatzean; inportazioa bertan behera utzi da</string>
     <string name="backup_from_newer_version">Babeskopia hau Open Sudokuren bertsio berriago batekin egin da. Eguneratu aplikazioa inportatzeko.</string>
     <string name="file_is_not_a_backup">Fitxategi hau ez da Open Sudokuren babeskopia bat, edo hondatuta dago.</string>
+    <string name="puzzles_in_newer_format">Sudoku hauek aplikazioaren bertsio honek irakur dezakeena baino formatu berriagoan daude. Begiratu aplikazioaren eguneratzerik dagoen.</string>
+    <string name="puzzles_damaged">Ezin dira sudoku hauek irakurri, fitxategia edo testua hondatuta edo osatu gabe dagoelako.</string>
     <string name="no_puzzles_in_file">Ez da sudokurik aurkitu fitxategi honetan.</string>
     <string name="export_folder">Esportatu karpeta</string>
     <string name="export_all_folders">Esportatu karpeta guztiak</string>
@@ -124,6 +126,7 @@
     <string name="last_played">Azkenengoz jolastua</string>
     <string name="no_solution_alert">Sudoku honek ez du soluziorik.</string>
     <string name="pencil_marks_text_2">Oharren testua</string>
+    <string name="secondary_pencil_marks_text">Bigarren mailako arkatz-marken testua</string>
     <string name="popup_2">Leihotxoa</string>
     <string name="primary_pencil_marks">erdiko oharrean</string>
     <string name="puzzle_not_started">Hasi gabe</string>
@@ -158,6 +161,8 @@
     <string name="long_tap_tutorial_settings_hint">Hau desaktibatu dezakezu Ezarpenak → Balio berdinen nabarmentzea atalean.</string>
     <string name="got_it">Ulertuta</string>
     <string name="skip_tutorial">Saltatu tutoriala</string>
+    <string name="sudoku_rules">Sudokuaren arauak</string>
+    <string name="tutorial_sudoku_rules">Bete gelaxka hutsak, errenkada, zutabe eta 3x3 bloke bakoitzak 1etik 9rako zifra bakoitza behin bakarrik izan dezan.</string>
     <string name="whats_new">Zer berri?</string>
     <string name="new_badge">BERRIA</string>
     <string name="view_full_changelog_online">Ikusi aldaketa-erregistro osoa linean</string>
@@ -177,6 +182,24 @@
     <string name="rating_puzzle_rating_value">Balorazioa ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Erabilitako estrategiak ➠</string>
     <string name="sound">Soinu-efektuak</string>
+    <string name="filter_by_strategy">Iragazi estrategiaren arabera</string>
+    <string name="filter_strategy_all">Estrategia guztiak</string>
+    <string name="filter_strategy_chip">Estrategia: %1$s</string>
+    <string name="search_strategy_hint">Bilatu estrategia…</string>
+    <string name="strategy_filter_unrated">Baloratutako sudokuak bakarrik aurki daitezke. Baloratuta: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Zailtasun-balorazioak</string>
+    <string name="folder_rating_summary">Baloratutako sudokuak: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Batez besteko puntuazioa: %1$d</string>
+    <string name="folder_max_rating">Puntuaziorik altuena: %1$d</string>
+    <string name="folder_strategies_used">Erabilitako estrategiak</string>
+    <string name="folder_strategies_used_hint">Sakatu estrategia bat hura behar duten sudokuak bakarrik ikusteko.</string>
+    <string name="folder_strategy_count">%1$d (%%2$d)</string>
+    <string name="folder_no_rated_puzzles">Oraindik ez dago baloratutako sudokurik karpeta honetan</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Baloratu sudoku %1$d</item>
+        <item quantity="other">Baloratu %1$d sudoku</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Sudokuak baloratzen: %1$d / %2$d (%%3$d)</string>
     <string name="hint_strategies_menue_item">Pista - Estrategiak</string>
     <string name="hint_no_step_found">Ez da hurrengo urratsik aurkitu inplementatutako estrategiekin</string>
     <string name="hint_apply_nextstep">Aplikatu</string>
@@ -434,6 +457,8 @@
     <string name="starting_puzzle_clues_only">Sudokuaren hasierako zenbakiak soilik</string>
     <string name="puzzle_json">Sudokua (JSON)</string>
     <string name="puzzle_json_description">Sudoku osoa, bere arau, izenburu eta egilearekin</string>
+    <string name="f_puzzles_link">f-puzzles esteka</string>
+    <string name="f_puzzles_link_description">Sudokua nabigatzailean eta beste sudoku-aplikazio batzuetan irekitzen du</string>
     <string name="share_as_json">Partekatu JSON gisa</string>
     <string name="puzzle_authors">Egilea</string>
     <string name="puzzle_source">Iturria</string>
@@ -637,6 +662,11 @@
     <string name="theme_from_newer_version">Itxura hau Open Sudokuren bertsio berriago batekin egin da. Eguneratu aplikazioa inportatzeko.</string>
     <string name="file_is_a_theme">Fitxategi hau kolore-itxura bat da. Inportatu itxura pertsonalizatuen editorearen menutik; editorea Ezarpenetan ireki dezakezu.</string>
     <string name="primary_base_theme">Oinarrizko itxura nagusia</string>
+    <string name="primary_base_theme_summary">Pantailen atzeko planoa, botoiak eta zuk aldatu ez dituzun kolore guztiak ezartzen ditu.</string>
+    <string name="keypad">Teklatua</string>
+    <string name="keypad_text">Teklatuaren testua</string>
+    <string name="keypad_background">Teklatuaren atzeko planoa</string>
+    <string name="selected_keys">Hautatutako teklak</string>
     <string name="alternating_boxes_shading">Txandakako blokeen itzaldura</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Aplikatu kolore pertsonalizatuak txandakako 3x3 blokeei</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Pertsonalizatu gelaxkak koloreztatzeko koloreak 1–9 zifretarako</string>
@@ -848,6 +878,12 @@
     <string name="added_to_favorites">Gogokoetara gehituta</string>
     <string name="removed_from_favorites">Gogokoetatik kenduta</string>
     <string name="no_favorite_puzzles">Ez dago gogoko sudokurik. Sudoku baten ⋮ menutik gehi ditzakezu.</string>
+    <string name="in_progress">Jolasten</string>
+    <string name="no_puzzles_in_progress">Ez dago hasitako sudokurik.</string>
+    <string name="all_puzzles">Sudoku guztiak</string>
+    <string name="filter_by_difficulty">Iragazi zailtasunaren arabera</string>
+    <string name="filter_difficulty_all">Maila guztiak</string>
+    <string name="filter_difficulty_chip">Zailtasuna: %1$s</string>
     <string name="export_file_title">Esportatu: %1$s</string>
     <string name="save_to_downloads">Gorde Deskargetan</string>
     <string name="save_to_downloads_summary">Gorde zuzenean gailuaren Deskargak karpetan</string>
@@ -875,6 +911,11 @@
     <string name="file_exists_in_folder">Badago "%1$s" izeneko fitxategi bat "%2$s" karpetan.\n\nGainidatzi nahi duzu, ala zenbaki batekin gorde "%3$s" gisa?</string>
     <string name="add_suffix">Gehitu zenbakia</string>
     <string name="overwrite">Gainidatzi</string>
+    <string name="updating_puzzle_database">Sudokuen datu-basea eguneratzen…</string>
+    <string name="sort_title">Izenburua</string>
+    <string name="search_title_hint">Bilatu izenburuaren arabera…</string>
+    <string name="filter_author_hint">Iragazi egilearen arabera…</string>
+    <string name="search_and_filter">Bilatu eta iragazi</string>
     <string name="add_puzzle">Sudoku berria</string>
     <string name="more_options">Aukera gehiago</string>
     <string name="navigate_back">Atzera</string>

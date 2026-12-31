@@ -44,6 +44,8 @@
     <string name="unknown_import_error">Παρουσιάστηκε άγνωστο σφάλμα κατά την εισαγωγή των παζλ. Η εισαγωγή διακόπηκε.</string>
     <string name="backup_from_newer_version">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε από νεότερη έκδοση του Ανοιχτού Sudoku. Ενημερώστε την εφαρμογή για να το εισαγάγετε.</string>
     <string name="file_is_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Ανοιχτού Sudoku ή είναι κατεστραμμένο.</string>
+    <string name="puzzles_in_newer_format">Αυτά τα παζλ έχουν νεότερη μορφή από αυτή που μπορεί να διαβάσει αυτή η έκδοση της εφαρμογής. Ελέγξτε αν υπάρχει ενημέρωση της εφαρμογής.</string>
+    <string name="puzzles_damaged">Δεν είναι δυνατή η ανάγνωση αυτών των παζλ, επειδή το αρχείο ή το κείμενο είναι κατεστραμμένο ή ελλιπές.</string>
     <string name="no_puzzles_in_file">Δεν βρέθηκαν παζλ σε αυτό το αρχείο.</string>
     <string name="export_folder">Φάκελος εξαγωγής</string>
     <string name="export_all_folders">Εξαγωγή όλων των φακέλων</string>
@@ -95,6 +97,24 @@
     <string name="rating_puzzle_rating_value">Αξιολόγηση ➠ %1$s</string>
     <string name="rating_puzzle_used_strategies">Χρησιμοποιούμενες στρατηγικές ➠</string>
     <string name="sound">Ήχος</string>
+    <string name="filter_by_strategy">Φίλτρο κατά στρατηγική</string>
+    <string name="filter_strategy_all">Όλες οι στρατηγικές</string>
+    <string name="filter_strategy_chip">Στρατηγική: %1$s</string>
+    <string name="search_strategy_hint">Αναζήτηση στρατηγικής…</string>
+    <string name="strategy_filter_unrated">Μπορούν να βρεθούν μόνο αξιολογημένα παζλ. Αξιολογημένα: %1$d / %2$d</string>
+    <string name="folder_rating_details_title">Αξιολογήσεις δυσκολίας</string>
+    <string name="folder_rating_summary">Αξιολογημένα παζλ: %1$d / %2$d</string>
+    <string name="folder_avg_rating">Μέση βαθμολογία: %1$d</string>
+    <string name="folder_max_rating">Υψηλότερη βαθμολογία: %1$d</string>
+    <string name="folder_strategies_used">Στρατηγικές που χρησιμοποιούνται</string>
+    <string name="folder_strategies_used_hint">Πατήστε μια στρατηγική για να δείτε μόνο τα παζλ που τη χρειάζονται.</string>
+    <string name="folder_strategy_count">%1$d (%2$d%)</string>
+    <string name="folder_no_rated_puzzles">Δεν υπάρχουν ακόμη αξιολογημένα παζλ σε αυτόν τον φάκελο</string>
+    <plurals name="rate_puzzles">
+        <item quantity="one">Αξιολόγηση %1$d παζλ</item>
+        <item quantity="other">Αξιολόγηση %1$d παζλ</item>
+    </plurals>
+    <string name="rating_puzzles_progress">Αξιολόγηση παζλ: %1$d / %2$d (%3$d%)</string>
     <string name="hint_strategies_menue_item">Υπόδειξη - Στρατηγικές</string>
     <string name="hint_no_step_found">Δεν βρέθηκε επόμενο βήμα χρησιμοποιώντας τις εφαρμοσμένες στρατηγικές</string>
     <string name="hint_strategy_no_step_found">Δεν βρέθηκε επόμενο βήμα</string>
@@ -290,6 +310,7 @@
     <string name="no_solution_alert">Αυτό το παζλ δεν έχει λύση.</string>
     <string name="pencil_marks_background_2">Φόντο σημειώσεων μολυβιού</string>
     <string name="pencil_marks_text_2">Κείμενο σημειώσεων μολυβιού</string>
+    <string name="secondary_pencil_marks_text">Κείμενο δευτερευόντων σημαδιών μολυβιού</string>
     <string name="play_random_puzzle_2">Τυχαίο παζλ</string>
     <string name="popup_2">Αναδυόμενο παράθυρο</string>
     <string name="primary_pencil_marks">πρωτεύον σημείωση μολυβιού</string>
@@ -326,6 +347,8 @@
     <string name="long_tap_tutorial_settings_hint">Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις → Επισήμανση ίδιας τιμής.</string>
     <string name="got_it">Κατάλαβα</string>
     <string name="skip_tutorial">Παράλειψη εκμάθησης</string>
+    <string name="sudoku_rules">Κανόνες του sudoku</string>
+    <string name="tutorial_sudoku_rules">Συμπληρώστε τα κενά κελιά ώστε κάθε σειρά, κάθε στήλη και κάθε κουτί 3x3 να περιέχει κάθε ψηφίο από το 1 έως το 9 ακριβώς μία φορά.</string>
     <string name="help_text">&lt;b&gt;Έλεγχος με πληκτρολόγιο&lt;/b&gt; Χρησιμοποιήστε τα πλήκτρα βέλους για να μεταβείτε σε ένα κελί και πατήστε έναν αριθμό για να εισαγάγετε την τιμή. Για να επεξεργαστείτε τα σημάδια μολυβιού του κελιού, πατήστε τον αριθμό μαζί με το Alt (πρωτεύοντα σημάδια) ή το Shift (δευτερεύοντα σημάδια, αν είναι ενεργοποιημένα). Τα Delete, Backspace, διάστημα ή 0 διαγράφουν την τιμή· μαζί με το Alt ή το Shift διαγράφουν τα σημάδια μολυβιού. \n&lt;b&gt;Τρόποι εισαγωγής&lt;/b&gt; Μπορείτε να αλλάζετε τρόπο εισαγωγής με το κουμπί στην κάτω δεξιά γωνία της οθόνης. Μπορείτε να απενεργοποιήσετε στις ρυθμίσεις τους τρόπους εισαγωγής που δεν χρησιμοποιείτε. \n&lt;b&gt;Αναδυόμενο παράθυρο&lt;/b&gt; Όταν πατάτε ένα κελί, εμφανίζεται ένα αναδυόμενο παράθυρο. Χρησιμοποιήστε το για να εισαγάγετε την τιμή, τα σημάδια μολυβιού ή το χρώμα του κελιού. \n&lt;b&gt;Εισαγωγή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε έναν αριθμό στο πληκτρολόγιο και μετά πατήστε τα κελιά στα οποία θέλετε να τον εισαγάγετε. \n&lt;b&gt;Επιλογή με πάτημα στο κελί&lt;/b&gt; Επιλέξτε ένα κελί και μετά πατήστε έναν αριθμό στο πληκτρολόγιο για να τον εισαγάγετε. \n&lt;b&gt;Τιμές, σημάδια μολυβιού και χρώματα&lt;/b&gt; Τα κουμπιά δίπλα στους αριθμούς καθορίζουν τι εισάγετε: τιμές, σημάδια μολυβιού ή χρώματα κελιών.</string>
     <string name="new_badge">ΝΕΟ</string>
     <string name="view_full_changelog_online">Προβολή πλήρους ιστορικού αλλαγών online</string>
@@ -435,6 +458,8 @@
     <string name="starting_puzzle_clues_only">Μόνο τα δεδομένα ψηφία του παζλ</string>
     <string name="puzzle_json">Παζλ (JSON)</string>
     <string name="puzzle_json_description">Ολόκληρο το παζλ με τους κανόνες, τον τίτλο και τον δημιουργό του</string>
+    <string name="f_puzzles_link">Σύνδεσμος f-puzzles</string>
+    <string name="f_puzzles_link_description">Ανοίγει το παζλ σε πρόγραμμα περιήγησης και σε άλλες εφαρμογές sudoku</string>
     <string name="share_as_json">Κοινοποίηση ως JSON</string>
     <string name="puzzle_authors">Δημιουργός</string>
     <string name="puzzle_source">Πηγή</string>
@@ -630,6 +655,11 @@
     <string name="theme_from_newer_version">Αυτό το θέμα δημιουργήθηκε από νεότερη έκδοση του Ανοιχτού Sudoku. Ενημερώστε την εφαρμογή για να το εισαγάγετε.</string>
     <string name="file_is_a_theme">Αυτό το αρχείο είναι χρωματικό θέμα. Εισαγάγετέ το από το μενού του επεξεργαστή προσαρμοσμένου θέματος, που ανοίγει από τις Ρυθμίσεις.</string>
     <string name="primary_base_theme">Κύριο βασικό θέμα</string>
+    <string name="primary_base_theme_summary">Ορίζει το φόντο των οθονών, τα κουμπιά και κάθε χρώμα που δεν έχετε αλλάξει εσείς.</string>
+    <string name="keypad">Πληκτρολόγιο</string>
+    <string name="keypad_text">Κείμενο πληκτρολογίου</string>
+    <string name="keypad_background">Φόντο πληκτρολογίου</string>
+    <string name="selected_keys">Επιλεγμένα πλήκτρα</string>
     <string name="alternating_boxes_shading">Σκίαση εναλλασσόμενων κουτιών</string>
     <string name="apply_custom_colors_to_alternating_3x3_boxes">Εφαρμογή προσαρμοσμένων χρωμάτων σε εναλλασσόμενα κουτιά 3x3</string>
     <string name="customize_colors_for_cell_coloring_digits_19">Προσαρμογή χρωμάτων για τα ψηφία χρωματισμού κελιών 1–9</string>
@@ -838,6 +868,12 @@
     <string name="added_to_favorites">Προστέθηκε στα αγαπημένα</string>
     <string name="removed_from_favorites">Αφαιρέθηκε από τα αγαπημένα</string>
     <string name="no_favorite_puzzles">Δεν υπάρχουν αγαπημένα παζλ. Μπορείτε να τα προσθέσετε από το μενού ⋮ ενός παζλ.</string>
+    <string name="in_progress">Σε εξέλιξη</string>
+    <string name="no_puzzles_in_progress">Δεν υπάρχουν παζλ σε εξέλιξη.</string>
+    <string name="all_puzzles">Όλα τα παζλ</string>
+    <string name="filter_by_difficulty">Φίλτρο κατά δυσκολία</string>
+    <string name="filter_difficulty_all">Όλα τα επίπεδα</string>
+    <string name="filter_difficulty_chip">Δυσκολία: %1$s</string>
     <string name="export_file_title">Εξαγωγή: %1$s</string>
     <string name="save_to_downloads">Αποθήκευση στις Λήψεις</string>
     <string name="save_to_downloads_summary">Αποθήκευση απευθείας στον φάκελο Λήψεις της συσκευής</string>
@@ -865,6 +901,11 @@
     <string name="file_exists_in_folder">Υπάρχει ήδη αρχείο με το όνομα "%1$s" στο "%2$s".\n\nΘέλετε να το αντικαταστήσετε ή να αποθηκεύσετε με αύξοντα αριθμό ως "%3$s";</string>
     <string name="add_suffix">Προσθήκη αριθμού</string>
     <string name="overwrite">Αντικατάσταση</string>
+    <string name="updating_puzzle_database">Ενημέρωση της βάσης δεδομένων παζλ…</string>
+    <string name="sort_title">Τίτλος</string>
+    <string name="search_title_hint">Αναζήτηση κατά τίτλο…</string>
+    <string name="filter_author_hint">Φίλτρο κατά δημιουργό…</string>
+    <string name="search_and_filter">Αναζήτηση και φίλτρα</string>
     <string name="add_puzzle">Νέο παζλ</string>
     <string name="more_options">Περισσότερες επιλογές</string>
     <string name="navigate_back">Πίσω</string>
