@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
@@ -188,6 +189,23 @@ class SudokuHeaderTest {
         hints.top shouldBe mistakes.top
         hints.left shouldBeGreaterThanOrEqual mistakes.right
         withClue("as high as the buttons, with 2 dp above and below") { onNodeWithTag("header").fetchSemanticsNode().size.height shouldBe 48 + 4 }
+    }
+
+    @Test
+    fun `the dot between the counters is shown only when they are in one line`() {
+        // The counters do not fit into one line of the narrow header.
+        for (width in listOf(100f, 500f)) runSkikoComposeUiTest(size = Size(width, 400f)) {
+            showHeader(1f, Dp.Infinity, width.dp)
+            waitForIdle()
+            val mistakes = nodesWithText("Mistakes: 3").single()
+            val hints = nodesWithText("Hints: 0").single()
+            val isInOneLine = mistakes.bounds.top == hints.bounds.top
+            withClue("width $width") {
+                isInOneLine shouldBe (width == 500f)
+                mistakes.config[SemanticsProperties.Text].single().text shouldBe if (isInOneLine) "Mistakes: 3  •" else "Mistakes: 3"
+                hints.config[SemanticsProperties.Text].single().text shouldBe "Hints: 0"
+            }
+        }
     }
 
     private fun ComposeUiTest.showHeader(fontScale: Float, heightForFullBoard: Dp, width: Dp) = setContent {

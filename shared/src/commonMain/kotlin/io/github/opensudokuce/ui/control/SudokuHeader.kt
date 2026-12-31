@@ -113,7 +113,6 @@ fun SudokuHeader(
                 withStyle(SpanStyle(color = if (mistakes > 0) colors.textInvalid else colors.uiTextSecondary)) {
                     append(stringResource(Res.string.mistakes_counter, mistakes))
                 }
-                withStyle(SpanStyle(color = colors.uiTextSecondary.copy(alpha = 0.7f))) { append("  •") }
             },
             AnnotatedString(stringResource(Res.string.hints_counter, hintsCount ?: 0))
         )
@@ -125,6 +124,7 @@ fun SudokuHeader(
         title = displayTitle,
         titleStyle = LocalTextStyle.current.merge(fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.uiText),
         counters = counters,
+        counterSeparator = AnnotatedString("  •", SpanStyle(color = colors.uiTextSecondary.copy(alpha = 0.7f))),
         counterStyle = LocalTextStyle.current.merge(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.uiTextSecondary),
         heightForFullBoard = heightForFullBoard - VERTICAL_PADDING * 2,
         modifier = modifier
@@ -179,7 +179,9 @@ private const val COUNTER_SCALE_STEP = 0.05f
  * Where the title and the counters go, measured from the end of the back button. [rowHeight] is the height of the line with the controls.
  * [title] is null when the title is not shown.
  */
-private class HeaderArrangement(val height: Int, val rowHeight: Int, val title: IntOffset?, val counters: List<IntOffset>)
+private class HeaderArrangement(
+    val height: Int, val rowHeight: Int, val title: IntOffset?, val counters: List<IntOffset>, val areCountersInOneLine: Boolean
+)
 
 /** Title and counters in one line beside the controls, or null if they do not fit there. */
 private fun arrangeInOneLine(title: IntSize, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, gap: Int): HeaderArrangement? {
@@ -187,20 +189,22 @@ private fun arrangeInOneLine(title: IntSize, counters: List<IntSize>, controlsHe
     val height = maxOf(controlsHeight, title.height, counters.maxOfOrNull { it.height } ?: 0)
     var x = title.width + 2 * gap
     val places = counters.map { counter -> IntOffset(x, (height - counter.height) / 2).also { x += counter.width + gap } }
-    return HeaderArrangement(height, height, IntOffset(0, (height - title.height) / 2), places)
+    return HeaderArrangement(height, height, IntOffset(0, (height - title.height) / 2), places, areCountersInOneLine = true)
 }
 
 /**
  * The title with the counters below it, in one line or in two. A title that is wider than [besideWidth] goes below the controls, with
  * the counters at the other end of the same line if there is space. Counters wider than [besideWidth] go below the controls too.
  * What is below the controls has the [wholeWidth] of the header, which begins [start] before the end of the back button.
+ * [counters] have their sizes in one line, with the separators, [stackedCounters] their sizes in two lines, without them.
  */
 private fun arrangeInLines(
-    title: IntSize?, counters: List<IntSize>, controlsHeight: Int, besideWidth: Int, wholeWidth: Int, start: Int, gap: Int
+    title: IntSize?, counters: List<IntSize>, stackedCounters: List<IntSize>, controlsHeight: Int, besideWidth: Int, wholeWidth: Int,
+    start: Int, gap: Int
 ): HeaderArrangement {
     val isTitleBeside = title == null || title.width <= besideWidth
     val titleHeight = title?.height ?: 0
-    val areBeside = isTitleBeside && counters.all { it.width <= besideWidth }
+    val areBeside = isTitleBeside && stackedCounters.all { it.width <= besideWidth }
     val countersWidth = counters.sumOf { it.width } + gap * (counters.size - 1)
     val inOneLine = countersWidth <= if (areBeside) besideWidth else wholeWidth
     val countersHeight = if (inOneLine) counters.maxOfOrNull { it.height } ?: 0 else counters.sumOf { it.height }
@@ -231,11 +235,14 @@ private fun arrangeInLines(
     val places = counters.map { counter ->
         IntOffset(x, y).also { if (inOneLine) x += counter.width + gap else y += counter.height }
     }
-    return HeaderArrangement(rowHeight + belowHeight, rowHeight, title?.let { IntOffset(if (isTitleBeside) 0 else -start, titleTop) }, places)
+    return HeaderArrangement(
+        rowHeight + belowHeight, rowHeight, title?.let { IntOffset(if (isTitleBeside) 0 else -start, titleTop) }, places, inOneLine
+    )
 }
 
 /**
  * The [back] button, the title and the counters at the start; the controls, which are [status] and the [buttons], at the end.
+ * [counterSeparator] follows each counter but the last one when they are in one line.
  *
  * The buttons get the biggest of [BUTTON_SIZES] with which the title is shown or, if no size allows that, the counters.
  * The title is shown only when the header stays within [heightForFullBoard] or is not higher than its controls. Without it the counters
@@ -246,6 +253,7 @@ private fun HeaderLayout(
     title: String,
     titleStyle: TextStyle,
     counters: List<AnnotatedString>,
+    counterSeparator: AnnotatedString,
     counterStyle: TextStyle,
     heightForFullBoard: Dp,
     modifier: Modifier,
@@ -254,6 +262,7 @@ private fun HeaderLayout(
     buttons: List<@Composable (DpSize) -> Unit>
 ) {
     val textMeasurer = rememberTextMeasurer()
+    val countersInOneLine = counters.mapIndexed { index, counter -> if (index < counters.lastIndex) counter + counterSeparator else counter }
     SubcomposeLayout(modifier) { constraints ->
         val gap = CONTROL_GAP.roundToPx()
         val whole = constraints.copy(minWidth = 0, minHeight = 0)
@@ -277,7 +286,7 @@ private fun HeaderLayout(
         val fullBoardHeight = if (heightForFullBoard == Dp.Infinity) Int.MAX_VALUE else heightForFullBoard.roundToPx()
         val allowedHeight = maxOf(plans.last().controlsHeight, fullBoardHeight)
 
-        fun counterSizes(scale: Float) = counters.map {
+        fun sizes(texts: List<AnnotatedString>, scale: Float) = texts.map {
             textMeasurer.measure(it, counterStyle.scaled(scale), maxLines = 1, softWrap = false, density = this).size
         }
 
@@ -285,7 +294,8 @@ private fun HeaderLayout(
 
         class ShownTitle(val style: TextStyle, val maxWidth: Int, val arrangement: HeaderArrangement)
 
-        val ordinaryCounterSizes = counterSizes(1f)
+        val ordinaryLineSizes = sizes(countersInOneLine, 1f)
+        val ordinaryStackedSizes = sizes(counters, 1f)
         fun arrangeWithTitle(plan: Plan): ShownTitle? {
             val scaleBeside = titleScale(plan.besideWidth)
             val width = if (scaleBeside != null) plan.besideWidth else whole.maxWidth
@@ -294,9 +304,11 @@ private fun HeaderLayout(
             val size = textMeasurer.measure(
                 title, style, TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = width), density = this
             ).size
-            val arrangement = arrangeInLines(size, ordinaryCounterSizes, plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap)
+            val arrangement = arrangeInLines(
+                size, ordinaryLineSizes, ordinaryStackedSizes, plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap
+            )
                 .takeIf { it.height <= allowedHeight }
-                ?: arrangeInOneLine(size, ordinaryCounterSizes, plan.controlsHeight, plan.besideWidth, gap)?.takeIf { it.height <= allowedHeight }
+                ?: arrangeInOneLine(size, ordinaryLineSizes, plan.controlsHeight, plan.besideWidth, gap)?.takeIf { it.height <= allowedHeight }
             return arrangement?.let { ShownTitle(style, width, it) }
         }
 
@@ -310,9 +322,11 @@ private fun HeaderLayout(
             shown = shownTitle!!.arrangement
         } else {
             val scales = (generateSequence(1f) { it - COUNTER_SCALE_STEP }.takeWhile { it > 1f / fontScale } + (1f / fontScale).coerceAtMost(1f)).toList()
-            val sizes = scales.map(::counterSizes)
-            fun arranged(plan: Plan, index: Int) =
-                arrangeInLines(null, sizes[index], plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap)
+            val lineSizes = scales.map { sizes(countersInOneLine, it) }
+            val stackedSizes = scales.map { sizes(counters, it) }
+            fun arranged(plan: Plan, index: Int) = arrangeInLines(
+                null, lineSizes[index], stackedSizes[index], plan.controlsHeight, plan.besideWidth, whole.maxWidth, plan.start, gap
+            )
             plan = plans.firstOrNull { arranged(it, scales.lastIndex).height <= allowedHeight } ?: plans.last()
             val index = scales.indices.firstOrNull { arranged(plan, it).height <= allowedHeight } ?: scales.lastIndex
             counterScale = scales[index]
@@ -331,7 +345,8 @@ private fun HeaderLayout(
             }.single().measure(Constraints(maxWidth = it.maxWidth))
         }
         val counterTexts = subcompose("counters") {
-            for (counter in counters) Text(text = counter, style = counterStyle.scaled(counterScale), maxLines = 1, softWrap = false)
+            val texts = if (shown.areCountersInOneLine) countersInOneLine else counters
+            for (counter in texts) Text(text = counter, style = counterStyle.scaled(counterScale), maxLines = 1, softWrap = false)
         }.map { it.measure(whole) }
 
         val controlsWidth = (statusPill?.width ?: 0) + plan.statusGap + buttonRow.width
