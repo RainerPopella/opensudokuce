@@ -375,6 +375,7 @@
     <string name="challenge">Desafio</string>
     <string name="home_page_label">Página inicial</string>
     <string name="short_app_description">Open Sudoku é um jogo de Sudoku de código aberto.</string>
+    <string name="changes_in_v1_5_1">- O relógio para enquanto um menu ou uma janela cobre o jogo\n- "Sincronizar" só substitui o progresso por um mais recente\n- O cabeçalho do jogo comporta fontes grandes sem diminuir o tabuleiro\n- Melhor destaque e seleção de células, e traduções corrigidas</string>
     <string name="changes_in_v1_5_0">- Quebra-cabeças favoritos, reunidos em uma lista própria\n- Os temas de cores personalizados podem ser exportados e importados\n- A pasta escolhida na janela de importação recebe todos os quebra-cabeças importados\n- Os dígitos ficam centralizados com qualquer fonte do sistema, e as telas se adaptam a fontes maiores</string>
     <string name="changes_in_v1_4_0">- Tempo de espera opcional antes de os erros serem mostrados e contados\n- Opção para rejeitar dígitos em conflito\n- Reiniciar um sudoku mantendo o tempo jogado\n- Modos de anotação mais claros, ícones novos e um botão para pular o tutorial</string>
     <string name="changes_in_v1_3_0">- O jogo funciona no Android TV com o controle remoto\n- O layout se adapta a tablets e outras telas grandes, e o tabuleiro é maior em telas quadradas\n- As anotações não se sobrepõem mais\n- Voltar de um quebra-cabeça retomado abre a pasta dele</string>

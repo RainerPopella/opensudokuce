@@ -368,6 +368,7 @@
     <string name="challenge">Erronka</string>
     <string name="home_page_label">Webgunea</string>
     <string name="short_app_description">Open Sudoku kode irekiko Sudoku jolas bat da.</string>
+    <string name="changes_in_v1_5_1">- Erlojua gelditu egiten da menu edo leiho batek jokoa estaltzen duen bitartean\n- «Sinkronizatu» aukerak aurrerapen berriagoarekin baino ez du ordezten aurrerapena\n- Jokoaren goiburuan letra handiak sartzen dira taula txikitu gabe\n- Gelaxken nabarmentze eta hautapen hobea, eta itzulpen zuzenduak</string>
     <string name="changes_in_v1_5_0">- Gogoko sudokuak, zerrenda berezi batean bilduta\n- Kolore-itxura pertsonalizatuak esporta eta inporta daitezke\n- Inportatzeko leihoan aukeratutako karpetara doaz inportatutako sudoku guztiak\n- Digituak erdian daude sistemaren edozein letra-motarekin, eta pantailak letra handiagoetara egokitzen dira</string>
     <string name="changes_in_v1_4_0">- Aukerako atzerapena akatsak erakutsi eta zenbatu aurretik\n- Gatazkan dauden zifrak baztertzeko aukera\n- Berrasi sudokua jokatutako denbora gordeta\n- Ohar-modu argiagoak, ikono berriak eta tutoriala saltatzeko botoia</string>
     <string name="changes_in_v1_3_0">- Jokoak Android TVn funtzionatzen du, urrutiko agintearekin\n- Diseinua tabletetara eta beste pantaila handietara egokitzen da, eta taula handiagoa da pantaila karratuetan\n- Oharrak ez dira gehiago gainjartzen\n- Berrekindako sudoku batetik atzera egitean haren karpeta irekitzen da</string>
